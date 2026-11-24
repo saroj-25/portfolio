@@ -16,6 +16,18 @@ const aadimChatbot = PROJECTS.find((project) => project.id === "aadim-college-ai
 
 export const works = [
   {
+    title: "TotalStruct",
+    kind: "WEB DEVELOPMENT & MACHINE LEARNING",
+    visual: "platform",
+    description:
+      "A web platform combining a Next.js frontend, a FastAPI backend, and machine learning capabilities.",
+    technology: "Next.js · FastAPI · Machine Learning",
+    role: "Frontend, backend & machine learning development",
+    url: "https://totalstruct.com.au",
+    github: null,
+    paper: null,
+  },
+  {
     title: "Aadim Connect",
     kind: "MOBILE APPLICATION & SERVER ENGINEERING",
     visual: "connect",
@@ -107,7 +119,7 @@ export const works = [
     paper: null,
   },
 ];
-export const featuredWorks = works.filter((work) => ["chatbot", "education", "research"].includes(work.visual));
+export const featuredWorks = works.filter((work) => work.title === "TotalStruct" || ["chatbot", "education", "research"].includes(work.visual));
 export const moreWorks = works.filter((work) => !featuredWorks.includes(work));
 export const experience = [
   {
