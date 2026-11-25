@@ -648,3 +648,10 @@
 .simple-portfolio .writing-note h2 { font-size: 27px; margin-block: 12px; }
 .simple-portfolio .writing-note p:not(.eyebrow) { max-width: 720px; color: var(--muted); }
 .simple-portfolio .writing-note .text-link { margin-top: 16px; }
+
+.teaching-notes-link { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 18px; padding: 26px; border: 1px solid #cad9d2; border-radius: 18px; background: #ffffff90; margin-top: 20px; }
+.teaching-notes-link > svg { flex-shrink: 0; color: var(--accent); }
+.teaching-notes-link h3 { font-size: 23px; margin: 10px 0; }
+.teaching-notes-link p { max-width: 660px; }
+.teaching-notes-link .text-link { margin-right: 24px; }
+@media(max-width:640px) { .teaching-notes-link { padding: 20px 16px; gap: 12px; } }

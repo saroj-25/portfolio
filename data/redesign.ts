@@ -17,12 +17,12 @@ const aadimChatbot = PROJECTS.find((project) => project.id === "aadim-college-ai
 export const works = [
   {
     title: "TotalStruct",
-    kind: "WEB DEVELOPMENT & MACHINE LEARNING",
+    kind: "INSPECTION & ENGINEERING · AUSTRALIA",
     visual: "platform",
     description:
-      "A web platform combining a Next.js frontend, a FastAPI backend, and machine learning capabilities.",
-    technology: "Next.js · FastAPI · Machine Learning",
-    role: "Frontend, backend & machine learning development",
+      "An inspection and engineering platform for Australia. As lead architect, I oversee the system architecture, application management, and server-side engineering, bringing together a Next.js frontend, a FastAPI backend, and machine learning capabilities, with Nginx and Amazon Lightsail supporting the server infrastructure.",
+    technology: "Next.js · FastAPI · Machine Learning · Nginx · Amazon Lightsail",
+    role: "Lead Architect · Application & server management",
     url: "https://totalstruct.com.au",
     github: null,
     paper: null,

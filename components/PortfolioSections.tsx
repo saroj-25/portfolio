@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, BookOpen, BrainCircuit, GraduationCap, Code2, Server, PanelsTopLeft, Database, Sparkles, Terminal, FlaskConical, CalendarDays, MapPin, ChevronDown, FileText, Smile, Target } from "lucide-react";
 import {
@@ -265,6 +266,10 @@ export default function PortfolioSections() {
             </p>
           </div>
           <TeachingShowcase />
+          <div className="teaching-notes-link">
+            <BookOpen size={26} aria-hidden="true" />
+            <div><p className="eyebrow">READ. REVISIT. PRACTISE.</p><h3>Artificial Intelligence notes</h3><p>Six units for TU CSIT 4th semester (CSC266), with topic summaries and PDF slides you can read here or download.</p><Link className="text-link" href="/notes/artificial-intelligence">Explore AI notes <ArrowUpRight size={16} /></Link><Link className="text-link" href="/notes">Browse all notes <ArrowUpRight size={16} /></Link></div>
+          </div>
           <details className="all-subjects">
             <summary>
               All subjects &amp; mentoring <span>+</span>
