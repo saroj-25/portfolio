@@ -4,6 +4,8 @@ import { detailPages } from "@/data/caseStudies";
 
 import { aiNotes, AI_NOTES_PATH } from "@/data/notes";
 
+import { daaNotes, DAA_NOTES_PATH } from "@/data/daaNotes";
+
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -13,6 +15,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/notes` },
     { url: `${SITE_URL}${AI_NOTES_PATH}` },
     ...aiNotes.map(note => ({ url: `${SITE_URL}${AI_NOTES_PATH}/${note.slug}` })),
+    { url: `${SITE_URL}${DAA_NOTES_PATH}` },
+    ...daaNotes.map(note => ({ url: `${SITE_URL}${DAA_NOTES_PATH}/${note.slug}` })),
     ...Object.values(detailPages).map(page => ({ url: `${SITE_URL}${page.path}` })),
   ];
 }

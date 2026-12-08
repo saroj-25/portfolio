@@ -268,7 +268,7 @@ export default function PortfolioSections() {
           <TeachingShowcase />
           <div className="teaching-notes-link">
             <BookOpen size={26} aria-hidden="true" />
-            <div><p className="eyebrow">READ. REVISIT. PRACTISE.</p><h3>Artificial Intelligence notes</h3><p>Six units for TU CSIT 4th semester (CSC266), with topic summaries and PDF slides you can read here or download.</p><Link className="text-link" href="/notes/artificial-intelligence">Explore AI notes <ArrowUpRight size={16} /></Link><Link className="text-link" href="/notes">Browse all notes <ArrowUpRight size={16} /></Link></div>
+            <div><p className="eyebrow">READ. REVISIT. PRACTISE.</p><h3>AI &amp; DAA teaching notes</h3><p>Study AI and Design and Analysis of Algorithms with topic summaries, practice prompts, and PDF notes. Includes a course guide for TU and Far Western CSIT.</p><Link className="text-link" href="/notes/artificial-intelligence">Explore AI notes <ArrowUpRight size={16} /></Link><Link className="text-link" href="/notes/design-and-analysis-of-algorithms">Explore DAA notes <ArrowUpRight size={16} /></Link><Link className="text-link" href="/notes">Browse all notes <ArrowUpRight size={16} /></Link></div>
           </div>
           <details className="all-subjects">
             <summary>
