@@ -1,3 +1,5 @@
+import CSyllabus from "./CSyllabus";
+import "./c-course.css";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { courses } from "@/data/programmingCourses";
@@ -25,6 +27,7 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function CoursePage({ params }: Props) {
   const c = await courseFor(params);
+  const isC = c.slug === "c-programming";
   const path = "/notes/" + c.slug;
   return (
     <>
@@ -34,8 +37,15 @@ export default async function CoursePage({ params }: Props) {
       </nav>
       <header className="detail-intro">
         <p className="eyebrow">
-          BCA · {c.units.length} UNITS ·{" "}
-          {c.units.reduce((s, u) => s + u.pages, 0)} PAGES
+          {isC ? (
+            "TU BCA · 2025 SYLLABUS · 6 UNITS"
+          ) : (
+            <>
+              {" "}
+              BCA · {c.units.length} UNITS ·{" "}
+              {c.units.reduce((s, u) => s + u.pages, 0)} PAGES
+            </>
+          )}
         </p>
         <h1>{c.title}</h1>
         <p className="detail-description">{c.description}</p>
@@ -44,26 +54,36 @@ export default async function CoursePage({ params }: Props) {
           <a href="#guide">Course guide and references ↓</a>
         </p>
       </header>
-      <div className="notes-grid">
-        {c.units.map((u, i) => (
-          <Link className="notes-card" key={u.slug} href={path + "/" + u.slug}>
-            <span className="eyebrow">
-              UNIT {i + 1} · {u.pages} PAGES
-            </span>
-            <h2>{u.title}</h2>
-            <p>{u.question}</p>
-            <span className="notes-card-footer">Study unit and PDF ↗</span>
-          </Link>
-        ))}
-      </div>
+      {isC ? (
+        <CSyllabus lessons={c.units} />
+      ) : (
+        <div className="notes-grid">
+          {c.units.map((u, i) => (
+            <Link
+              className="notes-card"
+              key={u.slug}
+              href={path + "/" + u.slug}
+            >
+              <span className="eyebrow">
+                UNIT {i + 1} · {u.pages} PAGES
+              </span>
+              <h2>{u.title}</h2>
+              <p>{u.question}</p>
+              <span className="notes-card-footer">Study unit and PDF ↗</span>
+            </Link>
+          ))}
+        </div>
+      )}
       <section className="notes-course-guide" id="guide">
         <h2>Course guide</h2>
         <p>{c.guide}</p>
-        <p>
-          Unit numbers follow these teaching materials. For other universities
-          or syllabus revisions, compare the topics with your current course
-          outline.
-        </p>
+        {!isC && (
+          <p>
+            Unit numbers follow these teaching materials. For other universities
+            or syllabus revisions, compare the topics with your current course
+            outline.
+          </p>
+        )}
         {c.slug === "advanced-java" && (
           <>
             <h3>BCA course outline · CACS354</h3>

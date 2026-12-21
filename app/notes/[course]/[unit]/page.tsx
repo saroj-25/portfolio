@@ -1,3 +1,6 @@
+import CPractice from "../CPractice";
+import "../c-course.css";
+import { bcaUnits, practiceCode } from "@/data/bcaC";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { courses } from "@/data/programmingCourses";
@@ -21,18 +24,35 @@ async function lesson(params: Props["params"]) {
   if (i < 0) notFound();
   const u = c.units[i];
   const base = "/notes/" + course;
+  const isC = course === "c-programming";
+  const group = isC ? bcaUnits.find((g) => g.topics.includes(unit)) : undefined;
+  const label = isC
+    ? group
+      ? "BCA-102 Unit " + group.number
+      : "BCA-102 Supplement"
+    : "Unit " + (i + 1);
+  const ordered = isC
+    ? bcaUnits
+        .flatMap((g) => g.topics)
+        .map((slug) => c.units.find((t) => t.slug === slug)!)
+    : c.units;
+  const position = ordered.indexOf(u);
   return {
     c,
     u,
-    i,
     base,
     path: base + "/" + unit,
+    group,
+    label,
+    isC,
+    prev: ordered[position - 1],
+    next: position < 0 ? undefined : ordered[position + 1],
     title:
       u.title +
       " — " +
       (course === "data-structures-and-algorithms" ? "DSA" : c.name) +
-      " Unit " +
-      (i + 1) +
+      " " +
+      label +
       " Notes",
   };
 }
@@ -41,9 +61,9 @@ export async function generateMetadata({ params }: Props) {
   return notesMetadata(title + " | Saroj Bhandari", u.summary, path);
 }
 export default async function UnitPage({ params }: Props) {
-  const { c, u, i, base, path, title } = await lesson(params);
-  const prev = c.units[i - 1],
-    next = c.units[i + 1];
+  const { c, u, base, path, title, prev, next, isC, group, label } =
+    await lesson(params);
+  const practice = isC ? practiceCode[u.slug] : undefined;
   return (
     <>
       <Resource
@@ -54,23 +74,35 @@ export default async function UnitPage({ params }: Props) {
       />
       <nav className="detail-breadcrumb">
         <Link href="/notes">Notes</Link> / <Link href={base}>{c.name}</Link> /
-        Unit {i + 1}
+        {label}
       </nav>
       <header className="detail-intro">
         <p className="eyebrow">
-          {c.name.toUpperCase()} · UNIT {i + 1} OF {c.units.length}
+          {c.name.toUpperCase()} · {label.toUpperCase()}{" "}
+          {(!isC || group) && "OF " + (isC ? bcaUnits.length : c.units.length)}
         </p>
         <h1>{u.title}</h1>
         <p className="detail-description">{u.summary}</p>
         <p className="detail-byline">
-          By <Link href="/#about">Saroj Bhandari</Link> · {u.pages} pages ·{" "}
+          By <Link href="/#about">Saroj Bhandari</Link> · {u.pages}{" "}
+          {isC ? "topic PDF pages" : "pages"} ·{" "}
           <a href="#practice">Practice question ↓</a>
         </p>
         {(u.slug === "lists" || u.slug === "searching") && (
           <p className="note-reader-help">
             The original PDF cover says Unit {u.slug === "lists" ? 3 : 2}. This
-            collection follows the lecture file order, placing {u.title} in Unit{" "}
-            {i + 1}.
+            collection follows the lecture file order, placing {u.title} in{" "}
+            {label}.
+          </p>
+        )}
+        {isC && (
+          <p className="note-reader-help">
+            {group && (
+              <Link href={base + "#unit-" + group.number}>
+                Full {label} PDF and lab →
+              </Link>
+            )}{" "}
+            This topic PDF retains its original lecture number.
           </p>
         )}
         <NoteReader file={u.file} title={u.title} />
@@ -79,8 +111,12 @@ export default async function UnitPage({ params }: Props) {
       <section className="note-practice lesson-check" id="practice">
         <p className="eyebrow">TRY IT YOURSELF</p>
         <h2>{u.question}</h2>
+        {practice && <CPractice code={practice.code} input={practice.input} />}
         <details>
-          <summary>Show answer</summary>
+          <summary>
+            {practice ? "Reveal result and explanation" : "Show answer"}
+          </summary>
+          {practice && <pre className="c-result">{practice.output}</pre>}
           <p>{u.answer}</p>
         </details>
       </section>
@@ -99,7 +135,9 @@ export default async function UnitPage({ params }: Props) {
       )}
       <nav aria-label="Unit navigation" className="detail-footer">
         {prev && <Link href={base + "/" + prev.slug}>← {prev.title}</Link>}
-        <Link href={base}>All units</Link>
+        <Link href={group ? base + "#unit-" + group.number : base}>
+          All units
+        </Link>
         {next && <Link href={base + "/" + next.slug}>{next.title} →</Link>}
       </nav>
       <section className="notes-course-guide">

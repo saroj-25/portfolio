@@ -1,0 +1,128 @@
+.c-jump,
+.c-topics,
+.c-toolbar,
+.c-toolbar button {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.c-jump {
+  margin: 24px 0;
+}
+.c-jump a,
+.c-topics a {
+  font-weight: 600;
+  background: #edf3ff;
+  padding: 8px 14px;
+  border-radius: 10px;
+  color: #224b9c;
+  font-size: 15px;
+}
+.c-jump a:hover,
+.c-topics a:hover {
+  background: #dce8ff;
+}
+.c-unit {
+  margin: 24px 0;
+  padding: clamp(16px, 3vw, 32px);
+  border: 1px solid #d7e1e9;
+  border-radius: 20px;
+  background: #ffffffad;
+  scroll-margin-top: 20px;
+}
+.simple-portfolio .c-unit h2 {
+  margin: 10px 0;
+}
+.c-unit h3 {
+  margin: 20px 0 10px;
+  font-size: 17px;
+}
+.c-unit .note-reader {
+  margin-top: 18px;
+}
+.c-lab {
+  background: #edf5f1;
+  padding: 18px;
+  border-radius: 14px;
+  margin-top: 22px;
+}
+.c-lab details {
+  border-top: 1px solid #ceddd6;
+  margin-top: 12px;
+  padding-top: 10px;
+}
+.c-lab details p {
+  margin: 10px 0;
+}
+.c-lab summary {
+  cursor: pointer;
+  color: #175845;
+  font-weight: 600;
+}
+.c-example {
+  margin: 18px 0;
+  border-radius: 14px;
+  color: #f3f6ff;
+  background: #142440;
+  overflow: hidden;
+}
+.c-toolbar,
+.c-input {
+  background: #213655;
+  font: 14px/1.6 monospace;
+  padding: 10px 16px;
+}
+.c-toolbar {
+  justify-content: space-between;
+}
+.c-toolbar button {
+  background: none;
+  color: white;
+  border: 1px solid #6b839e;
+  border-radius: 8px;
+  padding: 5px 10px;
+  cursor: pointer;
+  font: 14px Arial;
+}
+.c-toolbar button:hover {
+  background: #31517e;
+}
+.c-example pre,
+.c-result {
+  margin: 0;
+  padding: 18px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+  font: clamp(13px, 1.8vw, 16px)/1.65 monospace;
+}
+.c-example .keyword {
+  color: #a4caff;
+}
+.c-example .comment {
+  color: #b1c5d6;
+}
+.c-example .literal {
+  color: #94f2c5;
+}
+.c-example .number {
+  color: #ffd38e;
+}
+.c-result {
+  margin-top: 12px;
+  background: #d4ebdd;
+  color: #134832;
+  border-radius: 12px;
+}
+@media (max-width: 500px) {
+  .notes-page .lesson-check:has(.c-example) {
+    padding: 14px;
+  }
+  .c-unit .c-lab {
+    padding: 12px;
+  }
+  .c-example pre {
+    padding: 12px;
+  }
+}

@@ -2,12 +2,16 @@ export const courses = [
   {
     slug: "c-programming",
     name: "C Programming",
-    title: "C Programming Notes for BCA and CSIT",
+    title: "C Programming Notes — TU BCA 1st Semester (BCA-102)",
     description:
-      "Learn C from expressions and loops to arrays, pointers, structures, file handling and graphics. Read 12 unit PDFs and trace an array sum.",
+      "Study all six units of the 2025 TU BCA-102 syllabus with lecture PDFs, C code examples, practice questions and lab exercises.",
     guide:
-      "Use these BCA notes alongside TU CSIT C Programming (CSC115) or the programming fundamentals course at Far Western University. For C language practice, start with Units 3–11. Graphics examples depend on your lab setup.",
+      "The 2025 TU BCA syllabus allocates 48 theory hours and 48 practical hours. Compile the practice programs with a C11 compiler. For older graphics.h examples, use a compatible graphics library. CSIT students can use the topic links for shared material.",
     refs: [
+      [
+        "TU BCA 2025 · BCA-102 syllabus, pages 14–19",
+        "https://portal.tu.edu.np/downloads/2025_12_02_14_12_19.pdf#page=14",
+      ],
       [
         "GeeksforGeeks · C tutorial",
         "https://www.geeksforgeeks.org/c/getting-started-with-c/",

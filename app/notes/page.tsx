@@ -31,7 +31,11 @@ export default function Notes() {
       <div className="notes-grid">
         {courses.map((c) => (
           <Link className="notes-card" key={c.slug} href={"/notes/" + c.slug}>
-            <span className="eyebrow">BCA · {c.units.length} UNITS</span>
+            <span className="eyebrow">
+              {c.slug === "c-programming"
+                ? "BCA-102 · 6 UNITS"
+                : "BCA · " + c.units.length + " UNITS"}
+            </span>
             <h2>{c.name}</h2>
             <p>{c.description}</p>
             <span className="notes-card-footer">Explore units →</span>
