@@ -5,7 +5,7 @@ import { publication } from "./redesign";
 export const SITE_URL = "https://sarojbhandari100.com.np";
 export const SITE_TITLE = "Saroj Bhandari | Software Engineer & AI/ML Researcher in Nepal";
 export const SITE_DESCRIPTION =
-  "Saroj Bhandari is a software engineer, AI/ML researcher and educator in Nepal. Explore his software projects, Nepali NLP research and CSIT AI and DAA notes.";
+  "Saroj Bhandari is a software engineer, AI/ML researcher and educator in Nepal. Explore his software projects, Nepali NLP research and BCA and CSIT notes.";
 export const SCHOLAR_URL =
   "https://scholar.google.com/citations?user=OGF4reEAAAAJ&hl=en";
 export const SITE_KEYWORDS = [

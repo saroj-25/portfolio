@@ -1,3 +1,4 @@
+import { courses } from "@/data/programmingCourses";
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/data/seo";
 import { detailPages } from "@/data/caseStudies";
@@ -12,11 +13,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Omit lastModified until actual content update dates are tracked.
   return [
     { url: `${SITE_URL}/`, images: [`${SITE_URL}/image/profile.webp`] },
+    { url: `${SITE_URL}/notes/ai-search-visualizer` },
     { url: `${SITE_URL}/notes` },
     { url: `${SITE_URL}${AI_NOTES_PATH}` },
-    ...aiNotes.map(note => ({ url: `${SITE_URL}${AI_NOTES_PATH}/${note.slug}` })),
+    ...courses.flatMap((c) => [
+      { url: SITE_URL + "/notes/" + c.slug },
+      ...c.units.map((u) => ({
+        url: SITE_URL + "/notes/" + c.slug + "/" + u.slug,
+      })),
+    ]),
+    ...aiNotes.map((note) => ({
+      url: `${SITE_URL}${AI_NOTES_PATH}/${note.slug}`,
+    })),
     { url: `${SITE_URL}${DAA_NOTES_PATH}` },
-    ...daaNotes.map(note => ({ url: `${SITE_URL}${DAA_NOTES_PATH}/${note.slug}` })),
-    ...Object.values(detailPages).map(page => ({ url: `${SITE_URL}${page.path}` })),
+    ...daaNotes.map((note) => ({
+      url: `${SITE_URL}${DAA_NOTES_PATH}/${note.slug}`,
+    })),
+    ...Object.values(detailPages).map((page) => ({
+      url: `${SITE_URL}${page.path}`,
+    })),
   ];
 }

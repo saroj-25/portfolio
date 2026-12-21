@@ -25,6 +25,7 @@ export default async function Note({ params }: Props) {
   return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
     <nav className="detail-breadcrumb" aria-label="Breadcrumb"><Link href="/notes">Notes</Link> / <Link href={AI_NOTES_PATH}>AI</Link> / <span aria-current="page">Unit {note.unit}</span></nav>
     <article><header className="detail-intro"><p className="eyebrow">TU CSIT 4TH SEM · CSC266 · UNIT {note.unit}</p><h1>{note.title}</h1><p className="detail-description">{note.description}</p><p className="detail-byline">Presented by <Link href="/#about">Saroj Bhandari</Link> · {note.pages} pages · PDF {note.size}</p><a href="#read-notes">Jump to PDF reader ↓</a></header>
+    {note.slug === "search-algorithms" && <Link className="text-link" href="/notes/ai-search-visualizer">Try the AI search visualizer →</Link>}
     <nav className="detail-contents" aria-label="On this page"><strong>In this unit</strong>{note.sections.map((section, i) => <a href={`#topic-${i}`} key={section.title}>{section.title}</a>)}<a href="#practice">Practice prompt</a><a href="#read-notes">PDF slides</a></nav>
     <section><h2>Topics covered</h2><ul className="note-topics">{note.topics.map(topic => <li key={topic}>{topic}</li>)}</ul></section>
     {note.sections.map((section, i) => <section key={section.title} id={`topic-${i}`}><h2>{section.title}</h2><p>{section.text}</p></section>)}
