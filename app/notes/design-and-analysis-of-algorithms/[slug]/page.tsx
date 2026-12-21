@@ -1,3 +1,4 @@
+import { detailPages } from "@/data/caseStudies";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -30,5 +31,7 @@ export default async function Note({ params }: Props) {
     <section id="practice" className="note-practice"><p className="eyebrow">TRY IT YOURSELF</p><h2>Check your understanding</h2><p>{note.exercise}</p><p className="note-reader-help">A supplementary practice prompt to use alongside the notes.</p></section>
     <section id="read-notes"><h2>Read the PDF notes</h2><p className="note-reader-help">These original PDFs restrict copying and editing. Read the webpage summary above or open the PDF to study the full notes.</p><NoteReader file={note.file} title={note.title} /></section>
     {note.unit === 7 && <section><h2>Supplement: number theory worked examples</h2><p>Additional explanations of extended Euclid and modular equations, supplied as a 19-page ChatGPT conversation export. Use it alongside the main unit and verify worked calculations.</p><NoteReader file="/notes/daa/number-theory-worked-examples.pdf" title="Number theory worked examples" /></section>}
-    <section className="detail-links"><h2>Continue learning</h2><p><Link href={`${DAA_NOTES_PATH}#course-guide`}>Course guide: TU and Far Western CSIT 5th semester</Link></p><ul>{daaNotes.filter(other => other.slug !== note.slug).map(other => <li key={other.slug}><Link href={`${DAA_NOTES_PATH}/${other.slug}`}>Unit {other.unit}: {other.title}</Link></li>)}</ul></section></article></>;
+    <section className="detail-links"><h2>Continue learning</h2>
+      {["greedy-algorithms", "dynamic-programming", "backtracking"].includes(note.slug) && <p><Link href={detailPages.knapsackExample.path}>{detailPages.knapsackExample.title} →</Link></p>}
+      <p><Link href={`${DAA_NOTES_PATH}#course-guide`}>Course guide: TU and Far Western CSIT 5th semester</Link></p><ul>{daaNotes.filter(other => other.slug !== note.slug).map(other => <li key={other.slug}><Link href={`${DAA_NOTES_PATH}/${other.slug}`}>Unit {other.unit}: {other.title}</Link></li>)}</ul></section></article></>;
 }

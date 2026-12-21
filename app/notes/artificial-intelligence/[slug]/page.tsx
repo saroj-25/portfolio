@@ -1,3 +1,4 @@
+import { detailPages } from "@/data/caseStudies";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -29,5 +30,7 @@ export default async function Note({ params }: Props) {
     {note.sections.map((section, i) => <section key={section.title} id={`topic-${i}`}><h2>{section.title}</h2><p>{section.text}</p></section>)}
     <section id="practice" className="note-practice"><p className="eyebrow">TRY IT YOURSELF</p><h2>Check your understanding</h2><p>{note.exercise}</p><p className="note-reader-help">A supplementary practice prompt to use alongside the lecture slides.</p></section>
     <section id="read-notes"><h2>Read the lecture slides</h2><NoteReader file={note.file} title={note.title} /></section>
-    <section className="detail-links"><h2>Continue learning</h2><p><Link href={`${AI_NOTES_PATH}#course-guide`}>Course guide: TU CSIT, Far Western CSIT, and BCA AI notes</Link></p><ul>{aiNotes.filter(other => other.slug !== note.slug).map(other => <li key={other.slug}><Link href={`${AI_NOTES_PATH}/${other.slug}`}>Unit {other.unit}: {other.title}</Link></li>)}</ul></section></article></>;
+    <section className="detail-links"><h2>Continue learning</h2>
+      {note.slug === "search-algorithms" && <p><Link href={detailPages.searchExample.path}>{detailPages.searchExample.title} →</Link></p>}
+      <p><Link href={`${AI_NOTES_PATH}#course-guide`}>Course guide: TU CSIT, Far Western CSIT, and BCA AI notes</Link></p><ul>{aiNotes.filter(other => other.slug !== note.slug).map(other => <li key={other.slug}><Link href={`${AI_NOTES_PATH}/${other.slug}`}>Unit {other.unit}: {other.title}</Link></li>)}</ul></section></article></>;
 }

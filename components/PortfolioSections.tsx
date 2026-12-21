@@ -179,6 +179,7 @@ export default function PortfolioSections() {
                 <a className="pub-secondary" href={SCHOLAR_URL} target="_blank" rel="noopener noreferrer">
                   <GraduationCap size={16} aria-hidden="true" /> Google Scholar
                 </a>
+                <Link className="pub-secondary" href="/research/rag-nepali-algorithm-learning">Research summary and results</Link>
                 <CitationButton />
               </div>
             </div>

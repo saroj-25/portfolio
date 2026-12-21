@@ -5,7 +5,7 @@ import { publication } from "./redesign";
 export const SITE_URL = "https://sarojbhandari100.com.np";
 export const SITE_TITLE = "Saroj Bhandari | Software Engineer & AI/ML Researcher in Nepal";
 export const SITE_DESCRIPTION =
-  "Saroj Bhandari is a software engineer, AI/ML researcher and educator in Nepal. Explore his projects, NLP and RAG research, teaching and work at Kritim Mind.";
+  "Saroj Bhandari is a software engineer, AI/ML researcher and educator in Nepal. Explore his software projects, Nepali NLP research and CSIT AI and DAA notes.";
 export const SCHOLAR_URL =
   "https://scholar.google.com/citations?user=OGF4reEAAAAJ&hl=en";
 export const SITE_KEYWORDS = [
@@ -56,7 +56,6 @@ export const profileStructuredData = {
       jobTitle: ["Software Engineer", "AI/ML Researcher", "Educator", "Entrepreneur"],
       sameAs: [
         PERSONAL_INFO.github,
-        PERSONAL_INFO.lab,
         PERSONAL_INFO.linkedin,
         PERSONAL_INFO.twitter,
         SCHOLAR_URL,
@@ -66,6 +65,7 @@ export const profileStructuredData = {
         { "@type": "CollegeOrUniversity", name: "Texas International College" },
         { "@type": "CollegeOrUniversity", name: "Aadim National College" },
       ],
+      subjectOf: { "@id": SITE_URL + "/#profile" },
       knowsAbout: [
         "Software Engineering",
         "Retrieval-Augmented Generation",

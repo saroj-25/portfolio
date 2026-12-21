@@ -14,6 +14,60 @@ const chatbot = works.find(work => work.visual === "chatbot")!;
 const guru = works.find(work => work.visual === "education")!;
 
 export const detailPages: Record<string, DetailPage> = {
+  searchExample: {
+    path: "/writing/bfs-vs-uniform-cost-vs-a-star",
+    title: "BFS vs Uniform Cost Search vs A* with a Worked Example",
+    category: "AI / Search algorithms",
+    description: "Trace BFS, uniform cost search and A* on the same weighted graph. Compare the paths, costs and expansion order for CSIT AI Unit 3.",
+    sections: [
+      { title: "Which route would you take?", paragraphs: [
+        "Imagine travelling from S to G. The direct bus costs 9. You can also travel from S to A for 2 and from A to G for 3. A third option takes you from S to B for 1 and from B to G for 8. Treat these as directed edges. The cheapest route costs 5, but the fewest stops cost 9.",
+        "For each search, add neighbours in alphabetical order and test for the goal when removing a node from the frontier. Keep the cheapest known path to each node in the cost-based searches."
+      ] },
+      { title: "Breadth-first search finds the fewest edges", paragraphs: [
+        "BFS uses a queue. After S, the queue contains A, B and G. The direct route has already discovered G at depth one, so visiting A and B does not replace it. BFS removes S, A, B, G and returns S → G for 9. If every edge had the same positive cost, the fewest edges would also give the cheapest path."
+      ] },
+      { title: "Uniform cost search follows the lowest cost so far", paragraphs: [
+        "After S, the frontier holds B at 1, A at 2 and G at 9. Going through B also costs 9. Removing A reveals a cheaper path to G at 2 + 3 = 5. The removal order is S, B, A, G. Stopping when G first appeared would have missed the saving."
+      ] },
+      { title: "A* uses an estimate of the remaining cost", paragraphs: [
+        "Use h(S) = 4, h(A) = 2, h(B) = 7 and h(G) = 0. Each estimate is at most the actual remaining fare. A* orders the frontier by f = g + h, where g is the cost already paid.",
+        "After S, the scores are A = 4, B = 8 and G = 9. Removing A improves G to 5, ahead of B. A* removes S, A, G and returns S → A → G for 5. Try setting every estimate to zero. The scores now depend only on g, just like uniform cost search."
+      ] },
+    ],
+    links: [
+      { label: "AI Unit 3 — Problem solving by searching", href: "/notes/artificial-intelligence/search-algorithms" },
+      { label: "DAA Unit 4 — Dijkstra and greedy algorithms", href: "/notes/design-and-analysis-of-algorithms/greedy-algorithms" },
+      { label: "Research on teaching algorithms in Romanized Nepali and English", href: "/research/rag-nepali-algorithm-learning" },
+    ],
+  },
+  knapsackExample: {
+    path: "/writing/greedy-vs-dynamic-programming-knapsack",
+    title: "Greedy vs Dynamic Programming in the Knapsack Problem",
+    description: "Solve fractional and 0–1 knapsack with the same three items. See why greedy gives 160 and dynamic programming gives 220 for the 0–1 problem.",
+    category: "DAA / CSIT 5th semester",
+    sections: [
+      { title: "Pack a bag with capacity 50", paragraphs: [
+        "Item A weighs 10 and is worth 60. B weighs 20 and is worth 100. C weighs 30 and is worth 120. Dividing value by weight gives 6, 5 and 4 respectively. Would you always take A first?"
+      ] },
+      { title: "Fractional knapsack reaches 240", paragraphs: [
+        "When you can split items and value scales with weight, take A and B. You have used 30 units of capacity and gained 160. Fill the remaining 20 with two thirds of C, worth 80. The total is 240.",
+        "Why does this work? Swapping one unit of a lower-value material for one unit of a higher-value material increases the total without changing the weight. That exchange depends on being able to split items."
+      ] },
+      { title: "Why the same choice fails for 0–1 knapsack", paragraphs: [
+        "If items must stay whole, taking A and B leaves too little space for C. The greedy result is 160. Even pairing A with C gives only 180. Skipping A lets you take B and C together for 220 at exactly 50 units of weight."
+      ] },
+      { title: "Compute the final dynamic programming entry", paragraphs: [
+        "Let V(i, w) be the best value using the first i items with capacity w. With no items, V(0, w) = 0. For each item, compare skipping it with taking it if it fits. Both choices use the previous row so each item can appear at most once.",
+        "For C at capacity 50, skipping gives V(2, 50) = 160. Taking gives 120 + V(2, 20) = 120 + 100 = 220. The larger value wins. For practice, reduce the capacity to 40 and repeat the last step. A and C now win with 180."
+      ] },
+    ],
+    links: [
+      { label: "DAA Unit 4 — Greedy algorithms", href: "/notes/design-and-analysis-of-algorithms/greedy-algorithms" },
+      { label: "DAA Unit 5 — Dynamic programming", href: "/notes/design-and-analysis-of-algorithms/dynamic-programming" },
+      { label: "DAA Unit 6 — Backtracking", href: "/notes/design-and-analysis-of-algorithms/backtracking" },
+    ],
+  },
   chatbot: {
     path: "/projects/aadim-chatbot",
     title: "Aadim Chatbot — RAG for College Information",
