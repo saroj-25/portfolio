@@ -1,6 +1,7 @@
 "use client";
 import { useState, useRef } from "react";
 import { BookOpen, Presentation, ArrowLeft, ArrowRight } from "lucide-react";
+import Flowchart from "./Flowchart";
 import CPractice from "../CPractice";
 import type lessons from "@/data/cLessons.json";
 import Link from "next/link";
@@ -207,10 +208,21 @@ export default function Lessons({
               CONCEPT {i + 1} / {items.length}
             </p>
             <h2>{e.title}</h2>
+            <h3>Key points</h3>
+            <ul className="concept-points">
+              {e.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+            <h3>Definition</h3>
             <p>{e.definition}</p>
             <h3>Syntax</h3>
             <pre className="c-syntax">{e.syntax}</pre>
-            <h3>Worked example</h3>
+            <div className="concept-task">
+              <h3>Question</h3>
+              <p>{e.question}</p>
+            </div>
+            <h3>Program</h3>
             {"args" in e && e.args && (
               <p>
                 Run with <code>./main {e.args.join(" ")}</code>
@@ -220,7 +232,22 @@ export default function Lessons({
               code={e.code}
               input={"input" in e ? e.input : undefined}
             />
-            <Prediction example={e} index={i} />
+            {single ? (
+              <Prediction example={e} index={i} />
+            ) : (
+              <>
+                <h3>Output</h3>
+                <pre className="c-result">{e.output}</pre>
+                <h3>How it works</h3>
+                <p>{e.why}</p>
+              </>
+            )}
+            {"flow" in e && e.flow && (
+              <details className="flow-toggle">
+                <summary>Flowchart · {e.title}</summary>
+                <Flowchart steps={e.flow} />
+              </details>
+            )}
             {graphics && i === 2 && <GraphicsDemo />}
           </section>
         ),

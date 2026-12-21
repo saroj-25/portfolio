@@ -7,7 +7,12 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    int result = 5 + 3;\n    printf(\"%d\", result);\n    return 0;\n}",
       "why": "The compiler translates the addition for the target processor. %d prints the resulting integer.",
       "alternative": "53",
-      "output": "8"
+      "output": "8",
+      "points": [
+        "A CPU executes instructions encoded as numbers.",
+        "The same C source can be compiled for different processors."
+      ],
+      "question": "How would you add 5 and 3 in C and print the result as an integer?"
     },
     {
       "title": "How a program becomes an executable",
@@ -16,7 +21,20 @@
       "code": "#include <stdio.h>\n\n#define DAYS 7\n\nint main(void) {\n    printf(\"%d\", DAYS * 2);\n    return 0;\n}",
       "why": "The preprocessor substitutes 7 for DAYS. The linker resolves printf from the C library. A missing definition would stop the build before execution.",
       "alternative": "DAYS * 2",
-      "output": "14"
+      "output": "14",
+      "points": [
+        "A macro is expanded before compilation.",
+        "A missing function definition can stop linking even when the source compiles."
+      ],
+      "question": "How can a program use a DAYS macro to display the number of days in two weeks?",
+      "flow": [
+        "steps",
+        "Source file",
+        "Expand macros",
+        "Compile and assemble",
+        "Link libraries",
+        "Run the program"
+      ]
     }
   ],
   "programming-techniques": [
@@ -27,7 +45,12 @@
       "code": "#include <stdio.h>\n\nint total(int count, int price) {\n    return count * price;\n}\n\nint main(void) {\n    printf(\"%d\", total(3, 40));\n    return 0;\n}",
       "why": "The function calculates a price independently of how the caller displays it. This separation makes it easy to test.",
       "alternative": "43",
-      "output": "120"
+      "output": "120",
+      "points": [
+        "Give each function a single responsibility.",
+        "Keep calculation separate from user input and display."
+      ],
+      "question": "How would you write a reusable function to calculate the cost of three items priced at 40 each?"
     },
     {
       "title": "Iteration and recursion",
@@ -36,7 +59,20 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    int n = 3, sum = 0;\n    while (n > 0) sum += n--;\n    printf(\"%d\", sum);\n    return 0;\n}",
       "why": "The loop adds 3, 2 and 1. The counter reaches zero before the next test.",
       "alternative": "3",
-      "output": "6"
+      "output": "6",
+      "points": [
+        "Choose a starting value and a stopping condition.",
+        "Check that each pass moves towards the stopping condition."
+      ],
+      "question": "How can a loop add the integers from 3 down to 1 without counting zero?",
+      "flow": [
+        "loop",
+        "n = 3, sum = 0",
+        "n > 0?",
+        "Add n to sum",
+        "Decrease n by 1",
+        "Print sum"
+      ]
     }
   ],
   "basics-of-c": [
@@ -47,7 +83,12 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    /* Send one line to standard output. */\n    puts(\"Hello, class!\");\n    return 0;\n}",
       "why": "puts prints its string and adds a newline. Returning zero signals success to the operating system.",
       "alternative": "0",
-      "output": "Hello, class!"
+      "output": "Hello, class!",
+      "points": [
+        "Start a hosted program with main.",
+        "Include stdio.h before using standard input or output functions."
+      ],
+      "question": "How can you display “Hello, class!” on its own line and exit successfully?"
     },
     {
       "title": "Tokens and identifiers",
@@ -56,7 +97,12 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    int score = 3;\n    int Score = 7;\n    printf(\"Total %d\", score + Score);\n    return 0;\n}",
       "why": "int is a keyword, score and Score are distinct identifiers, and the quoted format is a string literal.",
       "alternative": "Total 6",
-      "output": "Total 10"
+      "output": "Total 10",
+      "points": [
+        "Keywords such as int have reserved meanings.",
+        "Capitalization changes which variable an identifier refers to."
+      ],
+      "question": "Can score and Score hold different numbers? Write a program that adds them and prints a label."
     },
     {
       "title": "Basic and derived types",
@@ -65,7 +111,12 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    char grade = 'A';\n    int marks[] = {82, 90};\n    double mean = (marks[0] + marks[1]) / 2.0;\n    printf(\"%c %.1f\", grade, mean);\n    return 0;\n}",
       "why": "The array holds two integers. Dividing by 2.0 uses floating-point arithmetic. %.1f requests one decimal place.",
       "alternative": "A 172.0",
-      "output": "A 86.0"
+      "output": "A 86.0",
+      "points": [
+        "Choose a type that can represent the result you need.",
+        "Match each printf conversion to the type of its argument."
+      ],
+      "question": "How can you store two marks and print a letter grade alongside their mean to one decimal place?"
     },
     {
       "title": "Declaration, initialization and scope",
@@ -74,7 +125,12 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    int x = 4;\n    {\n        int x = 9;\n        printf(\"%d \", x);\n    }\n    printf(\"%d\", x);\n    return 0;\n}",
       "why": "The inner declaration creates a separate object. Leaving the block reveals the original x.",
       "alternative": "9 9",
-      "output": "9 4"
+      "output": "9 4",
+      "points": [
+        "A declaration and an assignment do different jobs.",
+        "A nested block can introduce another variable with the same name."
+      ],
+      "question": "What happens to an outer x initialized to 4 when an inner block declares x as 9?"
     },
     {
       "title": "Lifetime and static storage",
@@ -83,7 +139,12 @@
       "code": "#include <stdio.h>\n\nvoid tick(void) {\n    static int n = 0;\n    printf(\"%d \", ++n);\n}\n\nint main(void) {\n    tick();\n    tick();\n    return 0;\n}",
       "why": "The initializer runs once. The second call starts with the value saved by the first call.",
       "alternative": "1 1",
-      "output": "1 2"
+      "output": "1 2",
+      "points": [
+        "Visibility and lifetime are independent.",
+        "A static local keeps its value across calls."
+      ],
+      "question": "How can tick count consecutive calls without using a global variable?"
     }
   ],
   "operators-and-expressions": [
@@ -94,7 +155,12 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    double a = 7 / 2;\n    double b = (double)7 / 2;\n    printf(\"%.1f %.1f\", a, b);\n    return 0;\n}",
       "why": "The assignment converts 3 to 3.0 after the first division. The cast makes the second division floating point.",
       "alternative": "3.5 3.5",
-      "output": "3.0 3.5"
+      "output": "3.0 3.5",
+      "points": [
+        "Check the operand types before evaluating division.",
+        "Converting a truncated result cannot restore its fraction."
+      ],
+      "question": "What difference does casting the numerator before dividing 7 by 2 make?"
     },
     {
       "title": "Arithmetic, precedence and associativity",
@@ -103,7 +169,12 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"%d %d %d\", 2 + 3 * 4, 9 % 4, 8 - 3 - 1);\n    return 0;\n}",
       "why": "Multiply before adding. The remainder of 9 divided by 4 is 1. The last expression groups as (8 − 3) − 1.",
       "alternative": "20 1 6",
-      "output": "14 1 4"
+      "output": "14 1 4",
+      "points": [
+        "Apply multiplication before addition.",
+        "Group consecutive subtractions from left to right."
+      ],
+      "question": "How do multiplication, remainder and chained subtraction affect the three expressions below?"
     },
     {
       "title": "Comparison and logical operators",
@@ -112,7 +183,20 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    int n = 0;\n    printf(\"%d\", n != 0 && 10 / n > 1);\n    return 0;\n}",
       "why": "The first comparison is false, so the division is skipped. A false logical result is 0.",
       "alternative": "1",
-      "output": "0"
+      "output": "0",
+      "points": [
+        "A comparison produces 0 or 1.",
+        "Put a necessary safety check on the left of a short-circuit operator."
+      ],
+      "question": "How can you test whether 10 divided by n exceeds 1 without dividing by zero?",
+      "flow": [
+        "branch",
+        "Read n",
+        "n != 0?",
+        "Test 10 / n > 1",
+        "Skip division",
+        "Print logical result"
+      ]
     },
     {
       "title": "Assignment, increment and decrement",
@@ -121,7 +205,12 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    int x = 3;\n    x += 2;\n    int old = x++;\n    printf(\"%d %d\", old, x);\n    return 0;\n}",
       "why": "The compound assignment makes x equal to 5. The postfix increment saves 5 in old and leaves x at 6.",
       "alternative": "6 6",
-      "output": "5 6"
+      "output": "5 6",
+      "points": [
+        "Compound assignment updates the original object.",
+        "Postfix increment yields the value from before the change."
+      ],
+      "question": "If x starts at 3, what values do old and x hold after adding 2 and using x++?"
     },
     {
       "title": "Bitwise operations",
@@ -130,7 +219,12 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    unsigned a = 6, b = 3;\n    printf(\"%u %u %u\", a & b, a | b, a ^ b);\n    return 0;\n}",
       "why": "In binary, 110 and 011 give 010, 111 and 101 respectively.",
       "alternative": "3 6 5",
-      "output": "2 7 5"
+      "output": "2 7 5",
+      "points": [
+        "Align the operands by bit position.",
+        "Compare AND, OR and XOR using the same two unsigned values."
+      ],
+      "question": "Which bits survive each operation when you combine 6 and 3?"
     },
     {
       "title": "Conditional and special operators",
@@ -139,7 +233,12 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    int a[] = {4, 8, 6};\n    int *p = &a[0];\n    int x = (*p = 9, *p > 5 ? *p : 5);\n    printf(\"%d %zu\", x, sizeof a / sizeof a[0]);\n    return 0;\n}",
       "why": "The write changes the first element to 9. The condition selects 9, and the ratio of byte sizes counts three elements.",
       "alternative": "5 3",
-      "output": "9 3"
+      "output": "9 3",
+      "points": [
+        "Parentheses distinguish the comma operator from argument separators.",
+        "The array length formula works where the object is still an array."
+      ],
+      "question": "How can you change the first array element through a pointer, select the larger of it and 5, and count the elements?"
     }
   ],
   "input-output": [
@@ -151,7 +250,20 @@
       "why": "Two conversions succeed. The product of 3 and 2.5 is printed with two digits after the decimal point.",
       "alternative": "7.5",
       "input": "3 2.5",
-      "output": "7.50"
+      "output": "7.50",
+      "points": [
+        "Check how many fields scanf assigned.",
+        "Choose a precision that matches the display format."
+      ],
+      "question": "How do you read an integer quantity and a decimal price, then display the total to two places?",
+      "flow": [
+        "branch",
+        "Read qty and price",
+        "2 fields read?",
+        "Print total",
+        "Return 1",
+        "End"
+      ]
     },
     {
       "title": "Character input and output",
@@ -161,7 +273,12 @@
       "why": "Only the first character is read. The remaining letters stay in the input stream.",
       "alternative": "Nepal",
       "input": "Nepal",
-      "output": "N"
+      "output": "N",
+      "points": [
+        "Store getchar’s result in an int until you check for EOF.",
+        "A single call reads just one byte."
+      ],
+      "question": "What does a single getchar and putchar pair display when the user types Nepal?"
     },
     {
       "title": "Escape sequences and field widths",
@@ -170,7 +287,12 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"[%04d]\\n\", 23);\n    printf(\"%.2f\", 3.1251);\n    return 0;\n}",
       "why": "The first field pads 23 with two leading zeros. The newline moves the rounded value to a second line.",
       "alternative": "[23]\n3.12",
-      "output": "[0023]\n3.13"
+      "output": "[0023]\n3.13",
+      "points": [
+        "A field width sets a minimum, so longer values still print in full.",
+        "A newline moves the next output to a new line."
+      ],
+      "question": "How do you pad 23 to four digits and print 3.1251 to two decimal places on the next line?"
     }
   ],
   "control-structures": [
@@ -181,7 +303,20 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    int mark = 40;\n    if (mark >= 40) puts(\"Pass\");\n    else puts(\"Retry\");\n    printf(\"%s\", mark % 2 ? \"Odd\" : \"Even\");\n    return 0;\n}",
       "why": "Equality satisfies >=. The remainder is zero, so the conditional expression selects Even.",
       "alternative": "Retry\nEven",
-      "output": "Pass\nEven"
+      "output": "Pass\nEven",
+      "points": [
+        "Include the boundary value when the rule says “at least”.",
+        "A conditional expression can select a label for printing."
+      ],
+      "question": "How would you classify a mark of 40 as pass or retry and also report whether it is odd or even?",
+      "flow": [
+        "branch",
+        "Read mark",
+        "mark ≥ 40?",
+        "Print Pass",
+        "Print Retry",
+        "Print parity"
+      ]
     },
     {
       "title": "Nested decisions and else-if ladders",
@@ -190,7 +325,20 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    int score = 75;\n    if (score < 0 || score > 100) puts(\"Invalid\");\n    else if (score >= 40) {\n        if (score >= 80) puts(\"Distinction\");\n        else puts(\"Pass\");\n    } else puts(\"Retry\");\n    return 0;\n}",
       "why": "75 is valid and at least 40. The nested check fails because 75 is below 80.",
       "alternative": "Distinction",
-      "output": "Pass"
+      "output": "Pass",
+      "points": [
+        "Reject invalid input before grading it.",
+        "Test a more specific condition inside the branch where it applies."
+      ],
+      "question": "How can you classify a score of 75 using a pass mark of 40 and a distinction threshold of 80?",
+      "flow": [
+        "branch",
+        "After range check",
+        "score ≥ 40?",
+        "Check distinction",
+        "Print Retry",
+        "End"
+      ]
     },
     {
       "title": "switch and case",
@@ -199,7 +347,20 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    int choice = 2;\n    switch (choice) {\n        case 1: puts(\"Read\"); break;\n        case 2: puts(\"Write\"); break;\n        default: puts(\"Exit\");\n    }\n    return 0;\n}",
       "why": "Case 2 matches. Its break prevents the default action.",
       "alternative": "Write\nExit",
-      "output": "Write"
+      "output": "Write",
+      "points": [
+        "Case labels must be distinct constant values.",
+        "Use break to prevent accidental fall-through."
+      ],
+      "question": "Which menu action runs for choice 2, and what prevents the default action from running?",
+      "flow": [
+        "steps",
+        "Read choice = 2",
+        "Select case 2",
+        "Print Write",
+        "Break out of switch",
+        "End"
+      ]
     },
     {
       "title": "while and do-while",
@@ -208,7 +369,20 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    int n = 0;\n    while (n > 0) --n;\n    do { --n; } while (n > 0);\n    printf(\"%d\", n);\n    return 0;\n}",
       "why": "The first loop runs zero times and the second runs once.",
       "alternative": "0",
-      "output": "-1"
+      "output": "-1",
+      "points": [
+        "A pre-test loop may skip its body entirely.",
+        "A post-test loop always executes its body once."
+      ],
+      "question": "Starting with zero, how many times does each loop decrement the counter?",
+      "flow": [
+        "steps",
+        "Start with n = 0",
+        "Skip while body",
+        "Run do body once",
+        "Test n > 0 again",
+        "Print final n"
+      ]
     },
     {
       "title": "for and nested loops",
@@ -217,7 +391,20 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    for (int row = 1; row <= 3; ++row) {\n        for (int col = 0; col < row; ++col)\n            putchar('*');\n        putchar('\\n');\n    }\n    return 0;\n}",
       "why": "The inner loop draws as many stars as the current row number.",
       "alternative": "***\n***\n***",
-      "output": "*\n**\n***"
+      "output": "*\n**\n***",
+      "points": [
+        "The outer loop selects a row.",
+        "Restart the inner counter for every row."
+      ],
+      "question": "How do you draw a three-row triangle with one additional star per row?",
+      "flow": [
+        "loop",
+        "row = 1",
+        "row ≤ 3?",
+        "Print row stars",
+        "Newline, next row",
+        "End"
+      ]
     },
     {
       "title": "break, continue and goto",
@@ -226,7 +413,20 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    for (int i = 1; i <= 6; ++i) {\n        if (i == 2) continue;\n        if (i == 4) break;\n        printf(\"%d \", i);\n    }\n    goto done;\n    puts(\"Skipped\");\n    done: puts(\"End\");\n    return 0;\n}",
       "why": "The loop skips 2 and stops before printing 4. The jump bypasses the extra puts call.",
       "alternative": "1 2 3 End",
-      "output": "1 3 End"
+      "output": "1 3 End",
+      "points": [
+        "continue skips the rest of one iteration.",
+        "break exits the loop while goto transfers control to a label."
+      ],
+      "question": "How would you skip 2, stop at 4, and jump past the extra message?",
+      "flow": [
+        "steps",
+        "Print 1",
+        "Skip 2 with continue",
+        "Print 3",
+        "Break at 4",
+        "Jump to done"
+      ]
     }
   ],
   "functions": [
@@ -237,7 +437,12 @@
       "code": "#include <stdio.h>\n\nint square(int n);\n\nint square(int n) {\n    return n * n;\n}\n\nint main(void) {\n    printf(\"%d\", square(4));\n    return 0;\n}",
       "why": "The argument 4 initializes n. The function returns 4 times 4.",
       "alternative": "8",
-      "output": "16"
+      "output": "16",
+      "points": [
+        "A prototype lets the compiler check the call.",
+        "A return statement passes a value back to the caller."
+      ],
+      "question": "How do you declare, define and call a function that squares 4?"
     },
     {
       "title": "Library and user-defined functions",
@@ -246,7 +451,12 @@
       "code": "#include <stdio.h>\n#include <string.h>\n\nint long_name(const char *name) {\n    return strlen(name) >= 5;\n}\n\nint main(void) {\n    printf(\"%d\", long_name(\"Saroj\"));\n    return 0;\n}",
       "why": "The library function strlen counts five bytes. The user-defined test returns true, represented by 1.",
       "alternative": "5",
-      "output": "1"
+      "output": "1",
+      "points": [
+        "Include the appropriate header for a library function.",
+        "A custom function can turn a numeric result into a yes-or-no decision."
+      ],
+      "question": "How can a function use strlen to test whether Saroj has at least five characters?"
     },
     {
       "title": "Value parameters and pointer parameters",
@@ -255,7 +465,12 @@
       "code": "#include <stdio.h>\n\nvoid copy(int n) { ++n; }\nvoid change(int *p) { ++*p; }\n\nint main(void) {\n    int x = 4;\n    copy(x);\n    printf(\"%d \", x);\n    change(&x);\n    printf(\"%d\", x);\n    return 0;\n}",
       "why": "The first call changes its private copy. The second writes to x through the copied address.",
       "alternative": "5 6",
-      "output": "4 5"
+      "output": "4 5",
+      "points": [
+        "A numeric parameter receives its own copy.",
+        "A copied address can still refer to the caller’s object."
+      ],
+      "question": "Which of the two functions actually increments x in main?"
     },
     {
       "title": "Recursion and the base case",
@@ -264,7 +479,20 @@
       "code": "#include <stdio.h>\n\nunsigned factorial(unsigned n) {\n    if (n == 0) return 1;\n    return n * factorial(n - 1);\n}\n\nint main(void) {\n    printf(\"%u\", factorial(4));\n    return 0;\n}",
       "why": "The calls multiply 4 × 3 × 2 × 1. The base case returns 1 when n reaches zero.",
       "alternative": "10",
-      "output": "24"
+      "output": "24",
+      "points": [
+        "Choose a base case that can return immediately.",
+        "Reduce the problem on every recursive call."
+      ],
+      "question": "How can factorial calculate 4! by multiplying each number by the factorial of the previous number?",
+      "flow": [
+        "branch",
+        "Call factorial(n)",
+        "n = 0?",
+        "Use 1",
+        "n × factorial(n−1)",
+        "Return to caller"
+      ]
     }
   ],
   "arrays": [
@@ -275,7 +503,12 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    int scores[4] = {3, 5, 7};\n    printf(\"%d %d\", scores[1], scores[3]);\n    return 0;\n}",
       "why": "Index 1 selects the second value. The fourth element has the implicit value zero.",
       "alternative": "3 7",
-      "output": "5 0"
+      "output": "5 0",
+      "points": [
+        "The first valid index is zero.",
+        "In a partially initialized array, omitted elements start at zero."
+      ],
+      "question": "What values are stored at indices 1 and 3 when only three of four scores are supplied?"
     },
     {
       "title": "Two-dimensional arrays and matrices",
@@ -284,7 +517,20 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    int a[2][2] = {{1, 2}, {3, 4}};\n    int b[2][2] = {{4, 3}, {2, 1}};\n    for (int r = 0; r < 2; ++r) {\n        for (int c = 0; c < 2; ++c)\n            printf(\"%d\", a[r][c] + b[r][c]);\n        puts(\"\");\n    }\n    return 0;\n}",
       "why": "Each corresponding pair totals five. The outer loop prints two rows.",
       "alternative": "37\n73",
-      "output": "55\n55"
+      "output": "55\n55",
+      "points": [
+        "Use separate row and column counters.",
+        "Add entries at matching positions."
+      ],
+      "question": "How can nested loops add two 2 × 2 matrices and print one row per line?",
+      "flow": [
+        "loop",
+        "r = 0",
+        "r < 2?",
+        "Add matching cells",
+        "Print row, r++",
+        "End"
+      ]
     },
     {
       "title": "Multidimensional arrays",
@@ -293,7 +539,12 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    int data[2][1][2] = {{{4, 5}}, {{6, 7}}};\n    printf(\"%d\", data[1][0][1]);\n    return 0;\n}",
       "why": "The indices select the second layer, its first row and the second column.",
       "alternative": "5",
-      "output": "7"
+      "output": "7",
+      "points": [
+        "Read subscripts from the outermost dimension inward.",
+        "Every dimension has its own bounds."
+      ],
+      "question": "How do you select the second value of the first row in the second layer?"
     },
     {
       "title": "Passing arrays to functions",
@@ -302,7 +553,20 @@
       "code": "#include <stdio.h>\n\nint sum(const int a[], int n) {\n    int total = 0;\n    for (int i = 0; i < n; ++i) total += a[i];\n    return total;\n}\n\nint main(void) {\n    int a[] = {2, 3, 5};\n    printf(\"%d\", sum(a, 3));\n    return 0;\n}",
       "why": "The loop processes indices 0, 1 and 2, adding 2 + 3 + 5.",
       "alternative": "8",
-      "output": "10"
+      "output": "10",
+      "points": [
+        "Pass the element count alongside the array.",
+        "Use const when a function only reads elements."
+      ],
+      "question": "How can a single function add the three numbers 2, 3 and 5 without modifying the array?",
+      "flow": [
+        "loop",
+        "i = 0, total = 0",
+        "i < n?",
+        "Add a[i] to total",
+        "Increment i",
+        "Return total"
+      ]
     },
     {
       "title": "String storage and line input",
@@ -312,7 +576,20 @@
       "why": "After the newline is replaced with the terminator, strlen counts five letters. The terminator itself is excluded.",
       "alternative": "Nepal\n6",
       "input": "Nepal",
-      "output": "Nepal\n5"
+      "output": "Nepal\n5",
+      "points": [
+        "Reserve one byte for the null terminator.",
+        "Remove a retained newline before measuring the entered text."
+      ],
+      "question": "How do you read Nepal as a line and print its length without counting the newline?",
+      "flow": [
+        "branch",
+        "Call fgets",
+        "Read OK?",
+        "Trim and print",
+        "Return 1",
+        "End"
+      ]
     },
     {
       "title": "Copy, concatenate and compare",
@@ -321,7 +598,12 @@
       "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char tag[12];\n    strcpy(tag, \"BCA\");\n    strcat(tag, \"-102\");\n    printf(\"%s %d\", tag, strcmp(tag, \"BCA-102\"));\n    return 0;\n}",
       "why": "The tag contains seven characters plus the terminator. Both strings match.",
       "alternative": "BCA-102 1",
-      "output": "BCA-102 0"
+      "output": "BCA-102 0",
+      "points": [
+        "Check destination capacity before copying or appending.",
+        "A zero comparison result means equality."
+      ],
+      "question": "How do you build BCA-102 from two strings and check it against the expected course code?"
     },
     {
       "title": "Reverse a string and change case",
@@ -330,7 +612,12 @@
       "code": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main(void) {\n    char word[] = \"Cat\";\n    for (size_t i = strlen(word); i > 0; --i)\n        putchar(toupper((unsigned char)word[i-1]));\n    putchar(tolower((unsigned char)word[0]));\n    return 0;\n}",
       "why": "The loop prints T, A and C. The last statement appends a lowercase c.",
       "alternative": "CATc",
-      "output": "TACc"
+      "output": "TACc",
+      "points": [
+        "Start a reverse traversal at the last character before the terminator.",
+        "Convert each character to unsigned char before calling the case functions."
+      ],
+      "question": "How can you print Cat backwards in uppercase, then append its first character in lowercase?"
     },
     {
       "title": "Arrays of strings",
@@ -339,7 +626,12 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    char names[2][8] = {\"Asha\", \"Ram\"};\n    printf(\"%s %c\", names[1], names[0][1]);\n    return 0;\n}",
       "why": "The second name is Ram. Index 1 in Asha selects s.",
       "alternative": "Asha R",
-      "output": "Ram s"
+      "output": "Ram s",
+      "points": [
+        "Each row must hold a complete string and its terminator.",
+        "One subscript selects a string and two select a character."
+      ],
+      "question": "How do you print the second name and the second character of the first name?"
     }
   ],
   "structures": [
@@ -350,7 +642,12 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    struct Book { int pages; double price; };\n    struct Book book = {120, 250.5};\n    printf(\"%d %.1f\", book.pages, book.price);\n    return 0;\n}",
       "why": "Initialization follows field order. Changing price would leave pages unchanged.",
       "alternative": "250 120.0",
-      "output": "120 250.5"
+      "output": "120 250.5",
+      "points": [
+        "Use a record when related values have different types.",
+        "Access a named field on an object with the dot operator."
+      ],
+      "question": "How would you store a book’s page count and price together and print both?"
     },
     {
       "title": "Nested structures and arrays of records",
@@ -359,7 +656,12 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    struct Date { int day, month; };\n    struct Student { int roll; struct Date joined; };\n    struct Student s[] = {{1, {7, 3}}, {2, {9, 4}}};\n    printf(\"%d\", s[1].joined.day);\n    return 0;\n}",
       "why": "Index 1 selects roll 2. Its joining day is 9 and its month is 4.",
       "alternative": "4",
-      "output": "9"
+      "output": "9",
+      "points": [
+        "Choose the correct array element before selecting a field.",
+        "A nested record can keep a date’s components together."
+      ],
+      "question": "How can you find the joining day of the second student in an array of records?"
     },
     {
       "title": "Passing records to functions",
@@ -368,7 +670,12 @@
       "code": "#include <stdio.h>\n\nstruct Score { int mark; };\nvoid bonus(struct Score *s) { s->mark += 5; }\n\nint main(void) {\n    struct Score s = {70};\n    bonus(&s);\n    printf(\"%d\", s.mark);\n    return 0;\n}",
       "why": "The address of s reaches bonus. The arrow expression updates the original mark.",
       "alternative": "70",
-      "output": "75"
+      "output": "75",
+      "points": [
+        "Passing the record itself copies its fields.",
+        "Use the arrow operator to reach a field through a pointer."
+      ],
+      "question": "How can a function add five marks to a student’s original record?"
     },
     {
       "title": "Union storage",
@@ -377,7 +684,12 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    union Value { int number; char letter; };\n    union Value v;\n    v.number = 65;\n    printf(\"%d \", v.number);\n    v.letter = 'B';\n    printf(\"%c\", v.letter);\n    return 0;\n}",
       "why": "The first print reads the integer before it is replaced. The second reads the newly written letter.",
       "alternative": "65 A",
-      "output": "65 B"
+      "output": "65 B",
+      "points": [
+        "Union members start at the same address.",
+        "Read the intended value before storing a different member."
+      ],
+      "question": "How do you display an integer and then reuse the same storage for a letter?"
     },
     {
       "title": "Enumerations and typedef",
@@ -386,7 +698,12 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    typedef enum { WAIT, READY = 4, DONE } State;\n    State s = DONE;\n    printf(\"%d\", (int)s);\n    return 0;\n}",
       "why": "The explicit 4 restarts the sequence. DONE is one greater than READY.",
       "alternative": "2",
-      "output": "5"
+      "output": "5",
+      "points": [
+        "A named constant makes a state easier to recognize.",
+        "Explicit numbering changes the value assigned to the next constant."
+      ],
+      "question": "If READY is assigned 4, which number will the compiler assign to DONE?"
     }
   ],
   "pointers": [
@@ -397,7 +714,12 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    int x = 10;\n    int *p = &x;\n    *p = 25;\n    printf(\"%d\", x);\n    return 0;\n}",
       "why": "The pointer and the name x give access to the same object.",
       "alternative": "10",
-      "output": "25"
+      "output": "25",
+      "points": [
+        "The address operator locates a variable.",
+        "Writing through a valid pointer changes the object at that address."
+      ],
+      "question": "How can you change x from 10 to 25 without assigning directly to x again?"
     },
     {
       "title": "Pointer arithmetic and arrays",
@@ -406,7 +728,12 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    int a[] = {5, 8, 13};\n    int *p = a;\n    ++p;\n    printf(\"%d %d\", *p, *(p + 1));\n    return 0;\n}",
       "why": "The increment moves from 5 to 8. The next element is 13.",
       "alternative": "5 8",
-      "output": "8 13"
+      "output": "8 13",
+      "points": [
+        "Adding one advances by the size of the pointed-to type.",
+        "Read only elements within the bounds of the array."
+      ],
+      "question": "After advancing a pointer once, how can you print the second and third elements without subscripts?"
     },
     {
       "title": "Pointers to strings",
@@ -415,7 +742,12 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    const char *p = \"Nepal\";\n    p += 2;\n    puts(p);\n    return 0;\n}",
       "why": "After two characters the pointer starts at the letter p. puts continues to the null terminator.",
       "alternative": "epa",
-      "output": "pal"
+      "output": "pal",
+      "points": [
+        "A pointer into a string can represent a suffix.",
+        "Moving the pointer leaves the original characters unchanged."
+      ],
+      "question": "Which part of Nepal will puts display after advancing the pointer twice?"
     },
     {
       "title": "Function pointers and callbacks",
@@ -424,7 +756,12 @@
       "code": "#include <stdio.h>\n\nint add(int a, int b) { return a + b; }\nint apply(int (*op)(int, int), int x, int y) {\n    return op(x, y);\n}\n\nint main(void) {\n    int (*op)(int, int) = add;\n    printf(\"%d\", apply(op, 8, 4));\n    return 0;\n}",
       "why": "apply calls the supplied addition function with 8 and 4.",
       "alternative": "32",
-      "output": "12"
+      "output": "12",
+      "points": [
+        "The return type and parameter types must match the callback.",
+        "The caller chooses which operation to pass."
+      ],
+      "question": "How can you pass addition to a function that applies it to 8 and 4?"
     },
     {
       "title": "Heap storage for structures",
@@ -433,7 +770,20 @@
       "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    struct Item { int count; };\n    struct Item *p = malloc(sizeof *p);\n    if (!p) return 1;\n    p->count = 7;\n    printf(\"%d\", p->count);\n    free(p);\n    return 0;\n}",
       "why": "The allocated object is initialized before reading it. free ends its lifetime.",
       "alternative": "0",
-      "output": "7"
+      "output": "7",
+      "points": [
+        "Allocate enough space for the entire object.",
+        "Check the allocation before accessing a member, then release it."
+      ],
+      "question": "How do you allocate a record, set its count to 7 and free it after printing?",
+      "flow": [
+        "branch",
+        "Call malloc",
+        "p valid?",
+        "Use and free p",
+        "Return 1",
+        "End"
+      ]
     },
     {
       "title": "Resizing, leaks and dangling pointers",
@@ -442,7 +792,20 @@
       "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *p = calloc(2, sizeof *p);\n    if (!p) return 1;\n    p[0] = 7;\n    int *tmp = realloc(p, 3 * sizeof *p);\n    if (!tmp) { free(p); return 1; }\n    p = tmp;\n    p[2] = 9;\n    printf(\"%d %d %d\", p[0], p[1], p[2]);\n    free(p);\n    p = NULL;\n    return 0;\n}",
       "why": "On success the two original integers survive. The third needs explicit initialization.",
       "alternative": "7 9 0",
-      "output": "7 0 9"
+      "output": "7 0 9",
+      "points": [
+        "Keep the old address until resizing succeeds.",
+        "Initialize any extra elements before reading them."
+      ],
+      "question": "How can you grow an array from two integers to three without losing the original allocation if resizing fails?",
+      "flow": [
+        "branch",
+        "Call realloc",
+        "tmp valid?",
+        "Use, free new block",
+        "Free old block",
+        "End"
+      ]
     }
   ],
   "file-handling": [
@@ -453,7 +816,12 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    FILE *fp = fopen(\"demo.txt\", \"w\");\n    if (!fp) return 1;\n    fputs(\"First\", fp);\n    if (fclose(fp)) return 1;\n    fp = fopen(\"demo.txt\", \"a\");\n    if (!fp) return 1;\n    fputs(\" second\", fp);\n    if (fclose(fp)) return 1;\n    fp = fopen(\"demo.txt\", \"r\");\n    if (!fp) return 1;\n    char line[32];\n    if (fgets(line, sizeof line, fp)) puts(line);\n    fclose(fp);\n    return 0;\n}",
       "why": "Run this example in an empty folder. The first open replaces demo.txt. Append mode keeps the first word and adds the second.",
       "alternative": "second",
-      "output": "First second"
+      "output": "First second",
+      "points": [
+        "Opening a file in write mode replaces its previous contents.",
+        "Append mode adds data at the end."
+      ],
+      "question": "How do you write First, append a second word, and read both words back?"
     },
     {
       "title": "Character and line operations",
@@ -462,7 +830,20 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    FILE *fp = tmpfile();\n    if (!fp) return 1;\n    fputc('C', fp);\n    fputs(\" lab\", fp);\n    rewind(fp);\n    int ch;\n    while ((ch = fgetc(fp)) != EOF) putchar(ch);\n    if (ferror(fp)) perror(\"Read\");\n    fclose(fp);\n    return 0;\n}",
       "why": "rewind moves the cursor to the beginning before reading both parts of the message.",
       "alternative": "lab",
-      "output": "C lab"
+      "output": "C lab",
+      "points": [
+        "Keep the result of fgetc in an int until checking for EOF.",
+        "Reposition the stream before switching from writing to reading."
+      ],
+      "question": "How can you write a character followed by text and read the entire message one byte at a time?",
+      "flow": [
+        "loop",
+        "Rewind, read byte",
+        "Byte read?",
+        "Print character",
+        "Read again",
+        "Check ferror"
+      ]
     },
     {
       "title": "Formatted records",
@@ -471,7 +852,12 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    FILE *fp = tmpfile();\n    if (!fp) return 1;\n    fprintf(fp, \"Asha 81\");\n    rewind(fp);\n    char name[12];\n    int mark;\n    if (fscanf(fp, \"%11s %d\", name, &mark) == 2)\n        printf(\"%s %d\", name, mark + 1);\n    fclose(fp);\n    return 0;\n}",
       "why": "Both fields match. The program adds one to the mark only when printing.",
       "alternative": "Asha 81",
-      "output": "Asha 82"
+      "output": "Asha 82",
+      "points": [
+        "Use matching formats when writing and reading fields.",
+        "Check the assignment count before using a record."
+      ],
+      "question": "How would you read a name and mark from a file and display one extra mark?"
     },
     {
       "title": "Binary blocks and random access",
@@ -480,7 +866,20 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    FILE *fp = tmpfile();\n    if (!fp) return 1;\n    int a[] = {7, 19, 32}, value;\n    long size = (long)sizeof value;\n    if (fwrite(a, sizeof value, 3, fp) == 3 &&\n        fseek(fp, size, SEEK_SET) == 0 &&\n        ftell(fp) == size &&\n        fread(&value, sizeof value, 1, fp) == 1)\n        printf(\"%d\", value);\n    else puts(\"File operation failed\");\n    fclose(fp);\n    return 0;\n}",
       "why": "An offset of one integer skips 7. The next block contains 19.",
       "alternative": "7",
-      "output": "19"
+      "output": "19",
+      "points": [
+        "A binary record’s size determines its offset.",
+        "Verify both the seek result and the number of records read."
+      ],
+      "question": "How do you read only the second integer from a file containing 7, 19 and 32?",
+      "flow": [
+        "steps",
+        "Write three values",
+        "Seek past first",
+        "Verify position",
+        "Read one integer",
+        "Print or report error"
+      ]
     },
     {
       "title": "Command-line arguments",
@@ -490,7 +889,20 @@
       "why": "The program name is argv[0]. The two supplied words occupy positions 1 and 2.",
       "alternative": "2 Nepal",
       "args": ["Hello", "Nepal"],
-      "output": "3 Nepal"
+      "output": "3 Nepal",
+      "points": [
+        "The program name normally occupies the first argument slot.",
+        "Validate the argument count before accessing a position."
+      ],
+      "question": "When launched with Hello and Nepal, how can the program print the argument count and the last word?",
+      "flow": [
+        "branch",
+        "Read argc",
+        "argc = 3?",
+        "Print argc, argv[2]",
+        "Return 1",
+        "End"
+      ]
     }
   ],
   "graphics": [
@@ -501,7 +913,12 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    int width = 640, height = 480;\n    printf(\"%d %d\", width - 1, height - 1);\n    return 0;\n}",
       "why": "Screen coordinates start at (0, 0). The last pixel lies one position before each dimension.",
       "alternative": "640 480",
-      "output": "639 479"
+      "output": "639 479",
+      "points": [
+        "A display mode determines the available pixel grid.",
+        "The first pixel has coordinates (0, 0)."
+      ],
+      "question": "What are the coordinates of the bottom-right pixel on a 640 × 480 screen?"
     },
     {
       "title": "Points, lines and rectangles",
@@ -510,7 +927,12 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    int x = 30, y = 40;\n    int right = x + 100, bottom = y + 60;\n    printf(\"%d %d\", right, bottom);\n    return 0;\n}",
       "why": "Add the width to x and the height to y to obtain the opposite corner.",
       "alternative": "130 -20",
-      "output": "130 100"
+      "output": "130 100",
+      "points": [
+        "A rectangle can be specified by opposite corners.",
+        "In screen coordinates, moving down increases y."
+      ],
+      "question": "Where is the opposite corner of a rectangle starting at (30, 40) with width 100 and height 60?"
     },
     {
       "title": "Circles, ellipses, arcs and polygons",
@@ -519,7 +941,12 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    int cx = 80, cy = 60;\n    int rx = 30, ry = 10;\n    printf(\"%d %d\", cx + rx, cy - ry);\n    return 0;\n}",
       "why": "The rightmost x is 110 and the topmost y is 50. Together these give the upper right corner of the ellipse’s bounding box.",
       "alternative": "110 70",
-      "output": "110 50"
+      "output": "110 50",
+      "points": [
+        "An ellipse can have different horizontal and vertical radii.",
+        "A bounding box encloses the entire shape."
+      ],
+      "question": "How do you calculate the top-right corner of the bounding box for an ellipse centred at (80, 60)?"
     },
     {
       "title": "Colour, fills and text",
@@ -528,7 +955,12 @@
       "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    int width = 320, glyph = 8;\n    int label = (int)strlen(\"BCA\") * glyph;\n    printf(\"%d\", (width - label) / 2);\n    return 0;\n}",
       "why": "Three characters use 24 pixels. The remaining 296 pixels split evenly between the margins.",
       "alternative": "160",
-      "output": "148"
+      "output": "148",
+      "points": [
+        "Measure the full label before positioning it.",
+        "Divide the remaining width equally between the two sides."
+      ],
+      "question": "Where should BCA start to appear centred on a 320-pixel canvas with eight pixels per character?"
     },
     {
       "title": "Animation frames",
@@ -537,7 +969,13 @@
       "code": "#include <stdio.h>\n\nint main(void) {\n    for (int x = 20; x <= 80; x += 20)\n        printf(\"%d \", x);\n    return 0;\n}",
       "why": "The position increases by 20. The inclusive bound draws a final frame at 80.",
       "alternative": "20 40 60",
-      "output": "20 40 60 80"
+      "output": "20 40 60 80",
+      "points": [
+        "Each frame displays a position before the next update.",
+        "The step size controls how far the object moves per frame."
+      ],
+      "question": "Which positions will a circle visit if it moves from 20 through 80 in steps of 20?",
+      "flow": ["loop", "x = 20", "x ≤ 80?", "Print x", "Add 20 to x", "End"]
     }
   ]
 }

@@ -13,8 +13,9 @@ export default function CSyllabus({
   return (
     <>
       <p className="notes-scope">
-        Choose a lesson to read the notes or switch to Classroom for one concept
-        at a time. Predict each program’s output, then check the explanation.
+        Read the key points and definition, then try the question before
+        checking the program and output. In Classroom mode, predict the output
+        one concept at a time.
       </p>
       <Link href={cLabPath} className="text-link">
         {cLabs.length} practical labs · {programCount} programs with outputs →

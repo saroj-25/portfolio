@@ -294,3 +294,51 @@
     font-size: 14px;
   }
 }
+.concept-points {
+  padding-left: 22px;
+}
+.concept-points li + li {
+  margin-top: 6px;
+}
+.concept-points li::marker {
+  color: #2358c8;
+}
+.concept-task {
+  margin: 24px 0 14px;
+  padding: 16px 18px;
+  background: #fcf3de;
+  border-radius: 12px;
+  color: #533c15;
+}
+.concept-task h3 {
+  margin: 0 0 6px;
+}
+.flow-toggle {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.flow-toggle summary {
+  cursor: pointer;
+  color: #234a91;
+  font-weight: 600;
+}
+.lesson-flow {
+  margin: 12px 0;
+  background: #f8fafc;
+  border-radius: 14px;
+  padding: 10px 0;
+}
+.lesson-flow svg {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  margin: auto;
+}
+.lesson-flow text {
+  text-anchor: middle;
+  font:
+    600 14px Arial,
+    sans-serif;
+  fill: #1d3555;
+}
