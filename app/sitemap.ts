@@ -1,3 +1,4 @@
+import { cLabPath, cLabs } from "@/data/cLabs";
 import { courses } from "@/data/programmingCourses";
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/data/seo";
@@ -16,6 +17,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/notes/ai-search-visualizer` },
     { url: `${SITE_URL}/notes` },
     { url: `${SITE_URL}${AI_NOTES_PATH}` },
+    { url: SITE_URL + cLabPath },
+    ...cLabs.map((l) => ({ url: SITE_URL + l.path })),
     ...courses.flatMap((c) => [
       { url: SITE_URL + "/notes/" + c.slug },
       ...c.units.map((u) => ({

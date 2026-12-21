@@ -1,5 +1,6 @@
+import { cLabPath, cLabs, programCount } from "@/data/cLabs";
 import Link from "next/link";
-import NoteReader from "@/components/NoteReader";
+import content from "@/data/cLessons.json";
 import { bcaUnits, labs } from "@/data/bcaC";
 import type { courses } from "@/data/programmingCourses";
 import CPractice from "./CPractice";
@@ -11,6 +12,13 @@ export default function CSyllabus({
 }) {
   return (
     <>
+      <p className="notes-scope">
+        Choose a lesson to read the notes or switch to Classroom for one concept
+        at a time. Predict each program’s output, then check the explanation.
+      </p>
+      <Link href={cLabPath} className="text-link">
+        {cLabs.length} practical labs · {programCount} programs with outputs →
+      </Link>
       <nav aria-label="Jump to C programming unit" className="c-jump">
         {bcaUnits.map((unit) => (
           <a key={unit.number} href={"#unit-" + unit.number}>
@@ -26,21 +34,36 @@ export default function CSyllabus({
           id={"unit-" + unit.number}
         >
           <p className="eyebrow">
-            UNIT 0{unit.number} · {unit.hours} HOURS · {unit.pages} PDF PAGES
+            UNIT 0{unit.number} · {unit.hours} HOURS · {unit.topics.length}{" "}
+            {unit.topics.length === 1 ? "LESSON" : "LESSONS"}
           </p>
           <h2>{unit.title}</h2>
           <p>{unit.summary}</p>
-          <NoteReader
-            file={unit.file}
-            title={"BCA-102 · Unit " + unit.number + " · " + unit.title}
-          />
-          <h3>Topic practice</h3>
+          <div className="lesson-index">
+            {unit.topics.map((slug) => {
+              const parts = content[slug as keyof typeof content];
+              return (
+                <Link key={slug} href={"/notes/c-programming/" + slug}>
+                  <strong>
+                    {lessons.find((item) => item.slug === slug)?.title} →
+                  </strong>
+                  <span>
+                    {parts.length} concepts ·{" "}
+                    {parts.map((x) => x.title).join(" · ")}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+          <h3>Related labs</h3>
           <div className="c-topics">
-            {unit.topics.map((slug) => (
-              <Link key={slug} href={"/notes/c-programming/" + slug}>
-                {lessons.find((u) => u.slug === slug)?.title} →
-              </Link>
-            ))}
+            {cLabs
+              .filter((l) => l.unit === unit.number)
+              .map((l) => (
+                <Link key={l.slug} href={l.path}>
+                  Lab {l.number} · {l.title} →
+                </Link>
+              ))}
           </div>
           <div className="c-lab">
             <b>Lab exercise</b>
@@ -79,11 +102,6 @@ export default function CSyllabus({
         <Link href="/notes/c-programming/programming-techniques">
           Programming techniques and modular design →
         </Link>
-        <p>
-          The original lecture PDFs remain on the topic pages. Their cover
-          numbers follow the earlier collection. Use the six unit PDFs above for
-          BCA-102.
-        </p>
       </section>
     </>
   );

@@ -1,0 +1,73 @@
+.question-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.question-jump a {
+  padding: 7px 10px;
+  border: 1px solid #c7d5ee;
+  border-radius: 8px;
+  background: #f0f5ff;
+  color: #184389;
+  font-size: 14px;
+  font-weight: 600;
+}
+.question-jump a:hover {
+  color: white;
+  background: #234bb7;
+}
+.lab-program {
+  margin: 32px auto;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+}
+.lab-program > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  gap: 8px;
+  align-items: center;
+}
+.simple-portfolio .lab-program h2 {
+  margin: 10px 0;
+  font-size: clamp(19px, 3vw, 24px);
+  line-height: 1.4;
+}
+.lab-program .c-input {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.lab-program .c-result {
+  tab-size: 4;
+}
+.lab-program .c-example pre {
+  max-height: 74vh;
+  overflow: auto;
+}
+.lab-graphic {
+  margin: 12px 0;
+  text-align: center;
+}
+.lab-graphic svg {
+  width: min(100%, 560px);
+  background: #000;
+  border-radius: 12px;
+}
+.lab-graphic figcaption {
+  color: var(--muted);
+  font-size: 14px;
+}
+@media print {
+  .lab-program .c-example pre {
+    max-height: none;
+    overflow: visible;
+    color: black;
+  }
+  .lab-program .c-example pre span {
+    color: inherit;
+  }
+  .lab-program button,
+  .question-jump {
+    display: none;
+  }
+}

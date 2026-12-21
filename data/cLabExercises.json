@@ -1,0 +1,727 @@
+[
+  [
+    {
+      "title": "Hello World Program",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, World!\\n\");\n    printf(\"Name: Saroj Bhandari\\n\");\n    printf(\"Roll No: 01\\n\");\n    return 0;\n}",
+      "output": "Hello, World!\nName: Saroj Bhandari\nRoll No: 01"
+    },
+    {
+      "title": "Data Types and sizeof() Operator",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int integerVar = 10;\n    float floatVar = 3.14f;\n    double doubleVar = 99.99;\n    char charVar = 'A';\n\n    printf(\"Integer Value: %d, Size: %zu bytes\\n\", integerVar, sizeof(integerVar));\n    printf(\"Float Value: %.2f, Size: %zu bytes\\n\", floatVar, sizeof(floatVar));\n    printf(\"Double Value: %.2lf, Size: %zu bytes\\n\", doubleVar, sizeof(doubleVar));\n    printf(\"Char Value: %c, Size: %lu byte\\n\", charVar, sizeof(charVar));\n\n    return 0;\n}",
+      "output": "Integer Value: 10, Size: 4 bytes\nFloat Value: 3.14, Size: 4 bytes\nDouble Value: 99.99, Size: 8 bytes\nChar Value: A, Size: 1 byte"
+    },
+    {
+      "title": "Arithmetic and Relational Operators",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int num1, num2;\n\n    printf(\"Enter two integers: \");\n    scanf(\"%d %d\", &num1, &num2);\n\n    printf(\"\\n--- Arithmetic Operations ---\\n\");\n    printf(\"Addition (%d + %d): %d\\n\", num1, num2, num1 + num2);\n    printf(\"Subtraction (%d - %d): %d\\n\", num1, num2, num1 - num2);\n    printf(\"Multiplication (%d * %d): %d\\n\", num1, num2, num1 * num2);\n    if (num2 != 0) {\n        printf(\"Division (%d / %d): %d\\n\", num1, num2, num1 / num2);\n        printf(\"Modulus (%d %% %d): %d\\n\", num1, num2, num1 % num2);\n    } else {\n        printf(\"Division and Modulus by zero are undefined.\\n\");\n    }\n\n    printf(\"\\n--- Relational Operations ---\\n\");\n    printf(\"Is %d > %d ? %d\\n\", num1, num2, num1 > num2);\n    printf(\"Is %d < %d ? %d\\n\", num1, num2, num1 < num2);\n    printf(\"Is %d == %d ? %d\\n\", num1, num2, num1 == num2);\n\n    return 0;\n}",
+      "input": "20 6",
+      "output": "Enter two integers: \n--- Arithmetic Operations ---\nAddition (20 + 6): 26\nSubtraction (20 - 6): 14\nMultiplication (20 * 6): 120\nDivision (20 / 6): 3\nModulus (20 % 6): 2\n\n--- Relational Operations ---\nIs 20 > 6 ? 1\nIs 20 < 6 ? 0\nIs 20 == 6 ? 0"
+    },
+    {
+      "title": "Average Calculation and Explicit Typecasting",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int mark1, mark2, mark3;\n    int sum;\n    float intDivAvg, castAvg;\n\n    printf(\"Enter marks for three subjects: \");\n    scanf(\"%d %d %d\", &mark1, &mark2, &mark3);\n\n    sum = mark1 + mark2 + mark3;\n    intDivAvg = sum / 3;             // Integer division (truncates fractional part)\n    castAvg = (float)sum / 3;        // Explicit typecasting for decimal accuracy\n\n    printf(\"\\nTotal Marks: %d\\n\", sum);\n    printf(\"Average using integer division: %.2f\\n\", intDivAvg);\n    printf(\"Average using explicit typecasting: %.2f\\n\", castAvg);\n\n    return 0;\n}",
+      "input": "8 9 5",
+      "output": "Enter marks for three subjects: \nTotal Marks: 22\nAverage using integer division: 7.00\nAverage using explicit typecasting: 7.33"
+    },
+    {
+      "title": "Celsius to Fahrenheit Conversion",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    float celsius, fahrenheit;\n\n    printf(\"Enter temperature in Celsius: \");\n    scanf(\"%f\", &celsius);\n\n    // Using 9.0/5.0 to ensure floating-point division\n    fahrenheit = (celsius * 9.0f / 5.0f) + 32.0f;\n\n    printf(\"%.2f Celsius = %.2f Fahrenheit\\n\", celsius, fahrenheit);\n\n    return 0;\n}",
+      "input": "25",
+      "output": "Enter temperature in Celsius: 25.00 Celsius = 77.00 Fahrenheit"
+    }
+  ],
+  [
+    {
+      "title": "Check whether a number is negative or non-negative.",
+      "code": "#include <stdio.h>\nint main(void) {\n    int n;\n    printf(\"Enter a number: \");\n    scanf(\"%d\", &n);\n    if (n >= 0)\n        printf(\"Positive or Zero\");\n    else\n        printf(\"Negative\");\n    return 0;\n}",
+      "input": "-5",
+      "output": "Enter a number: Negative"
+    },
+    {
+      "title": "Write a program to check whether a person is eligible to vote (age ≥ 18)",
+      "code": "#include <stdio.h>\nint main(void) {\n    int age;\n    printf(\"Enter age: \");\n    scanf(\"%d\", &age);\n    if (age >= 18)\n        printf(\"Eligible to vote\");\n    else\n        printf(\"Not eligible to vote\");\n    return 0;\n}",
+      "input": "19",
+      "output": "Enter age: Eligible to vote"
+    },
+    {
+      "title": "Write a program to find the larger of two numbers",
+      "code": "#include <stdio.h>\nint main(void) {\n    int a, b;\n    printf(\"Enter two numbers: \");\n    scanf(\"%d %d\", &a, &b);\n    if (a > b)\n        printf(\"Larger = %d\", a);\n    else\n        printf(\"Larger = %d\", b);\n    return 0;\n}",
+      "input": "42 18",
+      "output": "Enter two numbers: Larger = 42"
+    },
+    {
+      "title": "Write a program to check whether an integer is divisible by 5",
+      "code": "#include <stdio.h>\nint main(void) {\n    int num;\n    printf(\"Enter an integer: \");\n    scanf(\"%d\", &num);\n    if (num % 5 == 0)\n        printf(\"Divisible by 5\");\n    else\n        printf(\"Not divisible by 5\");\n    return 0;\n}",
+      "input": "25",
+      "output": "Enter an integer: Divisible by 5"
+    },
+    {
+      "title": "Write a program to check whether an entered character is uppercase or lowercase",
+      "code": "#include <stdio.h>\nint main(void) {\n    char ch;\n    printf(\"Enter a character: \");\n    scanf(\" %c\", &ch);\n    if (ch >= 'A' && ch <= 'Z')\n        printf(\"Uppercase Letter\");\n    else\n        printf(\"Lowercase or Non-alphabetic\");\n    return 0;\n}",
+      "input": "G",
+      "output": "Enter a character: Uppercase Letter"
+    },
+    {
+      "title": "Write a program to display student grade based on percentage",
+      "code": "#include <stdio.h>\nint main(void) {\n    float marks;\n    printf(\"Enter percentage: \");\n    scanf(\"%f\", &marks);\n    if (marks >= 80)\n        printf(\"Grade A\");\n    else if (marks >= 60)\n        printf(\"Grade B\");\n    else if (marks >= 40)\n        printf(\"Grade C\");\n    else\n        printf(\"Fail\");\n    return 0;\n}",
+      "input": "85",
+      "output": "Enter percentage: Grade A"
+    },
+    {
+      "title": "Write a program to check character type (uppercase, lowercase, digit, or special symbol)",
+      "code": "#include <stdio.h>\nint main(void) {\n    char ch;\n    printf(\"Enter character: \");\n    scanf(\" %c\", &ch);\n    if (ch >= 'A' && ch <= 'Z')\n        printf(\"Uppercase Letter\");\n    else if (ch >= 'a' && ch <= 'z')\n        printf(\"Lowercase Letter\");\n    else if (ch >= '0' && ch <= '9')\n        printf(\"Digit\");\n    else\n        printf(\"Special Symbol\");\n    return 0;\n}",
+      "input": "7",
+      "output": "Enter character: Digit"
+    },
+    {
+      "title": "Write a program to calculate electricity bill based on unit consumption",
+      "code": "#include <stdio.h>\nint main(void) {\n    int units;\n    float bill;\n    printf(\"Enter units: \");\n    scanf(\"%d\", &units);\n    if (units <= 100)\n        bill = units * 5.0;\n    else if (units <= 200)\n        bill = 100 * 5.0 + (units - 100) * 7.0;\n    else\n        bill = 100 * 5.0 + 100 * 7.0 + (units - 200) * 10.0;\n    printf(\"Total Bill = Rs. %.2f\", bill);\n    return 0;\n}",
+      "input": "125",
+      "output": "Enter units: Total Bill = Rs. 675.00"
+    },
+    {
+      "title": "Write a program to find the largest among three distinct numbers using else-if ladder",
+      "code": "#include <stdio.h>\nint main(void) {\n    int a, b, c;\n    printf(\"Enter three numbers: \");\n    scanf(\"%d %d %d\", &a, &b, &c);\n    if (a >= b && a >= c)\n        printf(\"Largest = %d\", a);\n    else if (b >= a && b >= c)\n        printf(\"Largest = %d\", b);\n    else\n        printf(\"Largest = %d\", c);\n    return 0;\n}",
+      "input": "3 8 5",
+      "output": "Enter three numbers: Largest = 8"
+    },
+    {
+      "title": "Write a program to classify Body Mass Index (BMI) status",
+      "code": "#include <stdio.h>\nint main(void) {\n    float bmi;\n    printf(\"Enter BMI value: \");\n    scanf(\"%f\", &bmi);\n    if (bmi < 18.5)\n        printf(\"Underweight\");\n    else if (bmi < 25.0)\n        printf(\"Normal weight\");\n    else if (bmi < 30.0)\n        printf(\"Overweight\");\n    else\n        printf(\"Obese\");\n    return 0;\n}",
+      "input": "22",
+      "output": "Enter BMI value: Normal weight"
+    },
+    {
+      "title": "Write a program to find the largest among three numbers using nested if-else",
+      "code": "#include <stdio.h>\nint main(void) {\n    int a, b, c;\n    printf(\"Enter three numbers: \");\n    scanf(\"%d %d %d\", &a, &b, &c);\n    if (a > b) {\n        if (a > c)\n            printf(\"Largest = %d\", a);\n        else\n            printf(\"Largest = %d\", c);\n    } else {\n        if (b > c)\n            printf(\"Largest = %d\", b);\n        else\n            printf(\"Largest = %d\", c);\n    }\n    return 0;\n}",
+      "input": "30 40 10",
+      "output": "Enter three numbers: Largest = 40"
+    },
+    {
+      "title": "Write a program to check whether a year is a leap year using nested if-else",
+      "code": "#include <stdio.h>\nint main(void) {\n    int year;\n    printf(\"Enter year: \");\n    scanf(\"%d\", &year);\n    if (year % 4 == 0) {\n        if (year % 100 == 0) {\n            if (year % 400 == 0)\n                printf(\"Leap Year\");\n            else\n                printf(\"Not a Leap Year\");\n        } else\n            printf(\"Leap Year\");\n    } else\n        printf(\"Not a Leap Year\");\n    return 0;\n}",
+      "input": "2024",
+      "output": "Enter year: Leap Year"
+    },
+    {
+      "title": "Write a program to check whether a number is positive, negative, or zero using nested if",
+      "code": "#include <stdio.h>\nint main(void) {\n    int n;\n    printf(\"Enter number: \");\n    scanf(\"%d\", &n);\n    if (n >= 0) {\n        if (n == 0)\n            printf(\"Zero\");\n        else\n            printf(\"Positive\");\n    } else {\n        printf(\"Negative\");\n    }\n    return 0;\n}",
+      "input": "0",
+      "output": "Enter number: Zero"
+    },
+    {
+      "title": "Write a program to check triangle validity and classify type (Equilateral, Isosceles, or Scalene)",
+      "code": "#include <stdio.h>\nint main(void) {\n    int a, b, c;\n    printf(\"Enter 3 sides: \");\n    scanf(\"%d %d %d\", &a, &b, &c);\n    if (a + b > c && a + c > b && b + c > a) {\n        if (a == b && b == c)\n            printf(\"Equilateral Triangle\");\n        else if (a == b || b == c || a == c)\n            printf(\"Isosceles Triangle\");\n        else\n            printf(\"Scalene Triangle\");\n    } else\n        printf(\"Invalid Triangle\");\n    return 0;\n}",
+      "input": "5 5 8",
+      "output": "Enter 3 sides: Isosceles Triangle"
+    },
+    {
+      "title": "Write a program to simulate simple user login authentication",
+      "code": "#include <stdio.h>\nint main(void) {\n    int id = 101, pass = 1234, inId, inPass;\n    printf(\"Enter User ID & Password: \");\n    scanf(\"%d %d\", &inId, &inPass);\n    if (inId == id) {\n        if (inPass == pass)\n            printf(\"Login Successful!\");\n        else\n            printf(\"Incorrect Password!\");\n    } else\n        printf(\"Invalid User ID!\");\n    return 0;\n}",
+      "input": "101 1234",
+      "output": "Enter User ID & Password: Login Successful!"
+    },
+    {
+      "title": "Write a program to find the maximum of two numbers using conditional operator",
+      "code": "#include <stdio.h>\nint main(void) {\n    int a, b, max;\n    printf(\"Enter two numbers: \");\n    scanf(\"%d %d\", &a, &b);\n    max = (a > b) ? a : b;\n    printf(\"Maximum = %d\", max);\n    return 0;\n}",
+      "input": "10 30",
+      "output": "Enter two numbers: Maximum = 30"
+    },
+    {
+      "title": "Write a program to check whether a number is even or odd using conditional operator",
+      "code": "#include <stdio.h>\nint main(void) {\n    int n;\n    printf(\"Enter number: \");\n    scanf(\"%d\", &n);\n    (n % 2 == 0) ? printf(\"Even\") : printf(\"Odd\");\n    return 0;\n}",
+      "input": "17",
+      "output": "Enter number: Odd"
+    },
+    {
+      "title": "Write a program to find the maximum of three numbers using nested conditional operator",
+      "code": "#include <stdio.h>\nint main(void) {\n    int a, b, c, max;\n    printf(\"Enter three numbers: \");\n    scanf(\"%d %d %d\", &a, &b, &c);\n    max = (a > b) ? ((a > c) ? a : c) : ((b > c) ? b : c);\n    printf(\"Maximum = %d\", max);\n    return 0;\n}",
+      "input": "8 4 6",
+      "output": "Enter three numbers: Maximum = 8"
+    },
+    {
+      "title": "Write a program to check whether a character is an alphabet or not using conditional operator",
+      "code": "#include <stdio.h>\nint main(void) {\n    char ch;\n    printf(\"Enter character: \");\n    scanf(\" %c\", &ch);\n    ((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z')) ? printf(\"Alphabet\") : printf(\"Not an Alphabet\");\n    return 0;\n}",
+      "input": "M",
+      "output": "Enter character: Alphabet"
+    },
+    {
+      "title": "Write a program to check pass or fail status using conditional operator",
+      "code": "#include <stdio.h>\nint main(void) {\n    int marks;\n    printf(\"Enter marks: \");\n    scanf(\"%d\", &marks);\n    (marks >= 40) ? printf(\"Pass\") : printf(\"Fail\");\n    return 0;\n}",
+      "input": "65",
+      "output": "Enter marks: Pass"
+    },
+    {
+      "title": "Write a program to create a simple arithmetic calculator using switch",
+      "code": "#include <stdio.h>\nint main(void) {\n    char op;\n    float a, b;\n    printf(\"Enter operator (+, -, *, /) and two numbers: \");\n    scanf(\" %c %f %f\", &op, &a, &b);\n    switch (op) {\n        case '+':\n            printf(\"Result = %.2f\", a + b);\n            break;\n        case '-':\n            printf(\"Result = %.2f\", a - b);\n            break;\n        case '*':\n            printf(\"Result = %.2f\", a * b);\n            break;\n        case '/':\n            if (b != 0)\n                printf(\"Result = %.2f\", a / b);\n            else\n                printf(\"Error: Division by zero\");\n            break;\n        default:\n            printf(\"Invalid Operator\");\n    }\n    return 0;\n}",
+      "input": "+\n4 6",
+      "output": "Enter operator (+, -, *, /) and two numbers: Result = 10.00"
+    },
+    {
+      "title": "Write a program to check whether a character is vowel or consonant using switch",
+      "code": "#include <stdio.h>\nint main(void) {\n    char ch;\n    printf(\"Enter character: \");\n    scanf(\" %c\", &ch);\n    switch (ch) {\n        case 'a':\n        case 'e':\n        case 'i':\n        case 'o':\n        case 'u':\n        case 'A':\n        case 'E':\n        case 'I':\n        case 'O':\n        case 'U':\n            printf(\"Vowel\");\n            break;\n        default:\n            printf(\"Consonant\");\n    }\n    return 0;\n}",
+      "input": "e",
+      "output": "Enter character: Vowel"
+    },
+    {
+      "title": "Write a program to display day of the week (1 to 7) using switch",
+      "code": "#include <stdio.h>\nint main(void) {\n    int day;\n    printf(\"Enter day number (1-7): \");\n    scanf(\"%d\", &day);\n    switch (day) {\n        case 1:\n            printf(\"Sunday\");\n            break;\n        case 2:\n            printf(\"Monday\");\n            break;\n        case 3:\n            printf(\"Tuesday\");\n            break;\n        case 4:\n            printf(\"Wednesday\");\n            break;\n        case 5:\n            printf(\"Thursday\");\n            break;\n        case 6:\n            printf(\"Friday\");\n            break;\n        case 7:\n            printf(\"Saturday\");\n            break;\n        default:\n            printf(\"Invalid day number\");\n    }\n    return 0;\n}",
+      "input": "3",
+      "output": "Enter day number (1-7): Tuesday"
+    },
+    {
+      "title": "Write a program to display total number of days in a given month number using switch",
+      "code": "#include <stdio.h>\nint main(void) {\n    int month;\n    printf(\"Enter month number (1-12): \");\n    scanf(\"%d\", &month);\n    switch (month) {\n        case 1:\n        case 3:\n        case 5:\n        case 7:\n        case 8:\n        case 10:\n        case 12:\n            printf(\"31 Days\");\n            break;\n        case 4:\n        case 6:\n        case 9:\n        case 11:\n            printf(\"30 Days\");\n            break;\n        case 2:\n            printf(\"28 or 29 Days\");\n            break;\n        default:\n            printf(\"Invalid month number\");\n    }\n    return 0;\n}",
+      "input": "4",
+      "output": "Enter month number (1-12): 30 Days"
+    },
+    {
+      "title": "Write a program to convert temperature (1: C to F, 2: F to C) using switch",
+      "code": "#include <stdio.h>\nint main(void) {\n    int choice;\n    float temp, converted;\n    printf(\"1. Celsius to Fahrenheit\\n2. Fahrenheit to Celsius\\nEnter choice: \");\n    scanf(\"%d\", &choice);\n    switch (choice) {\n        case 1:\n            printf(\"Enter Temp in C: \");\n            scanf(\"%f\", &temp);\n            converted = (temp * 9 / 5) + 32;\n            printf(\"Temp in F = %.2f\", converted);\n            break;\n        case 2:\n            printf(\"Enter Temp in F: \");\n            scanf(\"%f\", &temp);\n            converted = (temp - 32) * 5 / 9;\n            printf(\"Temp in C = %.2f\", converted);\n            break;\n        default:\n            printf(\"Invalid choice\");\n    }\n    return 0;\n}",
+      "input": "1\n30",
+      "output": "1. Celsius to Fahrenheit\n2. Fahrenheit to Celsius\nEnter choice: Enter Temp in C: Temp in F = 86.00"
+    }
+  ],
+  [
+    {
+      "title": "Write a C program to calculate the sum of first N natural numbers using a for loop.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int n, sum = 0;\n    printf(\"Enter a positive integer: \");\n    scanf(\"%d\", &n);\n    for (int i = 1; i <= n; i++) {\n        sum += i;\n    }\n    printf(\"Sum = %d\\n\", sum);\n    return 0;\n}",
+      "input": "5",
+      "output": "Enter a positive integer: Sum = 15"
+    },
+    {
+      "title": "Write a C program to print the multiplication table of a given number.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int num;\n    printf(\"Enter an integer: \");\n    scanf(\"%d\", &num);\n    for (int i = 1; i <= 10; i++) {\n        printf(\"%d * %d = %d\\n\", num, i, num * i);\n    }\n    return 0;\n}",
+      "input": "7",
+      "output": "Enter an integer: 7 * 1 = 7\n7 * 2 = 14\n7 * 3 = 21\n7 * 4 = 28\n7 * 5 = 35\n7 * 6 = 42\n7 * 7 = 49\n7 * 8 = 56\n7 * 9 = 63\n7 * 10 = 70"
+    },
+    {
+      "title": "Write a C program to find the factorial of a given number.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    unsigned long long fact = 1;\n    printf(\"Enter an integer: \");\n    scanf(\"%d\", &n);\n    if (n < 0) {\n        printf(\"Factorial of negative number doesn't exist.\\n\");\n    } else {\n        for (int i = 1; i <= n; i++) {\n            fact *= i;\n        }\n        printf(\"Factorial of %d = %llu\\n\", n, fact);\n    }\n    return 0;\n}",
+      "input": "5",
+      "output": "Enter an integer: Factorial of 5 = 120"
+    },
+    {
+      "title": "Write a C program to print all even numbers between 1 and N.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    printf(\"Enter N: \");\n    scanf(\"%d\", &n);\n    printf(\"Even numbers up to %d: \", n);\n    for (int i = 2; i <= n; i += 2) {\n        printf(\"%d \", i);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+      "input": "10",
+      "output": "Enter N: Even numbers up to 10: 2 4 6 8 10 "
+    },
+    {
+      "title": "Write a C program to calculate x raised to the power y (x^y).",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int base, exp;\n    long long result = 1;\n    printf(\"Enter base and exponent: \");\n    scanf(\"%d %d\", &base, &exp);\n    for (int i = 1; i <= exp; i++) {\n        result *= base;\n    }\n    printf(\"%d^%d = %lld\\n\", base, exp, result);\n    return 0;\n}",
+      "input": "2 5",
+      "output": "Enter base and exponent: 2^5 = 32"
+    },
+    {
+      "title": "Write a C program to count the number of digits in an integer.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    long long n;\n    int count = 0;\n    printf(\"Enter an integer: \");\n    scanf(\"%lld\", &n);\n    if (n == 0) count = 1;\n    while (n != 0) {\n        n /= 10;\n        count++;\n    }\n    printf(\"Number of digits: %d\\n\", count);\n    return 0;\n}",
+      "input": "12345",
+      "output": "Enter an integer: Number of digits: 5"
+    },
+    {
+      "title": "Write a C program to reverse a given integer.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int n, rev = 0, rem;\n    printf(\"Enter an integer: \");\n    scanf(\"%d\", &n);\n    while (n != 0) {\n        rem = n % 10;\n        rev = rev * 10 + rem;\n        n /= 10;\n    }\n    printf(\"Reversed Number = %d\\n\", rev);\n    return 0;\n}",
+      "input": "1234",
+      "output": "Enter an integer: Reversed Number = 4321"
+    },
+    {
+      "title": "Write a C program to check whether a number is a palindrome.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int n, original, rev = 0, rem;\n    printf(\"Enter an integer: \");\n    scanf(\"%d\", &n);\n    original = n;\n    while (n != 0) {\n        rem = n % 10;\n        rev = rev * 10 + rem;\n        n /= 10;\n    }\n    if (original == rev)\n        printf(\"%d is a palindrome.\\n\", original);\n    else\n        printf(\"%d is not a palindrome.\\n\", original);\n    return 0;\n}",
+      "input": "121",
+      "output": "Enter an integer: 121 is a palindrome."
+    },
+    {
+      "title": "Write a C program to calculate the sum of digits of a number.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int n, sum = 0, rem;\n    printf(\"Enter a number: \");\n    scanf(\"%d\", &n);\n    while (n != 0) {\n        rem = n % 10;\n        sum += rem;\n        n /= 10;\n    }\n    printf(\"Sum of digits = %d\\n\", sum);\n    return 0;\n}",
+      "input": "321",
+      "output": "Enter a number: Sum of digits = 6"
+    },
+    {
+      "title": "Write a C program to find the Greatest Common Divisor (GCD) of two numbers using Euclid's algorithm.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int a, b, temp;\n    printf(\"Enter two integers: \");\n    scanf(\"%d %d\", &a, &b);\n    while (b != 0) {\n        temp = b;\n        b = a % b;\n        a = temp;\n    }\n    printf(\"GCD = %d\\n\", a);\n    return 0;\n}",
+      "input": "48 18",
+      "output": "Enter two integers: GCD = 6"
+    },
+    {
+      "title": "Write a menu-driven C program using a do-while loop for basic arithmetic operations.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int choice;\n    double a, b;\n    do {\n        printf(\"\\n1. Add\\n2. Subtract\\n3. Exit\\nEnter choice: \");\n        scanf(\"%d\", &choice);\n        if (choice == 1 || choice == 2) {\n            printf(\"Enter two numbers: \");\n            scanf(\"%lf %lf\", &a, &b);\n            if (choice == 1) printf(\"Result = %.2lf\\n\", a + b);\n            else printf(\"Result = %.2lf\\n\", a - b);\n        }\n    } while (choice != 3);\n    return 0;\n}",
+      "input": "1\n6 4\n3",
+      "output": "1. Add\n2. Subtract\n3. Exit\nEnter choice: Enter two numbers: Result = 10.00\n\n1. Add\n2. Subtract\n3. Exit\nEnter choice: "
+    },
+    {
+      "title": "Write a C program to repeatedly ask user input until a positive number is entered.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int num;\n    do {\n        printf(\"Enter a positive number: \");\n        scanf(\"%d\", &num);\n    } while (num <= 0);\n    printf(\"You entered valid number: %d\\n\", num);\n    return 0;\n}",
+      "input": "-1\n5",
+      "output": "Enter a positive number: Enter a positive number: You entered valid number: 5"
+    },
+    {
+      "title": "Write a C program to compute the sum of numbers entered by the user until 0 is entered.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    double number, sum = 0.0;\n    do {\n        printf(\"Enter a number (0 to stop): \");\n        scanf(\"%lf\", &number);\n        sum += number;\n    } while (number != 0.0);\n    printf(\"Total sum = %.2lf\\n\", sum);\n    return 0;\n}",
+      "input": "4\n5\n0",
+      "output": "Enter a number (0 to stop): Enter a number (0 to stop): Enter a number (0 to stop): Total sum = 9.00"
+    },
+    {
+      "title": "Write a C program to guess a secret number between 1 and 10.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int secret = 7, guess;\n    do {\n        printf(\"Guess the secret number (1-10): \");\n        scanf(\"%d\", &guess);\n    } while (guess != secret);\n    printf(\"Correct! You guessed the secret number.\\n\");\n    return 0;\n}",
+      "input": "3\n7",
+      "output": "Guess the secret number (1-10): Guess the secret number (1-10): Correct! You guessed the secret number."
+    },
+    {
+      "title": "Write a C program to display numbers from N down to 1 using a do-while loop.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    printf(\"Enter starting integer N: \");\n    scanf(\"%d\", &n);\n    do {\n        printf(\"%d \", n);\n        n--;\n    } while (n >= 1);\n    printf(\"\\n\");\n    return 0;\n}",
+      "input": "5",
+      "output": "Enter starting integer N: 5 4 3 2 1 "
+    },
+    {
+      "title": "Write a C program to print a right-angled triangle pattern of stars (*).",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int rows;\n    printf(\"Enter number of rows: \");\n    scanf(\"%d\", &rows);\n    for (int i = 1; i <= rows; i++) {\n        for (int j = 1; j <= i; j++) {\n            printf(\"* \");\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+      "input": "4",
+      "output": "Enter number of rows: * \n* * \n* * * \n* * * * "
+    },
+    {
+      "title": "Write a C program to print a number pyramid pattern.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int rows;\n    printf(\"Enter number of rows: \");\n    scanf(\"%d\", &rows);\n    for (int i = 1; i <= rows; i++) {\n        for (int j = 1; j <= rows - i; j++) printf(\"  \");\n        for (int k = 1; k <= 2 * i - 1; k++) printf(\"%d \", i);\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+      "input": "4",
+      "output": "Enter number of rows:       1 \n    2 2 2 \n  3 3 3 3 3 \n4 4 4 4 4 4 4 "
+    },
+    {
+      "title": "Write a C program to print all prime numbers in a given range [start, end].",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int low, high;\n    printf(\"Enter range (low high): \");\n    scanf(\"%d %d\", &low, &high);\n    printf(\"Prime numbers: \");\n    for (int i = low; i <= high; i++) {\n        if (i <= 1) continue;\n        int isPrime = 1;\n        for (int j = 2; j * j <= i; j++) {\n            if (i % j == 0) { isPrime = 0; break; }\n        }\n        if (isPrime) printf(\"%d \", i);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+      "input": "2 20",
+      "output": "Enter range (low high): Prime numbers: 2 3 5 7 11 13 17 19 "
+    },
+    {
+      "title": "Write a C program to display multiplication tables from 1 to N using nested loops.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    printf(\"Enter N: \");\n    scanf(\"%d\", &n);\n    for (int i = 1; i <= n; i++) {\n        printf(\"Table of %d:\\n\", i);\n        for (int j = 1; j <= 10; j++) {\n            printf(\"%d * %d = %d\\n\", i, j, i * j);\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+      "input": "2",
+      "output": "Enter N: Table of 1:\n1 * 1 = 1\n1 * 2 = 2\n1 * 3 = 3\n1 * 4 = 4\n1 * 5 = 5\n1 * 6 = 6\n1 * 7 = 7\n1 * 8 = 8\n1 * 9 = 9\n1 * 10 = 10\n\nTable of 2:\n2 * 1 = 2\n2 * 2 = 4\n2 * 3 = 6\n2 * 4 = 8\n2 * 5 = 10\n2 * 6 = 12\n2 * 7 = 14\n2 * 8 = 16\n2 * 9 = 18\n2 * 10 = 20"
+    },
+    {
+      "title": "Write a C program to print Pascal's Triangle up to N rows.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int rows;\n    printf(\"Enter number of rows: \");\n    scanf(\"%d\", &rows);\n    for (int i = 0; i < rows; i++) {\n        for (int space = 1; space <= rows - i; space++) printf(\" \");\n        int val = 1;\n        for (int j = 0; j <= i; j++) {\n            printf(\"%d \", val);\n            val = val * (i - j) / (j + 1);\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}",
+      "input": "5",
+      "output": "Enter number of rows:      1 \n    1 1 \n   1 2 1 \n  1 3 3 1 \n 1 4 6 4 1 "
+    },
+    {
+      "title": "Write a C program to read numbers and sum them until a negative number is entered using break.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    double num, sum = 0.0;\n    while (1) {\n        printf(\"Enter a number: \");\n        scanf(\"%lf\", &num);\n        if (num < 0.0) break;\n        sum += num;\n    }\n    printf(\"Sum = %.2lf\\n\", sum);\n    return 0;\n}",
+      "input": "5\n3\n-1",
+      "output": "Enter a number: Enter a number: Enter a number: Sum = 8.00"
+    },
+    {
+      "title": "Write a C program to print numbers 1 to 20, skipping multiples of 3 using continue.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    for (int i = 1; i <= 20; i++) {\n        if (i % 3 == 0) continue;\n        printf(\"%d \", i);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+      "output": "1 2 4 5 7 8 10 11 13 14 16 17 19 20 "
+    },
+    {
+      "title": "Write a C program to check whether a given integer is a prime number using break.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int n, isPrime = 1;\n    printf(\"Enter a positive integer: \");\n    scanf(\"%d\", &n);\n    if (n <= 1) isPrime = 0;\n    else {\n        for (int i = 2; i * i <= n; i++) {\n            if (n % i == 0) {\n                isPrime = 0;\n                break;\n            }\n        }\n    }\n    if (isPrime) printf(\"%d is a prime number.\\n\", n);\n    else printf(\"%d is not a prime number.\\n\", n);\n    return 0;\n}",
+      "input": "17",
+      "output": "Enter a positive integer: 17 is a prime number."
+    },
+    {
+      "title": "Write a C program to print all odd numbers between 1 and 30 using continue.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    for (int i = 1; i <= 30; i++) {\n        if (i % 2 == 0) continue;\n        printf(\"%d \", i);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+      "output": "1 3 5 7 9 11 13 15 17 19 21 23 25 27 29 "
+    },
+    {
+      "title": "Write a C program to search for a target value in an array and exit loop early using break.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int arr[] = {12, 45, 67, 23, 89, 34, 90};\n    int n = 7, target, found = -1;\n    printf(\"Enter number to search: \");\n    scanf(\"%d\", &target);\n    for (int i = 0; i < n; i++) {\n        if (arr[i] == target) {\n            found = i;\n            break;\n        }\n    }\n    if (found != -1) printf(\"Found %d at index %d\\n\", target, found);\n    else printf(\"%d not found in the array\\n\", target);\n    return 0;\n}",
+      "input": "23",
+      "output": "Enter number to search: Found 23 at index 3"
+    }
+  ],
+  [
+    {
+      "title": "Write a program to print integer, floating-point, character, and string values using appropriate format specifiers.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int age = 20;\n    float gpa = 3.85;\n    char grade = 'A';\n    char name[] = \"Saroj Bhandari\";\n\n    printf(\"Name: %s\\n\", name);\n    printf(\"Age: %d\\n\", age);\n    printf(\"GPA: %.2f\\n\", gpa);\n    printf(\"Grade: %c\\n\", grade);\n\n    return 0;\n}",
+      "output": "Name: Saroj Bhandari\nAge: 20\nGPA: 3.85\nGrade: A"
+    },
+    {
+      "title": "Write a program demonstrating integer representation in Decimal, Octal, and Hexadecimal formats using %d, %o, and %x.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int num = 255;\n\n    printf(\"Decimal: %d\\n\", num);\n    printf(\"Octal: %o\\n\", num);\n    printf(\"Hexadecimal (lowercase): %x\\n\", num);\n    printf(\"Hexadecimal (uppercase): %X\\n\", num);\n\n    return 0;\n}",
+      "output": "Decimal: 255\nOctal: 377\nHexadecimal (lowercase): ff\nHexadecimal (uppercase): FF"
+    },
+    {
+      "title": "Write a program to display floating-point numbers with specified field width and decimal precision (e.g., %8.2f, %-10.4f).",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    float val = 123.456789;\n\n    printf(\"Default float: %f\\n\", val);\n    printf(\"Precision 2: %.2f\\n\", val);\n    printf(\"Width 10, Precision 2 (Right-aligned): %10.2f\\n\", val);\n    printf(\"Width 10, Precision 2 (Left-aligned): %-10.2f\\n\", val);\n\n    return 0;\n}",
+      "output": "Default float: 123.456787\nPrecision 2: 123.46\nWidth 10, Precision 2 (Right-aligned):     123.46\nWidth 10, Precision 2 (Left-aligned): 123.46    "
+    },
+    {
+      "title": "Write a program to demonstrate escape sequences (\\n, \\t, \\b, \\r, \\\\, \\\") in C.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello\\tWorld!\\n\");\n    printf(\"Backslash: \\\\  Double Quote: \\\"\\n\");\n    printf(\"Line 1\\nLine 2\\n\");\n    printf(\"Carriage Return Test:\\rOverwritten\\n\");\n\n    return 0;\n}",
+      "output": "Hello\tWorld!\nBackslash: \\  Double Quote: \"\nLine 1\nLine 2\nOverwrittenturn Test:"
+    },
+    {
+      "title": "Write a program to print a tabular mark sheet using tab escape sequences and fixed field widths.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"----------------------------------------\\n\");\n    printf(\"%-10s %-15s %-10s\\n\", \"Roll No\", \"Name\", \"Marks\");\n    printf(\"----------------------------------------\\n\");\n    printf(\"%-10d %-15s %-10.2f\\n\", 101, \"Alice\", 88.50);\n    printf(\"%-10d %-15s %-10.2f\\n\", 102, \"Bob\", 92.00);\n    printf(\"%-10d %-15s %-10.2f\\n\", 103, \"Charlie\", 79.25);\n    printf(\"----------------------------------------\\n\");\n\n    return 0;\n}",
+      "output": "----------------------------------------\nRoll No    Name            Marks     \n----------------------------------------\n101        Alice           88.50     \n102        Bob             92.00     \n103        Charlie         79.25     \n----------------------------------------"
+    },
+    {
+      "title": "Write a program to read two integers using scanf() and calculate their sum, product, and quotient.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    printf(\"Enter two integers: \");\n    scanf(\"%d %d\", &a, &b);\n\n    printf(\"Sum = %d\\n\", a + b);\n    printf(\"Product = %d\\n\", a * b);\n    if (b != 0) {\n        printf(\"Quotient = %.2f\\n\", (float)a / b);\n    } else {\n        printf(\"Division by zero error.\\n\");\n    }\n\n    return 0;\n}",
+      "input": "12 5",
+      "output": "Enter two integers: Sum = 17\nProduct = 60\nQuotient = 2.40"
+    },
+    {
+      "title": "Write a program to read a single character, an integer, and a float in a single scanf() call and display them.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    char ch;\n    int id;\n    float score;\n\n    printf(\"Enter character, integer ID, and float score (separated by space): \");\n    scanf(\" %c %d %f\", &ch, &id, &score);\n\n    printf(\"Entered Values -> Character: %c, ID: %d, Score: %.2f\\n\", ch, id, score);\n\n    return 0;\n}",
+      "input": "A 12 3.5",
+      "output": "Enter character, integer ID, and float score (separated by space): Entered Values -> Character: A, ID: 12, Score: 3.50"
+    },
+    {
+      "title": "Write a program using scanf() field width specifiers to read fixed numbers of digits from input.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int day, month, year;\n\n    printf(\"Enter date in DDMMYYYY format (8 digits): \");\n    scanf(\"%2d%2d%4d\", &day, &month, &year);\n\n    printf(\"Parsed Date -> Day: %02d, Month: %02d, Year: %d\\n\", day, month, year);\n\n    return 0;\n}",
+      "input": "25122026",
+      "output": "Enter date in DDMMYYYY format (8 digits): Parsed Date -> Day: 25, Month: 12, Year: 2026"
+    },
+    {
+      "title": "Write a program to skip input fields using the suppression specifier * in scanf().",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int hour, minute;\n\n    printf(\"Enter time in HH:MM format: \");\n    scanf(\"%d%*c%d\", &hour, &minute); // Suppress the colon character\n\n    printf(\"Time Parsed -> Hours: %02d, Minutes: %02d\\n\", hour, minute);\n\n    return 0;\n}",
+      "input": "09:45",
+      "output": "Enter time in HH:MM format: Time Parsed -> Hours: 09, Minutes: 45"
+    },
+    {
+      "title": "Write a program to read strings with spaces using scanf() scan sets (%[...]).",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    char str[100];\n\n    printf(\"Enter a full line of text: \");\n    scanf(\"%99[^\\n]\", str); // Read until newline character\n\n    printf(\"You entered: %s\\n\", str);\n\n    return 0;\n}",
+      "input": "Hello Nepal",
+      "output": "Enter a full line of text: You entered: Hello Nepal"
+    },
+    {
+      "title": "Write a program using getchar() and putchar() to read a character from user input and display it on console.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int ch;\n\n    printf(\"Enter a character: \");\n    ch = getchar();\n\n    printf(\"You entered: \");\n    putchar(ch);\n    putchar('\\n');\n\n    return 0;\n}",
+      "input": "X",
+      "output": "Enter a character: You entered: X"
+    },
+    {
+      "title": "Write a program using getchar() to convert an uppercase character input into lowercase using ASCII operations.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int ch;\n\n    printf(\"Enter an uppercase character: \");\n    ch = getchar();\n\n    if (ch >= 'A' && ch <= 'Z') {\n        ch = ch + 32;\n        printf(\"Lowercase character: \");\n        putchar(ch);\n        putchar('\\n');\n    } else {\n        printf(\"Input is not an uppercase letter.\\n\");\n    }\n\n    return 0;\n}",
+      "input": "A",
+      "output": "Enter an uppercase character: Lowercase character: a"
+    },
+    {
+      "title": "Write a program using getch() and getche() from <conio.h> to observe character buffering and echo behavior.",
+      "code": "#include <stdio.h>\n#include <conio.h>\n\nint main(void) {\n    char c1, c2;\n\n    printf(\"Press a key (getch - non-echoed): \");\n    c1 = getch();\n    printf(\"\\nCaptured key: %c\\n\", c1);\n\n    printf(\"Press a key (getche - echoed): \");\n    c2 = getche();\n    printf(\"\\nCaptured key: %c\\n\", c2);\n\n    return 0;\n}",
+      "input": "ab",
+      "output": "Press a key (getch - non-echoed): \nCaptured key: a\nPress a key (getche - echoed): b\nCaptured key: b"
+    },
+    {
+      "title": "Write a program to count total characters entered until the user presses the Enter key ('\\n').",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int ch;\n    int count = 0;\n\n    printf(\"Enter text (press Enter to finish):\\n\");\n    while ((ch = getchar()) != '\\n' && ch != EOF) {\n        count++;\n    }\n\n    printf(\"Total characters typed: %d\\n\", count);\n\n    return 0;\n}",
+      "input": "Hello",
+      "output": "Enter text (press Enter to finish):\nTotal characters typed: 5"
+    },
+    {
+      "title": "Write a program using putchar() in a loop to display the complete uppercase English alphabet A-Z.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    char ch;\n\n    printf(\"Alphabet A-Z: \");\n    for (ch = 'A'; ch <= 'Z'; ch++) {\n        putchar(ch);\n        putchar(' ');\n    }\n    putchar('\\n');\n\n    return 0;\n}",
+      "output": "Alphabet A-Z: A B C D E F G H I J K L M N O P Q R S T U V W X Y Z "
+    },
+    {
+      "title": "Write a program using fgets() and puts() to take string input safely and print it on standard output.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    char str[100];\n\n    printf(\"Enter a string: \");\n    fgets(str, sizeof(str), stdin);\n\n    printf(\"Output string using puts():\\n\");\n    puts(str);\n\n    return 0;\n}",
+      "input": "Saroj Bhandari",
+      "output": "Enter a string: Output string using puts():\nSaroj Bhandari"
+    },
+    {
+      "title": "Read a multi-word address safely with fgets and display it with puts.",
+      "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char address[100];\n\n    printf(\"Enter your address: \");\n    if (!fgets(address, sizeof address, stdin)) return 1;\n    address[strcspn(address, \"\\n\")] = 0;\n\n    printf(\"Your Address: \");\n    puts(address);\n\n    return 0;\n}",
+      "input": "Kathmandu Nepal",
+      "output": "Enter your address: Your Address: Kathmandu Nepal"
+    },
+    {
+      "title": "Write a program to input two separate strings using fgets() and print their lengths without using <string.h> library functions.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    char str1[100], str2[100];\n    int len1 = 0, len2 = 0;\n\n    printf(\"Enter first string: \");\n    fgets(str1, sizeof(str1), stdin);\n\n    printf(\"Enter second string: \");\n    fgets(str2, sizeof(str2), stdin);\n\n    while (str1[len1] != '\\0' && str1[len1] != '\\n') len1++;\n    while (str2[len2] != '\\0' && str2[len2] != '\\n') len2++;\n\n    printf(\"Length of string 1: %d\\n\", len1);\n    printf(\"Length of string 2: %d\\n\", len2);\n\n    return 0;\n}",
+      "input": "Good morning\nNepal",
+      "output": "Enter first string: Enter second string: Length of string 1: 12\nLength of string 2: 5"
+    },
+    {
+      "title": "Write a program to read a line of text using fgets() and count the total number of vowels and consonants.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    char str[100];\n    int vowels = 0, consonants = 0, i = 0;\n\n    printf(\"Enter a sentence: \");\n    fgets(str, sizeof(str), stdin);\n\n    while (str[i] != '\\0') {\n        char ch = str[i];\n        if ((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z')) {\n            if (ch=='a'||ch=='e'||ch=='i'||ch=='o'||ch=='u'||\n                ch=='A'||ch=='E'||ch=='I'||ch=='O'||ch=='U') {\n                vowels++;\n            } else {\n                consonants++;\n            }\n        }\n        i++;\n    }\n\n    printf(\"Vowels: %d, Consonants: %d\\n\", vowels, consonants);\n\n    return 0;\n}",
+      "input": "Hello World",
+      "output": "Enter a sentence: Vowels: 3, Consonants: 7"
+    },
+    {
+      "title": "Discard the trailing newline between numeric and full-line input.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int id;\n    char name[50];\n\n    printf(\"Enter Student ID: \");\n    scanf(\"%d\", &id);\n\n    // Clear input buffer newline\n    int ch;\n    while ((ch = getchar()) != '\\n' && ch != EOF) {}\n\n    printf(\"Enter Full Name: \");\n    fgets(name, sizeof(name), stdin);\n\n    printf(\"ID: %d | Name: %s\", id, name);\n\n    return 0;\n}",
+      "input": "101\nAnu Shah",
+      "output": "Enter Student ID: Enter Full Name: ID: 101 | Name: Anu Shah"
+    },
+    {
+      "title": "Write a program to display an integer left-aligned and right-aligned with leading zeros (%05d).",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int num = 42;\n\n    printf(\"Right-aligned (width 5): %5d\\n\", num);\n    printf(\"Left-aligned (width 5): %-5d|\\n\", num);\n    printf(\"Zero-padded (width 5): %05d\\n\", num);\n\n    return 0;\n}",
+      "output": "Right-aligned (width 5):    42\nLeft-aligned (width 5): 42   |\nZero-padded (width 5): 00042"
+    },
+    {
+      "title": "Write a program to print floating-point numbers in scientific E-notation using %e and %E.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    double num = 1234567.89;\n\n    printf(\"Standard Float: %f\\n\", num);\n    printf(\"Scientific (lowercase e): %e\\n\", num);\n    printf(\"Scientific (uppercase E): %E\\n\", num);\n\n    return 0;\n}",
+      "output": "Standard Float: 1234567.890000\nScientific (lowercase e): 1.234568e+06\nScientific (uppercase E): 1.234568E+06"
+    },
+    {
+      "title": "Write a program to read a character and print its corresponding ASCII integer value, octal value, and hexadecimal value.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    char ch;\n\n    printf(\"Enter a character: \");\n    scanf(\" %c\", &ch);\n\n    printf(\"Character: %c\\n\", ch);\n    printf(\"ASCII Decimal: %d\\n\", ch);\n    printf(\"ASCII Octal: %o\\n\", ch);\n    printf(\"ASCII Hexadecimal: 0x%X\\n\", ch);\n\n    return 0;\n}",
+      "input": "A",
+      "output": "Enter a character: Character: A\nASCII Decimal: 65\nASCII Octal: 101\nASCII Hexadecimal: 0x41"
+    },
+    {
+      "title": "Write a program to demonstrate formatted output printing sign (+/-) explicitly for positive and negative numbers using %+d.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int pos = 15, neg = -25;\n\n    printf(\"Default format: %d, %d\\n\", pos, neg);\n    printf(\"With sign format: %+d, %+d\\n\", pos, neg);\n\n    return 0;\n}",
+      "output": "Default format: 15, -25\nWith sign format: +15, -25"
+    },
+    {
+      "title": "Write a program to demonstrate the return value of printf() and scanf() functions.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    int print_count, scan_count;\n\n    print_count = printf(\"Hello World!\\n\");\n    printf(\"Number of characters printed by printf: %d\\n\", print_count);\n\n    printf(\"Enter two numbers: \");\n    scan_count = scanf(\"%d %d\", &a, &b);\n    printf(\"Number of inputs successfully read by scanf: %d\\n\", scan_count);\n\n    return 0;\n}",
+      "input": "3 4",
+      "output": "Hello World!\nNumber of characters printed by printf: 13\nEnter two numbers: Number of inputs successfully read by scanf: 2"
+    }
+  ],
+  [
+    {
+      "title": "Check Prime or Composite",
+      "code": "#include <stdio.h>\n\nint checkPrime(int n);\n\nint main(void) {\n    int num;\n    printf(\"Enter a positive integer: \");\n    scanf(\"%d\", &num);\n    if (num <= 1) {\n        printf(\"%d is neither prime nor composite.\\n\", num);\n    } else if (checkPrime(num)) {\n        printf(\"%d is a prime number.\\n\", num);\n    } else {\n        printf(\"%d is a composite number.\\n\", num);\n    }\n    return 0;\n}\n\nint checkPrime(int n) {\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) return 0;\n    }\n    return 1;\n}",
+      "input": "13",
+      "output": "Enter a positive integer: 13 is a prime number."
+    },
+    {
+      "title": "Maximum of Three Numbers",
+      "code": "#include <stdio.h>\n\nint findMax(int a, int b, int c);\n\nint main(void) {\n    int x, y, z;\n    printf(\"Enter three numbers: \");\n    scanf(\"%d %d %d\", &x, &y, &z);\n    printf(\"Maximum number is: %d\\n\", findMax(x, y, z));\n    return 0;\n}\n\nint findMax(int a, int b, int c) {\n    if (a >= b && a >= c) return a;\n    if (b >= a && b >= c) return b;\n    return c;\n}",
+      "input": "3 7 5",
+      "output": "Enter three numbers: Maximum number is: 7"
+    },
+    {
+      "title": "Area and Perimeter of a Circle",
+      "code": "#include <stdio.h>\n#define PI 3.14159\n\nfloat calculateArea(float radius);\nfloat calculatePerimeter(float radius);\n\nint main(void) {\n    float r;\n    printf(\"Enter radius of circle: \");\n    scanf(\"%f\", &r);\n    printf(\"Area: %.2f\\n\", calculateArea(r));\n    printf(\"Perimeter: %.2f\\n\", calculatePerimeter(r));\n    return 0;\n}\n\nfloat calculateArea(float radius) {\n    return PI * radius * radius;\n}\n\nfloat calculatePerimeter(float radius) {\n    return 2 * PI * radius;\n}",
+      "input": "7",
+      "output": "Enter radius of circle: Area: 153.94\nPerimeter: 43.98"
+    },
+    {
+      "title": "Leap Year Check",
+      "code": "#include <stdio.h>\n\nint isLeapYear(int year);\n\nint main(void) {\n    int year;\n    printf(\"Enter year: \");\n    scanf(\"%d\", &year);\n    if (isLeapYear(year)) {\n        printf(\"%d is a leap year.\\n\", year);\n    } else {\n        printf(\"%d is not a leap year.\\n\", year);\n    }\n    return 0;\n}\n\nint isLeapYear(int year) {\n    if ((year % 400 == 0) || (year % 4 == 0 && year % 100 != 0)) return 1;\n    return 0;\n}",
+      "input": "2024",
+      "output": "Enter year: 2024 is a leap year."
+    },
+    {
+      "title": "Reverse an Integer",
+      "code": "#include <stdio.h>\n\nint reverseInteger(int num);\n\nint main(void) {\n    int n;\n    printf(\"Enter an integer: \");\n    scanf(\"%d\", &n);\n    printf(\"Reversed number: %d\\n\", reverseInteger(n));\n    return 0;\n}\n\nint reverseInteger(int num) {\n    int rev = 0;\n    while (num != 0) {\n        rev = rev * 10 + (num % 10);\n        num /= 10;\n    }\n    return rev;\n}",
+      "input": "123",
+      "output": "Enter an integer: Reversed number: 321"
+    },
+    {
+      "title": "No Arguments and No Return Value",
+      "code": "#include <stdio.h>\n\nvoid displayBanner() {\n    printf(\"=================================\\n\");\n    printf(\"   WELCOME TO C PROGRAMMING LAB  \\n\");\n    printf(\"=================================\\n\");\n}\n\nint main(void) {\n    displayBanner();\n    return 0;\n}",
+      "output": "=================================\n   WELCOME TO C PROGRAMMING LAB  \n================================="
+    },
+    {
+      "title": "Arguments and No Return Value",
+      "code": "#include <stdio.h>\n\nvoid checkEvenOdd(int num) {\n    if (num % 2 == 0) {\n        printf(\"%d is Even.\\n\", num);\n    } else {\n        printf(\"%d is Odd.\\n\", num);\n    }\n}\n\nint main(void) {\n    int val;\n    printf(\"Enter number: \");\n    scanf(\"%d\", &val);\n    checkEvenOdd(val);\n    return 0;\n}",
+      "input": "5",
+      "output": "Enter number: 5 is Odd."
+    },
+    {
+      "title": "No Arguments and Return Value",
+      "code": "#include <stdio.h>\n\nint getSquare() {\n    int n;\n    printf(\"Enter number: \");\n    scanf(\"%d\", &n);\n    return n * n;\n}\n\nint main(void) {\n    int sq = getSquare();\n    printf(\"Square: %d\\n\", sq);\n    return 0;\n}",
+      "input": "4",
+      "output": "Enter number: Square: 16"
+    },
+    {
+      "title": "Arguments and Return Value",
+      "code": "#include <stdio.h>\n\nfloat calculateSimpleInterest(float p, float t, float r) {\n    return (p * t * r) / 100.0;\n}\n\nint main(void) {\n    float p, t, r;\n    printf(\"Enter Principal, Time, and Rate: \");\n    scanf(\"%f %f %f\", &p, &t, &r);\n    printf(\"Simple Interest: %.2f\\n\", calculateSimpleInterest(p, t, r));\n    return 0;\n}",
+      "input": "1000 5 2",
+      "output": "Enter Principal, Time, and Rate: Simple Interest: 100.00"
+    },
+    {
+      "title": "Temperature Conversion (Demonstrating All 4 Categories)",
+      "code": "#include <stdio.h>\n\nvoid showInfo() {\n    printf(\"Celsius to Fahrenheit Converter\\n\");\n}\n\nvoid printFahrenheit(float f) {\n    printf(\"Temperature in Fahrenheit: %.2f\\n\", f);\n}\n\nfloat readCelsius() {\n    float c;\n    printf(\"Enter temperature in Celsius: \");\n    scanf(\"%f\", &c);\n    return c;\n}\n\nfloat convertCelsiusToFahrenheit(float c) {\n    return (c * 9.0 / 5.0) + 32.0;\n}\n\nint main(void) {\n    showInfo();\n    float celsius = readCelsius();\n    float fahrenheit = convertCelsiusToFahrenheit(celsius);\n    printFahrenheit(fahrenheit);\n    return 0;\n}",
+      "input": "25",
+      "output": "Celsius to Fahrenheit Converter\nEnter temperature in Celsius: Temperature in Fahrenheit: 77.00"
+    },
+    {
+      "title": "Swap using Call by Value",
+      "code": "#include <stdio.h>\n\nvoid swapValue(int a, int b) {\n    int temp = a;\n    a = b;\n    b = temp;\n    printf(\"Inside swapValue function: a = %d, b = %d\\n\", a, b);\n}\n\nint main(void) {\n    int x = 10, y = 20;\n    printf(\"Before call: x = %d, y = %d\\n\", x, y);\n    swapValue(x, y);\n    printf(\"After call: x = %d, y = %d (Original values remain unchanged because copies were passed)\\n\", x, y);\n    return 0;\n}",
+      "output": "Before call: x = 10, y = 20\nInside swapValue function: a = 20, b = 10\nAfter call: x = 10, y = 20 (Original values remain unchanged because copies were passed)"
+    },
+    {
+      "title": "Swap using Call by Reference",
+      "code": "#include <stdio.h>\n\nvoid swapReference(int *a, int *b) {\n    int temp = *a;\n    *a = *b;\n    *b = temp;\n}\n\nint main(void) {\n    int x = 10, y = 20;\n    printf(\"Before swap: x = %d, y = %d\\n\", x, y);\n    swapReference(&x, &y);\n    printf(\"After swap: x = %d, y = %d\\n\", x, y);\n    return 0;\n}",
+      "output": "Before swap: x = 10, y = 20\nAfter swap: x = 20, y = 10"
+    },
+    {
+      "title": "Sum and Average via Reference",
+      "code": "#include <stdio.h>\n\nvoid computeSumAvg(float a, float b, float *sum, float *avg) {\n    *sum = a + b;\n    *avg = (a + b) / 2.0;\n}\n\nint main(void) {\n    float num1 = 15.0, num2 = 25.0, s, a;\n    computeSumAvg(num1, num2, &s, &a);\n    printf(\"Sum: %.2f\\nAverage: %.2f\\n\", s, a);\n    return 0;\n}",
+      "output": "Sum: 40.00\nAverage: 20.00"
+    },
+    {
+      "title": "Double Radius Value in-place",
+      "code": "#include <stdio.h>\n\nvoid doubleRadius(float *r) {\n    *r = (*r) * 2;\n}\n\nint main(void) {\n    float radius = 5.5;\n    printf(\"Original radius: %.2f\\n\", radius);\n    doubleRadius(&radius);\n    printf(\"Updated radius: %.2f\\n\", radius);\n    return 0;\n}",
+      "output": "Original radius: 5.50\nUpdated radius: 11.00"
+    },
+    {
+      "title": "Find Min and Max using Call by Reference",
+      "code": "#include <stdio.h>\n\nvoid findMinMax(int a, int b, int *min, int *max) {\n    if (a > b) {\n        *max = a;\n        *min = b;\n    } else {\n        *max = b;\n        *min = a;\n    }\n}\n\nint main(void) {\n    int x = 45, y = 12, minimum, maximum;\n    findMinMax(x, y, &minimum, &maximum);\n    printf(\"Min: %d, Max: %d\\n\", minimum, maximum);\n    return 0;\n}",
+      "output": "Min: 12, Max: 45"
+    },
+    {
+      "title": "Factorial using Recursion",
+      "code": "#include <stdio.h>\n\nlong long factorial(int n) {\n    if (n <= 1) return 1;\n    return n * factorial(n - 1);\n}\n\nint main(void) {\n    int num = 5;\n    printf(\"Factorial of %d = %lld\\n\", num, factorial(num));\n    return 0;\n}",
+      "output": "Factorial of 5 = 120"
+    },
+    {
+      "title": "Fibonacci Series up to N Terms",
+      "code": "#include <stdio.h>\n\nint fibonacci(int n) {\n    if (n <= 0) return 0;\n    if (n == 1) return 1;\n    return fibonacci(n - 1) + fibonacci(n - 2);\n}\n\nint main(void) {\n    int terms = 8;\n    printf(\"Fibonacci Series: \");\n    for (int i = 0; i < terms; i++) {\n        printf(\"%d \", fibonacci(i));\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+      "output": "Fibonacci Series: 0 1 1 2 3 5 8 13 "
+    },
+    {
+      "title": "Greatest Common Divisor (GCD)",
+      "code": "#include <stdio.h>\n\nint gcd(int a, int b) {\n    if (b == 0) return a;\n    return gcd(b, a % b);\n}\n\nint main(void) {\n    int a = 48, b = 18;\n    printf(\"GCD of %d and %d is %d\\n\", a, b, gcd(a, b));\n    return 0;\n}",
+      "output": "GCD of 48 and 18 is 6"
+    },
+    {
+      "title": "Power of a Number (x^n)",
+      "code": "#include <stdio.h>\n\ndouble power(double x, int n) {\n    if (n == 0) return 1;\n    if (n < 0) return 1.0 / power(x, -n);\n    return x * power(x, n - 1);\n}\n\nint main(void) {\n    double base = 2.0;\n    int exp = 5;\n    printf(\"%.2f^%d = %.2f\\n\", base, exp, power(base, exp));\n    return 0;\n}",
+      "output": "2.00^5 = 32.00"
+    },
+    {
+      "title": "Sum of Natural Numbers 1 to N",
+      "code": "#include <stdio.h>\n\nint sumNatural(int n) {\n    if (n <= 0) return 0;\n    return n + sumNatural(n - 1);\n}\n\nint main(void) {\n    int n = 10;\n    printf(\"Sum of first %d natural numbers is: %d\\n\", n, sumNatural(n));\n    return 0;\n}",
+      "output": "Sum of first 10 natural numbers is: 55"
+    },
+    {
+      "title": "Auto Storage Class & Local Scope",
+      "code": "#include <stdio.h>\n\nvoid demoAuto() {\n    auto int x = 10;\n    {\n        auto int x = 20;\n        printf(\"Inner block auto x = %d\\n\", x);\n    }\n    printf(\"Outer block auto x = %d\\n\", x);\n}\n\nint main(void) {\n    demoAuto();\n    return 0;\n}",
+      "output": "Inner block auto x = 20\nOuter block auto x = 10"
+    },
+    {
+      "title": "Static Storage Class",
+      "code": "#include <stdio.h>\n\nvoid countCalls() {\n    static int count = 0;\n    count++;\n    printf(\"Function called %d time(s)\\n\", count);\n}\n\nint main(void) {\n    countCalls();\n    countCalls();\n    countCalls();\n    return 0;\n}",
+      "output": "Function called 1 time(s)\nFunction called 2 time(s)\nFunction called 3 time(s)"
+    },
+    {
+      "title": "Extern Storage Class",
+      "code": "#include <stdio.h>\n\nint globalVar = 100;\n\nvoid printGlobal() {\n    extern int globalVar;\n    printf(\"Global variable in printGlobal: %d\\n\", globalVar);\n}\n\nint main(void) {\n    extern int globalVar;\n    printf(\"Global variable in main: %d\\n\", globalVar);\n    printGlobal();\n    return 0;\n}",
+      "output": "Global variable in main: 100\nGlobal variable in printGlobal: 100"
+    },
+    {
+      "title": "Register Storage Class",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    register int i;\n    int sum = 0;\n    for (i = 1; i <= 100; i++) {\n        sum += i;\n    }\n    printf(\"Sum using register loop counter: %d\\n\", sum);\n    return 0;\n}",
+      "output": "Sum using register loop counter: 5050"
+    },
+    {
+      "title": "Variable Shadowing",
+      "code": "#include <stdio.h>\n\nint value = 50;\n\nint main(void) {\n    int value = 10; // Shadows global 'value'\n    printf(\"Local shadowed value = %d\\n\", value);\n    {\n        int value = 5; // Shadows outer local 'value'\n        printf(\"Inner block shadowed value = %d\\n\", value);\n    }\n    return 0;\n}",
+      "output": "Local shadowed value = 10\nInner block shadowed value = 5"
+    }
+  ],
+  [
+    {
+      "title": "Declare a pointer and modify a variable through it.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int num = 10;\n    int *ptr = &num;\n    printf(\"Original value: %d\\n\", num);\n    printf(\"Address stored in ptr: %p\\n\", (void *)ptr);\n    *ptr = 25;\n    printf(\"Modified value using pointer: %d\\n\", num);\n    return 0;\n}",
+      "setup": "Addresses are illustrative. This example assumes a four-byte int.",
+      "output": "Original value: 10\nAddress stored in ptr: 0x1000\nModified value using pointer: 25"
+    },
+    {
+      "title": "Traverse an array using pointer arithmetic.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int arr[] = {10, 20, 30, 40, 50};\n    int *ptr = arr;\n    int size = sizeof arr / sizeof arr[0];\n    printf(\"Traversing array using pointer arithmetic:\\n\");\n    for (int i = 0; i < size; i++) {\n        printf(\"Element %d: Value = %d, Address = %p\\n\",\n               i, *(ptr + i), (void *)(ptr + i));\n    }\n    return 0;\n}",
+      "setup": "Addresses are illustrative. This example assumes a four-byte int.",
+      "output": "Traversing array using pointer arithmetic:\nElement 0: Value = 10, Address = 0x1000\nElement 1: Value = 20, Address = 0x1004\nElement 2: Value = 30, Address = 0x1008\nElement 3: Value = 40, Address = 0x100c\nElement 4: Value = 50, Address = 0x1010"
+    },
+    {
+      "title": "Sum an integer array using pointers instead of indexing.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int arr[5] = {5, 10, 15, 20, 25};\n    int *ptr = arr;\n    int sum = 0;\n    for (int i = 0; i < 5; i++) {\n        sum += *ptr;\n        ptr++;\n    }\n    printf(\"Sum of array elements: %d\\n\", sum);\n    return 0;\n}",
+      "output": "Sum of array elements: 75"
+    },
+    {
+      "title": "Pass a function pointer to perform addition and multiplication.",
+      "code": "#include <stdio.h>\n\nint add(int a, int b) { return a + b; }\nint multiply(int a, int b) { return a * b; }\n\nvoid executeOperation(int (*op)(int, int), int x, int y) {\n    printf(\"Result: %d\\n\", op(x, y));\n}\n\nint main(void) {\n    printf(\"Addition: \");\n    executeOperation(add, 8, 4);\n    printf(\"Multiplication: \");\n    executeOperation(multiply, 8, 4);\n    return 0;\n}",
+      "output": "Addition: Result: 12\nMultiplication: Result: 32"
+    },
+    {
+      "title": "Allocate an array with malloc, read five integers, print them and release the memory.",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int n = 5;\n    int *arr = malloc(n * sizeof *arr);\n    if (arr == NULL) {\n        puts(\"Memory allocation failed!\");\n        return 1;\n    }\n    printf(\"Enter five integers: \");\n    for (int i = 0; i < n; i++) {\n        if (scanf(\"%d\", &arr[i]) != 1) {\n            free(arr);\n            return 1;\n        }\n    }\n    puts(\"Dynamically allocated array elements:\");\n    for (int i = 0; i < n; i++) {\n        printf(\"%d \", arr[i]);\n    }\n    printf(\"\\n\");\n    free(arr);\n    puts(\"Memory freed successfully.\");\n    return 0;\n}",
+      "input": "10 20 30 40 50",
+      "output": "Enter five integers: Dynamically allocated array elements:\n10 20 30 40 50 \nMemory freed successfully."
+    }
+  ],
+  [
+    {
+      "title": "Define a structure for a Book system to input details for N books and compute the total and average price.",
+      "code": "#include <stdio.h>\n\nstruct Book {\n    char title[100];\n    char author[100];\n    float price;\n    int pages;\n};\n\nint main(void) {\n    int n, i;\n    float totalPrice = 0.0, avgPrice;\n    printf(\"Enter number of books: \");\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 100) return 1;\n    struct Book books[n];\n    for (i = 0; i < n; i++) {\n        printf(\"\\nEnter details for book %d:\\n\", i + 1);\n        printf(\"Title: \");\n        scanf(\" %99[^\\n]\", books[i].title);\n        printf(\"Author: \");\n        scanf(\" %99[^\\n]\", books[i].author);\n        printf(\"Price: \");\n        scanf(\"%f\", &books[i].price);\n        printf(\"Pages: \");\n        scanf(\"%d\", &books[i].pages);\n        totalPrice += books[i].price;\n    }\n    avgPrice = totalPrice / n;\n    printf(\"\\n--- Book Summary ---\\n\");\n    printf(\"Total Price of %d books: %.2f\\n\", n, totalPrice);\n    printf(\"Average Price: %.2f\\n\", avgPrice);\n    return 0;\n}",
+      "input": "2\nLearning C\nAnu Shah\n500\n200\nC Basics\nHari Rai\n300\n125",
+      "output": "Enter number of books: \nEnter details for book 1:\nTitle: Author: Price: Pages: \nEnter details for book 2:\nTitle: Author: Price: Pages: \n--- Book Summary ---\nTotal Price of 2 books: 800.00\nAverage Price: 400.00"
+    },
+    {
+      "title": "Demonstrate nested structures by storing student details along with date of birth and computing total marks.",
+      "code": "#include <stdio.h>\n\nstruct Date {\n    int day;\n    int month;\n    int year;\n};\n\nstruct Student {\n    int roll;\n    char name[50];\n    struct Date dob;\n    float marks[3];\n    float total;\n};\n\nint main(void) {\n    struct Student s;\n    int i;\n    s.total = 0;\n    printf(\"Enter Roll Number: \");\n    scanf(\"%d\", &s.roll);\n    printf(\"Enter Name: \");\n    scanf(\" %49[^\\n]\", s.name);\n    printf(\"Enter Date of Birth (DD MM YYYY): \");\n    scanf(\"%d %d %d\", &s.dob.day, &s.dob.month, &s.dob.year);\n    printf(\"Enter marks for 3 subjects: \");\n    for(i = 0; i < 3; i++) {\n        scanf(\"%f\", &s.marks[i]);\n        s.total += s.marks[i];\n    }\n    printf(\"\\n--- Student Details ---\\n\");\n    printf(\"Roll: %d\\nName: %s\\nDOB: %02d/%02d/%d\\nTotal Marks: %.2f\\n\",\n           s.roll, s.name, s.dob.day, s.dob.month, s.dob.year, s.total);\n    return 0;\n}",
+      "input": "101\nNita Rai\n1 2 2005\n70 80 90",
+      "output": "Enter Roll Number: Enter Name: Enter Date of Birth (DD MM YYYY): Enter marks for 3 subjects: \n--- Student Details ---\nRoll: 101\nName: Nita Rai\nDOB: 01/02/2005\nTotal Marks: 240.00"
+    },
+    {
+      "title": "Use an array of structures to process employee records and find the employee with the maximum salary.",
+      "code": "#include <stdio.h>\n\nstruct Employee {\n    int id;\n    char name[50];\n    float salary;\n};\n\nint main(void) {\n    int n, i, maxIdx = 0;\n    printf(\"Enter number of employees: \");\n    if (scanf(\"%d\", &n) != 1 || n < 1 || n > 100) return 1;\n    struct Employee emp[n];\n    for(i = 0; i < n; i++) {\n        printf(\"\\nEnter ID, Name, Salary for Employee %d: \", i + 1);\n        scanf(\"%d %49[^\\n]\", &emp[i].id, emp[i].name);\n        scanf(\"%f\", &emp[i].salary);\n        if(emp[i].salary > emp[maxIdx].salary) {\n            maxIdx = i;\n        }\n    }\n    printf(\"\\n--- Highest Salary Employee ---\\n\");\n    printf(\"ID: %d\\nName: %s\\nSalary: %.2f\\n\", emp[maxIdx].id, emp[maxIdx].name, emp[maxIdx].salary);\n    return 0;\n}",
+      "input": "2\n101 Anu Shah\n30000\n102 Hari Rai\n45000",
+      "output": "Enter number of employees: \nEnter ID, Name, Salary for Employee 1: \nEnter ID, Name, Salary for Employee 2: \n--- Highest Salary Employee ---\nID: 102\nName: Hari Rai\nSalary: 45000.00"
+    },
+    {
+      "title": "Pass a structure pointer to functions to update and display book details.",
+      "code": "#include <stdio.h>\n\nstruct Book {\n    char title[50];\n    float price;\n};\n\nvoid updateBook(struct Book *b, float newPrice) {\n    b->price = newPrice;\n}\n\nvoid displayBook(const struct Book *b) {\n    printf(\"Book Title: %s\\nUpdated Price: %.2f\\n\", b->title, b->price);\n}\n\nint main(void) {\n    struct Book b1 = {\"Programming in C\", 450.00};\n    updateBook(&b1, 520.50);\n    displayBook(&b1);\n    return 0;\n}",
+      "output": "Book Title: Programming in C\nUpdated Price: 520.50"
+    },
+    {
+      "title": "Demonstrate memory sharing among integer, float, and character members of a union.",
+      "code": "#include <stdio.h>\n\nunion Data {\n    int i;\n    float f;\n    char str[20];\n};\n\nint main(void) {\n    union Data data;\n    printf(\"Size of union Data: %zu bytes\\n\\n\", sizeof(data));\n    data.i = 10;\n    printf(\"data.i = %d\\n\", data.i);\n    data.f = 220.5;\n    printf(\"data.f = %.2f\\n\", data.f);\n    printf(\"Shared storage: %s\\n\", (void *)&data.i == (void *)&data.f ? \"yes\" : \"no\");\n    return 0;\n}",
+      "output": "Size of union Data: 20 bytes\n\ndata.i = 10\ndata.f = 220.50\nShared storage: yes"
+    }
+  ],
+  [
+    {
+      "title": "Write a C program that takes N integer inputs from the user, writes all odd numbers into odd.txt and all even numbers into even.txt. Finally, read and display the contents of both files on the console.",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    FILE *fodd, *feven;\n    int n, num, i;\n\n    // Open files in write mode\n    fodd = fopen(\"odd.txt\", \"w\");\n    feven = fopen(\"even.txt\", \"w\");\n\n    if (fodd == NULL || feven == NULL) {\n        printf(\"Error opening files!\\n\");\n        exit(1);\n    }\n\n    printf(\"Enter total number of integers: \");\n    scanf(\"%d\", &n);\n\n    printf(\"Enter %d integers:\\n\", n);\n    for (i = 0; i < n; i++) {\n        scanf(\"%d\", &num);\n        if (num % 2 == 0) {\n            fprintf(feven, \"%d\\n\", num);\n        } else {\n            fprintf(fodd, \"%d\\n\", num);\n        }\n    }\n\n    fclose(fodd);\n    fclose(feven);\n\n    // Reading and displaying odd.txt\n    printf(\"\\n--- Contents of odd.txt ---\\n\");\n    fodd = fopen(\"odd.txt\", \"r\");\n    while (fscanf(fodd, \"%d\", &num) != EOF) {\n        printf(\"%d \", num);\n    }\n    fclose(fodd);\n\n    // Reading and displaying even.txt\n    printf(\"\\n\\n--- Contents of even.txt ---\\n\");\n    feven = fopen(\"even.txt\", \"r\");\n    while (fscanf(feven, \"%d\", &num) != EOF) {\n        printf(\"%d \", num);\n    }\n    fclose(feven);\n\n    printf(\"\\n\");\n    return 0;\n}",
+      "input": "6\n1 2 3 4 5 6",
+      "output": "Enter total number of integers: Enter 6 integers:\n\n--- Contents of odd.txt ---\n1 3 5 \n\n--- Contents of even.txt ---\n2 4 6 "
+    },
+    {
+      "title": "Write a C program to store details (Roll No, Name, Marks) of N students into a file named students.txt, then read and display all records from the file in tabular format.",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nstruct Student {\n    int roll;\n    char name[50];\n    float marks;\n};\n\nint main(void) {\n    FILE *fp;\n    struct Student s;\n    int n, i;\n\n    fp = fopen(\"students.txt\", \"w\");\n    if (fp == NULL) {\n        printf(\"Unable to create/open students.txt!\\n\");\n        exit(1);\n    }\n\n    printf(\"Enter number of students: \");\n    scanf(\"%d\", &n);\n\n    for (i = 0; i < n; i++) {\n        printf(\"\\nStudent %d:\\n\", i + 1);\n        printf(\"Roll Number: \");\n        scanf(\"%d\", &s.roll);\n        printf(\"Name: \");\n        scanf(\" %49[^\\n]\", s.name);\n        printf(\"Marks: \");\n        scanf(\"%f\", &s.marks);\n\n        fprintf(fp, \"%d,%s,%.2f\\n\", s.roll, s.name, s.marks);\n    }\n    fclose(fp);\n\n    // Displaying records from file\n    fp = fopen(\"students.txt\", \"r\");\n    if (fp == NULL) {\n        printf(\"Error opening students.txt for reading!\\n\");\n        exit(1);\n    }\n\n    printf(\"\\n=========================================\\n\");\n    printf(\"         STUDENT RECORDS FROM FILE        \\n\");\n    printf(\"=========================================\\n\");\n    printf(\"%-10s %-20s %-10s\\n\", \"Roll No\", \"Name\", \"Marks\");\n    printf(\"-----------------------------------------\\n\");\n\n    while (fscanf(fp, \"%d,%49[^,],%f\", &s.roll, s.name, &s.marks) == 3) {\n        printf(\"%-10d %-20s %-10.2f\\n\", s.roll, s.name, s.marks);\n    }\n\n    fclose(fp);\n    return 0;\n}",
+      "input": "2\n101\nAsha Rai\n88\n102\nRam Das\n76",
+      "output": "Enter number of students: \nStudent 1:\nRoll Number: Name: Marks: \nStudent 2:\nRoll Number: Name: Marks: \n=========================================\n         STUDENT RECORDS FROM FILE        \n=========================================\nRoll No    Name                 Marks     \n-----------------------------------------\n101        Asha Rai             88.00     \n102        Ram Das              76.00     "
+    },
+    {
+      "title": "Write a C program to copy the entire text content from a source file (source.txt) to a destination file (destination.txt) character by character.",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    FILE *fsrc, *fdest;\n    int ch;\n\n    fsrc = fopen(\"source.txt\", \"r\");\n    if (fsrc == NULL) {\n        printf(\"Error: Cannot open source.txt! Ensure file exists.\\n\");\n        exit(1);\n    }\n\n    fdest = fopen(\"destination.txt\", \"w\");\n    if (fdest == NULL) {\n        printf(\"Error: Cannot create destination.txt!\\n\");\n        fclose(fsrc);\n        exit(1);\n    }\n\n    while ((ch = fgetc(fsrc)) != EOF) {\n        fputc(ch, fdest);\n    }\n\n    printf(\"File copied successfully from source.txt to destination.txt.\\n\");\n\n    fclose(fsrc);\n    fclose(fdest);\n\n    return 0;\n}",
+      "setup": "Create source.txt with two lines, “Hello Nepal” and “Learning C”. End both lines with a newline.",
+      "output": "File copied successfully from source.txt to destination.txt."
+    },
+    {
+      "title": "Write a C program to read an existing file sample.txt and calculate the total count of characters, words, and lines contained in it.",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    FILE *fp;\n    int ch;\n    int characters = 0, words = 0, lines = 0;\n    int inWord = 0;\n\n    fp = fopen(\"sample.txt\", \"r\");\n    if (fp == NULL) {\n        printf(\"Error: Cannot open sample.txt!\\n\");\n        exit(1);\n    }\n\n    while ((ch = fgetc(fp)) != EOF) {\n        characters++;\n\n        if (ch == '\\n') {\n            lines++;\n        }\n\n        if (ch == ' ' || ch == '\\t' || ch == '\\n' || ch == '\\r') {\n            inWord = 0;\n        } else if (inWord == 0) {\n            inWord = 1;\n            words++;\n        }\n    }\n\n    if (characters > 0 && lines == 0) {\n        lines = 1; // At least one line if file is non-empty\n    }\n\n    fclose(fp);\n\n    printf(\"--- File Statistics (sample.txt) ---\\n\");\n    printf(\"Total Characters : %d\\n\", characters);\n    printf(\"Total Words      : %d\\n\", words);\n    printf(\"Total Lines      : %d\\n\", lines);\n\n    return 0;\n}",
+      "setup": "Create sample.txt with two lines, “Hello Nepal” and “Learning C”. End both lines with a newline.",
+      "output": "--- File Statistics (sample.txt) ---\nTotal Characters : 23\nTotal Words      : 4\nTotal Lines      : 2"
+    },
+    {
+      "title": "Write a C program that allows a user to append new lines of text into an existing file named notes.txt without overwriting existing data, then displays the complete updated content.",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    FILE *fp;\n    char text[200];\n\n    // Append mode\n    fp = fopen(\"notes.txt\", \"a\");\n    if (fp == NULL) {\n        printf(\"Error opening notes.txt!\\n\");\n        exit(1);\n    }\n\n    printf(\"Enter text to append to notes.txt: \");\n    scanf(\" %199[^\\n]\", text);\n\n    fprintf(fp, \"%s\\n\", text);\n    fclose(fp);\n\n    printf(\"Data appended successfully.\\n\");\n\n    // Displaying updated file content\n    fp = fopen(\"notes.txt\", \"r\");\n    if (fp == NULL) {\n        printf(\"Error reading notes.txt!\\n\");\n        exit(1);\n    }\n\n    printf(\"\\n--- Updated Contents of notes.txt ---\\n\");\n    while (fgets(text, sizeof(text), fp) != NULL) {\n        printf(\"%s\", text);\n    }\n\n    fclose(fp);\n    return 0;\n}",
+      "input": "Learning C",
+      "output": "Enter text to append to notes.txt: Data appended successfully.\n\n--- Updated Contents of notes.txt ---\nLearning C"
+    }
+  ],
+  [
+    {
+      "title": "Draw a line, a rectangle and a circle.",
+      "code": "#include <graphics.h>\n#include <conio.h>\n\nint main(void) {\n    int gd = DETECT, gm;\n    initgraph(&gd, &gm, \"C:\\\\Turboc3\\\\BGI\");\n    line(100, 100, 300, 100);\n    rectangle(100, 150, 300, 250);\n    circle(200, 350, 50);\n    getch();\n    closegraph();\n    return 0;\n}"
+    },
+    {
+      "title": "Draw a house and sun with filled shapes.",
+      "code": "#include <graphics.h>\n#include <conio.h>\n\nint main(void) {\n    int gd = DETECT, gm;\n    initgraph(&gd, &gm, \"C:\\\\Turboc3\\\\BGI\");\n    setcolor(WHITE);\n    rectangle(150, 200, 350, 350);\n    setfillstyle(SOLID_FILL, LIGHTGRAY);\n    floodfill(151, 201, WHITE);\n\n    line(150, 200, 250, 100);\n    line(250, 100, 350, 200);\n    setfillstyle(SOLID_FILL, RED);\n    floodfill(250, 150, WHITE);\n\n    rectangle(220, 270, 280, 350);\n    setfillstyle(SOLID_FILL, BROWN);\n    floodfill(221, 271, WHITE);\n\n    setcolor(YELLOW);\n    circle(450, 80, 30);\n    setfillstyle(SOLID_FILL, YELLOW);\n    floodfill(450, 80, YELLOW);\n    getch();\n    closegraph();\n    return 0;\n}"
+    },
+    {
+      "title": "Draw eight concentric circles in different colours.",
+      "code": "#include <graphics.h>\n#include <conio.h>\n\nint main(void) {\n    int gd = DETECT, gm;\n    int i, radius = 20;\n    initgraph(&gd, &gm, \"C:\\\\Turboc3\\\\BGI\");\n    for (i = 1; i <= 8; i++) {\n        setcolor(i);\n        circle(320, 240, radius * i);\n    }\n    getch();\n    closegraph();\n    return 0;\n}"
+    }
+  ],
+  [
+    {
+      "title": "Build a student record system that adds, displays and searches records by roll number.",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\n\n// Define Structure for Student Record\nstruct Student {\n    int roll_no;\n    char name[50];\n    float marks;\n};\n\n\n// Function Prototypes\nvoid addRecord();\nvoid displayRecords();\nvoid searchRecord();\n\n\nint main(void) {\n    int choice;\n    while (1) {\n        printf(\"\\n=========================================\\n\");\n        printf(\"   STUDENT RECORD MANAGEMENT SYSTEM\\n\");\n        printf(\"=========================================\\n\");\n        printf(\"1. Add Student Record\\n\");\n        printf(\"2. Display All Records\\n\");\n        printf(\"3. Search Record by Roll No\\n\");\n        printf(\"4. Exit\\n\");\n        printf(\"-----------------------------------------\\n\");\n        printf(\"Enter your choice (1-4): \");\n        if (scanf(\"%d\", &choice) != 1) return 1;\n\n\n        switch (choice) {\n            case 1:\n                addRecord();\n                break;\n            case 2:\n                displayRecords();\n                break;\n            case 3:\n                searchRecord();\n                break;\n            case 4:\n                printf(\"Exiting program. Goodbye!\\n\");\n                exit(0);\n            default:\n                printf(\"Invalid choice! Please try again.\\n\");\n        }\n    }\n    return 0;\n}\n\n// Function to add a student record to file\nvoid addRecord() {\n    FILE *fp = fopen(\"students_data.txt\", \"a\");\n    if (fp == NULL) {\n        printf(\"Error opening file!\\n\");\n        return;\n    }\n    struct Student s;\n    printf(\"\\nEnter Roll Number: \");\n    scanf(\"%d\", &s.roll_no);\n    printf(\"Enter Name: \");\n    getchar(); // Clear buffer\n    fgets(s.name, sizeof(s.name), stdin);\n    s.name[strcspn(s.name, \"\\n\")] = 0; // Remove newline\n    printf(\"Enter Marks: \");\n    scanf(\"%f\", &s.marks);\n\n    fprintf(fp, \"%d,%s,%.2f\\n\", s.roll_no, s.name, s.marks);\n    fclose(fp);\n    printf(\"Record added successfully!\\n\");\n}\n\n// Function to display all student records\nvoid displayRecords() {\n    FILE *fp = fopen(\"students_data.txt\", \"r\");\n    if (fp == NULL) {\n        printf(\"\\nNo records found (students_data.txt does not exist).\\n\");\n        return;\n    }\n    struct Student s;\n    printf(\"\\n-----------------------------------------\\n\");\n    printf(\"Roll No\\t%-20s\\tMarks\\n\", \"Name\");\n    printf(\"-----------------------------------------\\n\");\n    while (fscanf(fp, \"%d,%49[^,],%f\\n\", &s.roll_no, s.name, &s.marks) == 3) {\n        printf(\"%d\\t%-20s\\t%.2f\\n\", s.roll_no, s.name, s.marks);\n    }\n    fclose(fp);\n}\n\n\n// Function to search a record by Roll Number\nvoid searchRecord() {\n    FILE *fp = fopen(\"students_data.txt\", \"r\");\n    if (fp == NULL) {\n        printf(\"\\nNo records found to search!\\n\");\n        return;\n    }\n    int target_roll, found = 0;\n    struct Student s;\n    printf(\"\\nEnter Roll Number to Search: \");\n    scanf(\"%d\", &target_roll);\n\n    while (fscanf(fp, \"%d,%49[^,],%f\\n\", &s.roll_no, s.name, &s.marks) == 3) {\n        if (s.roll_no == target_roll) {\n            printf(\"\\nRecord Found!\\n\");\n            printf(\"Roll No : %d\\n\", s.roll_no);\n            printf(\"Name    : %s\\n\", s.name);\n            printf(\"Marks   : %.2f\\n\", s.marks);\n            found = 1;\n            break;\n        }\n    }\n    if (!found) {\n        printf(\"Record with Roll No %d not found.\\n\", target_roll);\n    }\n    fclose(fp);\n}",
+      "input": "1\n101\nAsha Rai\n88\n2\n3\n101\n4",
+      "output": "=========================================\n   STUDENT RECORD MANAGEMENT SYSTEM\n=========================================\n1. Add Student Record\n2. Display All Records\n3. Search Record by Roll No\n4. Exit\n-----------------------------------------\nEnter your choice (1-4): \nEnter Roll Number: Enter Name: Enter Marks: Record added successfully!\n\n=========================================\n   STUDENT RECORD MANAGEMENT SYSTEM\n=========================================\n1. Add Student Record\n2. Display All Records\n3. Search Record by Roll No\n4. Exit\n-----------------------------------------\nEnter your choice (1-4): \n-----------------------------------------\nRoll No\tName                \tMarks\n-----------------------------------------\n101\tAsha Rai            \t88.00\n\n=========================================\n   STUDENT RECORD MANAGEMENT SYSTEM\n=========================================\n1. Add Student Record\n2. Display All Records\n3. Search Record by Roll No\n4. Exit\n-----------------------------------------\nEnter your choice (1-4): \nEnter Roll Number to Search: \nRecord Found!\nRoll No : 101\nName    : Asha Rai\nMarks   : 88.00\n\n=========================================\n   STUDENT RECORD MANAGEMENT SYSTEM\n=========================================\n1. Add Student Record\n2. Display All Records\n3. Search Record by Roll No\n4. Exit\n-----------------------------------------\nEnter your choice (1-4): Exiting program. Goodbye!"
+    }
+  ]
+]

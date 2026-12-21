@@ -1,3 +1,5 @@
+import Lessons from "./Lessons";
+import content from "@/data/cLessons.json";
 import CPractice from "../CPractice";
 import "../c-course.css";
 import { bcaUnits, practiceCode } from "@/data/bcaC";
@@ -63,6 +65,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function UnitPage({ params }: Props) {
   const { c, u, base, path, title, prev, next, isC, group, label } =
     await lesson(params);
+  const items = isC ? content[u.slug as keyof typeof content] : undefined;
   const practice = isC ? practiceCode[u.slug] : undefined;
   return (
     <>
@@ -70,7 +73,7 @@ export default async function UnitPage({ params }: Props) {
         title={title}
         description={u.summary}
         path={path}
-        file={u.file}
+        file={"file" in u ? u.file : undefined}
       />
       <nav className="detail-breadcrumb">
         <Link href="/notes">Notes</Link> / <Link href={base}>{c.name}</Link> /
@@ -84,9 +87,13 @@ export default async function UnitPage({ params }: Props) {
         <h1>{u.title}</h1>
         <p className="detail-description">{u.summary}</p>
         <p className="detail-byline">
-          By <Link href="/#about">Saroj Bhandari</Link> · {u.pages}{" "}
-          {isC ? "topic PDF pages" : "pages"} ·{" "}
-          <a href="#practice">Practice question ↓</a>
+          By <Link href="/#about">Saroj Bhandari</Link> ·{" "}
+          {items
+            ? items.length + " concepts"
+            : "pages" in u
+              ? u.pages + " pages"
+              : ""}{" "}
+          · <a href="#practice">Practice question ↓</a>
         </p>
         {(u.slug === "lists" || u.slug === "searching") && (
           <p className="note-reader-help">
@@ -95,18 +102,16 @@ export default async function UnitPage({ params }: Props) {
             {label}.
           </p>
         )}
-        {isC && (
-          <p className="note-reader-help">
-            {group && (
-              <Link href={base + "#unit-" + group.number}>
-                Full {label} PDF and lab →
-              </Link>
-            )}{" "}
-            This topic PDF retains its original lecture number.
-          </p>
+        {group && (
+          <Link href={base + "#unit-" + group.number}>
+            {label} lessons and labs →
+          </Link>
         )}
-        <NoteReader file={u.file} title={u.title} />
+        {"file" in u && <NoteReader file={u.file} title={u.title} />}
       </header>
+      {items && (
+        <Lessons key={u.slug} items={items} graphics={u.slug === "graphics"} />
+      )}
       {u.slug === "arrays" && <ArrayTrace />}
       <section className="note-practice lesson-check" id="practice">
         <p className="eyebrow">TRY IT YOURSELF</p>

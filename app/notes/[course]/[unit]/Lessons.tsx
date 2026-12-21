@@ -1,0 +1,242 @@
+"use client";
+import { useState, useRef } from "react";
+import { BookOpen, Presentation, ArrowLeft, ArrowRight } from "lucide-react";
+import CPractice from "../CPractice";
+import type lessons from "@/data/cLessons.json";
+import Link from "next/link";
+
+type Example = (typeof lessons)[keyof typeof lessons][number];
+function Prediction({
+  example: e,
+  index,
+}: {
+  example: Example;
+  index: number;
+}) {
+  const [choice, choose] = useState("");
+  const options = [e.output, e.alternative];
+  if ((e.title.length + index) % 2) options.reverse();
+  return (
+    <div className="predict">
+      <h3>What will it print?</h3>
+      <div>
+        {options.map((o) => (
+          <button
+            key={o}
+            type="button"
+            aria-pressed={choice === o}
+            onClick={() => choose(o)}
+          >
+            <code>{o}</code>
+          </button>
+        ))}
+      </div>
+      <div aria-live="polite">
+        {choice && (
+          <div className="answer">
+            <strong>
+              {choice === e.output
+                ? "Correct."
+                : choice === "show"
+                  ? "Output"
+                  : "Check the result."}
+            </strong>
+            <pre>{e.output}</pre>
+            {e.why}
+          </div>
+        )}
+      </div>
+      <button
+        type="button"
+        className="reveal"
+        onClick={() => choose(choice ? "" : "show")}
+      >
+        {choice ? "Try again" : "Show result"}
+      </button>
+    </div>
+  );
+}
+
+function GraphicsDemo() {
+  const [x, move] = useState(80);
+  const [radius, resize] = useState(20);
+  return (
+    <div className="c-drawing">
+      <h3>Try the coordinates</h3>
+      <p>
+        Move the circle across a 320 × 140 canvas. The centre stays at y = 70.
+      </p>
+      <svg
+        viewBox="0 0 320 140"
+        role="img"
+        aria-label={"Circle centred at " + x + ", 70 with radius " + radius}
+      >
+        <defs>
+          <pattern
+            id="pixel-grid"
+            width="20"
+            height="20"
+            patternUnits="userSpaceOnUse"
+          >
+            <path d="M0 20V0H20" fill="none" stroke="#355172" />
+          </pattern>
+        </defs>
+        <rect width="320" height="140" fill="url(#pixel-grid)" />
+        <circle
+          cx={x}
+          cy="70"
+          r={radius}
+          fill="#517aff"
+          stroke="#b8dfff"
+          strokeWidth="2"
+        />
+        <path
+          d={"M" + x + " 70h" + radius}
+          stroke="white"
+          strokeDasharray="3 2"
+        />
+        <circle cx={x} cy="70" r="2" fill="white" />
+      </svg>
+      <code>
+        circle({x}, 70, {radius});
+      </code>
+      <label>
+        Centre x{" "}
+        <input
+          type="range"
+          min="40"
+          max="280"
+          value={x}
+          onChange={(e) => move(+e.target.value)}
+        />
+      </label>
+      <label>
+        Radius{" "}
+        <input
+          type="range"
+          min="5"
+          max="40"
+          value={radius}
+          onChange={(e) => resize(+e.target.value)}
+        />
+      </label>
+      <Link href="/notes/c-labs/graphics">
+        See the complete graphics programs →
+      </Link>
+    </div>
+  );
+}
+
+export default function Lessons({
+  items,
+  graphics,
+}: {
+  items: Example[];
+  graphics: boolean;
+}) {
+  const [single, setSingle] = useState(false);
+  const [active, setActive] = useState(0);
+  const start = useRef<HTMLDivElement>(null);
+  function jump(i: number) {
+    setActive(i);
+    requestAnimationFrame(() => start.current?.focus({ preventScroll: true }));
+    start.current?.scrollIntoView({ block: "start", behavior: "instant" });
+  }
+  return (
+    <div className="c-reading" ref={start} tabIndex={-1}>
+      <div className="reading-controls">
+        <div role="group" aria-label="Reading layout">
+          <button
+            aria-pressed={!single}
+            onClick={() => {
+              setSingle(false);
+              setActive(0);
+            }}
+          >
+            <BookOpen size={17} />
+            All notes
+          </button>
+          <button aria-pressed={single} onClick={() => setSingle(true)}>
+            <Presentation size={17} />
+            Classroom
+          </button>
+        </div>
+        <label>
+          Jump to
+          <select
+            value={active}
+            onChange={(e) => {
+              const i = +e.target.value;
+              if (single) jump(i);
+              else {
+                setActive(i);
+                document.getElementById("concept-" + (i + 1))?.scrollIntoView();
+              }
+            }}
+          >
+            {items.map((item, i) => (
+              <option key={i} value={i}>
+                {i + 1}. {item.title}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      {single && (
+        <div className="c-step">
+          <button disabled={!active} onClick={() => jump(active - 1)}>
+            <ArrowLeft size={16} />
+            Back
+          </button>
+          <span aria-live="polite">
+            {active + 1} / {items.length}
+          </span>
+          <button
+            disabled={active === items.length - 1}
+            onClick={() => jump(active + 1)}
+          >
+            Next
+            <ArrowRight size={16} />
+          </button>
+        </div>
+      )}
+      {items.map((e, i) =>
+        single && active !== i ? null : (
+          <section key={i} className="concept" id={"concept-" + (i + 1)}>
+            <p className="eyebrow">
+              CONCEPT {i + 1} / {items.length}
+            </p>
+            <h2>{e.title}</h2>
+            <p>{e.definition}</p>
+            <h3>Syntax</h3>
+            <pre className="c-syntax">{e.syntax}</pre>
+            <h3>Worked example</h3>
+            {"args" in e && e.args && (
+              <p>
+                Run with <code>./main {e.args.join(" ")}</code>
+              </p>
+            )}
+            <CPractice
+              code={e.code}
+              input={"input" in e ? e.input : undefined}
+            />
+            <Prediction example={e} index={i} />
+            {graphics && i === 2 && <GraphicsDemo />}
+          </section>
+        ),
+      )}
+      {single && (
+        <div className="c-step">
+          <button disabled={!active} onClick={() => jump(active - 1)}>
+            Previous concept
+          </button>
+          {active + 1 < items.length ? (
+            <button onClick={() => jump(active + 1)}>Next concept →</button>
+          ) : (
+            <a href="#practice">Try the practice question ↓</a>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

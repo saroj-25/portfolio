@@ -1,3 +1,4 @@
+import { cLabPath } from "@/data/cLabs";
 import { courses } from "@/data/programmingCourses";
 import { detailPages } from "@/data/caseStudies";
 import Link from "next/link";
@@ -6,7 +7,7 @@ import { DAA_NOTES_PATH } from "@/data/daaNotes";
 import { AI_NOTES_PATH } from "@/data/notes";
 export const metadata = notesMetadata(
   "BCA & CSIT Notes — C, DSA, Advanced Java, AI and DAA | Saroj Bhandari",
-  "Read BCA and CSIT notes by Saroj Bhandari. Explore C programming, DSA, Advanced Java, AI and DAA unit PDFs, worked examples and classroom exercises.",
+  "Read BCA and CSIT notes by Saroj Bhandari. Explore C programming, DSA, Advanced Java, AI and DAA lessons, worked examples and classroom exercises.",
   "/notes",
 );
 
@@ -28,6 +29,9 @@ export default function Notes() {
       <Link className="text-link" href="/notes/ai-search-visualizer">
         Try the AI search visualizer →
       </Link>
+      <div>
+        <Link href={cLabPath}>C programming labs with code and output →</Link>
+      </div>
       <div className="notes-grid">
         {courses.map((c) => (
           <Link className="notes-card" key={c.slug} href={"/notes/" + c.slug}>

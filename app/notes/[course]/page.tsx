@@ -43,7 +43,11 @@ export default async function CoursePage({ params }: Props) {
             <>
               {" "}
               BCA · {c.units.length} UNITS ·{" "}
-              {c.units.reduce((s, u) => s + u.pages, 0)} PAGES
+              {c.units.reduce(
+                (s, u) => s + ("pages" in u ? Number(u.pages) : 0),
+                0,
+              )}{" "}
+              PAGES
             </>
           )}
         </p>
@@ -65,7 +69,7 @@ export default async function CoursePage({ params }: Props) {
               href={path + "/" + u.slug}
             >
               <span className="eyebrow">
-                UNIT {i + 1} · {u.pages} PAGES
+                UNIT {i + 1} · {"pages" in u && Number(u.pages)} PAGES
               </span>
               <h2>{u.title}</h2>
               <p>{u.question}</p>

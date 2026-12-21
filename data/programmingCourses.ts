@@ -4,7 +4,7 @@ export const courses = [
     name: "C Programming",
     title: "C Programming Notes — TU BCA 1st Semester (BCA-102)",
     description:
-      "Study all six units of the 2025 TU BCA-102 syllabus with lecture PDFs, C code examples, practice questions and lab exercises.",
+      "Study all six units of the 2025 TU BCA-102 syllabus with interactive lessons, syntax, worked C programs, output quizzes and lab exercises.",
     guide:
       "The 2025 TU BCA syllabus allocates 48 theory hours and 48 practical hours. Compile the practice programs with a C11 compiler. For older graphics.h examples, use a compatible graphics library. CSIT students can use the topic links for shared material.",
     refs: [
@@ -40,8 +40,6 @@ export const courses = [
           "A function is declared and called, but its definition is missing from the build. Which stage typically reports the error?",
         answer:
           "The linker cannot resolve the function name. Compile its definition and include the object file in the link step.",
-        pages: 32,
-        file: "/notes/c-programming/unit-1-programming-languages.pdf",
       },
       {
         slug: "programming-techniques",
@@ -52,8 +50,6 @@ export const courses = [
           "How would you split a marksheet program so that the grading rules can change independently?",
         answer:
           "Read marks, calculate grades and display results in separate functions. Test the grading function with marks just above and below each threshold.",
-        pages: 14,
-        file: "/notes/c-programming/unit-2-programming-techniques.pdf",
       },
       {
         slug: "basics-of-c",
@@ -63,8 +59,6 @@ export const courses = [
         question: "Why does double average = 7 / 2 give 3.0?",
         answer:
           "Both operands are integers, so division discards the fraction before assignment. Use 7.0 / 2 for 3.5.",
-        pages: 31,
-        file: "/notes/c-programming/unit-3-basics-of-c.pdf",
       },
       {
         slug: "operators-and-expressions",
@@ -75,8 +69,6 @@ export const courses = [
           "Compare 2 + 3 * 4 with (2 + 3) * 4. Which operation happens first in each expression?",
         answer:
           "Multiplication binds more tightly, giving 14. Parentheses group the addition in the second expression, giving 20.",
-        pages: 37,
-        file: "/notes/c-programming/unit-4-operators-and-expressions.pdf",
       },
       {
         slug: "input-output",
@@ -86,8 +78,6 @@ export const courses = [
         question: 'What happens if scanf("%d", &age) reads the word hello?',
         answer:
           "The conversion fails and returns zero. Do not use age as a new value. Read and handle the invalid input before trying again.",
-        pages: 16,
-        file: "/notes/c-programming/unit-5-input-output.pdf",
       },
       {
         slug: "control-structures",
@@ -98,20 +88,16 @@ export const courses = [
           "A loop starts with count equal to zero and repeats while count is positive. How often does each version run if the body decrements count?",
         answer:
           "The while body never runs. The do-while body runs once, changes count to −1 and then stops.",
-        pages: 33,
-        file: "/notes/c-programming/unit-6-control-structures.pdf",
       },
       {
         slug: "arrays",
-        title: "Arrays in C",
+        title: "Arrays and strings in C",
         summary:
           "An array stores elements of the same type in consecutive positions. With five elements, the valid indices are 0 through 4. A running total remembers the sum of the elements already visited.",
         question:
           "What does the program print? Why must the condition use i < 5?",
         answer:
           "The totals are 5, 9, 12, 14 and 15. Index 5 is outside this array. Reading it would give undefined behaviour.",
-        pages: 42,
-        file: "/notes/c-programming/unit-7-arrays.pdf",
       },
       {
         slug: "functions",
@@ -122,44 +108,36 @@ export const courses = [
           "If square receives 4 and returns 16, what happens to the original variable?",
         answer:
           "It still contains 4 unless the caller stores the result back into it. A return value and an assignment are separate operations.",
-        pages: 28,
-        file: "/notes/c-programming/unit-8-functions.pdf",
       },
       {
         slug: "pointers",
-        title: "Pointers in C",
+        title: "Pointers and memory management",
         summary:
           "The address operator & obtains an object’s address. Applying * to a valid pointer accesses the object at that address. Multiple pointers can refer to one variable.",
         question:
           "Given int x = 4 and int *p = &x, what changes after *p += 3?",
         answer:
           "The statement writes to x through p. The value of x becomes 7 and p still points at x.",
-        pages: 31,
-        file: "/notes/c-programming/unit-9-pointers.pdf",
       },
       {
         slug: "structures",
-        title: "Structures in C",
+        title: "Structures, unions and enumerations",
         summary:
           "A structure groups related fields of different types into one record. An array of structures can hold many records with the same layout.",
         question:
           "How would you access the marks field of the third record in a students array?",
         answer:
           "Use students[2].marks. The array index selects one record and the dot selects its field.",
-        pages: 28,
-        file: "/notes/c-programming/unit-10-structures.pdf",
       },
       {
         slug: "file-handling",
-        title: "Data file handling",
+        title: "Files and command-line arguments",
         summary:
           "A file stream connects the program to stored data. Check the result of fopen, process only successful reads and close the stream when finished.",
         question:
           "Which mode should you choose to add a new result to the end of an existing text file?",
         answer:
           'Use append mode "a". Opening an existing file with "w" would truncate it. Check for a null stream before writing.',
-        pages: 18,
-        file: "/notes/c-programming/unit-11-file-handling.pdf",
       },
       {
         slug: "graphics",
@@ -170,8 +148,6 @@ export const courses = [
           "How do you move a point at (30, 40) ten pixels right and five pixels up?",
         answer:
           "Increase x by 10 and decrease y by 5. The new position is (40, 35).",
-        pages: 8,
-        file: "/notes/c-programming/unit-12-graphics.pdf",
       },
     ],
   },

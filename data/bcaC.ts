@@ -23,8 +23,6 @@ export const bcaUnits = [
         "int tick(void) {\n    static int calls = 0;\n    return ++calls;\n}\n// Successive calls return 1, 2, 3 ...",
       ],
     ],
-    file: "/notes/c-programming/bca-102-unit-1.pdf",
-    pages: 94,
   },
   {
     number: 2,
@@ -46,8 +44,6 @@ export const bcaUnits = [
         'int passed = 0, mark;\nfor (int i = 0; i < 5; ++i) {\n    if (scanf("%d", &mark) != 1 || mark == -1) break;\n    if (mark < 0 || mark > 100) continue;\n    if (mark >= 40) ++passed;\n}\nprintf("%d\\n", passed);',
       ],
     ],
-    file: "/notes/c-programming/bca-102-unit-2.pdf",
-    pages: 46,
   },
   {
     number: 3,
@@ -74,8 +70,6 @@ export const bcaUnits = [
         'char tag[16];\nstrcpy(tag, "BCA");\nstrcat(tag, "-102");\nif (strcmp(tag, "BCA-102") == 0)\n    puts("Match");',
       ],
     ],
-    file: "/notes/c-programming/bca-102-unit-3.pdf",
-    pages: 68,
   },
   {
     number: 4,
@@ -97,8 +91,6 @@ export const bcaUnits = [
         'struct Score {\n    enum { POINTS, LETTER } kind;\n    union { int points; char letter; } value;\n};\nstruct Score s = {POINTS, {.points = 82}};\nif (s.kind == POINTS)\n    printf("%d\\n", s.value.points);',
       ],
     ],
-    file: "/notes/c-programming/bca-102-unit-4.pdf",
-    pages: 28,
   },
   {
     number: 5,
@@ -120,8 +112,6 @@ export const bcaUnits = [
         "Student *tmp = realloc(rows, 3 * sizeof *rows);\nif (!tmp) {\n    free(rows);\n    return 1;\n}\nrows = tmp;\nrows[2].roll = 103;\nfree(rows);\nrows = NULL;",
       ],
     ],
-    file: "/notes/c-programming/bca-102-unit-5.pdf",
-    pages: 31,
   },
   {
     number: 6,
@@ -148,8 +138,6 @@ export const bcaUnits = [
         'for (int x = 30; x <= 300; x += 5) {\n    cleardevice();\n    setcolor(WHITE);\n    setfillstyle(SOLID_FILL, BLUE);\n    fillellipse(x, 80, 20, 20);\n    outtextxy(20, 120, "Moving ball");\n    delay(40);\n}',
       ],
     ],
-    file: "/notes/c-programming/bca-102-unit-6.pdf",
-    pages: 24,
   },
 ];
 export const practiceCode: Record<
