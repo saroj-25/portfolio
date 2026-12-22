@@ -1,0 +1,176 @@
+{
+  "gui-programming": {
+    "name": "Swing and GUI programming",
+    "pages": 51,
+    "chapters": {
+      "1": "Swing and AWT",
+      "8": "Frames, shapes and images",
+      "16": "Events and listeners",
+      "30": "Adapter classes",
+      "32": "GUI lab",
+      "35": "MVC",
+      "38": "Layout managers",
+      "48": "Practice and MCQs"
+    },
+    "explain": [
+      "Create the label on the event thread. Compare getText() before and after setText().",
+      "Each call to add places one child in the panel. The text field still counts as one component.",
+      "With two columns, adding one before integer division rounds odd counts up.",
+      "The lambda captures the button. Registering it sets up the action, and doClick triggers it.",
+      "The constructor starts the checkbox in the selected state. Follow true → false → true.",
+      "Compare this check with the same call on the main thread before invokeAndWait."
+    ],
+    "prompts": {
+      "1": "Compare AWT and Swing. Identify the container and its children.",
+      "8": "Trace the frame, the components and the final visibility call. Predict where each shape appears.",
+      "16": "Find the event source, the listener registration and the method called after the event.",
+      "30": "Compare MouseListener with MouseAdapter. Which callbacks must you implement?",
+      "32": "Predict the label after a click. Trace the statement that changes it.",
+      "35": "Separate the stored state, its display and the operation that changes it.",
+      "38": "Resize the window. Compare a grid with a flow layout.",
+      "48": "Explain the callback you chose before checking the answer."
+    }
+  },
+  "jdbc": {
+    "name": "Database programming",
+    "pages": 28,
+    "chapters": {
+      "1": "JDBC architecture",
+      "4": "Driver types",
+      "7": "SQL and tables",
+      "11": "Connections",
+      "15": "Statement types",
+      "20": "Executing queries",
+      "22": "Cursors and scrollable results",
+      "25": "Row sets",
+      "28": "Assignment"
+    },
+    "explain": [
+      "DriverManager opens a temporary H2 database. The connection and statement belong to the surrounding try block.",
+      "The WHERE clause filters rows before SET assigns the new score. Read the return value separately from the stored data.",
+      "Bind the threshold at position 1, run the query and move the cursor before reading column 1.",
+      "Trace the accumulator from zero through both rows. The loop ends when next returns false.",
+      "The initial inserts run in auto-commit mode. The deletion runs inside a new transaction that the rollback cancels.",
+      "Read the returned array length first. Then inspect each entry to distinguish the number of commands from the number of changed rows."
+    ],
+    "prompts": {
+      "1": "Follow SQL through the driver and back to Java.",
+      "4": "Which driver requires a native dependency?",
+      "7": "Identify affected rows before executing the statement.",
+      "11": "Identify the host and database in the connection string. Close the connection after use.",
+      "15": "Match each placeholder with its parameter position, starting at one.",
+      "20": "Should this operation return rows or a count?",
+      "22": "Locate the cursor before and after next(). What if no rows match?",
+      "25": "Which row set retains data after disconnecting?",
+      "28": "Choose a statement type for each operation and justify it."
+    }
+  },
+  "javabeans": {
+    "name": "JavaBeans",
+    "pages": 23,
+    "chapters": {
+      "1": "Bean components",
+      "5": "Introspection",
+      "7": "Events and properties",
+      "10": "BeanInfo",
+      "13": "Bound and constrained properties",
+      "16": "Persistence",
+      "19": "Customizers",
+      "22": "Writing beans",
+      "23": "Assignment"
+    },
+    "explain": [
+      "Construct the bean, assign the name through the setter and read it back through the getter.",
+      "The stored value is a space. isNamed derives a boolean from the value without introducing a second field.",
+      "The descriptor pairs the property name with methods on Main. Inspect the write method rather than invoking it.",
+      "Register the listener before calling the setter. The setter saves the old value before publishing the event.",
+      "The listener checks the proposed value first. Trace the jump to the catch block when the listener vetoes the change.",
+      "Read the parameter passed to getTopic. It selects an element of the array inside the method."
+    ],
+    "prompts": {
+      "1": "Find the private field, constructor and accessors.",
+      "5": "Infer a property name from its getter.",
+      "7": "Which object publishes the event and which method receives it?",
+      "10": "Compare the methods in the bean with the properties exposed by its descriptor.",
+      "13": "Trace a veto before assignment and notification after assignment.",
+      "16": "Identify saved fields. Compare the restored values with the original values.",
+      "19": "Which method receives the bean to customize?",
+      "22": "Identify what goes into the JAR file.",
+      "23": "Sketch a simple, indexed and bound property."
+    }
+  },
+  "servlets-jsp": {
+    "name": "Servlets and JSP",
+    "pages": 38,
+    "chapters": {
+      "1": "Servlet architecture",
+      "3": "Lifecycle",
+      "7": "Servlet APIs",
+      "12": "HTTP requests",
+      "15": "Forward and redirect",
+      "18": "Session tracking",
+      "22": "JSP lifecycle",
+      "25": "Directives and expressions",
+      "30": "Servlet versus JSP",
+      "32": "Web frameworks",
+      "35": "MVC and lab",
+      "38": "Assignment"
+    },
+    "explain": [
+      "The URL pattern selects the servlet. The container calls doGet and the writer produces the response body.",
+      "Try the same URL without the query parameter. Comparing from the literal keeps a missing parameter safe.",
+      "Open the URL twice in the same browser session. Track the saved visits attribute after each request.",
+      "The container translates the JSP into a servlet. The expression value is inserted after the literal word Total.",
+      "Read unit from param and evaluate the arithmetic before rendering the response.",
+      "Compare the query parameter namespace with requestScope. Forwarding a request with a unit attribute would change this result."
+    ],
+    "prompts": {
+      "1": "Trace an HTTP request through the container.",
+      "3": "How often do init and service run for two requests to one instance?",
+      "7": "Identify the container objects. Legacy javax examples use a different namespace from the Jakarta examples in Code view.",
+      "12": "Match each form field to its parameter and identify the HTTP method.",
+      "15": "A forward keeps the current request. A redirect starts another one. Which attributes survive?",
+      "18": "Trace a session across two requests. Distinguish the cookie from the server state.",
+      "22": "Find translation, initialization and request handling.",
+      "25": "Compare a class member with an expression rendered for each request.",
+      "30": "Which logic belongs in the controller and which in the view?",
+      "32": "Locate the controller and view in each framework.",
+      "35": "Trace a form value from the browser to the result page.",
+      "38": "Choose the HTTP method and the scope of each variable."
+    }
+  },
+  "rmi": {
+    "name": "Remote method invocation",
+    "pages": 25,
+    "chapters": {
+      "1": "RMI architecture",
+      "4": "Remote calls",
+      "6": "Marshalling",
+      "8": "Remote interfaces",
+      "10": "Registry",
+      "12": "Parameters",
+      "14": "Client and server",
+      "20": "RMI and CORBA",
+      "22": "Lab exercises"
+    },
+    "explain": [
+      "Follow the interface declaration into the addition lambda. The client invokes add through the looked-up reference.",
+      "The service variable refers to the local object. exportObject supplies the remote reference used for registration.",
+      "The server binds a single name. The client asks the registry for its list before reading the first entry.",
+      "Trace the name from rebind through lookup. The client casts the returned reference to the shared interface.",
+      "Compare x before and after calling add. The result is stored separately from the original argument.",
+      "Look up the stub first. Removing the registry entry affects later lookups, while the finally blocks take the exported objects offline."
+    ],
+    "prompts": {
+      "1": "Identify the remote interface, server, registry and client.",
+      "4": "Where can a remote call fail even if a local call would succeed?",
+      "6": "Which arguments cross the network as copies?",
+      "8": "Match remote signatures to implementations. Locate RemoteException.",
+      "10": "Compare the names used for binding and lookup.",
+      "12": "Trace a primitive and a serializable object across JVMs.",
+      "14": "Start the registry and service before the client. Follow the return value back to the caller.",
+      "20": "Compare Java interfaces with language-neutral IDL.",
+      "22": "Separate the client from the server. Predict the result for one input."
+    }
+  }
+}

@@ -1,0 +1,116 @@
+.board {
+  background: #0c2530;
+  color: white;
+  border-radius: 18px;
+  margin: 24px 0;
+  padding: clamp(8px, 2vw, 18px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  font-size: 17px;
+}
+.bar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+}
+.bar strong {
+  margin-right: auto;
+  letter-spacing: 0.03em;
+}
+.board button,
+.board select {
+  padding: 9px 12px;
+  border: 1px solid #678690;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #183845;
+  color: white;
+  font: inherit;
+}
+.board select {
+  flex: 1;
+  max-width: 100%;
+  min-width: min(160px, 100%);
+}
+.board button[aria-pressed="true"],
+.board button:hover:enabled,
+.bar:last-child button:last-child {
+  background: #92f1c8;
+  color: #102d35;
+}
+.board button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.paper {
+  overflow: auto;
+  height: 66vh;
+  background: #081b24;
+  border-radius: 12px;
+  overscroll-behavior: contain;
+}
+.writing {
+  padding: clamp(12px, 3vw, 38px);
+  line-height: 1.62;
+}
+.writing pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 1em/1.55 monospace;
+  margin: 1em 0;
+  color: white;
+}
+.writing strong,
+.writing b {
+  color: #92f1c8;
+  font-size: 1.2em;
+}
+.writing p {
+  color: #ecf7fa;
+  margin: 12px 0;
+}
+.dialog {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  background: #0c2530;
+}
+.dialog .board {
+  height: 100%;
+  margin: 0;
+  font-size: clamp(18px, 1.65vw, 26px);
+}
+.dialog .paper {
+  flex: 1;
+  min-height: 0;
+}
+@media (max-width: 540px) {
+  .bar strong {
+    width: 100%;
+  }
+  .board button,
+  .board select {
+    padding: 8px;
+  }
+  .bar {
+    font-size: 13px;
+  }
+}
+.prompt {
+  padding: 14px 20px;
+  line-height: 1.5;
+  color: #edfffa;
+  max-width: 950px;
+  margin: auto;
+}
+.prompt b {
+  color: #92f1c8;
+}

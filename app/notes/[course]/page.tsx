@@ -1,3 +1,4 @@
+import ExamBank from "../ExamBank";
 import dsa from "@/data/dsa.json";
 import java from "@/data/javaLessons.json";
 import CSyllabus from "./CSyllabus";
@@ -62,10 +63,22 @@ export default async function CoursePage({ params }: Props) {
           Prepared by <Link href="/#about">Saroj Bhandari</Link> ·{" "}
           <a href="#guide">Course guide and references ↓</a>
         </p>
+        {c.slug === "advanced-java" && (
+          <p>
+            <a
+              className="text-link"
+              href="/notes/advanced-java/advanced-java-complete.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Complete Advanced Java notes · 195 pages · PDF (27 MB) ↗
+            </a>
+          </p>
+        )}
       </header>
-      <Link className="text-link" href={"/notes/tu-questions#" + c.slug}>
-        TU exam questions and worked solutions →
-      </Link>
+      <a className="text-link" href="#questions">
+        Past questions by year ↓
+      </a>
       {isDsa && (
         <section className="notes-course-guide" id="labs">
           <h2>DSA labs</h2>
@@ -137,6 +150,7 @@ export default async function CoursePage({ params }: Props) {
           ))}
         </div>
       )}
+      <ExamBank subject={c.slug} />
       <section className="notes-course-guide" id="guide">
         <h2>Course guide</h2>
         <p>{c.guide}</p>

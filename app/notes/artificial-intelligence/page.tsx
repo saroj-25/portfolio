@@ -1,3 +1,4 @@
+import ExamBank from "../ExamBank";
 import { detailPages } from "@/data/caseStudies";
 import Link from "next/link";
 import { notesMetadata } from "@/app/notes/metadata";
@@ -11,10 +12,10 @@ export const metadata = notesMetadata(
 export default function ArtificialIntelligence() {
   return <><nav className="detail-breadcrumb" aria-label="Breadcrumb"><Link href="/notes">Notes</Link> / <span aria-current="page">Artificial Intelligence</span></nav>
     <header className="detail-intro"><p className="eyebrow">TU CSIT · CSC266 · SIX UNITS</p><h1>Artificial Intelligence<br /><em>Study notes.</em></h1><p className="detail-description">AI notes for TU B.Sc. CSIT 4th semester (CSC266): foundations, agents, search, knowledge representation, machine learning, and applications.</p><p className="detail-byline">Presented by <Link href="/#about">Saroj Bhandari</Link></p></header>
-<Link className="text-link" href="/notes/tu-questions#artificial-intelligence">TU exam questions and worked solutions →</Link><br />
+<a className="text-link" href="#questions">Past questions by year ↓</a><br />
     <Link className="text-link" href="/notes/ai-search-visualizer">Try the AI search visualizer →</Link>
     <div className="notes-grid">{aiNotes.map(note => <Link key={note.slug} className="notes-card" href={`${AI_NOTES_PATH}/${note.slug}`}><span className="eyebrow">UNIT {note.unit} · {note.pages} PAGES</span><h2>{note.title}</h2><p>{note.description}</p><span className="notes-card-footer">Read notes &amp; PDF <span aria-hidden="true">↗</span></span></Link>)}</div>
-    <section className="detail-links"><h2>Worked example</h2><p><Link href={detailPages.searchExample.path}>{detailPages.searchExample.title} →</Link></p></section>
+    <ExamBank subject="artificial-intelligence"/><section className="detail-links"><h2>Worked example</h2><p><Link href={detailPages.searchExample.path}>{detailPages.searchExample.title} →</Link></p></section>
     <section className="notes-course-guide" aria-labelledby="course-guide"><h2 id="course-guide">AI notes by course and semester</h2>
       <p>These six slide sets follow CSIT CSC266 unit numbering. Use the guide below to find shared topics; the notes are teaching resources, not official university publications or a guarantee of complete exam coverage.</p>
       <h3>TU CSIT 4th semester AI notes</h3><p>Tribhuvan University’s CSC266 Artificial Intelligence course covers agents, search, knowledge representation, machine learning, and AI applications. Use the six units above for revision alongside the <a href="https://tuiost.edu.np/storage/download/csit-corrected167.pdf">official TU CSIT syllabus</a>.</p>

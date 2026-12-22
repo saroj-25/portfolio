@@ -1,3 +1,6 @@
+import JavaBoard from "./JavaBoard";
+import board from "@/data/javaBoard.json";
+import transcripts from "@/data/javaText.json";
 import dsa from "@/data/dsa.json";
 import Dsa from "./Dsa";
 import java from "@/data/javaLessons.json";
@@ -95,6 +98,7 @@ export default async function UnitPage({ params }: Props) {
     c.slug === "data-structures-and-algorithms"
       ? dsa.filter((t) => t.unit === u.slug)
       : undefined;
+  const slug = u.slug as keyof typeof board;
   const j =
     c.slug === "advanced-java" ? java[u.slug as keyof typeof java] : undefined;
   const items = isC ? content[u.slug as keyof typeof content] : j?.items;
@@ -166,6 +170,18 @@ export default async function UnitPage({ params }: Props) {
       )}
       {j && (
         <>
+          <JavaBoard
+            key={slug}
+            unit={board[slug]}
+            slug={slug}
+            items={j.items}
+            text={transcripts[slug]}
+          />
+          <p>
+            <Link href={base + "#questions"}>
+              Advanced Java past questions by year →
+            </Link>
+          </p>
           <JavaDemo key={u.slug} steps={j.steps} title={j.demo} />
           <div className="c-lab">
             <b>Run the examples</b>
