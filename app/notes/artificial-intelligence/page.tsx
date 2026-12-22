@@ -11,6 +11,7 @@ export const metadata = notesMetadata(
 export default function ArtificialIntelligence() {
   return <><nav className="detail-breadcrumb" aria-label="Breadcrumb"><Link href="/notes">Notes</Link> / <span aria-current="page">Artificial Intelligence</span></nav>
     <header className="detail-intro"><p className="eyebrow">TU CSIT · CSC266 · SIX UNITS</p><h1>Artificial Intelligence<br /><em>Study notes.</em></h1><p className="detail-description">AI notes for TU B.Sc. CSIT 4th semester (CSC266): foundations, agents, search, knowledge representation, machine learning, and applications.</p><p className="detail-byline">Presented by <Link href="/#about">Saroj Bhandari</Link></p></header>
+<Link className="text-link" href="/notes/tu-questions#artificial-intelligence">TU exam questions and worked solutions →</Link><br />
     <Link className="text-link" href="/notes/ai-search-visualizer">Try the AI search visualizer →</Link>
     <div className="notes-grid">{aiNotes.map(note => <Link key={note.slug} className="notes-card" href={`${AI_NOTES_PATH}/${note.slug}`}><span className="eyebrow">UNIT {note.unit} · {note.pages} PAGES</span><h2>{note.title}</h2><p>{note.description}</p><span className="notes-card-footer">Read notes &amp; PDF <span aria-hidden="true">↗</span></span></Link>)}</div>
     <section className="detail-links"><h2>Worked example</h2><p><Link href={detailPages.searchExample.path}>{detailPages.searchExample.title} →</Link></p></section>

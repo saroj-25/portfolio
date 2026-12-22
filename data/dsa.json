@@ -1,0 +1,1197 @@
+[
+  {
+    "unit": "introduction",
+    "title": "Array access",
+    "lab": 0,
+    "def": "An abstract data type specifies operations. An array implements indexed access using equal-sized slots.",
+    "task": "Read the third mark. What changes if a fourth mark is appended?",
+    "cost": "Θ(1) time and extra space",
+    "extra": "Index 2 starts at base + 2 × width. For base 100 and width 4, read address 108 regardless of array length.",
+    "kind": "array",
+    "steps": [
+      {
+        "values": [
+          "70",
+          "85",
+          "92"
+        ],
+        "action": "Store the marks",
+        "why": "Three adjacent slots hold three marks."
+      },
+      {
+        "values": [
+          "70",
+          "85",
+          "*92"
+        ],
+        "action": "Convert position to index",
+        "why": "Subtract one from position 3 to get index 2."
+      },
+      {
+        "values": [
+          "*92"
+        ],
+        "action": "Read one slot",
+        "why": "Return the value at index 2."
+      }
+    ],
+    "codes": {
+      "C": "#include <stdio.h>\nint main(void) {\n  int a[] = {70, 85, 92};\n  printf(\"%d\", a[2]);\n  return 0;\n}",
+      "Java": "class Main {\n  public static void main(String[] args) {\n    int[] a = {70, 85, 92};\n    System.out.println(a[2]);\n  }\n}",
+      "Python": "a = [70, 85, 92]\nprint(a[2])"
+    },
+    "out": "92"
+  },
+  {
+    "unit": "stacks",
+    "title": "Stack · push and pop",
+    "lab": 1,
+    "def": "A stack removes the most recently added item first. Only the top is accessible.",
+    "task": "Push 4 and 7, then pop once. Print the removed item and the remaining top. Extension: add checks for overflow and underflow.",
+    "cost": "Θ(1) per operation with fixed capacity",
+    "extra": "Two pushes and one pop change the size 0 → 1 → 2 → 1. No existing item moves. Capacity n needs Θ(n) storage.",
+    "kind": "stack",
+    "steps": [
+      {
+        "values": [
+          "∅"
+        ],
+        "action": "Set size to zero",
+        "why": "Do not pop an empty stack."
+      },
+      {
+        "values": [
+          "*4"
+        ],
+        "action": "Push 4",
+        "why": "Write at index zero and advance the size."
+      },
+      {
+        "values": [
+          "4",
+          "*7"
+        ],
+        "action": "Push 7",
+        "why": "The new top hides 4."
+      },
+      {
+        "values": [
+          "*4"
+        ],
+        "action": "Pop 7",
+        "why": "Decrease the size before reading the removed item. The top is 4 again."
+      }
+    ],
+    "codes": {
+      "C": "#include <stdio.h>\nint main(void) {\n  int a[2], n = 0;\n  a[n++] = 4;\n  a[n++] = 7;\n  int x = a[--n];\n  printf(\"%d %d\", x, a[n - 1]);\n  return 0;\n}",
+      "Java": "class Main {\n  public static void main(String[] args) {\n    var s = new java.util.ArrayDeque<Integer>();\n    s.push(4);\n    s.push(7);\n    System.out.println(s.pop() + \" \" + s.peek());\n  }\n}",
+      "Python": "s = []\ns.append(4)\ns.append(7)\nprint(s.pop(), s[-1])"
+    },
+    "out": "7 4"
+  },
+  {
+    "unit": "stacks",
+    "title": "Postfix evaluation",
+    "lab": 0,
+    "def": "In postfix notation the operator follows both operands. Pop the right operand first.",
+    "task": "Evaluate 8 3 − 2 ×. Why does pop order matter?",
+    "cost": "Θ(n) time and O(n) space",
+    "extra": "Five tokens require five visits. Each operator removes two operands and pushes one result.",
+    "kind": "stack",
+    "steps": [
+      {
+        "values": [
+          "*8"
+        ],
+        "action": "Read 8",
+        "why": "Push the first operand."
+      },
+      {
+        "values": [
+          "8",
+          "*3"
+        ],
+        "action": "Read 3",
+        "why": "Push the second operand."
+      },
+      {
+        "values": [
+          "*5"
+        ],
+        "action": "Subtract",
+        "why": "Compute 8 − 3, not 3 − 8."
+      },
+      {
+        "values": [
+          "5",
+          "*2"
+        ],
+        "action": "Read 2",
+        "why": "Keep the intermediate result."
+      },
+      {
+        "values": [
+          "*10"
+        ],
+        "action": "Multiply",
+        "why": "5 × 2 leaves one value."
+      }
+    ],
+    "codes": {
+      "C": "#include <stdio.h>\nint main(void) {\n  int s[5], n = 0;\n  for (char* t = \"83-2*\"; *t; t++) {\n    if (*t >= 48 && *t <= 57)\n      s[n++] = *t - 48;\n    else {\n      int b = s[--n];\n      if (*t == 45)\n        s[n - 1] -= b;\n      else\n        s[n - 1] *= b;\n    }\n  }\n  printf(\"%d\", s[0]);\n  return 0;\n}",
+      "Java": "class Main {\n  public static void main(String[] args) {\n    var s = new java.util.ArrayDeque<Integer>();\n    for (char t : \"83-2*\".toCharArray()) {\n      if (Character.isDigit(t))\n        s.push(t - 48);\n      else {\n        int b = s.pop(), a = s.pop();\n        s.push(t == 45 ? a - b : a * b);\n      }\n    }\n    System.out.println(s.pop());\n  }\n}",
+      "Python": "s = []\nfor t in \"83-2*\":\n    if t.isdigit(): s.append(int(t))\n    else:\n        b, a = s.pop(), s.pop()\n        s.append(a-b if t==\"-\" else a*b)\nprint(s.pop())"
+    },
+    "out": "10"
+  },
+  {
+    "unit": "queues",
+    "title": "Circular queue",
+    "lab": 2,
+    "def": "A queue removes the oldest item first. A circular queue reuses empty slots by wrapping the rear index.",
+    "task": "Fill three slots, remove the front and insert 8. Print in FIFO order. Extend the program to reject a fourth item when full.",
+    "cost": "Θ(1) per update, Θ(n) to print",
+    "extra": "With front 1 and size 2, the next slot is (1 + 2) mod 3 = 0. A linear queue would run out of room at the right edge.",
+    "kind": "array",
+    "steps": [
+      {
+        "values": [
+          "*2",
+          "4",
+          "6"
+        ],
+        "action": "Fill slots",
+        "why": "Front is index 0. Size distinguishes full from empty."
+      },
+      {
+        "values": [
+          "–",
+          "*4",
+          "6"
+        ],
+        "action": "Dequeue 2",
+        "why": "Move front to index 1 and reduce size to 2."
+      },
+      {
+        "values": [
+          "*8",
+          "4",
+          "6"
+        ],
+        "action": "Wrap rear to slot 0",
+        "why": "Insert 8 in the released slot."
+      },
+      {
+        "values": [
+          "*4",
+          "6",
+          "8"
+        ],
+        "action": "Read logical order",
+        "why": "Visit indices 1, 2, 0."
+      }
+    ],
+    "codes": {
+      "C": "#include <stdio.h>\nint main(void) {\n  int q[3] = {2, 4, 6}, f = 0, n = 3;\n  f = (f + 1) % 3;\n  n--;\n  q[(f + n) % 3] = 8;\n  n++;\n  for (int i = 0; i < n; i++) printf(\"%d \", q[(f + i) % 3]);\n  return 0;\n}",
+      "Java": "class Main {\n  public static void main(String[] args) {\n    int[] q = {2, 4, 6};\n    int f = 0, n = 3;\n    f = (f + 1) % 3;\n    n--;\n    q[(f + n) % 3] = 8;\n    n++;\n    for (int i = 0; i < n; i++)\n      System.out.print(q[(f + i) % 3] + \" \");\n  }\n}",
+      "Python": "q = [2,4,6]\nfront, size = 0, 3\nfront = (front+1)%3\nsize -= 1\nq[(front+size)%3] = 8\nsize += 1\nprint(*(q[(front+i)%3] for i in range(size)))"
+    },
+    "out": "4 6 8"
+  },
+  {
+    "unit": "lists",
+    "title": "Array list insertion",
+    "lab": 0,
+    "def": "An array list stores a sequence in indexed slots. Insertions inside the list require making space.",
+    "task": "Insert 3 at index 1 without overwriting 5.",
+    "cost": "Θ(n) worst case",
+    "extra": "For n = 3 and index 1, shift n − 1 = 2 values. Appending with spare capacity takes one write.",
+    "kind": "array",
+    "steps": [
+      {
+        "values": [
+          "2",
+          "5",
+          "9",
+          "–"
+        ],
+        "action": "Reserve space",
+        "why": "The final slot is free."
+      },
+      {
+        "values": [
+          "2",
+          "5",
+          "9",
+          "*9"
+        ],
+        "action": "Copy index 2 to 3",
+        "why": "Move right to left so unread values survive."
+      },
+      {
+        "values": [
+          "2",
+          "5",
+          "*5",
+          "9"
+        ],
+        "action": "Copy index 1 to 2",
+        "why": "Index 1 can now be replaced."
+      },
+      {
+        "values": [
+          "2",
+          "*3",
+          "5",
+          "9"
+        ],
+        "action": "Write 3",
+        "why": "Increase logical length to four."
+      }
+    ],
+    "codes": {
+      "C": "#include <stdio.h>\nint main(void) {\n  int a[4] = {2, 5, 9};\n  for (int i = 3; i > 1; i--) a[i] = a[i - 1];\n  a[1] = 3;\n  for (int i = 0; i < 4; i++) printf(\"%d \", a[i]);\n  return 0;\n}",
+      "Java": "class Main {\n  public static void main(String[] args) {\n    int[] a = {2, 5, 9, 0};\n    for (int i = 3; i > 1; i--) a[i] = a[i - 1];\n    a[1] = 3;\n    for (int x : a) System.out.print(x + \" \");\n  }\n}",
+      "Python": "a = [2,5,9]\na.insert(1,3)\nprint(*a)"
+    },
+    "out": "2 3 5 9"
+  },
+  {
+    "unit": "linked-lists",
+    "title": "Singly linked list",
+    "lab": 3,
+    "def": "Each node stores a value and a link to its successor. The head identifies the first node.",
+    "task": "Insert 5 between 2 and 9. Traverse the list and then try deleting the middle node.",
+    "cost": "Θ(1) insertion after a known node, Θ(n) traversal",
+    "extra": "Two link writes perform the insertion. Printing follows three links including the last link to null.",
+    "kind": "links",
+    "steps": [
+      {
+        "values": [
+          "2",
+          "9",
+          "null"
+        ],
+        "action": "Start at the head",
+        "why": "Keep a reference to the node holding 2."
+      },
+      {
+        "values": [
+          "*5",
+          "9",
+          "null"
+        ],
+        "action": "Point the new node to 9",
+        "why": "This shows the new chain before attaching it to 2."
+      },
+      {
+        "values": [
+          "2",
+          "*5",
+          "9",
+          "null"
+        ],
+        "action": "Redirect the first link",
+        "why": "Set head.next to the new node."
+      },
+      {
+        "values": [
+          "2",
+          "5",
+          "*9",
+          "null"
+        ],
+        "action": "Traverse to null",
+        "why": "Read each value before advancing."
+      }
+    ],
+    "codes": {
+      "C": "#include <stdio.h>\nstruct N {\n  int v;\n  struct N* next;\n};\nint main(void) {\n  struct N z = {9, NULL}, h = {2, &z}, m = {5, h.next};\n  h.next = &m;\n  for (struct N* p = &h; p; p = p->next) printf(\"%d \", p->v);\n  return 0;\n}",
+      "Java": "class Main {\n  static class N {\n    int v;\n    N next;\n    N(int x, N n) {\n      v = x;\n      next = n;\n    }\n  }\n  public static void main(String[] args) {\n    N h = new N(2, new N(9, null));\n    h.next = new N(5, h.next);\n    for (N p = h; p != null; p = p.next)\n      System.out.print(p.v + \" \");\n  }\n}",
+      "Python": "class Node:\n    def __init__(self,v,n=None):\n        self.v, self.next = v,n\nh = Node(2,Node(9))\nh.next = Node(5,h.next)\nwhile h:\n    print(h.v,end=\" \")\n    h = h.next"
+    },
+    "out": "2 5 9"
+  },
+  {
+    "unit": "recursion",
+    "title": "Recursive factorial",
+    "lab": 4,
+    "def": "Recursion solves a smaller instance until a base case returns directly. Each pending call retains its own state.",
+    "task": "Trace factorial of 4. Test the base case with 0 and add a guard against negative input.",
+    "cost": "Θ(n) time and stack space",
+    "extra": "T(n) = T(n−1) + Θ(1). From 4 to 1 there are three multiplications and four active calls at peak.",
+    "kind": "stack",
+    "steps": [
+      {
+        "values": [
+          "*4!"
+        ],
+        "action": "Call f(4)",
+        "why": "Wait for 4 × f(3)."
+      },
+      {
+        "values": [
+          "4!",
+          "*3!"
+        ],
+        "action": "Call f(3)",
+        "why": "Wait for 3 × f(2)."
+      },
+      {
+        "values": [
+          "4!",
+          "3!",
+          "*2!"
+        ],
+        "action": "Call f(2)",
+        "why": "Wait for 2 × f(1)."
+      },
+      {
+        "values": [
+          "4!",
+          "3!",
+          "2!",
+          "*1"
+        ],
+        "action": "Return 1",
+        "why": "The base case stops descent."
+      },
+      {
+        "values": [
+          "4!",
+          "3!",
+          "*2"
+        ],
+        "action": "Return 2",
+        "why": "2 × 1 = 2."
+      },
+      {
+        "values": [
+          "4!",
+          "*6"
+        ],
+        "action": "Return 6",
+        "why": "3 × 2 = 6."
+      },
+      {
+        "values": [
+          "*24"
+        ],
+        "action": "Return 24",
+        "why": "4 × 6 = 24."
+      }
+    ],
+    "codes": {
+      "C": "#include <stdio.h>\nint f(int n) { return n < 2 ? 1 : n * f(n - 1); }\nint main(void) {\n  printf(\"%d\", f(4));\n  return 0;\n}",
+      "Java": "class Main {\n  static int f(int n) {\n    return n < 2 ? 1 : n * f(n - 1);\n  }\n  public static void main(String[] args) {\n    System.out.println(f(4));\n  }\n}",
+      "Python": "def f(n):\n    return 1 if n < 2 else n*f(n-1)\nprint(f(4))"
+    },
+    "out": "24"
+  },
+  {
+    "unit": "trees",
+    "title": "Binary search tree",
+    "lab": 0,
+    "def": "A binary search tree places smaller keys on the left and larger keys on the right. A search follows one branch at a time.",
+    "task": "Find 7 in a tree rooted at 5. Count comparisons and try searching for 8.",
+    "cost": "Θ(h) worst case for height h measured in levels",
+    "extra": "Seven balanced nodes require at most three comparisons. A chain of seven can require seven.",
+    "kind": "tree",
+    "steps": [
+      {
+        "values": [
+          "*5",
+          "2",
+          "9",
+          "7"
+        ],
+        "action": "Compare with 5",
+        "why": "7 is larger. Follow the right link."
+      },
+      {
+        "values": [
+          "5",
+          "2",
+          "*9",
+          "7"
+        ],
+        "action": "Compare with 9",
+        "why": "7 is smaller. Follow the left link."
+      },
+      {
+        "values": [
+          "5",
+          "2",
+          "9",
+          "*7"
+        ],
+        "action": "Match 7",
+        "why": "Stop after three comparisons."
+      }
+    ],
+    "codes": {
+      "C": "#include <stdio.h>\nstruct N {\n  int v;\n  struct N *l, *r;\n};\nint main(void) {\n  struct N a = {2, 0, 0}, b = {7, 0, 0}, c = {9, &b, 0},\n           root = {5, &a, &c};\n  struct N* p = &root;\n  while (p && p->v != 7) p = 7 < p->v ? p->l : p->r;\n  if (p) printf(\"%d\", p->v);\n  return 0;\n}",
+      "Java": "class Main {\n  record N(int v, N l, N r) {}\n  public static void main(String[] args) {\n    N p = new N(5, new N(2, null, null),\n        new N(9, new N(7, null, null), null));\n    while (p != null && p.v != 7) p = 7 < p.v ? p.l : p.r;\n    if (p != null)\n      System.out.println(p.v);\n  }\n}",
+      "Python": "p = (5,(2,None,None),(9,(7,None,None),None))\nwhile p and p[0]!=7:\n    p = p[1] if 7<p[0] else p[2]\nif p: print(p[0])"
+    },
+    "out": "7"
+  },
+  {
+    "unit": "sorting",
+    "title": "Bubble sort",
+    "lab": 5,
+    "def": "Bubble sort compares neighbors and swaps inverted pairs. Each pass fixes the largest remaining element.",
+    "task": "Sort 5, 2, 4, 1. Record the array after each pass and compare the two sorting methods.",
+    "cost": "Θ(n²) comparisons, Θ(1) extra space",
+    "extra": "With no early exit the passes cost 3 + 2 + 1 = 6 comparisons, or n(n−1)/2.",
+    "kind": "array",
+    "steps": [
+      {
+        "values": [
+          "5",
+          "2",
+          "4",
+          "1"
+        ],
+        "action": "Start at index 0",
+        "why": "Compare adjacent pairs from left to right."
+      },
+      {
+        "values": [
+          "2",
+          "4",
+          "1",
+          "*5"
+        ],
+        "action": "Sweep three pairs",
+        "why": "5 moves past 2, 4 and 1."
+      },
+      {
+        "values": [
+          "2",
+          "1",
+          "*4",
+          "5"
+        ],
+        "action": "Sweep two pairs",
+        "why": "Skip the fixed suffix. Move 4 past 1."
+      },
+      {
+        "values": [
+          "*1",
+          "2",
+          "4",
+          "5"
+        ],
+        "action": "Compare the final pair",
+        "why": "Swap 2 and 1 to finish."
+      }
+    ],
+    "codes": {
+      "C": "#include <stdio.h>\nint main(void) {\n  int a[] = {5, 2, 4, 1};\n  for (int i = 3; i > 0; i--)\n    for (int k = 0; k < i; k++)\n      if (a[k] > a[k + 1]) {\n        int t = a[k];\n        a[k] = a[k + 1];\n        a[k + 1] = t;\n      }\n  for (int i = 0; i < 4; i++) printf(\"%d \", a[i]);\n  return 0;\n}",
+      "Java": "class Main {\n  public static void main(String[] args) {\n    int[] a = {5, 2, 4, 1};\n    for (int i = 3; i > 0; i--)\n      for (int k = 0; k < i; k++)\n        if (a[k] > a[k + 1]) {\n          int t = a[k];\n          a[k] = a[k + 1];\n          a[k + 1] = t;\n        }\n    for (int x : a) System.out.print(x + \" \");\n  }\n}",
+      "Python": "a = [5,2,4,1]\nfor i in range(3,0,-1):\n    for k in range(i):\n        if a[k]>a[k+1]:\n            a[k],a[k+1] = a[k+1],a[k]\nprint(*a)"
+    },
+    "out": "1 2 4 5"
+  },
+  {
+    "unit": "sorting",
+    "title": "Insertion sort",
+    "lab": 0,
+    "def": "Insertion sort grows a sorted prefix by shifting larger items right.",
+    "task": "Sort 5, 2, 4, 1. Record the array after each pass and compare the two sorting methods.",
+    "cost": "Θ(n²) worst case, Θ(n) best case",
+    "extra": "The three insertions shift 1 + 1 + 3 = 5 values. Sorted input needs no shifts.",
+    "kind": "array",
+    "steps": [
+      {
+        "values": [
+          "*5",
+          "2",
+          "4",
+          "1"
+        ],
+        "action": "Start with one sorted key",
+        "why": "The prefix contains 5."
+      },
+      {
+        "values": [
+          "*2",
+          "5",
+          "4",
+          "1"
+        ],
+        "action": "Insert 2",
+        "why": "Shift 5 right."
+      },
+      {
+        "values": [
+          "2",
+          "*4",
+          "5",
+          "1"
+        ],
+        "action": "Insert 4",
+        "why": "Stop after shifting 5."
+      },
+      {
+        "values": [
+          "*1",
+          "2",
+          "4",
+          "5"
+        ],
+        "action": "Insert 1",
+        "why": "Shift the whole prefix right."
+      }
+    ],
+    "codes": {
+      "C": "#include <stdio.h>\nint main(void) {\n  int a[] = {5, 2, 4, 1};\n  for (int i = 1; i < 4; i++) {\n    int v = a[i], k = i;\n    while (k > 0 && a[k - 1] > v) {\n      a[k] = a[k - 1];\n      k--;\n    }\n    a[k] = v;\n  }\n  for (int i = 0; i < 4; i++) printf(\"%d \", a[i]);\n  return 0;\n}",
+      "Java": "class Main {\n  public static void main(String[] args) {\n    int[] a = {5, 2, 4, 1};\n    for (int i = 1; i < 4; i++) {\n      int v = a[i], k = i;\n      while (k > 0 && a[k - 1] > v) {\n        a[k] = a[k - 1];\n        k--;\n      }\n      a[k] = v;\n    }\n    for (int x : a) System.out.print(x + \" \");\n  }\n}",
+      "Python": "a = [5,2,4,1]\nfor i in range(1,4):\n    v,k = a[i],i\n    while k and a[k-1]>v:\n        a[k] = a[k-1]\n        k -= 1\n    a[k] = v\nprint(*a)"
+    },
+    "out": "1 2 4 5"
+  },
+  {
+    "unit": "searching",
+    "title": "Binary search",
+    "lab": 6,
+    "def": "Binary search halves a sorted interval by comparing the middle key to the target.",
+    "task": "Return the zero-based index of 9 or −1 if missing. Repeat with 6.",
+    "cost": "O(log n) time, Θ(1) extra space",
+    "extra": "Five candidates shrink to two, then one. At most floor(log₂ 5) + 1 = 3 probes.",
+    "kind": "array",
+    "steps": [
+      {
+        "values": [
+          "1",
+          "3",
+          "*5",
+          "7",
+          "9"
+        ],
+        "action": "Probe index 2",
+        "why": "5 is smaller than 9. Exclude indices 0–2."
+      },
+      {
+        "values": [
+          "–",
+          "–",
+          "–",
+          "*7",
+          "9"
+        ],
+        "action": "Probe index 3",
+        "why": "7 is smaller. Set low to 4."
+      },
+      {
+        "values": [
+          "–",
+          "–",
+          "–",
+          "–",
+          "*9"
+        ],
+        "action": "Probe index 4",
+        "why": "Return 4."
+      }
+    ],
+    "codes": {
+      "C": "#include <stdio.h>\nint main(void) {\n  int a[] = {1, 3, 5, 7, 9}, pos = -1;\n  int lo = 0, hi = 4;\n  while (lo <= hi) {\n    int m = lo + (hi - lo) / 2;\n    if (a[m] == 9) {\n      pos = m;\n      break;\n    }\n    if (a[m] < 9)\n      lo = m + 1;\n    else\n      hi = m - 1;\n  }\n  printf(\"%d\", pos);\n  return 0;\n}",
+      "Java": "class Main {\n  public static void main(String[] args) {\n    int[] a = {1, 3, 5, 7, 9};\n    int pos = -1;\n    int lo = 0, hi = 4;\n    while (lo <= hi) {\n      int m = lo + (hi - lo) / 2;\n      if (a[m] == 9) {\n        pos = m;\n        break;\n      }\n      if (a[m] < 9)\n        lo = m + 1;\n      else\n        hi = m - 1;\n    }\n    System.out.println(pos);\n  }\n}",
+      "Python": "a = [1,3,5,7,9]\npos = -1\nlo,hi = 0,4\nwhile lo<=hi:\n    m = (lo+hi)//2\n    if a[m]==9:\n        pos = m\n        break\n    if a[m]<9: lo = m+1\n    else: hi = m-1\nprint(pos)"
+    },
+    "out": "4"
+  },
+  {
+    "unit": "searching",
+    "title": "Linear search",
+    "lab": 0,
+    "def": "Linear search visits consecutive elements and works even on unsorted data.",
+    "task": "Return the zero-based index of 9 or −1 if missing. Repeat with 6.",
+    "cost": "O(n) time, Θ(1) extra space",
+    "extra": "A match at index 4 requires 4 + 1 = 5 comparisons. A missing key also takes five.",
+    "kind": "array",
+    "steps": [
+      {
+        "values": [
+          "*1",
+          "3",
+          "5",
+          "7",
+          "9"
+        ],
+        "action": "Read index 0",
+        "why": "1 differs from 9. Advance one slot."
+      },
+      {
+        "values": [
+          "1",
+          "*3",
+          "5",
+          "7",
+          "9"
+        ],
+        "action": "Read index 1",
+        "why": "3 differs from 9. Advance one slot."
+      },
+      {
+        "values": [
+          "1",
+          "3",
+          "*5",
+          "7",
+          "9"
+        ],
+        "action": "Read index 2",
+        "why": "5 differs from 9. Advance one slot."
+      },
+      {
+        "values": [
+          "1",
+          "3",
+          "5",
+          "*7",
+          "9"
+        ],
+        "action": "Read index 3",
+        "why": "7 differs from 9. Advance one slot."
+      },
+      {
+        "values": [
+          "1",
+          "3",
+          "5",
+          "7",
+          "*9"
+        ],
+        "action": "Read index 4",
+        "why": "Match. Return 4."
+      }
+    ],
+    "codes": {
+      "C": "#include <stdio.h>\nint main(void) {\n  int a[] = {1, 3, 5, 7, 9}, pos = -1;\n  for (int i = 0; i < 5; i++)\n    if (a[i] == 9) {\n      pos = i;\n      break;\n    }\n  printf(\"%d\", pos);\n  return 0;\n}",
+      "Java": "class Main {\n  public static void main(String[] args) {\n    int[] a = {1, 3, 5, 7, 9};\n    int pos = -1;\n    for (int i = 0; i < 5; i++)\n      if (a[i] == 9) {\n        pos = i;\n        break;\n      }\n    System.out.println(pos);\n  }\n}",
+      "Python": "a = [1,3,5,7,9]\npos = -1\nfor i,v in enumerate(a):\n    if v==9:\n        pos = i\n        break\nprint(pos)"
+    },
+    "out": "4"
+  },
+  {
+    "unit": "algorithms",
+    "title": "Counting nested loops",
+    "lab": 0,
+    "def": "The running time depends on how many times the inner operation executes. A changing bound produces a sum.",
+    "task": "Count pairs (i,j) with 0 ≤ j < i < 5. Derive the formula before running.",
+    "cost": "Θ(n²) time, Θ(1) extra space",
+    "extra": "0 + 1 + 2 + 3 + 4 = 10. Pair the sum with its reverse to get 2T = n(n−1), so T = n(n−1)/2.",
+    "kind": "array",
+    "steps": [
+      {
+        "values": [
+          "*0"
+        ],
+        "action": "Set i to 0",
+        "why": "Add 0 pairs. Running total = 0."
+      },
+      {
+        "values": [
+          "0",
+          "*1"
+        ],
+        "action": "Set i to 1",
+        "why": "Add 1 pairs. Running total = 1."
+      },
+      {
+        "values": [
+          "0",
+          "1",
+          "*2"
+        ],
+        "action": "Set i to 2",
+        "why": "Add 2 pairs. Running total = 3."
+      },
+      {
+        "values": [
+          "0",
+          "1",
+          "2",
+          "*3"
+        ],
+        "action": "Set i to 3",
+        "why": "Add 3 pairs. Running total = 6."
+      },
+      {
+        "values": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "*4"
+        ],
+        "action": "Set i to 4",
+        "why": "Add 4 pairs. Running total = 10."
+      }
+    ],
+    "codes": {
+      "C": "#include <stdio.h>\nint main(void) {\n  int count = 0;\n  for (int i = 0; i < 5; i++)\n    for (int j = 0; j < i; j++) count++;\n  printf(\"%d\", count);\n  return 0;\n}",
+      "Java": "class Main {\n  public static void main(String[] args) {\n    int count = 0;\n    for (int i = 0; i < 5; i++)\n      for (int j = 0; j < i; j++) count++;\n    System.out.println(count);\n  }\n}",
+      "Python": "count = 0\nfor i in range(5):\n    for j in range(i):\n        count += 1\nprint(count)"
+    },
+    "out": "10"
+  },
+  {
+    "unit": "graphs",
+    "title": "Minimum spanning tree · Prim",
+    "lab": 7,
+    "def": "A minimum spanning tree connects all vertices of a connected undirected graph at minimum total weight. Prim chooses the cheapest edge crossing out of the tree.",
+    "task": "Compute the minimum total weight. Record each selected edge. Use A–D as indices 0–3. In this connected example zero means no edge and 999 exceeds every possible path cost.",
+    "cost": "Θ(V²) time, Θ(V) auxiliary space",
+    "extra": "Four rounds each scan four candidates and four neighbors. That is 2 × 4² = 32 scanned positions plus the matrix storage of 16 entries.",
+    "kind": "graph",
+    "steps": [
+      {
+        "values": [
+          "*0",
+          "∞",
+          "∞",
+          "∞"
+        ],
+        "action": "Start at A",
+        "why": "Keys record the cheapest single edge into the tree."
+      },
+      {
+        "values": [
+          "0",
+          "*2",
+          "3",
+          "∞"
+        ],
+        "action": "Choose A–B",
+        "why": "Weight 2 beats 3. From B, lower the key for C to 2."
+      },
+      {
+        "values": [
+          "0",
+          "2",
+          "*2",
+          "5"
+        ],
+        "action": "Choose B–C",
+        "why": "Running weight is 4. C offers a cheaper connection to D."
+      },
+      {
+        "values": [
+          "0",
+          "2",
+          "2",
+          "*1"
+        ],
+        "action": "Choose C–D",
+        "why": "All four nodes are connected. Total = 2 + 2 + 1 = 5."
+      }
+    ],
+    "codes": {
+      "C": "#include <stdio.h>\nint main(void) {\n  int w[4][4] = {\n      {0, 2, 3, 0}, {2, 0, 2, 5}, {3, 2, 0, 1}, {0, 5, 1, 0}};\n  int d[] = {0, 999, 999, 999}, done[4] = {0}, total = 0;\n  for (int i = 0; i < 4; i++) {\n    int u = -1;\n    for (int v = 0; v < 4; v++)\n      if (done[v] == 0 && (u < 0 || d[v] < d[u])) u = v;\n    done[u] = 1;\n    total += d[u];\n    for (int v = 0; v < 4; v++) {\n      int cost = w[u][v];\n      if (done[v] == 0 && w[u][v] > 0 && cost < d[v]) d[v] = cost;\n    }\n  }\n  printf(\"%d\", total);\n  return 0;\n}",
+      "Java": "class Main {\n  public static void main(String[] args) {\n    int[][] w = {\n        {0, 2, 3, 0}, {2, 0, 2, 5}, {3, 2, 0, 1}, {0, 5, 1, 0}};\n    int[] d = {0, 999, 999, 999}, done = new int[4];\n    int total = 0;\n    for (int i = 0; i < 4; i++) {\n      int u = -1;\n      for (int v = 0; v < 4; v++)\n        if (done[v] == 0 && (u < 0 || d[v] < d[u]))\n          u = v;\n      done[u] = 1;\n      total += d[u];\n      for (int v = 0; v < 4; v++) {\n        int cost = w[u][v];\n        if (done[v] == 0 && w[u][v] > 0 && cost < d[v])\n          d[v] = cost;\n      }\n    }\n    System.out.println(total);\n  }\n}",
+      "Python": "w = [[0,2,3,0],[2,0,2,5],[3,2,0,1],[0,5,1,0]]\nd = [0,999,999,999]\ndone = set()\ntotal = 0\nfor _ in range(4):\n    u = min((v for v in range(4) if v not in done), key=lambda v:d[v])\n    done.add(u)\n    total += d[u]\n    for v,weight in enumerate(w[u]):\n        if weight and v not in done:\n            d[v] = min(d[v],weight)\nprint(total)"
+    },
+    "out": "5"
+  },
+  {
+    "unit": "graphs",
+    "title": "Dijkstra shortest path",
+    "lab": 8,
+    "def": "Dijkstra settles the smallest tentative distance and improves paths to neighbors. It requires nonnegative edge weights.",
+    "task": "Compute the shortest distance from A to D. Record the predecessor each time a distance improves. Use A–D as indices 0–3. In this connected example zero means no edge and 999 exceeds every possible path cost.",
+    "cost": "Θ(V²) time, Θ(V) auxiliary space",
+    "extra": "Four rounds each scan four candidates and four neighbors. That is 2 × 4² = 32 scanned positions plus the matrix storage of 16 entries.",
+    "kind": "graph",
+    "steps": [
+      {
+        "values": [
+          "*0",
+          "∞",
+          "∞",
+          "∞"
+        ],
+        "action": "Set distance to A to zero",
+        "why": "Distances measure whole paths from A."
+      },
+      {
+        "values": [
+          "0",
+          "*2",
+          "3",
+          "∞"
+        ],
+        "action": "Settle B",
+        "why": "A–B costs 2. Reaching C through B costs 4, so retain 3."
+      },
+      {
+        "values": [
+          "0",
+          "2",
+          "*3",
+          "7"
+        ],
+        "action": "Settle C",
+        "why": "B offered D a cost of 7. Through C the cost falls to 3 + 1."
+      },
+      {
+        "values": [
+          "0",
+          "2",
+          "3",
+          "*4"
+        ],
+        "action": "Settle D",
+        "why": "A–C–D costs 4. The tree route A–B–C–D costs 5."
+      }
+    ],
+    "codes": {
+      "C": "#include <stdio.h>\nint main(void) {\n  int w[4][4] = {\n      {0, 2, 3, 0}, {2, 0, 2, 5}, {3, 2, 0, 1}, {0, 5, 1, 0}};\n  int d[] = {0, 999, 999, 999}, done[4] = {0}, total = 0;\n  for (int i = 0; i < 4; i++) {\n    int u = -1;\n    for (int v = 0; v < 4; v++)\n      if (done[v] == 0 && (u < 0 || d[v] < d[u])) u = v;\n    done[u] = 1;\n    total += d[u];\n    for (int v = 0; v < 4; v++) {\n      int cost = d[u] + w[u][v];\n      if (done[v] == 0 && w[u][v] > 0 && cost < d[v]) d[v] = cost;\n    }\n  }\n  printf(\"%d\", d[3]);\n  return 0;\n}",
+      "Java": "class Main {\n  public static void main(String[] args) {\n    int[][] w = {\n        {0, 2, 3, 0}, {2, 0, 2, 5}, {3, 2, 0, 1}, {0, 5, 1, 0}};\n    int[] d = {0, 999, 999, 999}, done = new int[4];\n    int total = 0;\n    for (int i = 0; i < 4; i++) {\n      int u = -1;\n      for (int v = 0; v < 4; v++)\n        if (done[v] == 0 && (u < 0 || d[v] < d[u]))\n          u = v;\n      done[u] = 1;\n      total += d[u];\n      for (int v = 0; v < 4; v++) {\n        int cost = d[u] + w[u][v];\n        if (done[v] == 0 && w[u][v] > 0 && cost < d[v])\n          d[v] = cost;\n      }\n    }\n    System.out.println(d[3]);\n  }\n}",
+      "Python": "w = [[0,2,3,0],[2,0,2,5],[3,2,0,1],[0,5,1,0]]\nd = [0,999,999,999]\ndone = set()\ntotal = 0\nfor _ in range(4):\n    u = min((v for v in range(4) if v not in done), key=lambda v:d[v])\n    done.add(u)\n    total += d[u]\n    for v,weight in enumerate(w[u]):\n        if weight and v not in done:\n            d[v] = min(d[v],d[u]+weight)\nprint(d[3])"
+    },
+    "out": "4"
+  },
+  {
+    "unit": "graphs",
+    "title": "Breadth-first traversal",
+    "lab": 0,
+    "def": "BFS explores one edge distance at a time using a queue.",
+    "task": "Visit from A ignoring weights. At B prefer D before C. Skip repeats when removing entries. The fixed buffer fits this example.",
+    "cost": "Θ(V + E) time using adjacency lists",
+    "extra": "Four vertices and five undirected edges mean four visits and ten real neighbor entries. The sample pads shorter lists with −1.",
+    "kind": "graph",
+    "steps": [
+      {
+        "values": [
+          "*✓",
+          "–",
+          "–",
+          "–"
+        ],
+        "action": "Visit A",
+        "why": "Order so far is A. Append unseen neighbors to the queue."
+      },
+      {
+        "values": [
+          "✓",
+          "*✓",
+          "–",
+          "–"
+        ],
+        "action": "Visit B",
+        "why": "Order so far is A → B. Append unseen neighbors to the queue."
+      },
+      {
+        "values": [
+          "✓",
+          "✓",
+          "*✓",
+          "–"
+        ],
+        "action": "Visit C",
+        "why": "Order so far is A → B → C. Append unseen neighbors to the queue."
+      },
+      {
+        "values": [
+          "✓",
+          "✓",
+          "✓",
+          "*✓"
+        ],
+        "action": "Visit D",
+        "why": "Order so far is A → B → C → D. Append unseen neighbors to the queue."
+      }
+    ],
+    "codes": {
+      "C": "#include <stdio.h>\nint main(void) {\n  int g[4][3] = {{1, 2, -1}, {0, 3, 2}, {0, 1, 3}, {1, 2, -1}};\n  int q[16] = {0}, seen[4] = {0}, n = 1, head = 0;\n  while (n > 0) {\n    int u = q[head++];\n    n--;\n    if (seen[u] != 0) continue;\n    seen[u] = 1;\n    printf(\"%c\", 'A' + u);\n    for (int k = 0; k < 3; k++) {\n      int x = g[u][k];\n      if (x >= 0 && seen[x] == 0) q[head + n++] = x;\n    }\n  }\n  return 0;\n}",
+      "Java": "class Main {\n  public static void main(String[] args) {\n    int[][] g = {{1, 2, -1}, {0, 3, 2}, {0, 1, 3}, {1, 2, -1}};\n    int[] q = new int[16], seen = new int[4];\n    int n = 1, head = 0;\n    while (n > 0) {\n      int u = q[head++];\n      n--;\n      if (seen[u] != 0)\n        continue;\n      seen[u] = 1;\n      System.out.print((char) ('A' + u));\n      for (int k = 0; k < 3; k++) {\n        int x = g[u][k];\n        if (x >= 0 && seen[x] == 0)\n          q[head + n++] = x;\n      }\n    }\n  }\n}",
+      "Python": "from collections import deque\ng = [\"BC\",\"ADC\",\"ABD\",\"BC\"]\nq = deque(\"A\")\nseen = set()\nwhile q:\n    u = q.popleft()\n    if u in seen: continue\n    seen.add(u)\n    print(u,end=\"\")\n    for x in g[ord(u)-65]:\n        if x not in seen: q.append(x)"
+    },
+    "out": "ABCD"
+  },
+  {
+    "unit": "graphs",
+    "title": "Depth-first traversal",
+    "lab": 0,
+    "def": "DFS follows one branch before backtracking. A stack controls which vertex is visited next.",
+    "task": "Visit from A ignoring weights. At B prefer D before C. Skip repeats when removing entries. The fixed buffer fits this example.",
+    "cost": "Θ(V + E) time using adjacency lists",
+    "extra": "Four vertices and five undirected edges mean four visits and ten real neighbor entries. The sample pads shorter lists with −1.",
+    "kind": "graph",
+    "steps": [
+      {
+        "values": [
+          "*✓",
+          "–",
+          "–",
+          "–"
+        ],
+        "action": "Visit A",
+        "why": "Order so far is A. Push neighbors in reverse priority order."
+      },
+      {
+        "values": [
+          "✓",
+          "*✓",
+          "–",
+          "–"
+        ],
+        "action": "Visit B",
+        "why": "Order so far is A → B. Push neighbors in reverse priority order."
+      },
+      {
+        "values": [
+          "✓",
+          "✓",
+          "–",
+          "*✓"
+        ],
+        "action": "Visit D",
+        "why": "Order so far is A → B → D. Push neighbors in reverse priority order."
+      },
+      {
+        "values": [
+          "✓",
+          "✓",
+          "*✓",
+          "✓"
+        ],
+        "action": "Visit C",
+        "why": "Order so far is A → B → D → C. Push neighbors in reverse priority order."
+      }
+    ],
+    "codes": {
+      "C": "#include <stdio.h>\nint main(void) {\n  int g[4][3] = {{1, 2, -1}, {0, 3, 2}, {0, 1, 3}, {1, 2, -1}};\n  int q[16] = {0}, seen[4] = {0}, n = 1, head = 0;\n  while (n > 0) {\n    int u = q[n - 1];\n    n--;\n    if (seen[u] != 0) continue;\n    seen[u] = 1;\n    printf(\"%c\", 'A' + u);\n    for (int k = 0; k < 3; k++) {\n      int x = g[u][2 - k];\n      if (x >= 0 && seen[x] == 0) q[n++] = x;\n    }\n  }\n  return 0;\n}",
+      "Java": "class Main {\n  public static void main(String[] args) {\n    int[][] g = {{1, 2, -1}, {0, 3, 2}, {0, 1, 3}, {1, 2, -1}};\n    int[] q = new int[16], seen = new int[4];\n    int n = 1, head = 0;\n    while (n > 0) {\n      int u = q[n - 1];\n      n--;\n      if (seen[u] != 0)\n        continue;\n      seen[u] = 1;\n      System.out.print((char) ('A' + u));\n      for (int k = 0; k < 3; k++) {\n        int x = g[u][2 - k];\n        if (x >= 0 && seen[x] == 0)\n          q[n++] = x;\n      }\n    }\n  }\n}",
+      "Python": "from collections import deque\ng = [\"BC\",\"ADC\",\"ABD\",\"BC\"]\nq = deque(\"A\")\nseen = set()\nwhile q:\n    u = q.pop()\n    if u in seen: continue\n    seen.add(u)\n    print(u,end=\"\")\n    for x in g[ord(u)-65][::-1]:\n        if x not in seen: q.append(x)"
+    },
+    "out": "ABDC"
+  },
+  {
+    "unit": "queues",
+    "title": "Linear queue",
+    "lab": 0,
+    "def": "A linear queue advances the front on removal and the rear on insertion. It does not wrap back to index zero.",
+    "task": "Remove 3 and insert 7. Can another item fit without moving data?",
+    "cost": "Θ(1) per update",
+    "extra": "Front advances from 0 to 1. Rear reaches capacity 3 even though one earlier slot is empty.",
+    "kind": "array",
+    "steps": [
+      {
+        "values": [
+          "*3",
+          "5",
+          "–"
+        ],
+        "action": "Enqueue two keys",
+        "why": "Front is 0 and the next free index is 2."
+      },
+      {
+        "values": [
+          "–",
+          "*5",
+          "–"
+        ],
+        "action": "Advance the front",
+        "why": "Discard 3 without shifting 5."
+      },
+      {
+        "values": [
+          "–",
+          "5",
+          "*7"
+        ],
+        "action": "Write at the rear",
+        "why": "The next free index is now 3. A circular queue could reuse index 0."
+      }
+    ],
+    "codes": {
+      "C": "#include <stdio.h>\nint main(void) {\n  int a[3] = {3, 5}, f = 0, r = 2;\n  f++;\n  a[r++] = 7;\n  for (int i = f; i < r; i++) printf(\"%d \", a[i]);\n  return 0;\n}",
+      "Java": "class Main {\n  public static void main(String[] args) {\n    int[] a = {3, 5, 0};\n    int f = 0, r = 2;\n    f++;\n    a[r++] = 7;\n    for (int i = f; i < r; i++) System.out.print(a[i] + \" \");\n  }\n}",
+      "Python": "a = [3,5,None]\nfront,rear = 0,2\nfront += 1\na[rear] = 7\nrear += 1\nprint(*a[front:rear])"
+    },
+    "out": "5 7"
+  },
+  {
+    "unit": "algorithms",
+    "title": "Divide and conquer",
+    "lab": 0,
+    "def": "Split a problem into independent halves, solve each half recursively and combine the results.",
+    "task": "Sum four values by splitting at the midpoint. Use a nonempty interval with an exclusive upper bound.",
+    "cost": "Θ(n) time, Θ(log n) stack space",
+    "extra": "T(n)=2T(n/2)+Θ(1). Four leaves and three internal calls give 7 calls, or 2n−1. Only three levels are active at once.",
+    "kind": "array",
+    "steps": [
+      {
+        "values": [
+          "3",
+          "1",
+          "4",
+          "2"
+        ],
+        "action": "Divide at index 2",
+        "why": "The halves are [3,1] and [4,2]."
+      },
+      {
+        "values": [
+          "*3",
+          "*1",
+          "4",
+          "2"
+        ],
+        "action": "Solve the left half",
+        "why": "Each single element returns itself. Add 3 and 1."
+      },
+      {
+        "values": [
+          "4",
+          "*4",
+          "*2"
+        ],
+        "action": "Solve the right half",
+        "why": "Add 4 and 2."
+      },
+      {
+        "values": [
+          "*4",
+          "*6"
+        ],
+        "action": "Combine both answers",
+        "why": "The two partial sums cover disjoint intervals."
+      },
+      {
+        "values": [
+          "*10"
+        ],
+        "action": "Return the total",
+        "why": "Each original element contributes once."
+      }
+    ],
+    "codes": {
+      "C": "#include <stdio.h>\nint sum(int a[], int l, int r) {\n  if (r - l == 1) return a[l];\n  int m = (l + r) / 2;\n  return sum(a, l, m) + sum(a, m, r);\n}\nint main(void) {\n  int a[] = {3, 1, 4, 2};\n  printf(\"%d\", sum(a, 0, 4));\n  return 0;\n}",
+      "Java": "class Main {\n  static int sum(int[] a, int l, int r) {\n    if (r - l == 1)\n      return a[l];\n    int m = (l + r) / 2;\n    return sum(a, l, m) + sum(a, m, r);\n  }\n  public static void main(String[] args) {\n    int[] a = {3, 1, 4, 2};\n    System.out.println(sum(a, 0, 4));\n  }\n}",
+      "Python": "def total(a,l,r):\n    if r-l==1: return a[l]\n    m = (l+r)//2\n    return total(a,l,m)+total(a,m,r)\nprint(total([3,1,4,2],0,4))"
+    },
+    "out": "10"
+  },
+  {
+    "unit": "sorting",
+    "title": "Selection sort",
+    "lab": 0,
+    "def": "Selection sort grows a sorted prefix by selecting the minimum of the unsorted suffix.",
+    "task": "Trace each minimum selection on 5, 2, 4, 1. Compare the number of swaps with bubble sort.",
+    "cost": "Θ(n²) time, Θ(1) extra space",
+    "extra": "The scans require 3 + 2 + 1 = 6 comparisons even though a single exchange puts this example in order. The last two swaps exchange a value with itself.",
+    "kind": "array",
+    "steps": [
+      {
+        "values": [
+          "5",
+          "2",
+          "4",
+          "*1"
+        ],
+        "action": "Find the minimum",
+        "why": "The smallest value is at index 3."
+      },
+      {
+        "values": [
+          "*1",
+          "2",
+          "4",
+          "5"
+        ],
+        "action": "Swap with index 0",
+        "why": "The first position is now final."
+      },
+      {
+        "values": [
+          "1",
+          "*2",
+          "4",
+          "5"
+        ],
+        "action": "Scan indices 1 to 3",
+        "why": "2 is already in place."
+      },
+      {
+        "values": [
+          "1",
+          "2",
+          "*4",
+          "5"
+        ],
+        "action": "Compare 4 with 5",
+        "why": "4 stays in position 2. Only 5 remains."
+      }
+    ],
+    "codes": {
+      "C": "#include <stdio.h>\nint main(void) {\n  int a[] = {5, 2, 4, 1};\n  for (int i = 0; i < 3; i++) {\n    int m = i;\n    for (int j = i + 1; j < 4; j++)\n      if (a[j] < a[m]) m = j;\n    int tmp = a[i];\n    a[i] = a[m];\n    a[m] = tmp;\n  }\n  for (int i = 0; i < 4; i++) printf(\"%d \", a[i]);\n  return 0;\n}",
+      "Java": "class Main {\n  public static void main(String[] args) {\n    int[] a = {5, 2, 4, 1};\n    for (int i = 0; i < 3; i++) {\n      int m = i;\n      for (int j = i + 1; j < 4; j++)\n        if (a[j] < a[m])\n          m = j;\n      int tmp = a[i];\n      a[i] = a[m];\n      a[m] = tmp;\n    }\n    for (int x : a) System.out.print(x + \" \");\n  }\n}",
+      "Python": "a = [5,2,4,1]\nfor i in range(len(a)-1):\n    m = i\n    for j in range(i+1,len(a)):\n        if a[j]<a[m]: m=j\n    a[i],a[m] = a[m],a[i]\nprint(*a)"
+    },
+    "out": "1 2 4 5"
+  },
+  {
+    "unit": "trees",
+    "title": "Inorder traversal",
+    "lab": 0,
+    "def": "Inorder traversal visits the left subtree, then the current node, then the right subtree. A binary search tree yields its keys in sorted order.",
+    "task": "Print the keys in ascending order without sorting them separately.",
+    "cost": "Θ(n) time, O(h) stack space",
+    "extra": "All four nodes are printed once. The deepest path 5 → 9 → 7 has three nonempty frames. An unbalanced tree can require n frames.",
+    "kind": "tree",
+    "steps": [
+      {
+        "values": [
+          "5",
+          "*2",
+          "9",
+          "7"
+        ],
+        "action": "Descend left",
+        "why": "2 has no left child. Print 2."
+      },
+      {
+        "values": [
+          "*5",
+          "2",
+          "9",
+          "7"
+        ],
+        "action": "Return to the root",
+        "why": "The left subtree is done. Print 5."
+      },
+      {
+        "values": [
+          "5",
+          "2",
+          "9",
+          "*7"
+        ],
+        "action": "Explore the left child of 9",
+        "why": "Visit 7 before its parent. Print 7."
+      },
+      {
+        "values": [
+          "5",
+          "2",
+          "*9",
+          "7"
+        ],
+        "action": "Finish the right subtree",
+        "why": "Print 9. There is no right child."
+      }
+    ],
+    "codes": {
+      "C": "#include <stdio.h>\nstruct N {\n  int v;\n  struct N *l, *r;\n};\nvoid visit(struct N* p) {\n  if (!p) return;\n  visit(p->l);\n  printf(\"%d \", p->v);\n  visit(p->r);\n}\nint main(void) {\n  struct N a = {2, 0, 0}, b = {7, 0, 0}, c = {9, &b, 0},\n           root = {5, &a, &c};\n  visit(&root);\n  return 0;\n}",
+      "Java": "class Main {\n  record N(int v, N l, N r) {}\n  static void visit(N p) {\n    if (p == null)\n      return;\n    visit(p.l);\n    System.out.print(p.v + \" \");\n    visit(p.r);\n  }\n  public static void main(String[] args) {\n    visit(new N(5, new N(2, null, null),\n        new N(9, new N(7, null, null), null)));\n  }\n}",
+      "Python": "def visit(p):\n    if p is None: return\n    visit(p[1])\n    print(p[0],end=\" \")\n    visit(p[2])\nvisit((5,(2,None,None),(9,(7,None,None),None)))"
+    },
+    "out": "2 5 7 9"
+  }
+]

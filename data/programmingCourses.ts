@@ -240,7 +240,7 @@ export const courses = [
     name: "Data Structures and Algorithms",
     title: "DSA Notes for BCA, TU CSIT and FWU CSIT",
     description:
-      "Study data structures and algorithms with 11 unit PDFs covering stacks, queues, lists, recursion, trees, sorting, searching and graphs.",
+      "Explore 11 DSA units and eight labs for BCA and CSIT with visual algorithms, time complexity, lecture PDFs and solved programs in C, Java and Python.",
     guide:
       "For TU CSIT third semester (CSC211) and Far Western University (FWU) CSIT second semester (CSIT.121), match topics to your syllabus. Use Units 2–5 for linear structures, 7 and 10 for trees and graphs, and 8–9 for sorting and searching.",
     refs: [

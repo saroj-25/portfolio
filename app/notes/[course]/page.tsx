@@ -1,3 +1,4 @@
+import dsa from "@/data/dsa.json";
 import java from "@/data/javaLessons.json";
 import CSyllabus from "./CSyllabus";
 import "./c-course.css";
@@ -28,6 +29,7 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function CoursePage({ params }: Props) {
   const c = await courseFor(params);
+  const isDsa = c.slug === "data-structures-and-algorithms";
   const isC = c.slug === "c-programming";
   const path = "/notes/" + c.slug;
   return (
@@ -61,6 +63,40 @@ export default async function CoursePage({ params }: Props) {
           <a href="#guide">Course guide and references ↓</a>
         </p>
       </header>
+      <Link className="text-link" href={"/notes/tu-questions#" + c.slug}>
+        TU exam questions and worked solutions →
+      </Link>
+      {isDsa && (
+        <section className="notes-course-guide" id="labs">
+          <h2>DSA labs</h2>
+          <p>
+            Choose C, Java or Python in each lab. Predict the output, step
+            through the diagram and check your result.
+          </p>
+          <div className="notes-grid">
+            {dsa
+              .filter((t) => t.lab)
+              .sort((a, b) => a.lab - b.lab)
+              .map((t) => (
+                <Link
+                  key={t.lab}
+                  className="notes-card"
+                  href={
+                    path +
+                    "/" +
+                    t.unit +
+                    "#concept-" +
+                    (1 + dsa.filter((x) => x.unit === t.unit).indexOf(t))
+                  }
+                >
+                  <span className="eyebrow">LAB {t.lab}</span>
+                  <h3>{t.title}</h3>
+                </Link>
+              ))}
+          </div>
+          <h2>Lecture notes by unit</h2>
+        </section>
+      )}
       {isC ? (
         <CSyllabus lessons={c.units} />
       ) : (
@@ -91,9 +127,11 @@ export default async function CoursePage({ params }: Props) {
                 <p>{u.question}</p>
               )}
               <span className="notes-card-footer">
-                {c.slug === "advanced-java"
-                  ? "Explore lessons →"
-                  : "Study unit and PDF ↗"}
+                {isDsa
+                  ? "Lecture notes and visuals →"
+                  : c.slug === "advanced-java"
+                    ? "Explore lessons →"
+                    : "Study unit and PDF ↗"}
               </span>
             </Link>
           ))}

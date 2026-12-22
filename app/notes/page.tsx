@@ -26,6 +26,10 @@ export default function Notes() {
           classroom.
         </p>
       </header>
+      <Link className="text-link" href="/notes/tu-questions">
+        TU exam questions and worked solutions →
+      </Link>
+      <br />
       <Link className="text-link" href="/notes/ai-search-visualizer">
         Try the AI search visualizer →
       </Link>

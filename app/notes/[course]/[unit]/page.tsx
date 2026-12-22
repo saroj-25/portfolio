@@ -1,3 +1,5 @@
+import dsa from "@/data/dsa.json";
+import Dsa from "./Dsa";
 import java from "@/data/javaLessons.json";
 import JavaDemo from "./JavaDemo";
 import Lessons from "./Lessons";
@@ -62,6 +64,20 @@ async function lesson(params: Props["params"]) {
 }
 export async function generateMetadata({ params }: Props) {
   const { title, u, path, c } = await lesson(params);
+  if (c.slug === "data-structures-and-algorithms") {
+    const names = dsa
+      .filter((t) => t.unit === u.slug)
+      .map((t) => t.title)
+      .join(", ");
+    return notesMetadata(
+      (u.slug === "graphs" ? "Graphs, MST and Dijkstra" : u.title) +
+        " | DSA Notes for BCA & CSIT",
+      "Study " +
+        names +
+        " with step-by-step visuals, worked complexity, lecture PDFs and code in C, Java and Python.",
+      path,
+    );
+  }
   if (c.slug === "advanced-java") {
     const unit = java[u.slug as keyof typeof java];
     return notesMetadata(
@@ -75,6 +91,10 @@ export async function generateMetadata({ params }: Props) {
 export default async function UnitPage({ params }: Props) {
   const { c, u, base, path, title, prev, next, isC, group, label } =
     await lesson(params);
+  const demos =
+    c.slug === "data-structures-and-algorithms"
+      ? dsa.filter((t) => t.unit === u.slug)
+      : undefined;
   const j =
     c.slug === "advanced-java" ? java[u.slug as keyof typeof java] : undefined;
   const items = isC ? content[u.slug as keyof typeof content] : j?.items;
@@ -84,7 +104,9 @@ export default async function UnitPage({ params }: Props) {
       <Resource
         title={title}
         description={j?.description ?? u.summary}
-        topics={j?.items.map((item) => item.title)}
+        topics={
+          demos?.map((t) => t.title) ?? j?.items.map((item) => item.title)
+        }
         path={path}
         file={"file" in u ? u.file : undefined}
       />
@@ -121,9 +143,27 @@ export default async function UnitPage({ params }: Props) {
             {label} lessons and labs →
           </Link>
         )}
-        {j && <h2>Lecture notes</h2>}
+        {(j || demos) && <h2>Lecture notes</h2>}
         {"file" in u && <NoteReader file={u.file} title={u.title} />}
       </header>
+      {demos && (
+        <>
+          <nav className="note-topics" aria-label="Visual lessons">
+            {demos.map((t, i) => (
+              <a key={t.title} href={"#concept-" + (i + 1)}>
+                {t.lab ? "Lab " + t.lab + " · " : ""}
+                {t.title} ↓{" "}
+              </a>
+            ))}
+          </nav>
+          {demos.map((t, i) => (
+            <Dsa key={t.title} topic={t} number={i + 1} />
+          ))}
+          <Link className="text-link" href={base + "#labs"}>
+            All eight DSA labs →
+          </Link>
+        </>
+      )}
       {j && (
         <>
           <JavaDemo key={u.slug} steps={j.steps} title={j.demo} />

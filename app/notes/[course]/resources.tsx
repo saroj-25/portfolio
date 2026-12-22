@@ -31,19 +31,23 @@ export function Resource({
   topics?: string[];
   file?: string;
 }) {
+  const isDsa = path.startsWith("/notes/data-structures-and-algorithms");
   const data = {
     "@context": "https://schema.org",
     "@type": "LearningResource",
     "@id": SITE_URL + path + "#resource",
-    ...(path === "/notes/advanced-java" || topics
+    ...(path === "/notes/advanced-java" || isDsa || topics
       ? {
-          educationalLevel: "BCA 6th semester",
+          educationalLevel: isDsa ? "Undergraduate" : "BCA 6th semester",
           teaches: topics,
           isPartOf: topics
             ? {
-                "@id": SITE_URL + "/notes/advanced-java#resource",
+                "@id":
+                  SITE_URL + path.slice(0, path.lastIndexOf("/")) + "#resource",
                 "@type": "LearningResource",
-                name: "Advanced Java Notes for BCA 6th Semester (CACS354)",
+                name: isDsa
+                  ? "DSA Notes for BCA, TU CSIT and FWU CSIT"
+                  : "Advanced Java Notes for BCA 6th Semester (CACS354)",
               }
             : undefined,
           hasPart: topics?.map((name, i) => ({
