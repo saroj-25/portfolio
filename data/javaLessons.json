@@ -1,0 +1,647 @@
+{
+  "gui-programming": {
+    "demo": "What happens after a click?",
+    "setup": "Use JDK 17 or later. Save one example at a time as Main.java and run java Main.java. These Swing examples print component state without opening a window.",
+    "lab": "Build a counter with two buttons. Disable Undo at zero and test three clicks followed by two undos.",
+    "steps": [
+      [
+        "Ready",
+        "count = 0",
+        "The button has a listener and the label reads 0."
+      ],
+      [
+        "Click",
+        "button.doClick()",
+        "Swing fires an action event."
+      ],
+      [
+        "Listener",
+        "count++",
+        "The handler increments the counter once."
+      ],
+      [
+        "Refresh",
+        "label.setText(\"1\")",
+        "The label now displays the new count."
+      ]
+    ],
+    "items": [
+      {
+        "title": "Swing components",
+        "points": [
+          "Labels present text.",
+          "Buttons accept actions."
+        ],
+        "definition": "A component is a building block of a graphical interface.",
+        "syntax": "new JLabel(text)",
+        "question": "What text does the updated label hold?",
+        "code": "import javax.swing.*;\nimport java.awt.GridLayout;\nclass Main {\n  public static void main(String[] args) throws Exception {\n    SwingUtilities.invokeAndWait(() -> {\n      JLabel l = new JLabel(\"Wait\");\n      l.setText(\"Ready\");\n      System.out.println(l.getText());\n    });\n  }\n}",
+        "output": "Ready",
+        "alternative": "Wait",
+        "why": "The setter replaces the initial caption.",
+        "file": "Main.java",
+        "flow": [
+          "steps",
+          "Ready",
+          "Click",
+          "Listener",
+          "Refresh",
+          "Finish"
+        ]
+      },
+      {
+        "title": "Containers",
+        "points": [
+          "A panel groups children.",
+          "Adding a child changes the component count."
+        ],
+        "definition": "A container holds and arranges other components.",
+        "syntax": "panel.add(component)",
+        "question": "How many controls belong to this panel?",
+        "code": "import javax.swing.*;\nimport java.awt.GridLayout;\nclass Main {\n  public static void main(String[] args) throws Exception {\n    SwingUtilities.invokeAndWait(() -> {\n      JPanel p = new JPanel();\n      p.add(new JLabel(\"Name\"));\n      p.add(new JTextField(10));\n      System.out.println(p.getComponentCount());\n    });\n  }\n}",
+        "output": "2",
+        "alternative": "10",
+        "why": "The field width is measured in columns, not children.",
+        "file": "Main.java"
+      },
+      {
+        "title": "Grid layout",
+        "points": [
+          "Cells share the available space equally.",
+          "Zero rows lets the row count grow."
+        ],
+        "definition": "GridLayout arranges children in a rectangular grid.",
+        "syntax": "new GridLayout(0, columns)",
+        "question": "How many rows do five buttons need in two columns?",
+        "code": "import javax.swing.*;\nimport java.awt.GridLayout;\nclass Main {\n  public static void main(String[] args) throws Exception {\n    SwingUtilities.invokeAndWait(() -> {\n      JPanel p = new JPanel(new GridLayout(0,2));\n      for(int i=0;i<5;i++) p.add(new JButton());\n      System.out.println((p.getComponentCount()+1)/2);\n    });\n  }\n}",
+        "output": "3",
+        "alternative": "2",
+        "why": "The fifth button needs its own row.",
+        "file": "Main.java"
+      },
+      {
+        "title": "Action events",
+        "points": [
+          "Register a listener before clicking.",
+          "Each click can trigger several listeners."
+        ],
+        "definition": "An action listener is a callback for a command such as pressing a button.",
+        "syntax": "button.addActionListener(e -> action())",
+        "question": "Which caption appears after a simulated click?",
+        "code": "import javax.swing.*;\nimport java.awt.GridLayout;\nclass Main {\n  public static void main(String[] args) throws Exception {\n    SwingUtilities.invokeAndWait(() -> {\n      JButton b = new JButton(\"Start\");\n      b.addActionListener(e -> b.setText(\"Stop\"));\n      b.doClick();\n      System.out.println(b.getText());\n    });\n  }\n}",
+        "output": "Stop",
+        "alternative": "Start",
+        "why": "doClick runs the listener before the caption is read.",
+        "file": "Main.java"
+      },
+      {
+        "title": "Selection state",
+        "points": [
+          "Checkboxes hold a boolean.",
+          "A click toggles the selection."
+        ],
+        "definition": "A checkbox represents an independent on or off option.",
+        "syntax": "box.isSelected()",
+        "question": "Is the option still checked after two clicks?",
+        "code": "import javax.swing.*;\nimport java.awt.GridLayout;\nclass Main {\n  public static void main(String[] args) throws Exception {\n    SwingUtilities.invokeAndWait(() -> {\n      JCheckBox b = new JCheckBox(\"Lab\",true);\n      b.doClick(); b.doClick();\n      System.out.println(b.isSelected());\n    });\n  }\n}",
+        "output": "true",
+        "alternative": "false",
+        "why": "Two toggles restore the initial state.",
+        "file": "Main.java"
+      },
+      {
+        "title": "Event dispatch thread",
+        "points": [
+          "Keep event handlers short.",
+          "Move slow work to a background worker."
+        ],
+        "definition": "The EDT is the thread on which Swing dispatches events and updates components.",
+        "syntax": "SwingUtilities.invokeAndWait(task)",
+        "question": "Where does the callback run?",
+        "code": "import javax.swing.*;\nimport java.awt.GridLayout;\nclass Main {\n  public static void main(String[] args) throws Exception {\n    SwingUtilities.invokeAndWait(() -> {\n      System.out.println(SwingUtilities.isEventDispatchThread());\n    });\n  }\n}",
+        "output": "true",
+        "alternative": "false",
+        "why": "The outer invokeAndWait schedules the lambda on the EDT.",
+        "file": "Main.java"
+      }
+    ],
+    "searchTitle": "Swing GUI Programming Notes | BCA Advanced Java",
+    "description": "Build Swing interfaces with panels, grid layouts and action listeners. Trace a button click with Java examples and output quizzes for BCA 6th semester (CACS354)."
+  },
+  "jdbc": {
+    "demo": "Follow the result cursor",
+    "setup": "Use JDK 17+ and H2 2.3.232. Put the driver beside Main.java and run java -cp h2-2.3.232.jar Main.java. Each example creates a fresh in-memory table.",
+    "lab": "Transfer five marks between two rows in one transaction. Roll back if either update affects zero rows.",
+    "steps": [
+      [
+        "Before first",
+        "executeQuery()",
+        "The rows are ready but no row is selected."
+      ],
+      [
+        "Row 1",
+        "next() → true",
+        "Read 70 from the first row."
+      ],
+      [
+        "Row 2",
+        "next() → true",
+        "Read 90 from the second row."
+      ],
+      [
+        "After last",
+        "next() → false",
+        "Stop reading. There is no current row."
+      ]
+    ],
+    "items": [
+      {
+        "title": "Connections",
+        "points": [
+          "A JDBC URL identifies the database.",
+          "Close connections after use."
+        ],
+        "definition": "A connection is a session between Java and a database.",
+        "syntax": "DriverManager.getConnection(url)",
+        "question": "Is the session closed inside the try block?",
+        "code": "import java.sql.*;\nclass Main {\n  public static void main(String[] args) throws SQLException {\n    try(var c=DriverManager.getConnection(\"jdbc:h2:mem:school\");\n        var s=c.createStatement()){\n      s.executeUpdate(\"CREATE TABLE marks(score INT)\");\n      s.executeUpdate(\"INSERT INTO marks VALUES(70),(90)\");\n      System.out.println(c.isClosed());\n    }\n  }\n}",
+        "output": "false",
+        "alternative": "true",
+        "why": "Try-with-resources closes the connection on exit.",
+        "file": "Main.java",
+        "flow": [
+          "steps",
+          "Before first",
+          "Row 1",
+          "Row 2",
+          "After last",
+          "Finish"
+        ]
+      },
+      {
+        "title": "SQL updates",
+        "points": [
+          "Use executeUpdate for data changes.",
+          "Check the affected row count."
+        ],
+        "definition": "An update modifies rows matching a condition.",
+        "syntax": "s.executeUpdate(sql)",
+        "question": "How many scores change?",
+        "code": "import java.sql.*;\nclass Main {\n  public static void main(String[] args) throws SQLException {\n    try(var c=DriverManager.getConnection(\"jdbc:h2:mem:school\");\n        var s=c.createStatement()){\n      s.executeUpdate(\"CREATE TABLE marks(score INT)\");\n      s.executeUpdate(\"INSERT INTO marks VALUES(70),(90)\");\n      System.out.println(s.executeUpdate(\"UPDATE marks SET score=80 WHERE score<80\"));\n    }\n  }\n}",
+        "output": "1",
+        "alternative": "80",
+        "why": "Only 70 matches. The method returns a count.",
+        "file": "Main.java"
+      },
+      {
+        "title": "Bound parameters",
+        "points": [
+          "Placeholders represent values.",
+          "Parameter positions start at one."
+        ],
+        "definition": "A prepared statement separates SQL structure from input values.",
+        "syntax": "p.setInt(index,value)",
+        "question": "Which score exceeds 75?",
+        "code": "import java.sql.*;\nclass Main {\n  public static void main(String[] args) throws SQLException {\n    try(var c=DriverManager.getConnection(\"jdbc:h2:mem:school\");\n        var s=c.createStatement()){\n      s.executeUpdate(\"CREATE TABLE marks(score INT)\");\n      s.executeUpdate(\"INSERT INTO marks VALUES(70),(90)\");\n      try(var p=c.prepareStatement(\"SELECT score FROM marks WHERE score>?\")){\n        p.setInt(1,75);\n        try(var r=p.executeQuery()){ if(r.next()) System.out.println(r.getInt(1)); }\n      }\n    }\n  }\n}",
+        "output": "90",
+        "alternative": "70",
+        "why": "Binding 75 excludes the lower score.",
+        "file": "Main.java"
+      },
+      {
+        "title": "Result sets",
+        "points": [
+          "Advance before reading.",
+          "Stop when next returns false."
+        ],
+        "definition": "A ResultSet is a cursor over query results.",
+        "syntax": "while(r.next())",
+        "question": "What is the sum of both scores?",
+        "code": "import java.sql.*;\nclass Main {\n  public static void main(String[] args) throws SQLException {\n    try(var c=DriverManager.getConnection(\"jdbc:h2:mem:school\");\n        var s=c.createStatement()){\n      s.executeUpdate(\"CREATE TABLE marks(score INT)\");\n      s.executeUpdate(\"INSERT INTO marks VALUES(70),(90)\");\n      try(var r=s.executeQuery(\"SELECT score FROM marks\")){\n        int total=0;\n        while(r.next()) total+=r.getInt(\"score\");\n        System.out.println(total);\n      }\n    }\n  }\n}",
+        "output": "160",
+        "alternative": "90",
+        "why": "Each successful advance contributes one value.",
+        "file": "Main.java"
+      },
+      {
+        "title": "Transactions",
+        "points": [
+          "Turn off auto-commit to group changes.",
+          "Commit saves changes and rollback cancels them."
+        ],
+        "definition": "A transaction groups operations into a single decision to save or discard.",
+        "syntax": "c.rollback()",
+        "question": "How many rows survive a cancelled deletion?",
+        "code": "import java.sql.*;\nclass Main {\n  public static void main(String[] args) throws SQLException {\n    try(var c=DriverManager.getConnection(\"jdbc:h2:mem:school\");\n        var s=c.createStatement()){\n      s.executeUpdate(\"CREATE TABLE marks(score INT)\");\n      s.executeUpdate(\"INSERT INTO marks VALUES(70),(90)\");\n      c.setAutoCommit(false);\n      s.executeUpdate(\"DELETE FROM marks\");\n      c.rollback();\n      try(var r=s.executeQuery(\"SELECT COUNT(*) FROM marks\")){\n        r.next(); System.out.println(r.getInt(1));\n      }\n    }\n  }\n}",
+        "output": "2",
+        "alternative": "0",
+        "why": "The inserts were committed before manual mode began.",
+        "file": "Main.java"
+      },
+      {
+        "title": "Batch operations",
+        "points": [
+          "Queue commands before execution.",
+          "Inspect each returned count."
+        ],
+        "definition": "A batch sends a sequence of SQL commands through one statement.",
+        "syntax": "s.addBatch(sql)",
+        "question": "How many command results come back?",
+        "code": "import java.sql.*;\nclass Main {\n  public static void main(String[] args) throws SQLException {\n    try(var c=DriverManager.getConnection(\"jdbc:h2:mem:school\");\n        var s=c.createStatement()){\n      s.executeUpdate(\"CREATE TABLE marks(score INT)\");\n      s.executeUpdate(\"INSERT INTO marks VALUES(70),(90)\");\n      s.addBatch(\"INSERT INTO marks VALUES(65)\");\n      s.addBatch(\"DELETE FROM marks WHERE score<80\");\n      System.out.println(s.executeBatch().length);\n    }\n  }\n}",
+        "output": "2",
+        "alternative": "3",
+        "why": "The array has one entry per command even when a command affects several rows.",
+        "file": "Main.java"
+      }
+    ],
+    "searchTitle": "JDBC Database Programming Notes | BCA Advanced Java",
+    "description": "Practice SQL queries, prepared statements, result sets and transactions with H2. Trace a cursor with Java examples and output quizzes for BCA 6th semester (CACS354)."
+  },
+  "javabeans": {
+    "demo": "Trace a property change",
+    "setup": "Use JDK 17 or later. Save one example at a time as Main.java and run java Main.java. ",
+    "lab": "Add a bound score property. Reject scores outside 0–100 and verify that setting 80 twice fires just one change event.",
+    "steps": [
+      [
+        "Initial",
+        "score = 70",
+        "Register a listener before making changes."
+      ],
+      [
+        "Setter",
+        "setScore(85)",
+        "Save the old score before assigning 85."
+      ],
+      [
+        "Notify",
+        "firePropertyChange(\"score\",70,85)",
+        "The listener receives both values."
+      ],
+      [
+        "Repeat",
+        "setScore(85)",
+        "Equal integer values suppress a second notification."
+      ]
+    ],
+    "items": [
+      {
+        "title": "Bean properties",
+        "points": [
+          "Keep fields private.",
+          "Expose public accessors."
+        ],
+        "definition": "A property is a named value accessible through methods following JavaBeans conventions.",
+        "syntax": "getName() and setName(value)",
+        "question": "What value does the getter return?",
+        "code": "import java.beans.*;\npublic class Main {\n  private String name=\"Mina\";\n  private final PropertyChangeSupport events=new PropertyChangeSupport(this);\n  public String getName(){ return name; }\n  public void setName(String value){\n    String old=name;\n    name=value;\n    events.firePropertyChange(\"name\",old,value);\n  }\n  public boolean isNamed(){ return !name.isBlank(); }\n  public static void main(String[] args) throws Exception {\n    Main m=new Main();\n    m.setName(\"Asha\");\n    System.out.println(m.getName());\n  }\n}",
+        "output": "Asha",
+        "alternative": "Mina",
+        "why": "The setter replaced the default name.",
+        "file": "Main.java",
+        "flow": [
+          "steps",
+          "Initial",
+          "Setter",
+          "Notify",
+          "Repeat",
+          "Finish"
+        ]
+      },
+      {
+        "title": "Boolean accessors",
+        "points": [
+          "Use is for primitive boolean getters.",
+          "A getter alone can expose a read-only property."
+        ],
+        "definition": "A derived property computes its value from other state.",
+        "syntax": "public boolean isNamed()",
+        "question": "Is a blank name accepted as named?",
+        "code": "import java.beans.*;\npublic class Main {\n  private String name=\"Mina\";\n  private final PropertyChangeSupport events=new PropertyChangeSupport(this);\n  public String getName(){ return name; }\n  public void setName(String value){\n    String old=name;\n    name=value;\n    events.firePropertyChange(\"name\",old,value);\n  }\n  public boolean isNamed(){ return !name.isBlank(); }\n  public static void main(String[] args) throws Exception {\n    Main m=new Main();\n    m.setName(\" \");\n    System.out.println(m.isNamed());\n  }\n}",
+        "output": "false",
+        "alternative": "true",
+        "why": "isBlank recognizes whitespace.",
+        "file": "Main.java"
+      },
+      {
+        "title": "Introspection",
+        "points": [
+          "Tools can inspect public methods.",
+          "Descriptors identify read and write methods."
+        ],
+        "definition": "Introspection discovers the features a bean exposes at runtime.",
+        "syntax": "new PropertyDescriptor(name,type)",
+        "question": "Which method writes the name property?",
+        "code": "import java.beans.*;\npublic class Main {\n  private String name=\"Mina\";\n  private final PropertyChangeSupport events=new PropertyChangeSupport(this);\n  public String getName(){ return name; }\n  public void setName(String value){\n    String old=name;\n    name=value;\n    events.firePropertyChange(\"name\",old,value);\n  }\n  public boolean isNamed(){ return !name.isBlank(); }\n  public static void main(String[] args) throws Exception {\n    var d=new PropertyDescriptor(\"name\",Main.class);\n    System.out.println(d.getWriteMethod().getName());\n  }\n}",
+        "output": "setName",
+        "alternative": "getName",
+        "why": "The descriptor finds the setter by convention.",
+        "file": "Main.java"
+      },
+      {
+        "title": "Bound properties",
+        "points": [
+          "Listeners subscribe to changes.",
+          "Keep the previous value for comparison."
+        ],
+        "definition": "A bound property notifies registered observers when its value changes.",
+        "syntax": "firePropertyChange(key,old,next)",
+        "question": "What does the listener receive?",
+        "code": "import java.beans.*;\npublic class Main {\n  private String name=\"Mina\";\n  private final PropertyChangeSupport events=new PropertyChangeSupport(this);\n  public String getName(){ return name; }\n  public void setName(String value){\n    String old=name;\n    name=value;\n    events.firePropertyChange(\"name\",old,value);\n  }\n  public boolean isNamed(){ return !name.isBlank(); }\n  public static void main(String[] args) throws Exception {\n    Main m=new Main();\n    m.events.addPropertyChangeListener(e ->\n      System.out.println(e.getOldValue()+\" to \"+e.getNewValue()));\n    m.setName(\"Rita\");\n  }\n}",
+        "output": "Mina to Rita",
+        "alternative": "Rita to Rita",
+        "why": "The event carries the original name and the replacement.",
+        "file": "Main.java"
+      },
+      {
+        "title": "Constrained properties",
+        "points": [
+          "Ask listeners before assignment.",
+          "Handle a rejected proposal."
+        ],
+        "definition": "A constrained property allows listeners to veto a proposed change.",
+        "syntax": "fireVetoableChange(key,old,next)",
+        "question": "What remains after a listener rejects an empty name?",
+        "code": "import java.beans.*;\npublic class Main {\n  private String name=\"Mina\";\n  private final PropertyChangeSupport events=new PropertyChangeSupport(this);\n  public String getName(){ return name; }\n  public void setName(String value){\n    String old=name;\n    name=value;\n    events.firePropertyChange(\"name\",old,value);\n  }\n  public boolean isNamed(){ return !name.isBlank(); }\n  public static void main(String[] args) throws Exception {\n    Main m=new Main();\n    var v=new VetoableChangeSupport(m);\n    v.addVetoableChangeListener(e -> {\n      if(\"\".equals(e.getNewValue())) throw new PropertyVetoException(\"Empty\",e);\n    });\n    try { v.fireVetoableChange(\"name\",m.getName(),\"\"); m.setName(\"\"); }\n    catch(PropertyVetoException ex){ System.out.println(m.getName()); }\n  }\n}",
+        "output": "Mina",
+        "alternative": "Empty",
+        "why": "The exception skips assignment. The catch block prints the existing name.",
+        "file": "Main.java"
+      },
+      {
+        "title": "Indexed properties",
+        "points": [
+          "An index selects one item.",
+          "Index zero selects the first item."
+        ],
+        "definition": "An indexed property exposes individual elements using an accessor with an integer parameter.",
+        "syntax": "getTopic(int index)",
+        "question": "Which topic has index one?",
+        "code": "import java.beans.*;\npublic class Main {\n  private String name=\"Mina\";\n  private final PropertyChangeSupport events=new PropertyChangeSupport(this);\n  public String getName(){ return name; }\n  public void setName(String value){\n    String old=name;\n    name=value;\n    events.firePropertyChange(\"name\",old,value);\n  }\n  public String getTopic(int i){ return new String[]{\"Swing\",\"JDBC\"}[i]; }\n  public static void main(String[] args) throws Exception {\n    System.out.println(new Main().getTopic(1));\n  }\n}",
+        "output": "JDBC",
+        "alternative": "Swing",
+        "why": "Array positions start at zero.",
+        "file": "Main.java"
+      }
+    ],
+    "searchTitle": "JavaBeans Notes | BCA Advanced Java",
+    "description": "Explore getters, setters, introspection and bound properties. Trace a property change with Java examples and output quizzes for BCA 6th semester (CACS354)."
+  },
+  "servlets-jsp": {
+    "demo": "Follow a browser request",
+    "setup": "Use a Jakarta web project on Tomcat 10.1 with JDK 17. Deploy one Demo.java at a time under src/main/java/school and open /demo?unit=4 relative to the application. Place demo.jsp in src/main/webapp and open /demo.jsp?unit=4 separately. Outputs show response text.",
+    "lab": "Forward a servlet request to a JSP with a numeric score attribute. Show Pass for 40 or more and test 39, 40 and 41.",
+    "steps": [
+      [
+        "Browser",
+        "GET /demo?unit=4",
+        "The browser sends a query parameter."
+      ],
+      [
+        "Container",
+        "@WebServlet(\"/demo\")",
+        "Tomcat maps the path and calls doGet."
+      ],
+      [
+        "Handler",
+        "getParameter(\"unit\")",
+        "The servlet reads the string 4."
+      ],
+      [
+        "Response",
+        "getWriter().print(\"Unit 4\")",
+        "The browser receives Unit 4."
+      ]
+    ],
+    "items": [
+      {
+        "title": "Servlet mapping",
+        "points": [
+          "Annotations map paths.",
+          "A GET request calls doGet."
+        ],
+        "definition": "A servlet is a Java component managed by a web container to handle requests and responses.",
+        "syntax": "@WebServlet(\"/demo\")",
+        "question": "Which HTTP method does the address bar use?",
+        "code": "package school;\nimport jakarta.servlet.annotation.WebServlet;\nimport jakarta.servlet.http.*;\n@WebServlet(\"/demo\")\npublic class Demo extends HttpServlet {\n  @Override\n  protected void doGet(HttpServletRequest req, HttpServletResponse res)\n      throws java.io.IOException {\n    res.setContentType(\"text/plain;charset=UTF-8\");\n    var out=res.getWriter();\n    out.print(req.getMethod());\n  }\n}",
+        "output": "GET",
+        "alternative": "POST",
+        "why": "Opening a URL sends a GET request.",
+        "file": "Demo.java",
+        "flow": [
+          "steps",
+          "Browser",
+          "Container",
+          "Handler",
+          "Response",
+          "Finish"
+        ]
+      },
+      {
+        "title": "Request parameters",
+        "points": [
+          "Query values arrive as strings.",
+          "Missing keys return null."
+        ],
+        "definition": "A request parameter is a named input supplied by the client.",
+        "syntax": "req.getParameter(key)",
+        "question": "Which unit is selected by the example URL?",
+        "code": "package school;\nimport jakarta.servlet.annotation.WebServlet;\nimport jakarta.servlet.http.*;\n@WebServlet(\"/demo\")\npublic class Demo extends HttpServlet {\n  @Override\n  protected void doGet(HttpServletRequest req, HttpServletResponse res)\n      throws java.io.IOException {\n    res.setContentType(\"text/plain;charset=UTF-8\");\n    var out=res.getWriter();\n    out.print(\"4\".equals(req.getParameter(\"unit\")) ? \"Unit 4\" : \"Other\");\n  }\n}",
+        "output": "Unit 4",
+        "alternative": "Other",
+        "why": "The query string contains unit=4.",
+        "file": "Demo.java"
+      },
+      {
+        "title": "Session state",
+        "points": [
+          "Sessions span requests.",
+          "Attributes can store per-session data."
+        ],
+        "definition": "An HTTP session connects multiple requests from a client through a session identifier.",
+        "syntax": "req.getSession()",
+        "question": "What appears on the second visit in the same fresh session?",
+        "code": "package school;\nimport jakarta.servlet.annotation.WebServlet;\nimport jakarta.servlet.http.*;\n@WebServlet(\"/demo\")\npublic class Demo extends HttpServlet {\n  @Override\n  protected void doGet(HttpServletRequest req, HttpServletResponse res)\n      throws java.io.IOException {\n    res.setContentType(\"text/plain;charset=UTF-8\");\n    var out=res.getWriter();\n    var session=req.getSession();\n    Integer n=(Integer)session.getAttribute(\"visits\");\n    int count=n==null?1:n+1;\n    session.setAttribute(\"visits\",count);\n    out.print(count);\n  }\n}",
+        "output": "2",
+        "alternative": "1",
+        "why": "The first request stores one and the next retrieves it. This counter assumes sequential requests.",
+        "file": "Demo.java"
+      },
+      {
+        "title": "JSP expressions",
+        "points": [
+          "A JSP becomes a servlet.",
+          "An expression inserts its result into the response."
+        ],
+        "definition": "A JSP is a server-side template for generating response content.",
+        "syntax": "<%= expression %>",
+        "question": "What is the displayed total?",
+        "code": "Total <%= 6 * 7 %>",
+        "output": "Total 42",
+        "alternative": "Total 67",
+        "why": "Java evaluates the multiplication before writing the response.",
+        "file": "demo.jsp"
+      },
+      {
+        "title": "Expression language",
+        "points": [
+          "EL reads scoped values.",
+          "The param object exposes request parameters."
+        ],
+        "definition": "Expression Language evaluates expressions inside JSP templates.",
+        "syntax": "${param.key}",
+        "question": "What is the next unit after the example query value?",
+        "code": "Unit ${param.unit + 1}",
+        "output": "Unit 5",
+        "alternative": "Unit 41",
+        "why": "EL converts the numeric string for addition.",
+        "file": "demo.jsp"
+      },
+      {
+        "title": "Request scope",
+        "points": [
+          "Attributes live on the server.",
+          "Parameters and attributes occupy different namespaces."
+        ],
+        "definition": "Request scope holds data for the lifetime of one request, including internal forwards.",
+        "syntax": "${requestScope.key}",
+        "question": "Does a query parameter create an attribute automatically?",
+        "code": "${empty requestScope.unit ? \"No attribute\" : \"Found\"}",
+        "output": "No attribute",
+        "alternative": "Found",
+        "why": "The standalone JSP has a parameter but no servlet has set a unit attribute.",
+        "file": "demo.jsp"
+      }
+    ],
+    "searchTitle": "Servlets and JSP Notes | BCA Advanced Java",
+    "description": "Follow HTTP requests through Tomcat. Practice sessions, JSP expressions and request scope with Java examples and output quizzes for BCA 6th semester (CACS354)."
+  },
+  "rmi": {
+    "demo": "Trace a remote method call",
+    "setup": "Use JDK 17 or later. Save one example at a time as Main.java and run java Main.java. Use an isolated local lab with port 2099 available. Client and server share a JVM and communicate through a registry stub on localhost.",
+    "lab": "Split the example into server and client programs. Add a multiply method and compare a normal result with a call after stopping the server.",
+    "steps": [
+      [
+        "Publish",
+        "rebind(\"math\", stub)",
+        "Publish a remote reference in the registry."
+      ],
+      [
+        "Lookup",
+        "lookup(\"math\")",
+        "The client obtains a stub for the service."
+      ],
+      [
+        "Call",
+        "client.add(3,4)",
+        "The stub sends the two arguments to the service."
+      ],
+      [
+        "Return",
+        "7",
+        "The client receives the sum."
+      ]
+    ],
+    "items": [
+      {
+        "title": "Remote interfaces",
+        "points": [
+          "Extend Remote.",
+          "Declare RemoteException on remote methods."
+        ],
+        "definition": "A remote interface describes operations a client can call across JVM boundaries.",
+        "syntax": "interface MathService extends Remote",
+        "question": "What does the remote addition return?",
+        "code": "import java.rmi.*;\nimport java.rmi.registry.*;\nimport java.rmi.server.UnicastRemoteObject;\n\npublic class Main {\n  public interface MathService extends Remote {\n    int add(int a,int b) throws RemoteException;\n  }\n  public static void main(String[] args) throws Exception {\n    MathService service=(a,b)->a+b;\n    Registry local=LocateRegistry.createRegistry(2099);\n    try {\n      Remote stub=UnicastRemoteObject.exportObject(service,0);\n      try {\n        local.rebind(\"math\",stub);\n        Registry registry=LocateRegistry.getRegistry(\"127.0.0.1\",2099);\n        MathService client=(MathService)registry.lookup(\"math\");\n        System.out.println(client.add(3,4));\n      } finally { UnicastRemoteObject.unexportObject(service,true); }\n    } finally { UnicastRemoteObject.unexportObject(local,true); }\n  }\n}",
+        "output": "7",
+        "alternative": "34",
+        "why": "The interface declares integer arguments and an integer result.",
+        "file": "Main.java",
+        "flow": [
+          "steps",
+          "Publish",
+          "Lookup",
+          "Call",
+          "Return",
+          "Finish"
+        ]
+      },
+      {
+        "title": "Exporting objects",
+        "points": [
+          "Export an implementation once.",
+          "Port zero requests an available port."
+        ],
+        "definition": "Exporting makes a remote object ready to receive incoming calls.",
+        "syntax": "UnicastRemoteObject.exportObject(service,0)",
+        "question": "Is the exported stub the implementation itself?",
+        "code": "import java.rmi.*;\nimport java.rmi.registry.*;\nimport java.rmi.server.UnicastRemoteObject;\n\npublic class Main {\n  public interface MathService extends Remote {\n    int add(int a,int b) throws RemoteException;\n  }\n  public static void main(String[] args) throws Exception {\n    MathService service=(a,b)->a+b;\n    Registry local=LocateRegistry.createRegistry(2099);\n    try {\n      Remote stub=UnicastRemoteObject.exportObject(service,0);\n      try {\n        local.rebind(\"math\",stub);\n        Registry registry=LocateRegistry.getRegistry(\"127.0.0.1\",2099);\n        MathService client=(MathService)registry.lookup(\"math\");\n        System.out.println(stub==service);\n      } finally { UnicastRemoteObject.unexportObject(service,true); }\n    } finally { UnicastRemoteObject.unexportObject(local,true); }\n  }\n}",
+        "output": "false",
+        "alternative": "true",
+        "why": "The stub represents the implementation and delegates calls to it.",
+        "file": "Main.java"
+      },
+      {
+        "title": "Registry names",
+        "points": [
+          "Bind services under names.",
+          "Use list to discover registered names."
+        ],
+        "definition": "An RMI registry is a directory of named remote references.",
+        "syntax": "registry.list()",
+        "question": "What is the only registered name?",
+        "code": "import java.rmi.*;\nimport java.rmi.registry.*;\nimport java.rmi.server.UnicastRemoteObject;\n\npublic class Main {\n  public interface MathService extends Remote {\n    int add(int a,int b) throws RemoteException;\n  }\n  public static void main(String[] args) throws Exception {\n    MathService service=(a,b)->a+b;\n    Registry local=LocateRegistry.createRegistry(2099);\n    try {\n      Remote stub=UnicastRemoteObject.exportObject(service,0);\n      try {\n        local.rebind(\"math\",stub);\n        Registry registry=LocateRegistry.getRegistry(\"127.0.0.1\",2099);\n        MathService client=(MathService)registry.lookup(\"math\");\n        System.out.println(registry.list()[0]);\n      } finally { UnicastRemoteObject.unexportObject(service,true); }\n    } finally { UnicastRemoteObject.unexportObject(local,true); }\n  }\n}",
+        "output": "math",
+        "alternative": "MathService",
+        "why": "The binding uses the chosen string rather than the interface name.",
+        "file": "Main.java"
+      },
+      {
+        "title": "Lookup and stubs",
+        "points": [
+          "Lookup returns a remote reference.",
+          "Cast the result to the expected interface."
+        ],
+        "definition": "A stub is a local proxy that forwards method calls to a remote object.",
+        "syntax": "registry.lookup(name)",
+        "question": "Does the client hold the server implementation directly?",
+        "code": "import java.rmi.*;\nimport java.rmi.registry.*;\nimport java.rmi.server.UnicastRemoteObject;\n\npublic class Main {\n  public interface MathService extends Remote {\n    int add(int a,int b) throws RemoteException;\n  }\n  public static void main(String[] args) throws Exception {\n    MathService service=(a,b)->a+b;\n    Registry local=LocateRegistry.createRegistry(2099);\n    try {\n      Remote stub=UnicastRemoteObject.exportObject(service,0);\n      try {\n        local.rebind(\"math\",stub);\n        Registry registry=LocateRegistry.getRegistry(\"127.0.0.1\",2099);\n        MathService client=(MathService)registry.lookup(\"math\");\n        System.out.println(client==service);\n      } finally { UnicastRemoteObject.unexportObject(service,true); }\n    } finally { UnicastRemoteObject.unexportObject(local,true); }\n  }\n}",
+        "output": "false",
+        "alternative": "true",
+        "why": "The lookup travels through the registry stub and returns a proxy.",
+        "file": "Main.java"
+      },
+      {
+        "title": "Passing values",
+        "points": [
+          "Primitive arguments travel by value.",
+          "Assign a returned value to keep it."
+        ],
+        "definition": "Pass by value sends a copy of a value to the remote operation.",
+        "syntax": "int result=client.add(x,y)",
+        "question": "What remains in the caller after adding five?",
+        "code": "import java.rmi.*;\nimport java.rmi.registry.*;\nimport java.rmi.server.UnicastRemoteObject;\n\npublic class Main {\n  public interface MathService extends Remote {\n    int add(int a,int b) throws RemoteException;\n  }\n  public static void main(String[] args) throws Exception {\n    MathService service=(a,b)->a+b;\n    Registry local=LocateRegistry.createRegistry(2099);\n    try {\n      Remote stub=UnicastRemoteObject.exportObject(service,0);\n      try {\n        local.rebind(\"math\",stub);\n        Registry registry=LocateRegistry.getRegistry(\"127.0.0.1\",2099);\n        MathService client=(MathService)registry.lookup(\"math\");\n        int x=10;\n        int result=client.add(x,5);\n        System.out.println(x+\" \"+result);\n      } finally { UnicastRemoteObject.unexportObject(service,true); }\n    } finally { UnicastRemoteObject.unexportObject(local,true); }\n  }\n}",
+        "output": "10 15",
+        "alternative": "15 15",
+        "why": "Only the new variable receives the result.",
+        "file": "Main.java"
+      },
+      {
+        "title": "Unbinding",
+        "points": [
+          "Removing a name prevents fresh lookups.",
+          "Existing stubs can still work."
+        ],
+        "definition": "Unbinding removes a registry entry without unexporting its service.",
+        "syntax": "registry.unbind(name)",
+        "question": "Can an existing client still obtain a sum?",
+        "code": "import java.rmi.*;\nimport java.rmi.registry.*;\nimport java.rmi.server.UnicastRemoteObject;\n\npublic class Main {\n  public interface MathService extends Remote {\n    int add(int a,int b) throws RemoteException;\n  }\n  public static void main(String[] args) throws Exception {\n    MathService service=(a,b)->a+b;\n    Registry local=LocateRegistry.createRegistry(2099);\n    try {\n      Remote stub=UnicastRemoteObject.exportObject(service,0);\n      try {\n        local.rebind(\"math\",stub);\n        Registry registry=LocateRegistry.getRegistry(\"127.0.0.1\",2099);\n        MathService client=(MathService)registry.lookup(\"math\");\n        local.unbind(\"math\");\n        System.out.println(client.add(2,6));\n      } finally { UnicastRemoteObject.unexportObject(service,true); }\n    } finally { UnicastRemoteObject.unexportObject(local,true); }\n  }\n}",
+        "output": "8",
+        "alternative": "Not bound",
+        "why": "The client already has a reference and the service remains exported until cleanup.",
+        "file": "Main.java"
+      }
+    ],
+    "searchTitle": "Java RMI Notes | BCA Advanced Java",
+    "description": "Explore remote interfaces, registry lookup and stubs. Trace a remote method call with Java examples and output quizzes for BCA 6th semester (CACS354)."
+  }
+}

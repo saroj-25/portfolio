@@ -6,7 +6,9 @@ import CPractice from "../CPractice";
 import type lessons from "@/data/cLessons.json";
 import Link from "next/link";
 
-type Example = (typeof lessons)[keyof typeof lessons][number];
+type Example = (typeof lessons)[keyof typeof lessons][number] & {
+  file?: string;
+};
 function Prediction({
   example: e,
   index,
@@ -19,7 +21,7 @@ function Prediction({
   if ((e.title.length + index) % 2) options.reverse();
   return (
     <div className="predict">
-      <h3>What will it print?</h3>
+      <h3>What output do you expect?</h3>
       <div>
         {options.map((o) => (
           <button
@@ -229,6 +231,7 @@ export default function Lessons({
               </p>
             )}
             <CPractice
+              file={e.file}
               code={e.code}
               input={"input" in e ? e.input : undefined}
             />

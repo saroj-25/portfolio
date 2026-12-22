@@ -1,3 +1,5 @@
+import java from "@/data/javaLessons.json";
+import JavaDemo from "./JavaDemo";
 import Lessons from "./Lessons";
 import content from "@/data/cLessons.json";
 import CPractice from "../CPractice";
@@ -59,19 +61,30 @@ async function lesson(params: Props["params"]) {
   };
 }
 export async function generateMetadata({ params }: Props) {
-  const { title, u, path } = await lesson(params);
+  const { title, u, path, c } = await lesson(params);
+  if (c.slug === "advanced-java") {
+    const unit = java[u.slug as keyof typeof java];
+    return notesMetadata(
+      unit.searchTitle + " | Saroj Bhandari",
+      unit.description,
+      path,
+    );
+  }
   return notesMetadata(title + " | Saroj Bhandari", u.summary, path);
 }
 export default async function UnitPage({ params }: Props) {
   const { c, u, base, path, title, prev, next, isC, group, label } =
     await lesson(params);
-  const items = isC ? content[u.slug as keyof typeof content] : undefined;
+  const j =
+    c.slug === "advanced-java" ? java[u.slug as keyof typeof java] : undefined;
+  const items = isC ? content[u.slug as keyof typeof content] : j?.items;
   const practice = isC ? practiceCode[u.slug] : undefined;
   return (
     <>
       <Resource
         title={title}
-        description={u.summary}
+        description={j?.description ?? u.summary}
+        topics={j?.items.map((item) => item.title)}
         path={path}
         file={"file" in u ? u.file : undefined}
       />
@@ -81,6 +94,7 @@ export default async function UnitPage({ params }: Props) {
       </nav>
       <header className="detail-intro">
         <p className="eyebrow">
+          {j && "BCA 6TH SEMESTER · CACS354 · "}
           {c.name.toUpperCase()} · {label.toUpperCase()}{" "}
           {(!isC || group) && "OF " + (isC ? bcaUnits.length : c.units.length)}
         </p>
@@ -107,8 +121,17 @@ export default async function UnitPage({ params }: Props) {
             {label} lessons and labs →
           </Link>
         )}
-        {"file" in u && <NoteReader file={u.file} title={u.title} />}
+        {"file" in u && !j && <NoteReader file={u.file} title={u.title} />}
       </header>
+      {j && (
+        <>
+          <JavaDemo key={u.slug} steps={j.steps} title={j.demo} />
+          <div className="c-lab">
+            <b>Run the examples</b>
+            <p>{j.setup}</p>
+          </div>
+        </>
+      )}
       {items && (
         <Lessons key={u.slug} items={items} graphics={u.slug === "graphics"} />
       )}
@@ -137,6 +160,16 @@ export default async function UnitPage({ params }: Props) {
         >
           Explore algorithm analysis →
         </Link>
+      )}
+      {j && "file" in u && (
+        <div className="c-lab">
+          <h3>Lab assignment</h3>
+          <p>{j.lab}</p>
+          <details>
+            <summary>Original lecture notes</summary>
+            <NoteReader file={u.file} title={u.title} />
+          </details>
+        </div>
       )}
       <nav aria-label="Unit navigation" className="detail-footer">
         {prev && <Link href={base + "/" + prev.slug}>← {prev.title}</Link>}

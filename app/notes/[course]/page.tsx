@@ -1,3 +1,4 @@
+import java from "@/data/javaLessons.json";
 import CSyllabus from "./CSyllabus";
 import "./c-course.css";
 import Link from "next/link";
@@ -37,7 +38,9 @@ export default async function CoursePage({ params }: Props) {
       </nav>
       <header className="detail-intro">
         <p className="eyebrow">
-          {isC ? (
+          {c.slug === "advanced-java" ? (
+            "CACS354 · 5 UNITS · 30 CONCEPTS"
+          ) : isC ? (
             "TU BCA · 2025 SYLLABUS · 6 UNITS"
           ) : (
             <>
@@ -69,11 +72,29 @@ export default async function CoursePage({ params }: Props) {
               href={path + "/" + u.slug}
             >
               <span className="eyebrow">
-                UNIT {i + 1} · {"pages" in u && Number(u.pages)} PAGES
+                UNIT {i + 1} ·{" "}
+                {c.slug === "advanced-java"
+                  ? "6 CONCEPTS"
+                  : "pages" in u && u.pages + " PAGES"}
               </span>
               <h2>{u.title}</h2>
-              <p>{u.question}</p>
-              <span className="notes-card-footer">Study unit and PDF ↗</span>
+              {c.slug === "advanced-java" ? (
+                <>
+                  <strong>{java[u.slug as keyof typeof java].demo}</strong>
+                  <p>
+                    {java[u.slug as keyof typeof java].items
+                      .map((e) => e.title)
+                      .join(" · ")}
+                  </p>
+                </>
+              ) : (
+                <p>{u.question}</p>
+              )}
+              <span className="notes-card-footer">
+                {c.slug === "advanced-java"
+                  ? "Explore lessons →"
+                  : "Study unit and PDF ↗"}
+              </span>
             </Link>
           ))}
         </div>

@@ -1,0 +1,52 @@
+.trace {
+  margin: 2rem 0;
+  padding: clamp(16px, 4vw, 36px);
+  background: linear-gradient(115deg, #102040, #123655);
+  color: white;
+  border-radius: 22px;
+}
+.trace small,
+.trace code {
+  color: #8af1d4;
+  letter-spacing: 0.04em;
+}
+.trace h2 {
+  color: white;
+  margin: 0.5em 0 1em;
+  font-size: clamp(22px, 4vw, 32px);
+}
+.trace div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.trace button {
+  background: transparent;
+  color: white;
+  border: 1px solid #8aa8c3;
+  border-radius: 24px;
+  cursor: pointer;
+  padding: 10px 16px;
+  font: inherit;
+}
+.trace button[aria-pressed="true"],
+.trace button:hover:enabled {
+  color: #102040;
+  background: #99efd7;
+}
+.trace button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.trace article {
+  margin: 20px 0;
+  padding: 18px;
+  background: #091830;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+.trace article p {
+  color: #e3edff;
+  line-height: 1.6;
+  margin: 10px 0 0;
+}

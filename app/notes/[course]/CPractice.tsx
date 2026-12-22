@@ -3,13 +3,15 @@ import { useState } from "react";
 import { Copy, Check } from "lucide-react";
 
 const tokens =
-  /(\/\/.*|"(?:\\.|[^"\\])*"|'.*?'|#include|<stdio\.h>|\b(?:int|double|char|void|return|for|while|do|if|else|struct|FILE|unsigned|static|typedef|enum|union)\b|\b\d+(?:\.\d+)?\b)/g;
+  /(\/\/.*|"(?:\\.|[^"\\])*"|'.*?'|#include|<stdio\.h>|\b(?:public|private|class|interface|import|extends|implements|new|try|finally|throws|boolean|String|int|double|char|void|return|for|while|do|if|else|struct|FILE|unsigned|static|typedef|enum|union)\b|\b\d+(?:\.\d+)?\b)/g;
 
 export default function CPractice({
   code,
+  file,
   input,
 }: {
   code: string;
+  file?: string;
   input?: string;
 }) {
   const [result, setResult] = useState("");
@@ -25,13 +27,15 @@ export default function CPractice({
   return (
     <div className="c-example">
       <div className="c-toolbar">
-        <span>C · {code.includes("main(") ? "main.c" : "Example"}</span>
+        <span>
+          {file || (code.includes("main(") ? "C · main.c" : "C · Example")}
+        </span>
         <button type="button" onClick={copy} aria-live="polite">
           {result === "Copied" ? <Check size={15} /> : <Copy size={15} />}
           {result || "Copy code"}
         </button>
       </div>
-      <pre tabIndex={0} aria-label="C source code">
+      <pre tabIndex={0} aria-label={file || "C source code"}>
         <code>
           {code.split(tokens).map((part, i) =>
             i % 2 === 0 ? (

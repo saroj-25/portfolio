@@ -22,16 +22,37 @@ export function Resource({
   title,
   description,
   path,
+  topics,
   file,
 }: {
   title: string;
   description: string;
   path: string;
+  topics?: string[];
   file?: string;
 }) {
   const data = {
     "@context": "https://schema.org",
     "@type": "LearningResource",
+    "@id": SITE_URL + path + "#resource",
+    ...(path === "/notes/advanced-java" || topics
+      ? {
+          educationalLevel: "BCA 6th semester",
+          teaches: topics,
+          isPartOf: topics
+            ? {
+                "@id": SITE_URL + "/notes/advanced-java#resource",
+                "@type": "LearningResource",
+                name: "Advanced Java Notes for BCA 6th Semester (CACS354)",
+              }
+            : undefined,
+          hasPart: topics?.map((name, i) => ({
+            "@type": "LearningResource",
+            name,
+            url: SITE_URL + path + "#concept-" + (i + 1),
+          })),
+        }
+      : {}),
     name: title,
     description,
     url: SITE_URL + path,

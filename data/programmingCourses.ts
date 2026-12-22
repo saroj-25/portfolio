@@ -156,7 +156,7 @@ export const courses = [
     name: "Advanced Java",
     title: "Advanced Java Notes for BCA 6th Semester (CACS354)",
     description:
-      "Study Swing, JDBC, JavaBeans, servlets, JSP and RMI with five unit PDFs, a BCA course outline and classroom questions.",
+      "Study Swing, JDBC, JavaBeans, servlets, JSP and RMI with interactive walkthroughs, Java examples, output quizzes and BCA lab assignments.",
     guide:
       "These units follow the supplied BCA sixth-semester CACS354 outline. Check whether your lab uses javax.servlet or jakarta.servlet before importing examples. The package names depend on the server version.",
     refs: [
