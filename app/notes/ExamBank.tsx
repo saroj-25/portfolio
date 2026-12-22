@@ -1,3 +1,4 @@
+import { examYears } from "@/data/examYears";
 import papers from "@/data/examQuestions.json";
 import ExamFilter from "./ExamFilter";
 export default function ExamBank({ subject }: { subject: string }) {
@@ -14,6 +15,14 @@ export default function ExamBank({ subject }: { subject: string }) {
         Solutions are teaching examples by Saroj Bhandari.
       </p>
       <ExamFilter
+        links={examYears
+          .filter((e) => e.course === subject)
+          .map(({ program, date, year, path }) => ({
+            program,
+            date,
+            year,
+            path,
+          }))}
         rows={papers
           .filter((p) => p.subject === subject)
           .map(({ program, year, question, answer, example, image, alt }) => ({

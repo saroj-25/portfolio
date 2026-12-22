@@ -1,18 +1,11 @@
 import Link from "next/link";
 import { notesMetadata } from "../metadata";
-import exams from "@/data/examQuestions.json";
+import { subjects, examYears } from "@/data/examYears";
 export const metadata = notesMetadata(
   "TU BCA and CSIT exam practice by subject | Saroj Bhandari",
   "Choose a subject to study past questions by year with worked solutions, code and diagrams.",
   "/notes/tu-questions",
 );
-const subjects = {
-  "advanced-java": "Advanced Java",
-  "c-programming": "C programming",
-  "data-structures-and-algorithms": "Data structures and algorithms",
-  "artificial-intelligence": "Artificial intelligence",
-  "design-and-analysis-of-algorithms": "Design and analysis of algorithms",
-};
 export default function Questions() {
   return (
     <>
@@ -25,23 +18,25 @@ export default function Questions() {
       </header>
       <div className="notes-grid">
         {Object.entries(subjects).map(([slug, title]) => {
-          const rows = exams.filter((r) => r.subject === slug);
+          const years = examYears.filter((e) => e.course === slug);
           return (
-            <Link
-              id={slug}
-              key={slug}
-              className="notes-card"
-              href={"/notes/" + slug + "#questions"}
-            >
-              <span className="eyebrow">{rows.length} QUESTIONS</span>
+            <section id={slug} key={slug} className="notes-card">
+              <span className="eyebrow">{years.length} EXAM YEARS</span>
               <h2>{title}</h2>
-              <p>
-                {Array.from(
-                  new Set(rows.map((r) => r.program + " " + r.year)),
-                ).join(" · ")}
-              </p>
-              <span className="notes-card-footer">Practice by year →</span>
-            </Link>
+              <div className="note-reader-actions">
+                {years.map((e) => (
+                  <Link key={e.path} href={e.path}>
+                    {e.program} {e.date}
+                  </Link>
+                ))}
+              </div>
+              <Link
+                className="notes-card-footer"
+                href={"/notes/" + slug + "#questions"}
+              >
+                Filter by program and year →
+              </Link>
+            </section>
           );
         })}
       </div>

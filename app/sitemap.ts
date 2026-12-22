@@ -1,3 +1,4 @@
+import { examYears } from "@/data/examYears";
 import { cLabPath, cLabs } from "@/data/cLabs";
 import { courses } from "@/data/programmingCourses";
 import type { MetadataRoute } from "next";
@@ -19,6 +20,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/notes/tu-questions` },
     { url: `${SITE_URL}${AI_NOTES_PATH}` },
     { url: SITE_URL + cLabPath },
+    { url: SITE_URL + "/notes/advanced-java/advanced-java-complete.pdf" },
+    ...examYears.map((e) => ({ url: SITE_URL + e.path })),
     ...cLabs.map((l) => ({ url: SITE_URL + l.path })),
     ...courses.flatMap((c) => [
       { url: SITE_URL + "/notes/" + c.slug },

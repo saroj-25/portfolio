@@ -1,0 +1,31 @@
+.question {
+  border-top: 1px solid var(--line);
+  padding: 32px 0;
+  line-height: 1.75;
+  scroll-margin-top: 95px;
+}
+.question h2 {
+  font-size: clamp(21px, 3vw, 29px);
+  margin: 12px 0 20px;
+}
+.question h3 {
+  color: #226456;
+  font-size: 17px;
+  margin: 18px 0 6px;
+}
+.question img {
+  max-width: 100%;
+  height: auto;
+  margin: 24px auto;
+  background: white;
+}
+.question pre {
+  padding: 20px;
+  background: #102540;
+  color: #effaff;
+  border-radius: 14px;
+  overflow: auto;
+  line-height: 1.65;
+  margin-top: 18px;
+  font-size: 14px;
+}

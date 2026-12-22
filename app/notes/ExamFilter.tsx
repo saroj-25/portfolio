@@ -1,12 +1,19 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import s from "./ExamFilter.module.css";
 type Question = Record<
   "program" | "year" | "question" | "answer" | "example" | "image" | "alt",
   string
 >;
-export default function ExamFilter({ rows }: { rows: Question[] }) {
+export default function ExamFilter({
+  rows,
+  links,
+}: {
+  rows: Question[];
+  links: { program: string; date: string; year: string; path: string }[];
+}) {
   const [program, setProgram] = useState("");
   const [year, setYear] = useState("");
   const programs = Array.from(new Set(rows.map((r) => r.program)));
@@ -48,6 +55,20 @@ export default function ExamFilter({ rows }: { rows: Question[] }) {
           {shown.length} {shown.length === 1 ? "question" : "questions"}
         </span>
       </div>
+      <nav
+        aria-label="Year-wise solutions"
+        className="note-reader-actions"
+        style={{ marginBottom: 20 }}
+      >
+        <strong>Open solved questions</strong>
+        {links
+          .filter((l) => shown.some((r) => r.year === l.year))
+          .map((l) => (
+            <Link key={l.path} href={l.path}>
+              {l.program} {l.date}
+            </Link>
+          ))}
+      </nav>
       {shown.map((r, i) => (
         <details key={r.question}>
           <summary>
