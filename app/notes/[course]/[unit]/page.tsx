@@ -121,7 +121,8 @@ export default async function UnitPage({ params }: Props) {
             {label} lessons and labs →
           </Link>
         )}
-        {"file" in u && !j && <NoteReader file={u.file} title={u.title} />}
+        {j && <h2>Lecture notes</h2>}
+        {"file" in u && <NoteReader file={u.file} title={u.title} />}
       </header>
       {j && (
         <>
@@ -161,14 +162,10 @@ export default async function UnitPage({ params }: Props) {
           Explore algorithm analysis →
         </Link>
       )}
-      {j && "file" in u && (
+      {j && (
         <div className="c-lab">
           <h3>Lab assignment</h3>
           <p>{j.lab}</p>
-          <details>
-            <summary>Original lecture notes</summary>
-            <NoteReader file={u.file} title={u.title} />
-          </details>
         </div>
       )}
       <nav aria-label="Unit navigation" className="detail-footer">
