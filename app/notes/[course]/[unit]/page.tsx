@@ -1,3 +1,4 @@
+import { SqlLesson } from "../SemesterGuide";
 import JavaBoard from "./JavaBoard";
 import board from "@/data/javaBoard.json";
 import transcripts from "@/data/javaText.json";
@@ -67,6 +68,16 @@ async function lesson(params: Props["params"]) {
 }
 export async function generateMetadata({ params }: Props) {
   const { title, u, path, c } = await lesson(params);
+  if (c.slug === "multimedia" || c.slug === "dbms")
+    return notesMetadata(
+      title +
+        " | " +
+        (c.slug === "dbms"
+          ? "BCA & CSIT 4th Semester"
+          : "BCA 8th & CSIT 5th Semester"),
+      u.summary,
+      path,
+    );
   if (c.slug === "data-structures-and-algorithms") {
     const names = dsa
       .filter((t) => t.unit === u.slug)
@@ -147,9 +158,27 @@ export default async function UnitPage({ params }: Props) {
             {label} lessons and labs →
           </Link>
         )}
-        {(j || demos) && <h2>Lecture notes</h2>}
+        {(j || demos || c.slug === "dbms" || c.slug === "multimedia") && (
+          <h2>Lecture notes</h2>
+        )}
         {"file" in u && <NoteReader file={u.file} title={u.title} />}
       </header>
+      {c.slug === "dbms" &&
+        (u.slug === "creating-tables" || u.slug === "querying-data") && (
+          <section className="notes-course-guide">
+            <h2>SQL practice · Units 5 and 6</h2>
+            <p>
+              Work through the Sailors, Boats and Reserves tables. Predict which
+              sailors remain after a left join, then compare your query with the
+              worksheet.
+            </p>
+            <NoteReader
+              file="/notes/dbms/sql-practice.pdf"
+              title="SQL practice for Units 5 and 6"
+            />
+          </section>
+        )}
+      {c.slug === "dbms" && u.slug === "querying-data" && <SqlLesson />}
       {demos && (
         <>
           <nav className="note-topics" aria-label="Visual lessons">

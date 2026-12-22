@@ -6,8 +6,8 @@ import { notesMetadata } from "@/app/notes/metadata";
 import { DAA_NOTES_PATH } from "@/data/daaNotes";
 import { AI_NOTES_PATH } from "@/data/notes";
 export const metadata = notesMetadata(
-  "BCA & CSIT Notes — C, DSA, Advanced Java, AI and DAA | Saroj Bhandari",
-  "Read BCA and CSIT notes by Saroj Bhandari. Explore C programming, DSA, Advanced Java, AI and DAA lessons, worked examples and classroom exercises.",
+  "BCA & CSIT Notes — DBMS, Multimedia, C, DSA, Java, AI and DAA | Saroj Bhandari",
+  "Read BCA and CSIT notes by Saroj Bhandari. Explore DBMS, multimedia, C programming, DSA, Advanced Java, AI and DAA lessons, worked examples and classroom exercises.",
   "/notes",
 );
 
@@ -27,7 +27,7 @@ export default function Notes() {
         </p>
       </header>
       <Link className="text-link" href="/notes/tu-questions">
-        TU exam questions and worked solutions →
+        TU and FWU exam questions and worked solutions →
       </Link>
       <br />
       <Link className="text-link" href="/notes/ai-search-visualizer">
@@ -42,7 +42,11 @@ export default function Notes() {
             <span className="eyebrow">
               {c.slug === "c-programming"
                 ? "BCA-102 · 6 UNITS"
-                : "BCA · " + c.units.length + " UNITS"}
+                : (["multimedia", "dbms"].includes(c.slug)
+                    ? "BCA · CSIT · "
+                    : "BCA · ") +
+                  c.units.length +
+                  " UNITS"}
             </span>
             <h2>{c.name}</h2>
             <p>{c.description}</p>

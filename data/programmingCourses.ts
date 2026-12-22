@@ -1,4 +1,6 @@
+import semesterCourses from "./semesterCourses.json";
 export const courses = [
+  ...semesterCourses,
   {
     slug: "c-programming",
     name: "C Programming",

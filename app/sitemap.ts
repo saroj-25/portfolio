@@ -21,6 +21,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}${AI_NOTES_PATH}` },
     { url: SITE_URL + cLabPath },
     { url: SITE_URL + "/notes/advanced-java/advanced-java-complete.pdf" },
+    { url: SITE_URL + "/notes/dbms/sql-practice.pdf" },
+    ...courses
+      .filter((c) => c.slug === "dbms" || c.slug === "multimedia")
+      .flatMap((c) =>
+        c.units.flatMap((u) =>
+          "file" in u ? [{ url: SITE_URL + u.file }] : [],
+        ),
+      ),
     ...examYears.map((e) => ({ url: SITE_URL + e.path })),
     ...cLabs.map((l) => ({ url: SITE_URL + l.path })),
     ...courses.flatMap((c) => [

@@ -1,5 +1,6 @@
 import ExamBank from "../ExamBank";
 import dsa from "@/data/dsa.json";
+import SemesterGuide from "./SemesterGuide";
 import java from "@/data/javaLessons.json";
 import CSyllabus from "./CSyllabus";
 import "./c-course.css";
@@ -48,7 +49,8 @@ export default async function CoursePage({ params }: Props) {
           ) : (
             <>
               {" "}
-              BCA · {c.units.length} UNITS ·{" "}
+              BCA · {["multimedia", "dbms"].includes(c.slug) && "CSIT · "}
+              {c.units.length} UNITS ·{" "}
               {c.units.reduce(
                 (s, u) => s + ("pages" in u ? Number(u.pages) : 0),
                 0,
@@ -79,6 +81,7 @@ export default async function CoursePage({ params }: Props) {
       <a className="text-link" href="#questions">
         Past questions by year ↓
       </a>
+      <SemesterGuide course={c.slug} />
       {isDsa && (
         <section className="notes-course-guide" id="labs">
           <h2>DSA labs</h2>

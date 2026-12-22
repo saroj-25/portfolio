@@ -19,7 +19,7 @@ async function getPaper(params: Props["params"]) {
   const name = subjects[course];
   const [topics, exercise, solution] = practice[course][year];
   const title =
-    "TU " +
+    (paper.program.startsWith("FWU") ? "" : "TU ") +
     paper.program +
     " " +
     name +
@@ -77,12 +77,13 @@ export default async function YearPage({ params }: Props) {
         }}
       />
       <nav className="detail-breadcrumb">
-        <Link href="/notes/tu-questions">TU past questions</Link> /{" "}
+        <Link href="/notes/tu-questions">Past questions</Link> /{" "}
         <Link href={base + "#questions"}>{p.name}</Link> / {p.date}
       </nav>
       <header className="detail-intro">
         <p className="eyebrow">
-          TU · {p.program} · {p.date}
+          {p.program.startsWith("FWU") ? "" : "TU · "}
+          {p.program} · {p.date}
         </p>
         <h1>
           {p.name} old questions and solutions · {p.date}

@@ -8,7 +8,10 @@ export default function ExamBank({ subject }: { subject: string }) {
       className="notes-course-guide"
       style={{ scrollMarginTop: "90px" }}
     >
-      <p className="eyebrow">TRIBHUVAN UNIVERSITY · EXAM PRACTICE</p>
+      <p className="eyebrow">
+        {subject === "dbms" ? "TU & FWU" : "TRIBHUVAN UNIVERSITY"} · EXAM
+        PRACTICE
+      </p>
       <h2>Past questions and solutions</h2>
       <p>
         Selected questions adapted for revision. Years follow the papers.

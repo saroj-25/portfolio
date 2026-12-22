@@ -1,6 +1,8 @@
 import questions from "./examQuestions.json";
 
 export const subjects: Record<string, string> = {
+  multimedia: "Multimedia",
+  dbms: "Database Management Systems (DBMS)",
   "advanced-java": "Advanced Java",
   "c-programming": "C Programming",
   "data-structures-and-algorithms": "Data Structures and Algorithms (DSA)",
@@ -34,6 +36,50 @@ export const practice: Record<
   string,
   Record<string, [string, string, string]>
 > = {
+  dbms: {
+    "2023": [
+      "Keys, constraints, relational algebra and locking",
+      "Can a table have two candidate keys but one primary key?",
+      "Yes. If student number and college email are both unique, non-null and minimal, either could identify a row. Choose one primary key and enforce uniqueness on the alternate key.",
+    ],
+    "2024": [
+      "Metadata, grouping and SQL filters",
+      "What happens to departments with one employee after HAVING COUNT(*) > 1?",
+      "Each department forms one group. HAVING removes groups with only one row, so those departments disappear from the result.",
+    ],
+    "2079": [
+      "Data independence, normal forms and transaction states",
+      "Is changing a file index a physical or logical change?",
+      "An index changes the access path. Programs can continue using the same tables, so this demonstrates physical data independence.",
+    ],
+    "2080": [
+      "ER modeling, normalization and concurrency control",
+      "Is a phone number always a simple, single-valued attribute?",
+      "The design depends on the requirements. If a customer can register multiple phone numbers, store each in a related row instead of a comma-separated field.",
+    ],
+    "2081": [
+      "Views, nulls, lock compatibility and database recovery",
+      "Can a second reader acquire a shared lock while another reader holds a shared lock?",
+      "Yes. A writer requesting an exclusive lock must wait for conflicting shared locks to be released.",
+    ],
+  },
+  multimedia: {
+    "2025": [
+      "Animation, compression and media design",
+      "Which is smaller under one-byte run counts, AAAABBBB or ABABABAB?",
+      "Both have eight characters. The first encodes as two count-symbol pairs taking four bytes. The alternating sequence needs eight pairs or sixteen bytes.",
+    ],
+    "2080": [
+      "JPEG, Huffman coding and image representation",
+      "What does a 256 × 256 grayscale image need at eight bits per pixel?",
+      "There are 65,536 pixels. Each occupies one byte, so the raw image takes 64 KiB.",
+    ],
+    "2081": [
+      "Audio interfaces, conferencing and application development",
+      "Why provide a transcript alongside a narrated tutorial?",
+      "It allows silent study, makes spoken terms searchable and gives learners an alternative when they cannot hear the narration.",
+    ],
+  },
   "advanced-java": {
     2019: [
       "Swing event listeners",

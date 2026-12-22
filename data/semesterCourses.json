@@ -1,0 +1,201 @@
+[
+  {
+    "slug": "multimedia",
+    "name": "Multimedia",
+    "title": "Multimedia Notes for TU BCA 8th Semester & CSIT 5th Semester",
+    "description": "Study Multimedia System (CACS457) and Multimedia Computing (CSC319) with eight lecture PDFs, audio and image calculations, compression examples and solved questions.",
+    "guide": "Follow the BCA sequence for the slides. For TU CSIT, review the interface lesson alongside design, then use the abstractions and applications slides for the corresponding topics. FWU students can use the interface and interactive media sections for HCI revision.",
+    "refs": [
+      [
+        "TU BCA · CACS457 syllabus",
+        "https://portal.tu.edu.np/downloads/2025_09_14_13_36_02.pdf#page=16"
+      ],
+      [
+        "TU CSIT · CSC319 syllabus",
+        "https://portal.tu.edu.np/downloads/B_Sc_CSITSyllabus-2074_2026_04_2026_11_05_15_05_55.pdf#page=68"
+      ],
+      [
+        "FWU CSIT · Human-Computer Interaction, section 6.4",
+        "https://cdc.fwu.edu.np/assets/uploads/curriculum/syllabus-1665988864-gsms.pdf#page=312"
+      ]
+    ],
+    "units": [
+      {
+        "slug": "introduction",
+        "title": "Introduction to multimedia",
+        "pages": 23,
+        "file": "/notes/multimedia/unit-1-introduction.pdf",
+        "summary": "Multimedia combines text, graphics, audio or moving images. An interactive system also lets the user change what happens next.",
+        "question": "How would you turn a recorded lecture into an interactive lesson?",
+        "answer": "Add chapter navigation, selectable captions and questions that pause playback until the student responds. Store each cue with a timestamp so it stays aligned after a seek."
+      },
+      {
+        "slug": "sound-and-audio",
+        "title": "Sound and audio systems",
+        "pages": 11,
+        "file": "/notes/multimedia/unit-2-sound-and-audio.pdf",
+        "summary": "Sampling records the amplitude of a signal at regular intervals. Bit depth sets the available amplitude levels and channel count affects storage.",
+        "question": "How much space does one minute of 44.1 kHz, 16-bit stereo PCM require?",
+        "answer": "Multiply 44,100 samples per second by 16 bits, 2 channels and 60 seconds. Divide by 8 to obtain 10,584,000 bytes, or 10.584 MB before headers."
+      },
+      {
+        "slug": "images-and-graphics",
+        "title": "Images and graphics",
+        "pages": 12,
+        "file": "/notes/multimedia/unit-3-images-and-graphics.pdf",
+        "summary": "Raster images store pixel samples. Vector graphics describe paths that can be drawn at different sizes. Resolution and color depth determine raw raster storage.",
+        "question": "What is the raw size of a 1920 × 1080 image with 24 bits per pixel?",
+        "answer": "There are 2,073,600 pixels. Each uses 3 bytes, giving 6,220,800 bytes before compression and metadata. Doubling both dimensions quadruples storage."
+      },
+      {
+        "slug": "video-and-animation",
+        "title": "Digital video and animation",
+        "pages": 16,
+        "file": "/notes/multimedia/unit-4-video-and-animation.pdf",
+        "summary": "A video presents frames over time. Animation tools can generate intermediate positions between keyframes using interpolation.",
+        "question": "A title moves from x = 20 to x = 140 in 12 equal intervals. Where is it after five intervals?",
+        "answer": "The displacement per interval is (140 − 20) / 12 = 10. After five intervals the title is at x = 70. An easing curve would change the intermediate positions."
+      },
+      {
+        "slug": "data-compression",
+        "title": "Data compression, JPEG and MPEG",
+        "pages": 18,
+        "file": "/notes/multimedia/unit-5-data-compression.pdf",
+        "summary": "Lossless coding preserves the exact input. Lossy coding trades detail for fewer bits. JPEG quantizes image coefficients, while video codecs can predict motion between frames.",
+        "question": "A 48 MB source becomes 6 MB. What are the ratio and space saving?",
+        "answer": "Divide the original size by the compressed size to get 8 to 1. The saving is (48 − 6) / 48 × 100 = 87.5%. The ratio alone does not measure visual quality."
+      },
+      {
+        "slug": "programming-abstractions",
+        "title": "Abstractions for multimedia programming",
+        "pages": 7,
+        "file": "/notes/multimedia/unit-6-programming-abstractions.pdf",
+        "summary": "Media libraries expose decoding and playback operations. Toolkits combine those operations into controls, and applications coordinate them with user events.",
+        "question": "Which parts of a player should change when a new audio format is added?",
+        "answer": "Add or replace a decoder behind the playback interface. Keep the play button and timeline independent of the file format. Test pause, seek and end-of-stream events with both formats."
+      },
+      {
+        "slug": "multimedia-design",
+        "title": "Multimedia design and evaluation",
+        "pages": 9,
+        "file": "/notes/multimedia/unit-7-multimedia-design.pdf",
+        "summary": "Multimedia design starts with the audience and learning goal. A storyboard connects scenes, user actions and feedback before production starts.",
+        "question": "How could you test whether students can replay an explanation?",
+        "answer": "Give students a timed task to find and replay a specific example. Record completion, wrong turns and time. Revise confusing labels, then repeat the same task with new participants."
+      },
+      {
+        "slug": "applications",
+        "title": "Multimedia applications",
+        "pages": 14,
+        "file": "/notes/multimedia/unit-8-applications.pdf",
+        "summary": "Video conferencing, e-learning and on-demand playback combine media streams with different timing and interaction requirements.",
+        "question": "Why can an on-demand lecture use a larger buffer than a live call?",
+        "answer": "A recording can preload several seconds to absorb network variation. In a call that same delay makes participants talk over one another. Prioritize quick audio delivery for live discussion."
+      }
+    ]
+  },
+  {
+    "slug": "dbms",
+    "name": "DBMS",
+    "title": "DBMS Notes for BCA & CSIT 4th Semester | TU and FWU",
+    "description": "Study Database Management Systems for TU BCA, TU CSIT and Far Western University CSIT with lecture PDFs, ER models, normalization, SQL and solved exam questions.",
+    "guide": "The slides follow TU BCA CACS255. For CSIT, match the learning goals to your syllabus. The extra SQL worksheet covers both table design and queries. Check the SQL dialect used in your lab before running stored procedures or triggers.",
+    "refs": [
+      [
+        "TU BCA · CACS255 syllabus",
+        "https://portal.tu.edu.np/downloads/BCA_Syllabus-compressed_compre_2024_01_30_18_33_22.pdf#page=68"
+      ],
+      [
+        "TU CSIT · CSC265 syllabus",
+        "https://portal.tu.edu.np/downloads/2025_02_27_13_51_20.pdf#page=53"
+      ],
+      [
+        "FWU CSIT · CSIT.223 syllabus",
+        "https://cdc.fwu.edu.np/assets/uploads/curriculum/syllabus-1665988864-gsms.pdf#page=103"
+      ]
+    ],
+    "units": [
+      {
+        "slug": "introduction",
+        "title": "Introduction to DBMS",
+        "pages": 15,
+        "file": "/notes/dbms/unit-1-introduction.pdf",
+        "summary": "A database stores related facts. A database management system coordinates queries, updates, access rules and recovery for the people and applications using those facts.",
+        "question": "Why keep student details separately from course registrations?",
+        "answer": "A single student row can be referenced by many registrations. An address correction then needs one update, and a foreign key can prevent registrations for unknown students."
+      },
+      {
+        "slug": "architecture-and-er-model",
+        "title": "Database architecture and ER modeling",
+        "pages": 60,
+        "file": "/notes/dbms/unit-2-architecture-and-er-model.pdf",
+        "summary": "Conceptual models identify entities and relationships. Logical design translates them into tables, while physical design chooses storage and access paths.",
+        "question": "How do you represent students taking several courses with many students per course?",
+        "answer": "Create Student and Course tables. Add Enrollment with foreign keys to both. Include the term in the key if students may retake a course in later terms."
+      },
+      {
+        "slug": "relational-model",
+        "title": "Relational model and relational algebra",
+        "pages": 44,
+        "file": "/notes/dbms/unit-3-relational-model.pdf",
+        "summary": "A relation contains tuples with named attributes and defined domains. Selection filters rows, projection chooses columns and joins combine related tuples.",
+        "question": "How would you list only the names of students in semester four?",
+        "answer": "Select rows where semester equals 4, then project name. In SQL use SELECT DISTINCT name FROM Student WHERE semester = 4. DISTINCT matches the set semantics of relational projection."
+      },
+      {
+        "slug": "normalization",
+        "title": "Functional dependencies and normalization",
+        "pages": 36,
+        "file": "/notes/dbms/unit-4-normalization.pdf",
+        "summary": "Normalization uses dependencies to reduce redundant facts. First normal form requires atomic values, second removes partial dependencies and third addresses non-key transitive dependencies.",
+        "question": "Enrollment has key (student_id, course_id) and also stores course_title. Which dependency is problematic?",
+        "answer": "The title depends on course_id alone. That is a partial dependency. Move course_id and course_title into Course and keep the student-course pair in Enrollment."
+      },
+      {
+        "slug": "creating-tables",
+        "title": "Creating and altering tables",
+        "pages": 11,
+        "file": "/notes/dbms/unit-5-creating-tables.pdf",
+        "summary": "DDL defines tables, keys and constraints. A primary key identifies each row, while a foreign key checks references to another table.",
+        "question": "Does UNIQUE alone guarantee every record has a supplied identifier?",
+        "answer": "Use a primary key or combine UNIQUE with NOT NULL. A nullable unique column can allow missing values, with details depending on the database."
+      },
+      {
+        "slug": "querying-data",
+        "title": "SQL queries, joins and data manipulation",
+        "pages": 3,
+        "file": "/notes/dbms/unit-6-querying-data.pdf",
+        "summary": "Use INSERT, UPDATE and DELETE to change rows. SELECT can join tables, filter rows, group results and sort the final output. The slides outline the lab tasks.",
+        "question": "How can a query include students with no matching registration?",
+        "answer": "Start from Student and LEFT JOIN Enrollment. Group by student ID and count a non-null column from Enrollment. COUNT(*) would also count the unmatched placeholder row."
+      },
+      {
+        "slug": "procedures-triggers-indexes",
+        "title": "Stored procedures, DML triggers and indexes",
+        "pages": 37,
+        "file": "/notes/dbms/unit-7-procedures-triggers-indexes.pdf",
+        "summary": "Applications call stored procedures explicitly. Triggers respond to database events. An index provides another way to locate records without scanning every row.",
+        "question": "Why can indexing every column make writes slower?",
+        "answer": "An insert may update several index structures as well as the table. Compare the workload and query plans before adding an index, especially on frequently changed columns."
+      },
+      {
+        "slug": "query-processing-security",
+        "title": "Query processing and database security",
+        "pages": 54,
+        "file": "/notes/dbms/unit-8-query-processing-security.pdf",
+        "summary": "A DBMS parses a query, chooses an execution plan and executes it under the caller’s permissions. Views can expose selected columns to a role.",
+        "question": "How should a reporting role see names and grades without student phone numbers?",
+        "answer": "Create a view projecting only the approved fields. Grant the reporting role SELECT on that view and check that it has no wider access through inherited roles or base tables."
+      },
+      {
+        "slug": "transactions-concurrency",
+        "title": "Transactions, concurrency and recovery",
+        "pages": 70,
+        "file": "/notes/dbms/unit-9-transactions-concurrency.pdf",
+        "summary": "Transactions group changes into one logical operation. Isolation controls concurrent observations, while logs and recovery mechanisms protect committed work after failure.",
+        "question": "Two transactions read 100, then independently add 10 and 20. Why might the final value be 120 instead of 130?",
+        "answer": "Both calculate from the old balance. The second write overwrites the first. Use an atomic increment or coordinate the read and write with suitable locking and retry handling."
+      }
+    ]
+  }
+]
