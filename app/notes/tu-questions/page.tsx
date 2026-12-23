@@ -18,6 +18,10 @@ export default function Questions() {
           <a href="#fwu">FWU CSIT semester papers ↓</a>.
         </p>
       </header>
+      <div className="note-reader-actions">
+        <Link href="/notes/fwu-bsccsit-syllabus">FWU BSc CSIT syllabus →</Link>
+        <Link href="/notes/tu-bsccsit-syllabus">TU BSc CSIT syllabus →</Link>
+      </div>
       <div className="notes-grid">
         {Object.entries(subjects).map(([slug, title]) => {
           const years = examYears.filter((e) => e.course === slug);

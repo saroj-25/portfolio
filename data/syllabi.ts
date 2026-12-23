@@ -1,0 +1,233 @@
+export const syllabi = {
+  fwu: {
+    name: "Far Western University",
+    edition: 2074,
+    pdf: "https://drive.google.com/file/d/1SfNcmFT5Jc7ar28dpvFiYYi4h4o9WVyn/view?usp=drivesdk",
+    summary:
+      "Data Structures and Algorithms starts in semester 2. DBMS follows in semester 4, then Artificial Intelligence and algorithm design in semester 5. The final year includes five electives and an internship.",
+    semesters: [
+      [
+        "CSIT.111 English Grammar and Composition",
+        "CSIT.112 Information Technology Fundamentals",
+        "CSIT.113 Calculus and Analytical Geometry",
+        "CSIT.114 Electronic Principles (3 theory + 1 practical)",
+        "CSIT.115 Programming Fundamentals and C Programming",
+      ],
+      [
+        "CSIT.121 Data Structure and Algorithms",
+        "CSIT.122 Digital Logic Design",
+        "CSIT.123 Linear Algebra",
+        "CSIT.124 Mechanics and Electrodynamics (3 theory + 1 practical)",
+        "CSIT.125 Microprocessor System",
+      ],
+      [
+        "CSIT.211 Computer Organization and Architecture",
+        "CSIT.212 Discrete Structures",
+        "CSIT.213 Introduction to Management",
+        "CSIT.214 Object Oriented Programming with C++",
+        "CSIT.215 Operating System",
+        "CSIT.216 Statistics and Probability",
+      ],
+      [
+        "CSIT.221 Applied Statistics",
+        "CSIT.222 Data Communication and Network",
+        "CSIT.223 Database Management System",
+        "CSIT.224 Numerical Methods",
+        "CSIT.225 System Analysis and Design",
+        "CSIT.226 Theory of Computation",
+      ],
+      [
+        "CSIT.311 Design and Analysis of Algorithm",
+        "CSIT.312 Artificial Intelligence",
+        "CSIT.313 Compiler Design",
+        "CSIT.314 Simulation and Modelling",
+        "CSIT.315 Graphics and Visual Computing",
+        "CSIT.316 Web Technology I",
+      ],
+      [
+        "CSIT.321 Introduction to Cryptography",
+        "CSIT.322 Java Programming I",
+        "CSIT.323 Research Methodology for Computer Science",
+        "CSIT.324 Software Engineering",
+        "CSIT.325 Web Technology II",
+        "CSIT.326 Minor Project I",
+      ],
+      [
+        "CSIT.411 E-Commerce",
+        "CSIT.412 Advanced Java Programming",
+        "CSIT.413 Object Oriented Analysis and Design",
+        "CSIT.414 Minor Project II",
+      ],
+      ["CSIT.421 Parallel Computing", "CSIT.422 Internship"],
+    ],
+    electives: [
+      {
+        semester: 7,
+        label: "I",
+        options: [
+          "CSIT.415.1 Net Centric Computing",
+          "CSIT.415.2 Database Administration",
+          "CSIT.415.3 System Administration",
+          "CSIT.415.4 Digital Image Processing",
+        ],
+      },
+      {
+        semester: 7,
+        label: "II",
+        options: [
+          "CSIT.416.1 Data Mining and Warehousing",
+          "CSIT.416.2 Geographical Information System",
+          "CSIT.416.3 Management Information Systems",
+          "CSIT.416.4 Neural Networks",
+        ],
+      },
+      {
+        semester: 8,
+        label: "III",
+        options: [
+          "CSIT.423.1 Enterprise Application Development with Java",
+          "CSIT.423.2 Advanced Database Design",
+          "CSIT.423.3 Network Administration",
+          "CSIT.423.4 Real-time Systems",
+        ],
+      },
+      {
+        semester: 8,
+        label: "IV",
+        options: [
+          "CSIT.424.1 Mobile Application Development",
+          "CSIT.424.2 Distributed Database Management Systems",
+          "CSIT.424.3 Wireless Networks",
+          "CSIT.424.4 Cloud Computing",
+        ],
+      },
+      {
+        semester: 8,
+        label: "V",
+        options: [
+          "CSIT.425.1 Information Retrieval",
+          "CSIT.425.2 E-business and E-governance",
+          "CSIT.425.3 Embedded System Programming",
+          "CSIT.425.4 Human Computer Interaction",
+        ],
+      },
+    ],
+  },
+  tu: {
+    name: "Tribhuvan University",
+    edition: 2079,
+    pdf: "https://portal.tu.edu.np/downloads/B.Sc_.-CSIT-Syllabus-Grading_2_2023_08_18_09_52_27.pdf",
+    summary:
+      "Start with C Programming in semester 1 and study Data Structures and Algorithms in semester 3. Semester 4 pairs DBMS with Artificial Intelligence. Multimedia Computing is a semester 5 elective. Semester 8 includes a six-credit internship.",
+    semesters: [
+      [
+        "CSC114 Introduction to Information Technology",
+        "CSC115 C Programming",
+        "CSC116 Digital Logic",
+        "MTH117 Mathematics I",
+        "PHY118 Physics",
+      ],
+      [
+        "CSC165 Discrete Structure",
+        "CSC166 Object Oriented Programming",
+        "CSC167 Microprocessor",
+        "MTH168 Mathematics II",
+        "STA169 Statistics I",
+      ],
+      [
+        "CSC211 Data Structure and Algorithms",
+        "CSC212 Numerical Method",
+        "CSC213 Computer Architecture",
+        "CSC214 Computer Graphics",
+        "STA215 Statistics II",
+      ],
+      [
+        "CSC262 Theory of Computation",
+        "CSC263 Computer Networks",
+        "CSC264 Operating Systems",
+        "CSC265 Database Management System",
+        "CSC266 Artificial Intelligence",
+      ],
+      [
+        "CSC325 Design and Analysis of Algorithms",
+        "CSC326 System Analysis and Design",
+        "CSC327 Cryptography",
+        "CSC328 Simulation and Modeling",
+        "CSC329 Web Technology",
+      ],
+      [
+        "CSC375 Software Engineering",
+        "CSC376 Compiler Design and Construction",
+        "CSC377 E-Governance",
+        "CSC378 NET Centric Computing",
+        "CSC379 Technical Writing",
+      ],
+      [
+        "CSC419 Advanced Java Programming",
+        "CSC420 Data Warehousing and Data Mining",
+        "MGT421 Principles of Management",
+        "CSC422 Project Work",
+      ],
+      ["CSC475 Advanced Database", "CSC476 Internship"],
+    ],
+    electives: [
+      {
+        semester: 5,
+        label: "I",
+        options: [
+          "CSC330 Multimedia Computing",
+          "CSC331 Wireless Networking",
+          "CSC332 Image Processing",
+          "CSC333 Knowledge Management",
+          "CSC334 Society and Ethics in Information Technology",
+          "CSC335 Microprocessor Based Design",
+        ],
+      },
+      {
+        semester: 6,
+        label: "II",
+        options: [
+          "CSC380 Applied Logic",
+          "CSC381 E-commerce",
+          "CSC382 Automation and Robotics",
+          "CSC383 Neural Networks",
+          "CSC384 Computer Hardware Design",
+          "CSC385 Cognitive Science",
+        ],
+      },
+      {
+        semester: 7,
+        label: "III",
+        options: [
+          "CSC423 Information Retrieval",
+          "CSC424 Database Administration",
+          "CSC425 Software Project Management",
+          "CSC426 Network Security",
+          "CSC427 Digital System Design",
+          "MGT428 International Marketing",
+        ],
+      },
+      {
+        semester: 8,
+        label: "IV & V",
+        options: [
+          "CSC477 Advanced Networking with IPv6",
+          "CSC478 Distributed Networking",
+          "CSC479 Game Technology",
+          "CSC480 Distributed and Object-Oriented Database",
+          "CSC481 Introduction to Cloud Computing",
+          "CSC482 Geographical Information System",
+          "CSC483 Decision Support System and Expert System",
+          "CSC484 Mobile Application Development",
+          "CSC485 Real Time Systems",
+          "CSC486 Network and System Administration",
+          "CSC487 Embedded Systems Programming",
+          "MGT488 International Business Management",
+        ],
+      },
+    ],
+  },
+};
+export type University = keyof typeof syllabi;
+export const syllabusPath = (id: University) =>
+  "/notes/" + id + "-bsccsit-syllabus";

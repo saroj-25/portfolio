@@ -26,6 +26,10 @@ export default function Notes() {
           classroom.
         </p>
       </header>
+      <div className="note-reader-actions">
+        <Link href="/notes/fwu-bsccsit-syllabus">FWU BSc CSIT syllabus →</Link>
+        <Link href="/notes/tu-bsccsit-syllabus">TU BSc CSIT syllabus →</Link>
+      </div>
       <Link className="text-link" href="/notes/tu-questions">
         TU and FWU exam questions and worked solutions →
       </Link>
