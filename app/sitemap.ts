@@ -1,3 +1,4 @@
+import { scans } from "@/data/scans";
 import { examYears } from "@/data/examYears";
 import { cLabPath, cLabs } from "@/data/cLabs";
 import { courses } from "@/data/programmingCourses";
@@ -32,6 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
           "file" in u ? [{ url: SITE_URL + u.file }] : [],
         ),
       ),
+    ...scans.map((s) => ({ url: SITE_URL + s.path })),
     ...examYears.map((e) => ({ url: SITE_URL + e.path })),
     ...cLabs.map((l) => ({ url: SITE_URL + l.path })),
     ...courses.flatMap((c) => [

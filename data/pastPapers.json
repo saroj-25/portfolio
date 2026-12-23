@@ -2,194 +2,332 @@
   "sets": [
     [
       {
-        "title": "first sem(2082/2026) exam question papers",
-        "url": "https://drive.google.com/file/d/1qIz2F88qoYF6UMrbKHGcrh2e_fm4zVjQ/view?usp=drivesdk"
+        "title": "2082 (2026)",
+        "id": "1-1",
+        "pages": 7,
+        "starts": {}
       },
       {
-        "title": "first sem(2082/2025) exam question papers",
-        "url": "https://drive.google.com/file/d/12s0Si30Gd0-6tryayS6B-n-HYTKCv5g3/view?usp=drivesdk"
+        "title": "2082 (2025)",
+        "id": "1-2",
+        "pages": 7,
+        "starts": {}
       },
       {
-        "title": "first sem(mid term 2082) exam question papers",
-        "url": "https://drive.google.com/file/d/11lPZ6PkytKVNvmZMA-9q76ISLxl8bRQh/view?usp=drivesdk"
+        "title": "2082 midterm",
+        "id": "1-3",
+        "pages": 5,
+        "starts": {}
       },
       {
-        "title": "first sem(2081) exam question papers",
-        "url": "https://drive.google.com/file/d/1qJMuykeRiylpvpEYl4nsWnh5P0FalYjc/view?usp=drivesdk"
+        "title": "2081",
+        "id": "1-4",
+        "pages": 10,
+        "starts": {
+          "english-grammar-and-composition": 1,
+          "information-technology-fundamentals": 3,
+          "calculus-and-analytical-geometry": 5,
+          "electronic-principles": 7,
+          "c-programming": 9
+        }
       },
       {
-        "title": "first sem(2080) exam question papers",
-        "url": "https://drive.google.com/file/d/19XSruman_D5A9PPWbMht1KbP5dodpXJR/view?usp=drivesdk"
+        "title": "2080",
+        "id": "1-5",
+        "pages": 10,
+        "starts": {}
       },
       {
-        "title": "first sem(2079) exam question papers",
-        "url": "https://drive.google.com/file/d/1GfHIhJkVVvC1hEgfwIGxaEyuTiQlg1yg/view?usp=drivesdk"
+        "title": "2079",
+        "id": "1-6",
+        "pages": 10,
+        "starts": {}
       },
       {
-        "title": "first sem(2078) exam question papers",
-        "url": "https://drive.google.com/file/d/1uhrw_-gQFtWbidor1kz_C68Rk8ISgcta/view?usp=drivesdk"
+        "title": "2078",
+        "id": "1-7",
+        "pages": 10,
+        "starts": {}
       }
     ],
     [
       {
-        "title": "2nd sem 2082 year question paper",
-        "url": "https://drive.google.com/file/d/1RyjnzngqGjMsIuE3eaAaFJ7qP-WWh5ZS/view?usp=drivesdk"
+        "title": "2082",
+        "id": "2-1",
+        "pages": 8,
+        "starts": {}
       },
       {
-        "title": "2nd sem 2081 year question paper",
-        "url": "https://drive.google.com/file/d/10nYml406CiGWP7NmfD-V9pPX7F0_oT2G/view?usp=drivesdk"
+        "title": "2081",
+        "id": "2-2",
+        "pages": 11,
+        "starts": {
+          "data-structures-and-algorithms": 1,
+          "digital-logic-design": 3,
+          "linear-algebra": 5,
+          "mechanics-and-electrodynamics": 7,
+          "microprocessor-system": 9
+        }
       },
       {
-        "title": "2nd sem 2080 year question paper",
-        "url": "https://drive.google.com/file/d/1svbAp73jjYH6wtTKxWtvNgWBVKzQUjrE/view?usp=drivesdk"
+        "title": "2080",
+        "id": "2-3",
+        "pages": 10,
+        "starts": {}
       },
       {
-        "title": "2nd sem 2079 year question paper",
-        "url": "https://drive.google.com/file/d/1TmdHKPXa433TJp7q7pOq33Uzl-CV1SB6/view?usp=drivesdk"
+        "title": "2079",
+        "id": "2-4",
+        "pages": 10,
+        "starts": {}
       },
       {
-        "title": "2nd sem 2078 year question paper",
-        "url": "https://drive.google.com/file/d/10QNkicsBAXF0ctjBPmXzvV8bmFPFEV_n/view?usp=drivesdk"
+        "title": "2078",
+        "id": "2-5",
+        "pages": 9,
+        "starts": {}
       },
       {
-        "title": "Mid-term Question paper (2nd sem) ",
-        "url": "https://drive.google.com/file/d/1bSDWdlwQZ_ztN600k5FWDJ-hzYWQmy_V/view?usp=drivesdk"
+        "title": "Midterm",
+        "id": "2-6",
+        "pages": 1,
+        "starts": {}
       }
     ],
     [
       {
-        "title": "3rd sem 2082 mid term  QN papers",
-        "url": "https://drive.google.com/file/d/1x5WtOlLQKFT0SzMGwwErl89MpCzp2fDo/view?usp=drivesdk"
+        "title": "2082 midterm",
+        "id": "3-1",
+        "pages": 13,
+        "starts": {}
       },
       {
-        "title": "3rd sem 2081 end sem QN papers",
-        "url": "https://drive.google.com/file/d/1gqLh2ajjSKKUMyPlIvmaqDxTMkiKH7Rd/view?usp=drivesdk"
+        "title": "2081",
+        "id": "3-2",
+        "pages": 13,
+        "starts": {
+          "operating-systems": 1,
+          "introduction-to-management": 3,
+          "object-oriented-programming-with-cpp": 5,
+          "discrete-structures": 7,
+          "computer-organization-and-architecture": 9,
+          "statistics-and-probability": 11
+        }
       },
       {
-        "title": "3rd sem 2080 end sem QN papers",
-        "url": "https://drive.google.com/file/d/1HeAxP1Cxhe0SRnB45Hm0unRR8-KeBX9e/view?usp=drivesdk"
+        "title": "2080",
+        "id": "3-3",
+        "pages": 14,
+        "starts": {}
       },
       {
-        "title": "3rd sem 2080 mid term  QN papers",
-        "url": "https://drive.google.com/file/d/1Un-8VzNSGoBFpaDwz0VLA9Bgygj7qe05/view?usp=drivesdk"
+        "title": "2080 midterm",
+        "id": "3-4",
+        "pages": 3,
+        "starts": {}
       },
       {
-        "title": "3rd sem 2079 end sem QN papers",
-        "url": "https://drive.google.com/file/d/1-bSXOR1baFX_iordHJ4EHRFX8Asi62tP/view?usp=drivesdk"
+        "title": "2079",
+        "id": "3-5",
+        "pages": 12,
+        "starts": {}
       },
       {
-        "title": "2073-2079 yr QN PAPERS 3rd sem BSc.CSIT ",
-        "url": "https://drive.google.com/file/d/1rOhZU944vku4dR4pAlSsRg4yYQgq8mkq/view?usp=drivesdk"
+        "title": "2073–2079",
+        "id": "3-6",
+        "pages": 71,
+        "starts": {}
       }
     ],
     [
       {
-        "title": "2083 yr QN papers 4th sem",
-        "url": "https://drive.google.com/file/d/18DnA1yBsn4gXYibsjYWu3MqUn6ODgJeu/view?usp=drivesdk"
+        "title": "2083",
+        "id": "4-1",
+        "pages": 11,
+        "starts": {}
       },
       {
-        "title": "4th sem 2081 end sem QN papers",
-        "url": "https://drive.google.com/file/d/1gspwR_SfFRu8k3mFueSOHJz_U10ctwMa/view?usp=drivesdk"
+        "title": "2081 · Set A",
+        "id": "4-2",
+        "pages": 14,
+        "starts": {}
       },
       {
-        "title": "Mid term 2081 QN papers",
-        "url": "https://drive.google.com/file/d/18mnl4coB50XZVaDjgTL3xw7f-38IfPPi/view?usp=drivesdk"
+        "title": "2081 midterm",
+        "id": "4-3",
+        "pages": 4,
+        "starts": {}
       },
       {
-        "title": "2081 yr QN papers 4th sem",
-        "url": "https://drive.google.com/file/d/1TOOGdyCMIif1GWm-F3JIwErNJdAXyT4F/view?usp=drivesdk"
+        "title": "2081 · Set B",
+        "id": "4-4",
+        "pages": 15,
+        "starts": {
+          "applied-statistics": 1,
+          "data-communication-and-networks": 4,
+          "dbms": 6,
+          "numerical-methods": 8,
+          "system-analysis-and-design": 10,
+          "theory-of-computation": 12
+        }
       },
       {
-        "title": "2080 yr QN papers 4th sem",
-        "url": "https://drive.google.com/file/d/1NMRFtDuFH40AJ1aWYXEG9kE0bnJZDUYu/view?usp=drivesdk"
+        "title": "2080",
+        "id": "4-5",
+        "pages": 11,
+        "starts": {}
       },
       {
-        "title": "2079 yr QN papers 4th sem",
-        "url": "https://drive.google.com/file/d/1TYQXde_ZvvXhKA_90gNYRLgpF3rrAm1L/view?usp=drivesdk"
+        "title": "2079",
+        "id": "4-6",
+        "pages": 11,
+        "starts": {}
       },
       {
-        "title": "2070-2079 years qns",
-        "url": "https://drive.google.com/file/d/1TkwxmuAnwf8rq4xQO5OnHoClvZUGMWbb/view?usp=drivesdk"
+        "title": "2070–2079",
+        "id": "4-7",
+        "pages": 46,
+        "starts": {}
       }
     ],
     [
       {
-        "title": "5th sem 2083 exam paper",
-        "url": "https://drive.google.com/file/d/1b2-8OZqqDFp1oNuI2gYrpnx-YHVhGXY6/view?usp=drivesdk"
+        "title": "2083",
+        "id": "5-1",
+        "pages": 10,
+        "starts": {}
       },
       {
-        "title": "5th Sem Mid Term QNs (2082 yr)",
-        "url": "https://drive.google.com/file/d/1LUG7TPVmWmfBUGpTlA4F8sb24twA77tV/view?usp=drivesdk"
+        "title": "2082 midterm",
+        "id": "5-2",
+        "pages": 1,
+        "starts": {}
       },
       {
-        "title": "5th sem 2081 exam paper",
-        "url": "https://drive.google.com/file/d/1D5uuWcDyrDi2ab17t6PkIz7bwTIqkbRN/view?usp=drivesdk"
+        "title": "2081",
+        "id": "5-3",
+        "pages": 12,
+        "starts": {
+          "design-and-analysis-of-algorithms": 1,
+          "artificial-intelligence": 3,
+          "compiler-design": 5,
+          "system-simulation-and-modeling": 7,
+          "graphics-and-visual-computing": 9,
+          "web-technology-i": 11
+        }
       },
       {
-        "title": "5th sem 2080 exam paper",
-        "url": "https://drive.google.com/file/d/1fYgVbFmFLb5BorGPWDYNKm4te1CIBBht/view?usp=drivesdk"
+        "title": "2080",
+        "id": "5-4",
+        "pages": 12,
+        "starts": {}
       },
       {
-        "title": "OLD question papers !! ",
-        "url": "https://drive.google.com/file/d/1ZKhAbK0iWeceaQI_ArAeOvQPB8p3LB3f/view?usp=drivesdk"
+        "title": "Earlier papers",
+        "id": "5-5",
+        "pages": 53,
+        "starts": {}
       }
     ],
     [
       {
-        "title": "6th sem Qn paper 2082yr newer",
-        "url": "https://drive.google.com/file/d/1F3R1R4uyx0KXsC-sEGc-YaDk_Hh1PZNb/view?usp=drivesdk"
+        "title": "2082 · New course",
+        "id": "6-1",
+        "pages": 5,
+        "starts": {}
       },
       {
-        "title": "6th sem Qn paper 2082yr older",
-        "url": "https://drive.google.com/file/d/13hl66gUUhy72I0lSgjcKhisDybYfGLmk/view?usp=drivesdk"
+        "title": "2082 · Old course",
+        "id": "6-2",
+        "pages": 7,
+        "starts": {}
       },
       {
-        "title": "6th sem Qn paper 2081yr",
-        "url": "https://drive.google.com/file/d/1rZfnkFiOXibdZMUJkROeK4s6I1SjrQOn/view?usp=drivesdk"
+        "title": "2081",
+        "id": "6-3",
+        "pages": 10,
+        "starts": {
+          "introduction-to-cryptography": 1,
+          "java-programming-i": 3,
+          "research-methodology-for-computer-science": 5,
+          "software-engineering": 7,
+          "web-technology-ii": 9
+        }
       },
       {
-        "title": "6th sem Qn paper 2080yr",
-        "url": "https://drive.google.com/file/d/1BHAVWeZtVzdf54q59cd1gBOl33hbwHtE/view?usp=drivesdk"
+        "title": "2080",
+        "id": "6-4",
+        "pages": 9,
+        "starts": {}
       },
       {
-        "title": "6th sem Qn paper 20(73-79)yr",
-        "url": "https://drive.google.com/file/d/1BBQmJhtEQBxkec3g4ciJ5TF16OUIiaED/view?usp=drivesdk"
+        "title": "2073–2079",
+        "id": "6-5",
+        "pages": 31,
+        "starts": {}
       },
       {
-        "title": "6th Sem Previous Year QNs - All Subjects",
-        "url": "https://drive.google.com/file/d/12OSOBmZ00k5pgp0aaXOwZ8hC4zsJr51p/view?usp=drivesdk"
+        "title": "Previous questions",
+        "id": "6-6",
+        "pages": 22,
+        "starts": {}
       }
     ],
     [
       {
-        "title": "7th Sem QN paper 2082",
-        "url": "https://drive.google.com/file/d/1ZzvIDjwxhMM9eVZrZ1a_PvS9L-qfFwUA/view?usp=drivesdk"
+        "title": "2082",
+        "id": "7-1",
+        "pages": 6,
+        "starts": {
+          "e-commerce": 1,
+          "advanced-java": 2,
+          "object-oriented-analysis-and-design": 3,
+          "database-administration": 4,
+          "data-mining-and-warehousing": 5
+        }
       },
       {
-        "title": "7th sem Combined Previous Year QNs upto 2081",
-        "url": "https://drive.google.com/file/d/1OFV2lb8jNHnyAliFbMSez-_zYVlyXl-8/view?usp=drivesdk"
+        "title": "Through 2081",
+        "id": "7-2",
+        "pages": 18,
+        "starts": {}
       }
     ],
     [
       {
-        "title": "8th Sem 2083 yr QN paper",
-        "url": "https://drive.google.com/file/d/1jV6zEFZBFdVkEOeRFQMKUm4vwoy1TBhK/view?usp=drivesdk"
+        "title": "2083",
+        "id": "8-1",
+        "pages": 4,
+        "starts": {}
       },
       {
-        "title": "8th Sem 2082 yr QN paper",
-        "url": "https://drive.google.com/file/d/12vIARteTffTkjk_QW4sxzQx57nQeBJou/view?usp=drivesdk"
+        "title": "2082",
+        "id": "8-2",
+        "pages": 4,
+        "starts": {}
       },
       {
-        "title": "8th Sem 2081 yr QN Papers ",
-        "url": "https://drive.google.com/file/d/13WALQdkM0WjAwrSX0ipQO0Xy9iIHpnW0/view?usp=drivesdk"
+        "title": "2081",
+        "id": "8-3",
+        "pages": 6,
+        "starts": {
+          "parallel-computing": 1,
+          "advanced-database-design": 2,
+          "e-governance": 4,
+          "cloud-computing": 6
+        }
       },
       {
-        "title": "8th Sem (2073-2080) yr QN Papers ",
-        "url": "https://drive.google.com/file/d/1ho3Diu1zfBMe-3vs-3yrrS4kd2NSoqoE/view?usp=drivesdk"
+        "title": "2073–2080",
+        "id": "8-4",
+        "pages": 26,
+        "starts": {}
       },
       {
-        "title": "8th Semester Previous (upto 2071)Year QNs",
-        "url": "https://drive.google.com/file/d/1OR27xAwCV_bg_pu9CUdDhauOSwczsjiN/view?usp=drivesdk"
+        "title": "Earlier questions",
+        "id": "8-5",
+        "pages": 15,
+        "starts": {}
       }
     ]
   ],

@@ -86,5 +86,181 @@
     "year": "2080",
     "source": "https://hamrocsit.com/semester/eight/advanced-database/question-bank/2080/",
     "example": ""
+  },
+  {
+    "name": "Digital Logic",
+    "year": "2024",
+    "question": "Compare a level-sensitive latch with an edge-triggered flip-flop.",
+    "answer": "An enabled D latch follows its input throughout the active level. A rising-edge D flip-flop samples the input only at the rising clock transition. Change D midway through a high pulse and only the transparent latch responds immediately.",
+    "example": "",
+    "semester": 1,
+    "program": "BCA",
+    "subject": "bca-digital-logic",
+    "source": "https://tupapers.com/course/bca/first-semester/digital-logics/digital-logics-2024/"
+  },
+  {
+    "name": "Financial Accounting",
+    "year": "2024",
+    "question": "How should equipment purchases and ordinary maintenance appear in the accounts?",
+    "answer": "Buying a machine creates an asset with benefits over several periods. Record its cost as capital expenditure and depreciate it over its useful life. Routine servicing preserves existing performance and is normally an expense of the current period.",
+    "example": "",
+    "semester": 2,
+    "program": "BCA",
+    "subject": "bca-financial-accounting",
+    "source": "https://www.tupapers.com/course/bca/second-semester/account/account-2024-b/"
+  },
+  {
+    "name": "Web Technology",
+    "year": "2023",
+    "question": "How does a browser associate a clickable area with a destination in an image map?",
+    "answer": "The image’s usemap points to a named map. Each area specifies a shape, its pixel coordinates and a link. Supply an alternative label for keyboard and screen-reader users.",
+    "example": "<img src=\"map.png\" alt=\"Campus\" usemap=\"#campus\">\n<map name=\"campus\">\n  <area shape=\"rect\" coords=\"0,0,80,40\" href=\"/library\" alt=\"Library\">\n</map>",
+    "semester": 3,
+    "program": "BCA",
+    "subject": "bca-web-technology",
+    "source": "https://tupapers.com/course/bca/third-semester/web-technology/web-technology-2023/"
+  },
+  {
+    "name": "Software Engineering",
+    "year": "2024",
+    "question": "How would you design a regression test after changing a discount rule?",
+    "answer": "Save expected totals for baskets below, at and above the discount threshold. After changing the rule, rerun unaffected cases such as coupons and returns as well. A failure in a previously correct case signals a possible regression.",
+    "example": "",
+    "semester": 4,
+    "program": "BCA",
+    "subject": "bca-software-engineering",
+    "source": "https://tupapers.com/course/bca/fourth-semester/software-engineering/software-engineering-2024/"
+  },
+  {
+    "name": "Computer Networking",
+    "year": "2024",
+    "question": "Split a /24 network into two equal /25 networks. How many ordinary host addresses does each provide?",
+    "answer": "Borrowing one host bit doubles the subnet count. Seven host bits remain, giving 128 addresses per subnet. Reserve network and broadcast addresses and 126 remain. For 192.168.20.0/24 the host ranges end in 1–126 and 129–254.",
+    "example": "",
+    "semester": 5,
+    "program": "BCA",
+    "subject": "bca-computer-networking",
+    "source": "https://www.tupapers.com/course/bca/fifth-semester/computer-networking/computer-networking-2023/"
+  },
+  {
+    "name": "Distributed System",
+    "year": "2023",
+    "question": "What work can middleware take over between distributed applications?",
+    "answer": "Middleware supplies common services such as message delivery and data conversion. A checkout service publishes an order to a queue. An inventory worker reads it later, so the services need not run at the same time.",
+    "example": "",
+    "semester": 6,
+    "program": "BCA",
+    "subject": "bca-distributed-system",
+    "source": "https://tupapers.com/course/bca/sixth-semester/distributed-system/distributed-system-2023/"
+  },
+  {
+    "name": "Cloud Computing",
+    "year": "2023",
+    "question": "Who operates the application in SaaS, PaaS and IaaS?",
+    "answer": "With SaaS, the provider runs the application and users configure it. With PaaS, the customer deploys application code to a managed runtime. With IaaS, the customer also maintains the guest operating system and runtime.",
+    "example": "",
+    "semester": 7,
+    "program": "BCA",
+    "subject": "bca-cloud-computing",
+    "source": "https://tupapers.com/course/bca/seventh-semester/cloud-computing/cloud-computing-2023/"
+  },
+  {
+    "name": "Operations Research",
+    "year": "2024",
+    "question": "Illustrate ABC inventory classification using annual consumption value.",
+    "answer": "Multiply yearly demand by unit cost. Three items costing Rs 80,000, Rs 15,000 and Rs 5,000 per year contribute 80%, 15% and 5% of the total. Under an illustrative 80/15/5 split, the first is A and deserves the closest stock control, followed by B and C.",
+    "example": "",
+    "semester": 8,
+    "program": "BCA",
+    "subject": "bca-operations-research",
+    "source": "https://www.tupapers.com/course/bca/eighth-semester/operational-research/operational-research-2024/"
+  },
+  {
+    "name": "Introduction to Information Technology",
+    "year": "2081",
+    "question": "Why does a computer use main memory when it already has persistent storage?",
+    "answer": "Storage retains files with power off. RAM provides fast working space for active instructions and data. Opening an editor loads its working data into memory. Saving writes changes back to persistent storage.",
+    "example": "",
+    "semester": 1,
+    "program": "CSIT",
+    "subject": "tu-introduction-to-information-technology",
+    "source": "https://hamrocsit.com/semester/first/iit/question-bank/2081/"
+  },
+  {
+    "name": "Microprocessor",
+    "year": "2081",
+    "question": "How does ALE help an 8085 distinguish the address from data?",
+    "answer": "AD0–AD7 carry the low address byte during T1, then carry data. The ALE pulse lets a latch capture the low address before the bus changes role. For address 5000H the latch holds 00H while the upper lines carry 50H.",
+    "example": "",
+    "semester": 2,
+    "program": "CSIT",
+    "subject": "tu-microprocessor",
+    "source": "https://hamrocsit.com/semester/second/microprocessor/question-bank/2081/"
+  },
+  {
+    "name": "Computer Graphics",
+    "year": "2081",
+    "question": "How do virtual and augmented reality differ in a teaching lab?",
+    "answer": "A VR headset can replace the classroom view with a simulated engine room. AR keeps the physical engine visible and places digital labels over its parts. The key distinction is whether the live surroundings remain part of the experience.",
+    "example": "",
+    "semester": 3,
+    "program": "CSIT",
+    "subject": "tu-computer-graphics",
+    "source": "https://hamrocsit.com/semester/third/csc209/question-bank/2081/"
+  },
+  {
+    "name": "Operating Systems",
+    "year": "2081",
+    "question": "Trace two processes sharing a critical section through a binary semaphore.",
+    "answer": "Initialize the semaphore to 1. P enters with an atomic wait. Q waits because the permit is held. P completes its update and signals, allowing Q to enter. Every access to the shared state must follow the same protocol.",
+    "example": "",
+    "semester": 4,
+    "program": "CSIT",
+    "subject": "tu-operating-systems",
+    "source": "https://hamrocsit.com/semester/fourth/os/question-bank/2081/"
+  },
+  {
+    "name": "Web Technology",
+    "year": "2081",
+    "question": "Model a course with a code attribute and nested title in well-formed XML.",
+    "answer": "Use a single root element, matching case-sensitive tags, properly nested children and quoted attribute values. Escape special characters in text, including the ampersand.",
+    "example": "<course code=\"CSC329\">\n  <title>Web Technology</title>\n</course>",
+    "semester": 5,
+    "program": "CSIT",
+    "subject": "tu-web-technology",
+    "source": "https://hamrocsit.com/semester/fifth/web-tech/question-bank/2081/"
+  },
+  {
+    "name": "E-Governance",
+    "year": "2081",
+    "question": "Explain how an online permit service can benefit both citizens and administrators.",
+    "answer": "Applicants submit once and track status without repeated visits. Staff receive structured records, can route incomplete requests for correction and can measure processing time. Compare visits per application and median processing time before and after rollout.",
+    "example": "",
+    "semester": 6,
+    "program": "CSIT",
+    "subject": "tu-e-governance",
+    "source": "https://hamrocsit.com/semester/sixth/e-governance/question-bank/2081/"
+  },
+  {
+    "name": "Principles of Management",
+    "year": "2081",
+    "question": "Which responsibilities does an IT manager take on during a system rollout?",
+    "answer": "The manager defines the objective, assigns roles, budgets resources and monitors outcomes. For an enrolment portal, plan peak demand, assign support shifts, rehearse recovery and compare completion rates with the target.",
+    "example": "",
+    "semester": 7,
+    "program": "CSIT",
+    "subject": "tu-principles-of-management",
+    "source": "https://hamrocsit.com/semester/seventh/pom/question-bank/2081"
+  },
+  {
+    "name": "Advanced Database",
+    "year": "2079",
+    "question": "Model library users and materials with disjoint and overlapping specializations.",
+    "answer": "Define Material as Book or Journal, requiring exactly one subtype for every material. That is total and disjoint. A Person may be both Staff and Student, so those subtypes overlap. A Loan references one Person and one Material, with issue and return dates.",
+    "example": "",
+    "semester": 8,
+    "program": "CSIT",
+    "subject": "tu-advanced-database",
+    "source": "https://hamrocsit.com/semester/eight/advanced-database/question-bank/2079/"
   }
 ]

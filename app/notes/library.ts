@@ -162,10 +162,10 @@ export function library() {
       for (const f of t.scans)
         add(
           folder,
-          "PDF",
-          f.title,
-          f.url,
-          group + " past questions Google Drive",
+          "Questions",
+          f.title + " · " + f.pages + " pages",
+          f.path,
+          group + " past questions exam papers",
           group,
         );
     }

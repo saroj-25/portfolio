@@ -1,3 +1,4 @@
+import { scans } from "./scans";
 import { examYears } from "./examYears";
 import additions from "./pastPapers.json";
 import other from "./semesterPapers.json";
@@ -53,7 +54,10 @@ export const paperGroups = Object.entries(programs).map(([program, name]) => ({
       semester,
       courses,
       id: semesterId(program, semester),
-      scans: program === "FWU CSIT" ? additions.sets[index] : [],
+      scans:
+        program === "FWU CSIT"
+          ? scans.filter((s) => s.semester === semester)
+          : [],
     };
   }),
 }));

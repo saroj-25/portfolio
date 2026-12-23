@@ -1,3 +1,5 @@
+import ExamReader from "@/app/notes/ExamReader";
+import { scans } from "@/data/scans";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -46,6 +48,10 @@ export async function generateMetadata({ params }: Props) {
 }
 export default async function YearPage({ params }: Props) {
   const p = await getPaper(params);
+  const scan =
+    p.program === "FWU CSIT"
+      ? scans.find((s) => s.starts[p.course] && s.title.startsWith(p.year))
+      : undefined;
   const base = subjects[p.course]
     ? "/notes/" + p.course
     : "/notes/tu-questions";
@@ -103,25 +109,33 @@ export default async function YearPage({ params }: Props) {
           {p.name} old questions and solutions · {p.date}
         </h1>
         {p.exercise && <p className="detail-description">{p.topics}</p>}
-        <div className="note-reader-actions">
-          {Array.from(
-            new Set(
-              p.rows
-                .map((r) => r.source)
-                .filter((url) => url.startsWith("https://")),
-            ),
-          ).map((url, i) => (
-            <a key={url} href={url}>
-              View source paper {i + 1} ↗
-            </a>
-          ))}
-        </div>
+        {scan && (
+          <div className="note-reader-actions">
+            <a href="#exam">Read exam pages ↓</a>
+            <a href="#question-1">Worked answers ↓</a>
+          </div>
+        )}
         <p className="detail-byline">
           {p.rows.length} adapted{" "}
           {p.rows.length === 1 ? "question" : "questions"} · Worked solutions by{" "}
           <Link href="/#about">Saroj Bhandari</Link>
         </p>
       </header>
+      {scan && (
+        <section id="exam">
+          <h2>Exam questions</h2>
+          <p>
+            Starts on the first page of this subject. Use Next to continue
+            through the semester papers.
+          </p>
+          <ExamReader
+            title={p.name + " " + p.date}
+            pages={scan.pages}
+            start={scan.starts[p.course]}
+            id={scan.id}
+          />
+        </section>
+      )}
       {p.rows.map((r, i) => (
         <article
           key={r.question}

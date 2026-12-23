@@ -60,7 +60,7 @@ export default function Questions() {
                     <div className="note-reader-actions">
                       {rows.map((p) => (
                         <Link key={p.path} href={p.path}>
-                          {p.date} ↗
+                          {p.date} →
                         </Link>
                       ))}
                     </div>
@@ -68,10 +68,12 @@ export default function Questions() {
                 ))}
                 {t.scans.length > 0 && (
                   <details>
-                    <summary>Full papers on Drive ({t.scans.length})</summary>
+                    <summary>Read exam papers here ({t.scans.length})</summary>
                     {t.scans.map((f) => (
-                      <p key={f.url}>
-                        <a href={f.url}>{f.title} ↗</a>
+                      <p key={f.path}>
+                        <Link href={f.path} prefetch={false}>
+                          {f.title} · {f.pages} pages →
+                        </Link>
                       </p>
                     ))}
                   </details>
