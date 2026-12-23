@@ -30,7 +30,7 @@ async function getPaper(params: Props["params"]) {
     name +
     " " +
     paper.date +
-    " Old Questions & Solutions";
+    " Old Questions & Hints";
   const description =
     "Practice " +
     paper.program +
@@ -38,7 +38,7 @@ async function getPaper(params: Props["params"]) {
     name +
     " from " +
     paper.date +
-    ". Worked solutions by Saroj Bhandari. " +
+    ". Hints by Saroj Bhandari. " +
     topics;
   return { ...paper, name, title, description, topics, exercise, solution };
 }
@@ -106,18 +106,18 @@ export default async function YearPage({ params }: Props) {
           {p.program} · {p.date}
         </p>
         <h1>
-          {p.name} old questions and solutions · {p.date}
+          {p.name} old questions and hints · {p.date}
         </h1>
         {p.exercise && <p className="detail-description">{p.topics}</p>}
         {scan && (
           <div className="note-reader-actions">
             <a href="#exam">Read exam pages ↓</a>
-            <a href="#question-1">Worked answers ↓</a>
+            <a href="#question-1">Hints ↓</a>
           </div>
         )}
         <p className="detail-byline">
           {p.rows.length} adapted{" "}
-          {p.rows.length === 1 ? "question" : "questions"} · Worked solutions by{" "}
+          {p.rows.length === 1 ? "question" : "questions"} · Hints by{" "}
           <Link href="/#about">Saroj Bhandari</Link>
         </p>
       </header>
@@ -155,7 +155,7 @@ export default async function YearPage({ params }: Props) {
               height={r.image === "dsa-2023.png" ? 426 : 418}
             />
           )}
-          <h3>Worked solution</h3>
+          <h3>Hint</h3>
           <p>{r.answer}</p>
           {r.example && (
             <pre tabIndex={0}>

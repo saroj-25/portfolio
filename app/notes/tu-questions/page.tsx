@@ -4,7 +4,7 @@ import { paperGroups } from "@/data/paperGroups";
 import s from "../syllabus.module.css";
 export const metadata = notesMetadata(
   "TU BCA, TU CSIT and FWU CSIT old questions by semester",
-  "Browse past papers by program, semester, subject and year. Open worked answers or full FWU exam scans.",
+  "Browse past papers by program, semester, subject and year. Open hints or full FWU exam scans.",
   "/notes/tu-questions",
 );
 export default function Questions() {
@@ -14,8 +14,8 @@ export default function Questions() {
         <Link href="/notes">← Study library</Link>
         <h1>Old questions by semester</h1>
         <p className="detail-description">
-          Choose your program, then select a year under a subject to read worked
-          answers.
+          Choose your program, then select a year under a subject to read
+          hints.
         </p>
         <nav className={s.jump} aria-label="Programs">
           {paperGroups.map((g) => (

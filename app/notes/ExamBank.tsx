@@ -18,10 +18,10 @@ export default function ExamBank({ subject }: { subject: string }) {
         ).join(" & ")}{" "}
         · EXAM PRACTICE
       </p>
-      <h2>Past questions and solutions</h2>
+      <h2>Past questions and hints</h2>
       <p>
         Selected questions adapted for revision. Years follow the papers.
-        Solutions are teaching examples by Saroj Bhandari.
+        Hints by Saroj Bhandari.
       </p>
       <ExamFilter
         links={examYears

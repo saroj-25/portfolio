@@ -56,11 +56,11 @@ export default function ExamFilter({
         </span>
       </div>
       <nav
-        aria-label="Year-wise solutions"
+        aria-label="Year-wise hints"
         className="note-reader-actions"
         style={{ marginBottom: 20 }}
       >
-        <strong>Open solved questions</strong>
+        <strong>Open questions with hints</strong>
         {links
           .filter((l) =>
             shown.some((r) => r.year === l.year && r.program === l.program),
@@ -90,7 +90,7 @@ export default function ExamFilter({
             />
           )}
           <details>
-            <summary>Reveal solution</summary>
+            <summary>Show hint</summary>
             <p>{r.answer}</p>
             {r.example && <pre>{r.example}</pre>}
           </details>
