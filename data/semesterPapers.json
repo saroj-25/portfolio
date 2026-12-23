@@ -1,0 +1,90 @@
+[
+  {
+    "subject": "computer-fundamentals",
+    "name": "Computer Fundamentals and Applications",
+    "question": "How do system utilities keep a computer running reliably?",
+    "answer": "A disk utility can identify file system errors, a backup tool keeps recoverable copies and a monitor shows which process is exhausting memory. For a full disk, first inspect usage, back up important files, remove disposable files and confirm free space increased.",
+    "program": "BCA",
+    "semester": 1,
+    "year": "2023",
+    "source": "https://www.tupapers.com/course/bca/first-semester/computer-fundamental/computer-fundamental-2023/",
+    "example": ""
+  },
+  {
+    "subject": "microprocessor",
+    "name": "Microprocessor and Computer Architecture",
+    "question": "Trace the 8085 flags after adding 37H and 57H in the accumulator.",
+    "answer": "37H + 57H = 8EH, or 10001110 in binary. The high bit sets S. Four ones give even parity, so P is set. The sum is nonzero, fits in eight bits and the low nibbles sum to 14. Z, CY and AC are clear.",
+    "program": "BCA",
+    "semester": 2,
+    "year": "2023",
+    "source": "https://www.tupapers.com/course/bca/second-semester/microprocessor/microprocessor-2023/",
+    "example": ""
+  },
+  {
+    "subject": "microprocessor",
+    "name": "Microprocessor and Computer Architecture",
+    "question": "Why share a bus between CPU registers?",
+    "answer": "A shared path reduces the wiring needed for separate register pairs. To copy R1 into R2, select R1 as the bus source, enable the R2 load input and clock the destination. Only one source should drive a shared bus at a time.",
+    "program": "BCA",
+    "semester": 2,
+    "year": "2023",
+    "source": "https://www.tupapers.com/course/bca/second-semester/microprocessor/microprocessor-2023/",
+    "example": ""
+  },
+  {
+    "subject": "mis-ebusiness",
+    "name": "MIS and E-Business",
+    "question": "How does location information make an online service more useful?",
+    "answer": "A customer can allow a shop app to estimate their location. The service compares that position with branch coordinates, checks stock and offers the closest available pickup point. A manual postcode keeps the service usable when location access is declined.",
+    "program": "BCA",
+    "semester": 5,
+    "year": "2022",
+    "source": "https://tupapers.com/course/bca/fifth-semester/MIS-and-Ebusiness/",
+    "example": ""
+  },
+  {
+    "subject": "mis-ebusiness",
+    "name": "MIS and E-Business",
+    "question": "Why is Wi-Fi a common choice for wireless access?",
+    "answer": "Wireless communication carries signals without a physical cable between endpoints. Wi-Fi connects many compatible devices through an access point. Users can move within coverage and new devices can join without new cabling. Distance and interference can lower throughput.",
+    "program": "BCA",
+    "semester": 5,
+    "year": "2022",
+    "source": "https://tupapers.com/course/bca/fifth-semester/MIS-and-Ebusiness/",
+    "example": ""
+  },
+  {
+    "subject": "discrete-structure",
+    "name": "Discrete Structure",
+    "question": "How does strong induction differ from ordinary induction?",
+    "answer": "Ordinary induction uses P(k) to establish P(k+1). Strong induction permits every established case up to k. To tile a strip of length n with pieces of length 2 or 3, check lengths 2 and 3. For n ≥ 4, tile n−2 using the hypothesis and append a piece of length 2.",
+    "program": "CSIT",
+    "semester": 2,
+    "year": "2080",
+    "source": "https://hamrocsit.com/semester/second/ds/question-bank/2080/",
+    "example": ""
+  },
+  {
+    "subject": "software-engineering",
+    "name": "Software Engineering",
+    "question": "How does configuration management keep a release reproducible?",
+    "answer": "Identify the files and dependencies in a baseline. Review changes against that baseline, test the approved revisions and record a release tag with the dependency versions. A reported fault can then be reproduced against the same configuration.",
+    "program": "CSIT",
+    "semester": 6,
+    "year": "2080",
+    "source": "https://hamrocsit.com/semester/sixth/se/question-bank/2080/",
+    "example": ""
+  },
+  {
+    "subject": "advanced-database",
+    "name": "Advanced Database",
+    "question": "How does a hash index support an equality lookup?",
+    "answer": "A database maps the lookup key to a bucket, then compares the keys in that bucket. Two different keys can share a bucket, so the comparison is essential. For a range query an ordered index is generally more useful.",
+    "program": "CSIT",
+    "semester": 8,
+    "year": "2080",
+    "source": "https://hamrocsit.com/semester/eight/advanced-database/question-bank/2080/",
+    "example": ""
+  }
+]

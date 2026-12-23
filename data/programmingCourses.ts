@@ -28,7 +28,7 @@ export const courses = [
         "https://cdc.fwu.edu.np/assets/uploads/curriculum/syllabus-1665988864-gsms.pdf#page=27",
       ],
       [
-        "TU · BCA syllabi by batch",
+        "TU · BCA syllabus by batch",
         "https://fohss.tu.edu.np/downloads?category=352",
       ],
     ],
@@ -170,7 +170,7 @@ export const courses = [
         "https://www.geeksforgeeks.org/java/establishing-jdbc-connection-in-java/",
       ],
       [
-        "TU · BCA syllabi by batch",
+        "TU · BCA syllabus by batch",
         "https://fohss.tu.edu.np/downloads?category=352",
       ],
     ],
@@ -260,7 +260,7 @@ export const courses = [
         "https://cdc.fwu.edu.np/assets/uploads/curriculum/syllabus-1665988864-gsms.pdf#page=35",
       ],
       [
-        "TU · BCA syllabi by batch",
+        "TU · BCA syllabus by batch",
         "https://fohss.tu.edu.np/downloads?category=352",
       ],
     ],

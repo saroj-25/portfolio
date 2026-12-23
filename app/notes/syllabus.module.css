@@ -54,3 +54,32 @@
   cursor: pointer;
   padding-block: 12px;
 }
+.subject {
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 80px;
+  line-height: 1.6;
+}
+.subject[open] {
+  padding-bottom: 18px;
+}
+.subject > a {
+  display: block;
+  margin-block: 10px;
+  font-size: 14px;
+}
+.subject p {
+  margin-block: 8px;
+}
+.subject:target {
+  background: #eff5ff;
+}
+.subject ol {
+  padding-left: 22px;
+  margin: 10px 0 18px;
+}
+.subject ol li {
+  display: list-item;
+  padding: 3px 0;
+  border: 0;
+  font-size: 15px;
+}

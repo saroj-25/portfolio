@@ -2,7 +2,7 @@ export const syllabi = {
   fwu: {
     name: "Far Western University",
     edition: 2074,
-    pdf: "https://drive.google.com/file/d/1SfNcmFT5Jc7ar28dpvFiYYi4h4o9WVyn/view?usp=drivesdk",
+    pdf: "https://cdc.fwu.edu.np/assets/uploads/curriculum/syllabus-1665988864-gsms.pdf",
     summary:
       "Data Structures and Algorithms starts in semester 2. DBMS follows in semester 4, then Artificial Intelligence and algorithm design in semester 5. The final year includes five electives and an internship.",
     semesters: [

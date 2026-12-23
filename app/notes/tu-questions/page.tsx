@@ -1,115 +1,86 @@
-import additions from "@/data/pastPapers.json";
 import Link from "next/link";
 import { notesMetadata } from "../metadata";
-import { subjects, examYears } from "@/data/examYears";
+import { paperGroups } from "@/data/paperGroups";
+import s from "../syllabus.module.css";
 export const metadata = notesMetadata(
-  "TU and FWU BCA & CSIT exam practice by subject | Saroj Bhandari",
-  "Choose a subject to study past questions by year with worked solutions, code and diagrams.",
+  "TU BCA, TU CSIT and FWU CSIT old questions by semester",
+  "Browse past papers by program, semester, subject and year. Open worked answers or full FWU exam scans.",
   "/notes/tu-questions",
 );
 export default function Questions() {
   return (
     <>
       <header className="detail-intro">
-        <Link href="/notes">← Study notes</Link>
-        <h1>TU and FWU past questions</h1>
+        <Link href="/notes">← Study library</Link>
+        <h1>Old questions by semester</h1>
         <p className="detail-description">
-          Choose a subject and year for worked answers, or browse the{" "}
-          <a href="#fwu">FWU CSIT semester papers ↓</a>.
+          Choose your program, then select a year under a subject to read worked
+          answers.
         </p>
-      </header>
-      <div className="note-reader-actions">
-        <Link href="/notes/fwu-bsccsit-syllabus">FWU BSc CSIT syllabus →</Link>
-        <Link href="/notes/tu-bsccsit-syllabus">TU BSc CSIT syllabus →</Link>
-      </div>
-      <div className="notes-grid">
-        {Object.entries(subjects).map(([slug, title]) => {
-          const years = examYears.filter((e) => e.course === slug);
-          return (
-            <section id={slug} key={slug} className="notes-card">
-              <span className="eyebrow">{years.length} PAPER SETS</span>
-              <h2>{title}</h2>
-              <div className="note-reader-actions">
-                {years.map((e) => (
-                  <Link key={e.path} href={e.path}>
-                    {e.program} {e.date}
-                  </Link>
-                ))}
-              </div>
-              <Link
-                className="notes-card-footer"
-                href={"/notes/" + slug + "#questions"}
-              >
-                Filter by program and year →
-              </Link>
-            </section>
-          );
-        })}
-      </div>
-      <section
-        id="fwu"
-        className="notes-course-guide"
-        style={{ scrollMarginTop: 100 }}
-      >
-        <p className="eyebrow">FAR WESTERN UNIVERSITY · CSIT</p>
-        <h2>Past papers by semester</h2>
-        <p>
-          Choose a subject for selected questions and worked answers. Expand a
-          semester’s paper list to read full scans on Google Drive. Additional
-          scans are listed by their file labels.
-        </p>
-        <nav className="note-reader-actions" aria-label="FWU semesters">
-          {additions.sets.map((_, i) => (
-            <a key={i} href={"#semester-" + (i + 1)}>
-              Sem {i + 1}
+        <nav className={s.jump} aria-label="Programs">
+          {paperGroups.map((g) => (
+            <a
+              key={g.program}
+              href={"#" + g.program.split(" ")[0].toLowerCase()}
+            >
+              {g.name}
             </a>
           ))}
         </nav>
-      </section>
-      <div className="notes-grid">
-        {additions.sets.map((sets, i) => {
-          const solved = additions.rows.filter((r) => r.semester === i + 1);
-          return (
-            <section
-              key={i}
-              className="notes-card"
-              style={{ scrollMarginTop: 100 }}
-              id={"semester-" + (i + 1)}
-            >
-              <p className="eyebrow">FWU CSIT · {solved[0].year} BS</p>
-              <h2>Semester {i + 1}</h2>
-              <ul style={{ lineHeight: 1.9, paddingLeft: 18 }}>
-                {solved.map((r) => (
-                  <li key={r.subject}>
-                    <Link
-                      href={
-                        examYears.find(
-                          (e) =>
-                            e.course === r.subject &&
-                            e.program === r.program &&
-                            e.year === r.year,
-                        )!.path
-                      }
-                    >
-                      {r.name} →
-                    </Link>
-                  </li>
+      </header>
+      {paperGroups.map((g) => (
+        <section
+          key={g.program}
+          className="notes-course-guide"
+          id={g.program.split(" ")[0].toLowerCase()}
+        >
+          <h2>{g.name}</h2>
+          {g.program === "BCA" && (
+            <p>
+              Earlier papers follow the previous course sequence. For example,
+              DBMS appears in semester 4 here and semester 3 in the{" "}
+              <Link href="/notes/tu-bca-syllabus">2025 BCA syllabus</Link>.
+            </p>
+          )}
+          <nav className={s.jump} aria-label={g.name + " semesters"}>
+            {g.terms.map((t) => (
+              <a key={t.id} href={"#" + t.id}>
+                Sem {t.semester}
+              </a>
+            ))}
+          </nav>
+          <div className="notes-grid">
+            {g.terms.map((t) => (
+              <section key={t.id} id={t.id} className={"notes-card " + s.term}>
+                <span className="eyebrow">{g.name}</span>
+                <h3>Semester {t.semester}</h3>
+                {t.courses.map((rows) => (
+                  <div key={rows[0].course} style={{ marginBlock: 10 }}>
+                    <strong>{rows[0].name}</strong>
+                    <div className="note-reader-actions">
+                      {rows.map((p) => (
+                        <Link key={p.path} href={p.path}>
+                          {p.date} ↗
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
                 ))}
-              </ul>
-              <details style={{ marginTop: 18 }}>
-                <summary style={{ cursor: "pointer" }}>
-                  Full papers on Drive ({sets.length})
-                </summary>
-                {sets.map((f) => (
-                  <p key={f.url}>
-                    <a href={f.url}>{f.title} ↗</a>
-                  </p>
-                ))}
-              </details>
-            </section>
-          );
-        })}
-      </div>
+                {t.scans.length > 0 && (
+                  <details>
+                    <summary>Full papers on Drive ({t.scans.length})</summary>
+                    {t.scans.map((f) => (
+                      <p key={f.url}>
+                        <a href={f.url}>{f.title} ↗</a>
+                      </p>
+                    ))}
+                  </details>
+                )}
+              </section>
+            ))}
+          </div>
+        </section>
+      ))}
     </>
   );
 }

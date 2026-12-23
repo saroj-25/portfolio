@@ -1,3 +1,4 @@
+import other from "./semesterPapers.json";
 import additions from "./pastPapers.json";
 import original from "./examQuestions.json";
 
@@ -12,9 +13,11 @@ export const subjects: Record<string, string> = {
     "Design and Analysis of Algorithms (DAA)",
 };
 
-export const extraSubjects = additions.rows.filter((r) => !subjects[r.subject]);
+export const extraSubjects = [...other, ...additions.rows].filter(
+  (r) => !subjects[r.subject],
+);
 export const questions = [
-  ...additions.rows.map((r) => ({ ...r, image: "", alt: "" })),
+  ...[...other, ...additions.rows].map((r) => ({ ...r, image: "", alt: "" })),
   ...original,
 ];
 const paperKey = (q: (typeof questions)[number]) =>

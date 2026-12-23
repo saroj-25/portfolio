@@ -1,13 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { extraSubjects, examYears, subjects, practice } from "@/data/examYears";
+import { examYears, subjects, practice } from "@/data/examYears";
 import { notesMetadata } from "@/app/notes/metadata";
 import { SITE_URL } from "@/data/seo";
 import s from "./year.module.css";
 
-const extraSemester = (course: string) =>
-  extraSubjects.find((r) => r.subject === course)?.semester;
+import { semesterId, examSemester } from "@/data/paperGroups";
 type Props = { params: Promise<{ course: string; year: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -88,7 +87,7 @@ export default async function YearPage({ params }: Props) {
             base +
             (subjects[p.course]
               ? "#questions"
-              : "#semester-" + extraSemester(p.course))
+              : "#" + semesterId(p.program, examSemester(p.program, p.course)!))
           }
         >
           {p.name}
@@ -175,7 +174,7 @@ export default async function YearPage({ params }: Props) {
         <Link href={base}>
           {subjects[p.course]
             ? "Study " + p.name + " notes"
-            : "Browse FWU semesters"}{" "}
+            : "Browse exam semesters"}{" "}
           →
         </Link>
       </nav>

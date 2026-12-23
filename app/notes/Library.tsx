@@ -105,39 +105,44 @@ export default function Library({ items }: { items: Entry[] }) {
                 <strong>{folder}</strong>
                 <small>{rows.length}</small>
               </summary>
-              {Array.from(new Set(rows.map((x) => x.kind))).map((group) => {
-                const files = rows.filter((x) => x.kind === group);
-                if (sort !== "default")
-                  files.sort(
-                    (a, b) =>
-                      a.title.localeCompare(b.title, "en", { numeric: true }) *
-                      (sort === "az" ? 1 : -1),
+              {Array.from(new Set(rows.map((x) => x.group ?? x.kind))).map(
+                (group) => {
+                  const files = rows.filter(
+                    (x) => (x.group ?? x.kind) === group,
                   );
-                return (
-                  <details
-                    className={s.group}
-                    key={group}
-                    open={
-                      filtering ||
-                      expanded ||
-                      group === "Notes" ||
-                      group === "Syllabus"
-                    }
-                  >
-                    <summary>
-                      <ChevronRight size={15} />
-                      {group} · {files.length}
-                    </summary>
-                    {files.map((f) => (
-                      <Link key={f.href} href={f.href} prefetch={false}>
-                        <FileText size={16} />
-                        <span>{f.title}</span>
-                        <ArrowUpRight size={16} />
-                      </Link>
-                    ))}
-                  </details>
-                );
-              })}
+                  if (sort !== "default")
+                    files.sort(
+                      (a, b) =>
+                        a.title.localeCompare(b.title, "en", {
+                          numeric: true,
+                        }) * (sort === "az" ? 1 : -1),
+                    );
+                  return (
+                    <details
+                      className={s.group}
+                      key={group}
+                      open={
+                        filtering ||
+                        expanded ||
+                        group === "Notes" ||
+                        group === "Syllabus"
+                      }
+                    >
+                      <summary>
+                        <ChevronRight size={15} />
+                        {group} · {files.length}
+                      </summary>
+                      {files.map((f) => (
+                        <Link key={f.href} href={f.href} prefetch={false}>
+                          <FileText size={16} />
+                          <span>{f.title}</span>
+                          <ArrowUpRight size={16} />
+                        </Link>
+                      ))}
+                    </details>
+                  );
+                },
+              )}
             </details>
           );
         })}

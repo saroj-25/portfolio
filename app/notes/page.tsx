@@ -19,11 +19,13 @@ export default function Notes() {
           <em>Study notes</em>
         </h1>
         <p className="detail-description">
-          Open a subject folder or search across notes, labs, syllabi and past
-          papers.
+          Open a subject folder or search across notes, labs, the syllabus and
+          past papers.
         </p>
       </header>
       <div className="note-reader-actions">
+        <Link href="/notes/tu-bca-syllabus">TU BCA syllabus →</Link>
+        <Link href="/notes/tu-questions">Exam papers →</Link>
         <Link href="/notes/fwu-bsccsit-syllabus">FWU BSc CSIT syllabus →</Link>
         <Link href="/notes/tu-bsccsit-syllabus">TU BSc CSIT syllabus →</Link>
       </div>

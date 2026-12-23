@@ -1,0 +1,772 @@
+[
+  {
+    "code": "101",
+    "title": "Computer Fundamentals and Applications",
+    "page": 10,
+    "prior": 8,
+    "slug": "computer-fundamentals",
+    "note": "A computer accepts input, processes it and stores or displays a result. In a spreadsheet, changing a cell is input, recalculating the sum is processing and the new total is output.",
+    "semester": 1,
+    "credits": 3,
+    "topics": [
+      "Computer basics",
+      "Hardware",
+      "Software",
+      "DBMS",
+      "Networks and internet",
+      "Security",
+      "Contemporary technology"
+    ]
+  },
+  {
+    "code": "102",
+    "title": "Programming in C",
+    "page": 14,
+    "prior": 25,
+    "slug": "c-programming",
+    "note": "A variable holds a typed value. A loop repeats a statement while its condition holds. For an array of n elements, valid indices run from 0 to n−1. Trace the first and last iteration before running a loop.",
+    "semester": 1,
+    "credits": 3,
+    "topics": [
+      "C fundamentals",
+      "Input, output and control flow",
+      "Functions, arrays and strings",
+      "Structures, unions and enumerations",
+      "Pointers and memory",
+      "Files, command-line arguments and graphics"
+    ]
+  },
+  {
+    "code": "103",
+    "title": "Digital Logic",
+    "page": 20,
+    "prior": 22,
+    "slug": "",
+    "note": "A truth table lists the output for every possible input. A half adder uses XOR for the sum and AND for the carry. With inputs 1 and 1 the output is binary 10.",
+    "semester": 1,
+    "credits": 3,
+    "topics": [
+      "Digital design and number systems",
+      "Boolean algebra",
+      "Combinational circuits",
+      "Sequential logic",
+      "Counters and registers"
+    ]
+  },
+  {
+    "code": "104",
+    "title": "Mathematics I",
+    "page": 23,
+    "prior": 19,
+    "slug": "",
+    "note": "A function maps each input to exactly one output. For f(x)=2x+3, solve 2x+3=11 by subtracting 3 and dividing by 2. Substituting x=4 checks the result.",
+    "semester": 1,
+    "credits": 3,
+    "topics": [
+      "Logic, relations and functions",
+      "Sequences and series",
+      "Matrices and determinants",
+      "Analytical geometry",
+      "Vectors and vector spaces",
+      "Permutations and combinations"
+    ]
+  },
+  {
+    "code": "105",
+    "title": "Professional Communication and Ethics",
+    "page": 27,
+    "prior": 0,
+    "slug": "",
+    "note": "A professional message states the decision, the evidence and the action required. In a bug report, include reproduction steps and expected behaviour. Remove personal data from screenshots before sharing.",
+    "semester": 1,
+    "credits": 3,
+    "topics": [
+      "Communication fundamentals",
+      "Speaking",
+      "Professional writing",
+      "Interpersonal and team communication",
+      "Digital communication",
+      "Professional ethics"
+    ]
+  },
+  {
+    "code": "106",
+    "title": "Hardware Workshop",
+    "page": 32,
+    "prior": 0,
+    "slug": "",
+    "note": "Distinguish volatile memory from permanent storage. An unsaved document lives in working memory. Saving writes a copy to storage that survives a restart. Record symptoms before replacing parts.",
+    "semester": 1,
+    "credits": 1,
+    "topics": [
+      "Hardware identification",
+      "Networking devices",
+      "Desktop and laptop components",
+      "Network configuration",
+      "Troubleshooting",
+      "Preventive maintenance"
+    ]
+  },
+  {
+    "code": "151",
+    "title": "Discrete Structure",
+    "page": 41,
+    "prior": 0,
+    "slug": "",
+    "note": "For sets A={1,2} and B={2,3}, the union is {1,2,3} and the intersection is {2}. A graph represents objects as vertices and their relationships as edges.",
+    "semester": 2,
+    "credits": 3,
+    "topics": [
+      "Sets",
+      "Propositional logic",
+      "Relations and functions",
+      "Proof techniques",
+      "Combinatorics",
+      "Graphs and trees",
+      "Algebraic structures"
+    ]
+  },
+  {
+    "code": "152",
+    "title": "Microprocessor and Computer Architecture",
+    "page": 47,
+    "prior": 36,
+    "slug": "microprocessor",
+    "note": "The program counter identifies the next instruction. The processor fetches and decodes it, then executes it. Adding FFH and 01H in an eight-bit register leaves 00H and sets the carry flag.",
+    "semester": 2,
+    "credits": 3,
+    "topics": [
+      "Processor fundamentals",
+      "8085",
+      "8086",
+      "Computer architecture",
+      "Microprogrammed control",
+      "CPU",
+      "Computer arithmetic",
+      "I/O and memory",
+      "Pipelining"
+    ]
+  },
+  {
+    "code": "153",
+    "title": "OOP in Java",
+    "page": 51,
+    "prior": 48,
+    "slug": "",
+    "note": "A class defines state and behaviour. Each instance has its own instance fields. Two Account objects can share deposit code while keeping different balances. A private balance field keeps validation inside the class.",
+    "semester": 2,
+    "credits": 3,
+    "topics": [
+      "OOP foundations",
+      "Java syntax",
+      "Classes and objects",
+      "Inheritance and polymorphism",
+      "Exceptions and threads",
+      "Files",
+      "Collections and generics",
+      "Advanced OOP"
+    ]
+  },
+  {
+    "code": "154",
+    "title": "Mathematics II",
+    "page": 56,
+    "prior": 33,
+    "slug": "",
+    "note": "A derivative describes the instantaneous rate of change. If distance is t² metres, velocity is 2t metres per second. At t=3, the velocity is 6 m/s.",
+    "semester": 2,
+    "credits": 3,
+    "topics": [
+      "Limits and continuity",
+      "Derivatives",
+      "Applications of derivatives",
+      "Integration",
+      "Differential equations",
+      "Computational methods"
+    ]
+  },
+  {
+    "code": "155",
+    "title": "UX/UI Design",
+    "page": 60,
+    "prior": 0,
+    "slug": "",
+    "note": "A user flow describes the steps needed to complete a task. For an exam search, sketch program selection, semester choice and paper preview. Test the flow by measuring whether a student finds a given paper without assistance.",
+    "semester": 2,
+    "credits": 3,
+    "topics": [
+      "Design fundamentals",
+      "Interaction design",
+      "Interface design",
+      "UI components",
+      "Design considerations",
+      "Wireframes and prototypes",
+      "Evaluation",
+      "Voice and language interfaces"
+    ]
+  },
+  {
+    "code": "156",
+    "title": "Principles of Management",
+    "page": 63,
+    "prior": 84,
+    "slug": "",
+    "note": "Planning defines a goal, organizing assigns resources, leading coordinates people and controlling compares the result with the goal. A delayed milestone should trigger a review of workload and dependencies.",
+    "semester": 2,
+    "credits": 1,
+    "topics": [
+      "Management fundamentals",
+      "Planning and decision making",
+      "Organizing",
+      "Leading"
+    ]
+  },
+  {
+    "code": "201",
+    "title": "Data Structure and Algorithms",
+    "page": 7,
+    "prior": 39,
+    "slug": "data-structures-and-algorithms",
+    "note": "A stack removes the latest addition, while a queue removes the earliest. Insert 4, 7 and 9. The next pop gives 9 and the next dequeue on the equivalent queue gives 4.",
+    "semester": 3,
+    "credits": 3,
+    "topics": [
+      "Arrays and linked lists",
+      "Stacks and queues",
+      "Trees and graphs",
+      "Searching and sorting",
+      "Time and space complexity"
+    ]
+  },
+  {
+    "code": "202",
+    "title": "Database Management System",
+    "page": 7,
+    "prior": 68,
+    "slug": "dbms",
+    "note": "A primary key identifies one row. A foreign key connects it to another table. An Enrolment table can use student ID and course ID together to prevent duplicate enrolments.",
+    "semester": 3,
+    "credits": 3,
+    "topics": [
+      "ER modelling",
+      "Relational keys",
+      "Normalization",
+      "SQL and joins",
+      "Transactions and concurrency"
+    ]
+  },
+  {
+    "code": "203",
+    "title": "Web Technology I",
+    "page": 7,
+    "prior": 52,
+    "slug": "",
+    "note": "HTML describes structure, CSS controls presentation and JavaScript responds to events. For a registration form, connect each label to its input and check that the entire form works from a keyboard.",
+    "semester": 3,
+    "credits": 3,
+    "topics": [
+      "Semantic HTML",
+      "CSS layout",
+      "Forms and validation",
+      "JavaScript events"
+    ]
+  },
+  {
+    "code": "204",
+    "title": "System Analysis and Design",
+    "page": 7,
+    "prior": 45,
+    "slug": "",
+    "note": "Analysis identifies what users require. Design describes how the system will meet it. A requirement to prevent double booking becomes a uniqueness rule on the room and time slot.",
+    "semester": 3,
+    "credits": 3,
+    "topics": [
+      "Requirements gathering",
+      "Feasibility",
+      "Process and data models",
+      "Interface design"
+    ]
+  },
+  {
+    "code": "205",
+    "title": "Probability and Statistics",
+    "page": 7,
+    "prior": 42,
+    "slug": "",
+    "note": "The mean uses every observation and the median depends on order. For 2, 3 and 16, the mean is 7 but the median is 3. The unusually high value pulls the mean upward.",
+    "semester": 3,
+    "credits": 3,
+    "topics": [
+      "Descriptive statistics",
+      "Conditional probability",
+      "Random variables",
+      "Sampling"
+    ]
+  },
+  {
+    "code": "206",
+    "title": "Applied Economics",
+    "page": 7,
+    "prior": 93,
+    "slug": "",
+    "note": "Opportunity cost is the value of the best alternative forgone. If an hour of tutoring would earn Rs 600, spending that hour on a project gives up Rs 600 of potential earnings.",
+    "semester": 3,
+    "credits": 2,
+    "topics": [
+      "Scarcity and choice",
+      "Demand and supply",
+      "Costs and revenue",
+      "Market structure"
+    ]
+  },
+  {
+    "code": "251",
+    "title": "Operating Systems",
+    "page": 7,
+    "prior": 55,
+    "slug": "",
+    "note": "A process has an address space. Threads within it share that space. Two threads updating a counter can lose an increment if both read the old value before either writes. Protect the update as one critical section.",
+    "semester": 4,
+    "credits": 3,
+    "topics": [
+      "Processes and threads",
+      "Scheduling",
+      "Memory management",
+      "Synchronization",
+      "File systems"
+    ]
+  },
+  {
+    "code": "252",
+    "title": "Software Engineering",
+    "page": 7,
+    "prior": 62,
+    "slug": "",
+    "note": "A testable requirement describes observable behaviour. Replace “fast search” with a response time target and a specified dataset. A regression test then checks whether a later change breaks that target.",
+    "semester": 4,
+    "credits": 3,
+    "topics": [
+      "Development models",
+      "Requirements",
+      "Design",
+      "Testing and maintenance"
+    ]
+  },
+  {
+    "code": "253",
+    "title": "Numerical Methods",
+    "page": 7,
+    "prior": 59,
+    "slug": "",
+    "note": "Bisection maintains a bracket containing a root of a continuous function. For f(x)=x²−2 on [1,2], f(1.5)=0.25. The sign changes between 1 and 1.5, so keep that half.",
+    "semester": 4,
+    "credits": 3,
+    "topics": [
+      "Root finding",
+      "Interpolation",
+      "Numerical integration",
+      "Error estimates"
+    ]
+  },
+  {
+    "code": "254",
+    "title": "Python Programming",
+    "page": 7,
+    "prior": 0,
+    "slug": "",
+    "note": "A list comprehension maps or filters a sequence. The expression [x*x for x in range(4)] gives [0,1,4,9]. The stop value 4 is excluded.",
+    "semester": 4,
+    "credits": 3,
+    "topics": [
+      "Python syntax",
+      "Collections",
+      "Functions",
+      "Exceptions",
+      "Files"
+    ]
+  },
+  {
+    "code": "255",
+    "title": "Web Technology II",
+    "page": 7,
+    "prior": 0,
+    "slug": "",
+    "note": "A server validates requests and returns a status and response body. After creating an order, return 201 and its identifier. Recheck permissions on the server even when a button is hidden in the browser.",
+    "semester": 4,
+    "credits": 3,
+    "topics": [
+      "HTTP requests",
+      "Server-side validation",
+      "Database operations",
+      "Session management"
+    ]
+  },
+  {
+    "code": "256",
+    "title": "Project I",
+    "page": 7,
+    "prior": 71,
+    "slug": "",
+    "note": "Choose a narrow problem and define a measurable success condition. For an attendance tool, demonstrate that a teacher can record attendance and retrieve the same entries by date.",
+    "semester": 4,
+    "credits": 2,
+    "topics": [
+      "Scope and objectives",
+      "Requirements",
+      "Prototype",
+      "Demonstration"
+    ]
+  },
+  {
+    "code": "301",
+    "title": "Computer Network",
+    "page": 7,
+    "prior": 81,
+    "slug": "",
+    "note": "An IP address identifies a network interface. A port selects a service. A browser resolves a hostname, connects to the destination and exchanges HTTP messages with the server.",
+    "semester": 5,
+    "credits": 3,
+    "topics": [
+      "Network models",
+      "Addressing and routing",
+      "Transport protocols",
+      "Application services"
+    ]
+  },
+  {
+    "code": "302",
+    "title": "Artificial Intelligence",
+    "page": 7,
+    "prior": 128,
+    "slug": "artificial-intelligence",
+    "note": "A search problem specifies a start, legal moves, costs and a goal test. Breadth-first search finds a path with the fewest edges. With unequal positive costs, uniform-cost search instead expands the lowest accumulated cost.",
+    "semester": 5,
+    "credits": 3,
+    "topics": [
+      "Agents and environments",
+      "Search",
+      "Knowledge representation",
+      "Learning"
+    ]
+  },
+  {
+    "code": "303",
+    "title": "Advance Java Programming",
+    "page": 7,
+    "prior": 97,
+    "slug": "advanced-java",
+    "note": "A Swing listener handles events from a component. A button click can trigger a background database query. Update the interface on the event dispatch thread to keep it responsive.",
+    "semester": 5,
+    "credits": 3,
+    "topics": [
+      "Swing events",
+      "JDBC",
+      "JavaBeans",
+      "Servlets and JSP",
+      "RMI"
+    ]
+  },
+  {
+    "code": "304",
+    "title": "MIS and E-Business",
+    "page": 7,
+    "prior": 77,
+    "slug": "mis-ebusiness",
+    "note": "An information system converts operational records into decision support. Group orders by product and week, compare demand with stock and alert the purchasing team before inventory runs out.",
+    "semester": 5,
+    "credits": 3,
+    "topics": [
+      "Management information systems",
+      "Decision support",
+      "E-commerce models",
+      "Online transactions"
+    ]
+  },
+  {
+    "code": "305",
+    "title": "Society and Technology",
+    "page": 7,
+    "prior": 14,
+    "slug": "",
+    "note": "Access depends on connectivity, affordability and skills. When evaluating online registration, compare completion rates by region and device. An offline help desk can reduce exclusion.",
+    "semester": 5,
+    "credits": 3,
+    "topics": [
+      "Digital inclusion",
+      "Technology and work",
+      "Privacy and social responsibility"
+    ]
+  },
+  {
+    "code": "306",
+    "title": "Project II",
+    "page": 8,
+    "prior": 103,
+    "slug": "",
+    "note": "Model a real workflow and test invalid inputs. In a library application, attempt to lend an unavailable copy. The system should reject the request without creating a loan.",
+    "semester": 5,
+    "credits": 3,
+    "topics": [
+      "Workflow modelling",
+      "Database design",
+      "Implementation",
+      "Test cases"
+    ]
+  },
+  {
+    "code": "351",
+    "title": "Computer Graphics and Animation",
+    "page": 8,
+    "prior": 86,
+    "slug": "",
+    "note": "Translation adds an offset to each point. Moving (2,3) by (4,−1) gives (6,2). Interpolating between successive positions produces intermediate animation frames.",
+    "semester": 6,
+    "credits": 3,
+    "topics": [
+      "Drawing primitives",
+      "Transformations",
+      "Clipping",
+      "Animation"
+    ]
+  },
+  {
+    "code": "352",
+    "title": "Mobile Programming",
+    "page": 8,
+    "prior": 88,
+    "slug": "",
+    "note": "Separate screen state from permanent data. A form should survive a screen rotation, while a saved record should survive app shutdown. Test both cases independently.",
+    "semester": 6,
+    "credits": 3,
+    "topics": [
+      "Application lifecycle",
+      "UI events",
+      "Local storage",
+      "Network requests"
+    ]
+  },
+  {
+    "code": "353",
+    "title": "Cryptography and Network Security",
+    "page": 8,
+    "prior": 0,
+    "slug": "",
+    "note": "Confidentiality limits who can read data. Integrity lets a recipient detect changes. Authentication establishes identity. For a web app, use a maintained TLS library and keep certificate validation enabled.",
+    "semester": 6,
+    "credits": 3,
+    "topics": [
+      "Security objectives",
+      "Identity and access",
+      "Secure communication",
+      "Network protection"
+    ]
+  },
+  {
+    "code": "354",
+    "title": "Technical Writing",
+    "page": 8,
+    "prior": 0,
+    "slug": "",
+    "note": "Write for a specific reader and define the expected result. A useful installation guide lists prerequisites, ordered steps, a verification command and the expected result.",
+    "semester": 6,
+    "credits": 2,
+    "topics": [
+      "Audience analysis",
+      "Reports",
+      "Documentation",
+      "Citations"
+    ]
+  },
+  {
+    "code": "355",
+    "title": "Distributed System",
+    "page": 8,
+    "prior": 90,
+    "slug": "",
+    "note": "A request can succeed even if its acknowledgement is lost. A client retry can then duplicate work. A unique request ID allows the server to return the earlier result.",
+    "semester": 6,
+    "credits": 3,
+    "topics": [
+      "Communication",
+      "Replication",
+      "Consistency",
+      "Fault tolerance"
+    ]
+  },
+  {
+    "code": "356",
+    "title": "Project III",
+    "page": 8,
+    "prior": 0,
+    "slug": "",
+    "note": "Document interfaces before integrating components. For an ordering service, agree on required fields and failure responses. Test how the client handles a missing product or unavailable service.",
+    "semester": 6,
+    "credits": 3,
+    "topics": [
+      "Module interfaces",
+      "Integration",
+      "Testing",
+      "Technical report"
+    ]
+  },
+  {
+    "code": "401",
+    "title": "Cyber Security and Ethical Hacking",
+    "page": 8,
+    "prior": 0,
+    "slug": "",
+    "note": "A threat is a possible cause of harm. Risk depends on likelihood and impact. For a student portal, reduce account misuse with multi-factor authentication, least privilege and reviewable access logs.",
+    "semester": 7,
+    "credits": 3,
+    "topics": [
+      "Authorization and scope",
+      "Risk assessment",
+      "Access controls",
+      "Monitoring and reporting"
+    ]
+  },
+  {
+    "code": "402",
+    "title": "Software Project Management",
+    "page": 8,
+    "prior": 122,
+    "slug": "",
+    "note": "A dependency constrains task order. If design takes two days and implementation takes three after design, their path needs five days. A parallel four-day task does not extend that schedule.",
+    "semester": 7,
+    "credits": 3,
+    "topics": [
+      "Scope and estimates",
+      "Scheduling",
+      "Risk management",
+      "Quality control"
+    ]
+  },
+  {
+    "code": "403",
+    "title": "Financial Accounting",
+    "page": 8,
+    "prior": 28,
+    "slug": "",
+    "note": "Assets equal liabilities plus equity. Buying equipment for Rs 10,000 in cash increases equipment and reduces cash by equal amounts, leaving total assets unchanged.",
+    "semester": 7,
+    "credits": 2,
+    "topics": [
+      "Accounting equation",
+      "Journal entries",
+      "Ledgers",
+      "Financial statements"
+    ]
+  },
+  {
+    "code": "404",
+    "title": "Project IV",
+    "page": 8,
+    "prior": 0,
+    "slug": "",
+    "note": "Evaluate a finished system against its stated objectives. Record inputs, expected outcomes and observed results. Explain limitations and show how to reproduce the evaluation.",
+    "semester": 7,
+    "credits": 3,
+    "topics": [
+      "Objectives",
+      "Evaluation criteria",
+      "Validation",
+      "Presentation"
+    ]
+  },
+  {
+    "code": "405",
+    "title": "Elective I",
+    "page": 8,
+    "prior": 0,
+    "slug": "",
+    "note": "Machine learning fits models to data. E-commerce manages online transactions. Database administration covers availability and recovery. Linux covers processes, permissions and system administration.",
+    "semester": 7,
+    "credits": 3,
+    "topics": [
+      "Machine Learning",
+      "E-Commerce",
+      "Database Administration",
+      "Linux"
+    ]
+  },
+  {
+    "code": "406",
+    "title": "Elective II",
+    "page": 9,
+    "prior": 0,
+    "slug": "",
+    "note": "Choose among .NET Technology, Business Intelligence, Software Testing and Quality Assurance, and Data Visualization. A dashboard project can combine data preparation, chart selection and tests against known totals.",
+    "semester": 7,
+    "credits": 3,
+    "topics": [
+      ".NET Technology",
+      "Business Intelligence",
+      "Software Testing and Quality Assurance",
+      "Data Visualization"
+    ]
+  },
+  {
+    "code": "451",
+    "title": "Cloud Computing",
+    "page": 9,
+    "prior": 109,
+    "slug": "",
+    "note": "Cloud services allocate computing resources on demand. Scaling out adds instances, while scaling up increases one instance’s capacity. Compare response time and cost under the same workload.",
+    "semester": 8,
+    "credits": 3,
+    "topics": [
+      "Service models",
+      "Virtualization",
+      "Resource scaling",
+      "Reliability"
+    ]
+  },
+  {
+    "code": "452",
+    "title": "Internship",
+    "page": 9,
+    "prior": 112,
+    "slug": "",
+    "note": "Maintain a weekly log of tasks, decisions, feedback and evidence. Explain one problem, the alternatives considered and the outcome. Remove confidential data from your report.",
+    "semester": 8,
+    "credits": 3,
+    "topics": [
+      "Work plan",
+      "Weekly evidence",
+      "Supervisor feedback",
+      "Final report"
+    ]
+  },
+  {
+    "code": "453",
+    "title": "Elective III",
+    "page": 9,
+    "prior": 0,
+    "slug": "",
+    "note": "Network Administration manages connectivity. E-Governance delivers public services. Database Programming implements data operations. Geographic Information Systems link records to locations.",
+    "semester": 8,
+    "credits": 3,
+    "topics": [
+      "Network Administration",
+      "E-Governance",
+      "Database Programming",
+      "Geographic Information System"
+    ]
+  },
+  {
+    "code": "454",
+    "title": "Elective IV",
+    "page": 9,
+    "prior": 0,
+    "slug": "",
+    "note": "Options include Digital Marketing and SEO, Image Processing, Internet of Things, and Data Mining and Data Warehouse. A sensor dashboard can collect readings, aggregate history and display trends.",
+    "semester": 8,
+    "credits": 3,
+    "topics": [
+      "Digital Marketing and SEO",
+      "Image Processing",
+      "Internet of Things",
+      "Data Mining and Data Warehouse"
+    ]
+  }
+]

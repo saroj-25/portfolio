@@ -3,10 +3,11 @@ import { courses } from "@/data/programmingCourses";
 import { aiNotes } from "@/data/notes";
 import { daaNotes } from "@/data/daaNotes";
 import { detailPages } from "@/data/caseStudies";
-import { examYears, subjects } from "@/data/examYears";
+import { subjects } from "@/data/examYears";
 import { syllabi, syllabusPath } from "@/data/syllabi";
 import dsa from "@/data/dsa.json";
-import papers from "@/data/pastPapers.json";
+import { paperGroups } from "@/data/paperGroups";
+import bca from "@/data/bcaStudy.json";
 
 export type Entry = {
   folder: string;
@@ -14,6 +15,7 @@ export type Entry = {
   title: string;
   href: string;
   keywords: string;
+  group?: string;
 };
 const tags: Record<string, string> = {
   "artificial-intelligence": "AI CSC266 CSIT.312 BCA FWU TU",
@@ -32,8 +34,9 @@ export function library() {
     title: string,
     href: string,
     keywords = "",
+    group?: string,
   ) {
-    entries.push({ folder, kind, title, href, keywords });
+    entries.push({ folder, kind, title, href, keywords, group });
   }
   for (const [slug, name] of Object.entries(subjects)) {
     const base = "/notes/" + slug;
@@ -79,19 +82,51 @@ export function library() {
     "/notes/advanced-java/advanced-java-complete.pdf",
   );
   add(subjects.dbms, "PDF", "SQL practice", "/notes/dbms/sql-practice.pdf");
+  add(
+    "Syllabus",
+    "Syllabus",
+    "TU BCA syllabus · 2025",
+    "/notes/tu-bca-syllabus",
+    "Tribhuvan University",
+    "TU BCA",
+  );
+  for (const course of bca) {
+    const term = "Semester " + course.semester;
+    add(
+      "TU BCA",
+      "Notes",
+      "BCA " + course.code + " · " + course.title,
+      "/notes/tu-bca-syllabus#bca-" + course.code,
+      term + " " + course.topics.join(" ") + " " + course.note,
+      term,
+    );
+  }
+  for (let n = 1; n <= 8; n++)
+    add(
+      "Syllabus",
+      "Syllabus",
+      "TU BCA · Semester " + n,
+      "/notes/tu-bca-syllabus#semester-" + n,
+      bca
+        .filter((c) => c.semester === n)
+        .map((c) => c.title)
+        .join(" "),
+      "TU BCA",
+    );
   for (const id of ["fwu", "tu"] as const) {
     const u = syllabi[id];
     const label = id.toUpperCase() + " BSc CSIT";
     add(
-      "Syllabi",
+      "Syllabus",
       "Syllabus",
       label + " syllabus · " + u.edition + " BS",
       syllabusPath(id),
       u.name + " bsccsit",
+      label,
     );
     u.semesters.forEach((list, i) =>
       add(
-        "Syllabi",
+        "Syllabus",
         "Syllabus",
         label + " · Semester " + (i + 1),
         syllabusPath(id) + "#semester-" + (i + 1),
@@ -103,37 +138,38 @@ export function library() {
             .filter((g) => g.semester === i + 1)
             .flatMap((g) => g.options),
         ].join(" "),
+        label,
       ),
     );
   }
-  add(
-    "Exam papers",
-    "Questions",
-    "All old questions and solutions",
-    "/notes/tu-questions",
-    "TU BCA CSIT FWU",
-  );
-  for (const e of examYears) {
-    const uni = e.program.startsWith("FWU") ? e.program : "TU " + e.program;
-    add(
-      subjects[e.course] ?? "Exam papers",
-      "Questions",
-      uni + " · " + e.date + " · " + e.name,
-      e.path,
-      "old questions solutions " + e.rows.map((q) => q.question).join(" "),
-    );
+  for (const g of paperGroups) {
+    for (const t of g.terms) {
+      const group = "Semester " + t.semester;
+      const folder = "Exam papers · " + g.name;
+      for (const rows of t.courses)
+        for (const e of rows) {
+          add(
+            folder,
+            "Questions",
+            e.name + " · " + e.date,
+            e.path,
+            group +
+              " old questions solutions " +
+              e.rows.map((q) => q.question).join(" "),
+            group,
+          );
+        }
+      for (const f of t.scans)
+        add(
+          folder,
+          "PDF",
+          f.title,
+          f.url,
+          group + " past questions Google Drive",
+          group,
+        );
+    }
   }
-  papers.sets.forEach((set, i) =>
-    set.forEach((f) =>
-      add(
-        "Exam papers",
-        "PDF",
-        "FWU · Semester " + (i + 1) + " · " + f.title,
-        f.url,
-        "CSIT past questions Google Drive",
-      ),
-    ),
-  );
   add(
     subjects["artificial-intelligence"],
     "Practice",

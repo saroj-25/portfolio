@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/notes/tu-questions` },
     { url: SITE_URL + "/notes/fwu-bsccsit-syllabus" },
     { url: SITE_URL + "/notes/tu-bsccsit-syllabus" },
+    { url: SITE_URL + "/notes/tu-bca-syllabus" },
     { url: `${SITE_URL}${AI_NOTES_PATH}` },
     { url: SITE_URL + cLabPath },
     { url: SITE_URL + "/notes/advanced-java/advanced-java-complete.pdf" },

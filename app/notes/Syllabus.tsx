@@ -3,6 +3,20 @@ import { syllabi, syllabusPath, type University } from "@/data/syllabi";
 import { notesMetadata } from "./metadata";
 import s from "./syllabus.module.css";
 
+const startPages = {
+  tu: [
+    9, 11, 14, 16, 18, 20, 22, 24, 26, 28, 31, 33, 35, 38, 41, 44, 47, 50, 53,
+    55, 58, 60, 62, 64, 66, 68, 70, 72, 74, 76, 78, 79, 81, 83, 85, 87, 89, 91,
+    94, 96, 98, 100, 102, 105, 107, 109, 116, 118, 120, 122, 124, 126, 128, 130,
+    135, 138, 140, 142, 144, 146, 148, 150, 153, 155, 158, 160,
+  ],
+  fwu: [
+    9, 13, 19, 22, 27, 35, 39, 44, 46, 50, 56, 62, 67, 72, 77, 82, 90, 97, 103,
+    109, 114, 121, 128, 133, 138, 143, 148, 153, 159, 164, 169, 174, 179, 184,
+    188, 194, 199, 204, 207, 212, 217, 222, 227, 232, 236, 242, 248, 253, 256,
+    261, 266, 271, 276, 281, 286, 292, 297, 301, 306, 311,
+  ],
+};
 const hours: Record<string, number> = {
   "CSIT.114": 4,
   "CSIT.124": 4,
@@ -38,13 +52,27 @@ export function syllabusMeta(id: University) {
     syllabusPath(id),
   );
 }
-function Course({ line }: { line: string }) {
+function Course({
+  line,
+  pdf,
+  page,
+}: {
+  line: string;
+  pdf: string;
+  page: number;
+}) {
   const key = code(line);
   return (
     <li>
       <span>
         <small>{key}</small>
-        {line.slice(key.length + 1)}{" "}
+        <a href={pdf + "#page=" + page}>{line.slice(key.length + 1)} ↗</a>
+        <small>
+          Detailed syllabus · p. {page}
+          {key === "CSIT.423.3"
+            ? " · Listed as Network Security in the detailed outline."
+            : ""}
+        </small>{" "}
         {notes[key] && <Link href={"/notes/" + notes[key]}>Notes ↗</Link>}
       </span>
       <strong>{credits(line)} cr</strong>
@@ -61,6 +89,12 @@ export default function Syllabus({ id }: { id: University }) {
       groups.reduce((sum, g) => sum + (g.label === "IV & V" ? 6 : 3), 0);
     return { courses, groups, total };
   });
+  const lines = terms.flatMap((t) => [
+    ...t.courses,
+    ...t.groups.flatMap((g) => g.options),
+  ]);
+  if (lines.length !== startPages[id].length)
+    throw new Error("Check syllabus PDF pages for " + id);
   return (
     <>
       <header className="detail-intro">
@@ -72,20 +106,25 @@ export default function Syllabus({ id }: { id: University }) {
         <h1>
           {id.toUpperCase()} BSc CSIT <em>Syllabus</em>
         </h1>
-        <p className="detail-description">{u.summary}</p>
+        <p className="detail-description">
+          {u.summary} Select a subject to open its detailed syllabus in the
+          university PDF.
+        </p>
         <div className="note-reader-actions">
           <a href={u.pdf}>Full syllabus PDF ↗</a>
           <Link href={syllabusPath(other)}>
             {other.toUpperCase()} syllabus →
           </Link>
-          <Link href={"/notes/tu-questions" + (id === "fwu" ? "#fwu" : "")}>
+          <Link
+            href={"/notes/tu-questions" + (id === "fwu" ? "#fwu" : "#csit")}
+          >
             Past questions →
           </Link>
         </div>
         <p className="detail-byline">
           Based on the {u.edition} BS edition{" "}
           {id === "fwu"
-            ? "shared on Google Drive"
+            ? "published by FWU"
             : "published by TU’s Institute of Science and Technology"}
           . Check your batch and elective availability with your college.
         </p>
@@ -108,7 +147,12 @@ export default function Syllabus({ id }: { id: University }) {
             <h2>Semester {i + 1}</h2>
             <ul>
               {courses.map((line) => (
-                <Course key={line} line={line} />
+                <Course
+                  key={line}
+                  line={line}
+                  pdf={u.pdf}
+                  page={startPages[id][lines.indexOf(line)]}
+                />
               ))}
             </ul>
             {groups.map((g) => (
@@ -119,19 +163,29 @@ export default function Syllabus({ id }: { id: University }) {
                 </summary>
                 <ul>
                   {g.options.map((line) => (
-                    <Course key={line} line={line} />
+                    <Course
+                      key={line}
+                      line={line}
+                      pdf={u.pdf}
+                      page={startPages[id][lines.indexOf(line)]}
+                    />
                   ))}
                 </ul>
               </details>
             ))}
-            {id === "fwu" && (
+            {
               <Link
                 className="notes-card-footer"
-                href={"/notes/tu-questions#semester-" + (i + 1)}
+                href={
+                  "/notes/tu-questions#" +
+                  (id === "fwu" ? "" : "csit-") +
+                  "semester-" +
+                  (i + 1)
+                }
               >
                 Semester {i + 1} questions →
               </Link>
-            )}
+            }
           </section>
         ))}
       </div>
