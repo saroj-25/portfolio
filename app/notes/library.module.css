@@ -1,0 +1,144 @@
+.library {
+  margin-block: 28px 50px;
+}
+.controls,
+.search,
+.bar,
+.library summary,
+.group a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.controls {
+  flex-wrap: wrap;
+}
+.search,
+.controls select {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 12px;
+  min-height: 48px;
+  padding: 0 12px;
+  font: inherit;
+  min-width: 0;
+}
+.controls select {
+  flex: 1 1 130px;
+}
+.search {
+  flex: 4 1 330px;
+  color: var(--muted);
+}
+.search input {
+  font: inherit;
+  background: none;
+  color: var(--ink);
+  border: 0;
+  width: 100%;
+  min-width: 0;
+  outline: none;
+}
+.search:focus-within,
+.library summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.bar {
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--muted);
+  margin: 18px 0;
+}
+.bar button {
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+.folder {
+  background: #ffffffad;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  margin-bottom: 10px;
+}
+.library summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 18px;
+}
+.library summary::-webkit-details-marker {
+  display: none;
+}
+.library svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+.folder > summary svg:nth-child(2) {
+  fill: #e2ecff;
+}
+.library details[open] > summary svg:first-child {
+  transform: rotate(90deg);
+}
+.folder small {
+  margin-left: auto;
+  background: #eef3fc;
+  color: #244b88;
+  border-radius: 20px;
+  padding: 3px 10px;
+}
+.folder[open] {
+  border-color: #b9cce6;
+  padding-bottom: 12px;
+}
+.group {
+  margin: 0 18px 0 37px;
+  border-left: 1px solid var(--line);
+}
+.group summary {
+  padding: 12px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+.group a {
+  padding: 11px 14px 11px 26px;
+  color: var(--ink);
+  font-size: 15px;
+}
+.group a svg:last-child {
+  margin-left: auto;
+}
+.group a:hover,
+.library summary:hover {
+  background: #eef4fb;
+  border-radius: 12px;
+}
+@media (max-width: 600px) {
+  .group {
+    margin: 0 6px 0 14px;
+  }
+  .group a {
+    padding-left: 12px;
+  }
+  .library summary {
+    padding: 13px 10px;
+    gap: 8px;
+  }
+  .search {
+    font-size: 16px;
+    flex-basis: 100%;
+  }
+  .controls {
+    gap: 8px;
+  }
+  .controls select {
+    font-size: 14px;
+  }
+  .bar {
+    font-size: 13px;
+  }
+}
