@@ -1,23 +1,46 @@
 "use client";
 import Image from "next/image";
 import { useRef, useState } from "react";
-import type lessons from "@/data/javaLessons.json";
-import type guide from "@/data/javaBoard.json";
-import s from "./JavaBoard.module.css";
+import PdfSlide from "./PdfSlide";
+import s from "./TeachingBoard.module.css";
 
-type Slug = keyof typeof guide;
-type Example = (typeof lessons)[Slug]["items"][number];
-export default function JavaBoard({
+type Example = {
+  title: string;
+  question: string;
+  code?: string;
+  output: string;
+  why?: string;
+  input?: string;
+};
+type Props = {
+  slug?: string;
+  unit: {
+    name: string;
+    pages: number;
+    chapters: Record<string, string>;
+    prompts: Record<string, string>;
+    explain: string[];
+  };
+  items: Example[];
+  text?: string[];
+  file?: string;
+  cards?: {
+    title: string;
+    definition: string;
+    points: string[];
+    syntax: string;
+  }[];
+  summary?: string;
+};
+export default function TeachingBoard({
   slug,
   unit,
   items,
   text,
-}: {
-  slug: Slug;
-  unit: (typeof guide)[Slug];
-  items: Example[];
-  text: string[];
-}) {
+  file,
+  cards,
+  summary = "",
+}: Props) {
   const [page, setPage] = useState(0);
   const [index, setIndex] = useState(0);
   const [mode, setMode] = useState("Slide");
@@ -26,7 +49,8 @@ export default function JavaBoard({
   const ref = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const [present, show] = useState(false);
-  const code = mode === "Code";
+  const exampleMode = items[0]?.code ? "Code" : "Practice";
+  const code = mode === exampleMode;
   const pos = code ? index : page;
   const count = code ? items.length : unit.pages;
   const item = items[index];
@@ -55,11 +79,15 @@ export default function JavaBoard({
     >
       <div className={s.bar}>
         <strong>Teaching board</strong>
-        {["Slide", "Text", "Code"].map((m) => (
+        {["Slide", "Text", exampleMode].map((m) => (
           <button
             key={m}
             aria-pressed={m === mode}
             onClick={() => {
+              if (cards) {
+                if (m === "Code") setIndex(page);
+                else if (code) setPage(index);
+              }
               setMode(m);
               reset();
             }}
@@ -81,7 +109,7 @@ export default function JavaBoard({
       </div>
       <div className={s.bar}>
         <select
-          aria-label={code ? "Example" : "Chapter"}
+          aria-label={code ? "Example" : file ? "Page" : "Chapter"}
           value={code ? index : Number(chapter?.[0])}
           onChange={(e) => jump(+e.target.value - (code ? 0 : 1))}
         >
@@ -93,7 +121,8 @@ export default function JavaBoard({
               ))
             : chapters.map(([n, name]) => (
                 <option key={n} value={n}>
-                  {n} · {name}
+                  {!file && n + " · "}
+                  {name}
                 </option>
               ))}
         </select>
@@ -125,7 +154,42 @@ export default function JavaBoard({
             {prompts[chapter[0]]}
           </div>
         )}
-        {mode === "Slide" ? (
+        {file && !code ? (
+          <div
+            className={mode === "Text" ? s.writing : undefined}
+            style={
+              mode === "Text"
+                ? { fontSize: zoom / 100 + "em" }
+                : {
+                    width: zoom + "%",
+                    maxWidth: (1200 * zoom) / 100,
+                    margin: "auto",
+                  }
+            }
+          >
+            <PdfSlide
+              file={file}
+              title={unit.name}
+              page={page}
+              text={mode === "Text"}
+              summary={summary}
+            />
+          </div>
+        ) : cards && !code ? (
+          <div className={s.writing} style={{ fontSize: zoom / 100 + "em" }}>
+            <strong>{cards[page].title}</strong>
+            {mode === "Slide" ? (
+              <ul>
+                {cards[page].points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            ) : (
+              <p>{cards[page].definition}</p>
+            )}
+            <pre>{cards[page].syntax}</pre>
+          </div>
+        ) : mode === "Slide" ? (
           <div
             style={{
               width: zoom + "%",
@@ -153,22 +217,27 @@ export default function JavaBoard({
               <>
                 <strong>{item.title}</strong>
                 <p>{item.question}</p>
-                <pre>{item.code}</pre>
-                <b>How it works</b>
-                <p>{unit.explain[index]}</p>
+                {item.code && <pre>{item.code}</pre>}
+                {item.input && <pre>Input · {item.input}</pre>}
+                {unit.explain[index] && (
+                  <>
+                    <b>How it works</b>
+                    <p>{unit.explain[index]}</p>
+                  </>
+                )}
                 <button onClick={() => reveal(!answer)} aria-expanded={answer}>
-                  {answer ? "Hide output" : "Reveal output"}
+                  {answer ? "Hide" : "Reveal"} {item.code ? "output" : "answer"}
                 </button>
                 {answer && (
                   <>
                     <pre>{item.output}</pre>
-                    <p>{item.why}</p>
+                    {item.why && <p>{item.why}</p>}
                   </>
                 )}
               </>
             ) : (
               <pre>
-                {text[page] || "Diagram page. Select Slide to view it."}
+                {text?.[page] || "Diagram page. Select Slide to view it."}
               </pre>
             )}
           </div>

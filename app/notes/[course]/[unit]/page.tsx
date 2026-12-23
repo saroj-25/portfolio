@@ -1,5 +1,6 @@
 import { SqlLesson } from "../SemesterGuide";
-import JavaBoard from "./JavaBoard";
+import TeachingBoard from "./TeachingBoard";
+import LectureBoard from "../../LectureBoard";
 import board from "@/data/javaBoard.json";
 import transcripts from "@/data/javaText.json";
 import dsa from "@/data/dsa.json";
@@ -163,6 +164,36 @@ export default async function UnitPage({ params }: Props) {
         )}
         {"file" in u && <NoteReader file={u.file} title={u.title} />}
       </header>
+      {!j && "file" in u && (
+        <LectureBoard
+          note={u}
+          examples={demos?.flatMap((t) =>
+            Object.entries(t.codes).map(([language, code]) => ({
+              title: t.title + " · " + language,
+              question: t.task,
+              code,
+              output: t.out,
+              why: t.extra,
+            })),
+          )}
+        />
+      )}
+      {isC && items && (
+        <TeachingBoard
+          key={u.slug}
+          cards={content[u.slug as keyof typeof content]}
+          items={items}
+          unit={{
+            name: u.title,
+            pages: items.length,
+            chapters: Object.fromEntries(items.map((e, i) => [i + 1, e.title])),
+            prompts: Object.fromEntries(
+              items.map((e, i) => [i + 1, e.question]),
+            ),
+            explain: [],
+          }}
+        />
+      )}
       {c.slug === "dbms" &&
         (u.slug === "creating-tables" || u.slug === "querying-data") && (
           <section className="notes-course-guide">
@@ -199,7 +230,7 @@ export default async function UnitPage({ params }: Props) {
       )}
       {j && (
         <>
-          <JavaBoard
+          <TeachingBoard
             key={slug}
             unit={board[slug]}
             slug={slug}

@@ -114,3 +114,15 @@
 .prompt b {
   color: #92f1c8;
 }
+.writing li {
+  list-style: disc;
+  margin: 1em 1.5em;
+}
+.paper canvas {
+  background: white;
+}
+.paper [role="status"],
+.paper [role="alert"] {
+  padding: 24px;
+  color: white;
+}
