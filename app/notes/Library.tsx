@@ -20,7 +20,7 @@ export default function Library({ items }: { items: Entry[] }) {
   const words = normalize(query).trim().split(/\s+/);
   const results = items.filter((item) => {
     const text = normalize(
-      [item.title, item.folder, item.kind, item.keywords].join(" "),
+      [item.title, item.folder, item.kind, item.group, item.keywords].join(" "),
     );
     return (
       (!kind || item.kind === kind) &&

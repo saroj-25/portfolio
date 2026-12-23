@@ -12,6 +12,13 @@ export default function CSyllabus({
 }) {
   return (
     <>
+      <div className="note-reader-actions">
+        <Link href="/notes/semester/tu-bca-1">TU BCA semester 1</Link>
+        <a href="https://portal.tu.edu.np/downloads/2025_12_02_14_12_19.pdf#page=14">
+          BCA-102 · 2025 syllabus, pp. 14–19 ↗
+        </a>
+        <Link href="/notes/practice#code">Run C code</Link>
+      </div>
       <p className="notes-scope">
         Read the key points and definition, then try the question before
         checking the program and output. In Classroom mode, predict the output

@@ -1,3 +1,6 @@
+import { bcaUnits } from "@/data/bcaC";
+import { semesters } from "@/data/study";
+import { guides } from "@/data/guides";
 import { cLabs, cLabPath } from "@/data/cLabs";
 import { courses } from "@/data/programmingCourses";
 import { aiNotes } from "@/data/notes";
@@ -43,12 +46,65 @@ export function library() {
     const units =
       courses.find((c) => c.slug === slug)?.units ??
       (slug === "artificial-intelligence" ? aiNotes : daaNotes);
+    if (slug === "c-programming") {
+      const keywords =
+        tags[slug] + " BCA 102 TU 2025 semester 1 first semester";
+      add(
+        name,
+        "Notes",
+        "BCA-102 · Semester 1 · 2025 syllabus",
+        base,
+        keywords,
+      );
+      for (const unit of bcaUnits) {
+        const title = "Unit " + unit.number + " · " + unit.title;
+        const group = title + " · " + unit.hours + " hrs";
+        add(
+          name,
+          "Notes",
+          "Unit overview and worked examples",
+          base + "#unit-" + unit.number,
+          keywords + " " + title + " " + unit.summary,
+          group,
+        );
+        for (const topic of unit.topics) {
+          const u = units.find((item) => item.slug === topic)!;
+          add(
+            name,
+            "Notes",
+            u.title,
+            base + "/" + topic,
+            keywords +
+              " " +
+              title +
+              " " +
+              ("summary" in u ? u.summary : u.description),
+            group,
+          );
+        }
+        for (const lab of cLabs.filter((l) => l.unit === unit.number))
+          add(
+            name,
+            "Labs",
+            "Lab " + lab.number + " · " + lab.title,
+            lab.path,
+            keywords + " " + title + " " + lab.summary,
+            group,
+          );
+      }
+      add(
+        name,
+        "Notes",
+        "Programming techniques and modular design",
+        base + "/programming-techniques",
+        keywords,
+        "Supplement",
+      );
+      continue;
+    }
     add(name, "Notes", "Course overview", base, tags[slug]);
     units.forEach((u, i) => {
-      const label =
-        slug === "c-programming"
-          ? "Topic " + (i + 1)
-          : "Unit " + ("unit" in u ? u.unit : i + 1);
+      const label = "Unit " + ("unit" in u ? u.unit : i + 1);
       const keywords = "topics" in u ? u.topics.join(" ") : u.summary;
       add(
         name,
@@ -63,8 +119,6 @@ export function library() {
   const c = subjects["c-programming"],
     algorithms = subjects["data-structures-and-algorithms"];
   add(c, "Labs", "C practical manual", cLabPath);
-  for (const l of cLabs)
-    add(c, "Labs", "Lab " + l.number + " · " + l.title, l.path, l.summary);
   for (const t of dsa.filter((t) => t.lab).sort((a, b) => a.lab - b.lab)) {
     const index = dsa.filter((x) => x.unit === t.unit).indexOf(t) + 1;
     add(
@@ -182,5 +236,37 @@ export function library() {
     ["design-and-analysis-of-algorithms", detailPages.knapsackExample],
   ] as const)
     add(subjects[slug], "Practice", p.title, p.path);
+  for (const x of semesters)
+    add(
+      "Semester guides",
+      "Notes",
+      x.title,
+      x.path,
+      x.subjects.map((c) => c.code + " " + c.title).join(" "),
+      x.program.name,
+    );
+  for (const g of guides)
+    add("Degree guides", "Guide", g.title, "/notes/guides/" + g.slug, g.answer);
+  add(
+    "Practice room",
+    "Practice",
+    "MCQs, bilingual lessons and viva",
+    "/notes/practice",
+    "English Nepali quiz viva",
+  );
+  add(
+    "Practice room",
+    "Practice",
+    "Sorting visualizer",
+    "/notes/practice#sort",
+    "selection bubble sort",
+  );
+  add(
+    "Practice room",
+    "Practice",
+    "C, Java and Python playground",
+    "/notes/practice#code",
+    "compiler online editor",
+  );
   return entries;
 }

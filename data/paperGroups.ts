@@ -13,7 +13,7 @@ export const semesterId = (program: string, n: number) =>
   (program === "FWU CSIT" ? "" : program.toLowerCase() + "-") + "semester-" + n;
 const semesterByCourse: Record<string, Record<string, number>> = {
   BCA: {
-    "c-programming": 2,
+    "c-programming": 1,
     "data-structures-and-algorithms": 3,
     dbms: 4,
     "advanced-java": 6,

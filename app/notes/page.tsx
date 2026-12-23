@@ -1,3 +1,4 @@
+import StudyNav from "./StudyNav";
 import Library from "./Library";
 import { library } from "./library";
 import Link from "next/link";
@@ -24,12 +25,15 @@ export default function Notes() {
         </p>
       </header>
       <div className="note-reader-actions">
+        <Link href="/notes/guides">Which degree should I choose?</Link>
+        <Link href="/notes/practice">MCQs, viva and coding</Link>
         <Link href="/notes/tu-bca-syllabus">TU BCA syllabus →</Link>
         <Link href="/notes/tu-questions">Exam papers →</Link>
         <Link href="/notes/fwu-bsccsit-syllabus">FWU BSc CSIT syllabus →</Link>
         <Link href="/notes/tu-bsccsit-syllabus">TU BSc CSIT syllabus →</Link>
       </div>
       <Library items={library()} />
+      <StudyNav />
     </>
   );
 }

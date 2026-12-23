@@ -108,6 +108,15 @@ export default async function YearPage({ params }: Props) {
         <h1>
           {p.name} old questions and hints · {p.date}
         </h1>
+        {p.program === "BCA" && p.course === "c-programming" && (
+          <p>
+            Earlier exam for revision. Follow the{" "}
+            <Link href="/notes/c-programming">
+              2025 BCA-102 semester 1 course
+            </Link>{" "}
+            for current unit order.
+          </p>
+        )}
         {p.exercise && <p className="detail-description">{p.topics}</p>}
         {scan && (
           <div className="note-reader-actions">

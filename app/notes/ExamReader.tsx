@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import s from "./reader.module.css";
 export default function ExamReader({
@@ -8,24 +8,40 @@ export default function ExamReader({
   pages,
   start = 1,
   chapters = [],
+  texts,
 }: {
   id: string;
   title: string;
   pages: number;
   start?: number;
+  texts?: string[];
   chapters?: { name: string; page: number }[];
 }) {
   const [page, setPage] = useState(start);
   const [zoom, setZoom] = useState(100);
   const [rotation, rotate] = useState(0);
   const viewport = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!texts) return;
+    const read = () => {
+      const n = Number(location.hash.match(/^#page-(\d+)$/)?.[1]);
+      if (n >= 1 && n <= pages) {
+        setPage(n);
+        document.getElementById("paper-reader")?.scrollIntoView();
+      }
+    };
+    read();
+    window.addEventListener("hashchange", read);
+    return () => window.removeEventListener("hashchange", read);
+  }, [texts, pages]);
   function go(n: number) {
+    if (texts) history.replaceState(history.state, "", "#page-" + n);
     setPage(n);
     rotate(0);
     viewport.current?.scrollTo(0, 0);
   }
   return (
-    <section className={s.reader} aria-label={title}>
+    <section id="paper-reader" className={s.reader} aria-label={title}>
       {chapters.length > 0 && (
         <select
           className={s.jump}
@@ -115,6 +131,16 @@ export default function ExamReader({
           />
         </div>
       </div>
+      {texts && (
+        <details className={s.transcript}>
+          <summary>Searchable text · page {page}</summary>
+          <p>
+            Automatic transcription. Verify formulas, tables and unclear text
+            against the scan.
+          </p>
+          <p>{texts[page - 1] || "See the scan for this page."}</p>
+        </details>
+      )}
     </section>
   );
 }

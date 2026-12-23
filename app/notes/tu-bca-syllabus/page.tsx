@@ -1,4 +1,5 @@
 import OpenSubject from "./OpenSubject";
+import { bcaUnits } from "@/data/bcaC";
 import Link from "next/link";
 import courses from "@/data/bcaStudy.json";
 import { examYears, subjects } from "@/data/examYears";
@@ -75,11 +76,25 @@ export default function Page() {
                           ? "Syllabus topics"
                           : "Suggested revision topics"}
                     </strong>
-                    <ol>
-                      {c.topics.map((topic) => (
-                        <li key={topic}>{topic}</li>
-                      ))}
-                    </ol>
+                    {c.code === "102" ? (
+                      <ol>
+                        {bcaUnits.map((u) => (
+                          <li key={u.number}>
+                            <Link
+                              href={"/notes/c-programming#unit-" + u.number}
+                            >
+                              {u.title} · {u.hours} hours
+                            </Link>
+                          </li>
+                        ))}
+                      </ol>
+                    ) : (
+                      <ol>
+                        {c.topics.map((topic) => (
+                          <li key={topic}>{topic}</li>
+                        ))}
+                      </ol>
+                    )}
                     <small>
                       {c.credits} {c.credits === 1 ? "credit" : "credits"} ·
                       Revision notes
@@ -89,7 +104,7 @@ export default function Page() {
                       {n <= 2 ? "Detailed syllabus" : "2025 course table"} · p.{" "}
                       {c.page} ↗
                     </a>
-                    {c.prior > 0 && (
+                    {c.code !== "102" && c.prior > 0 && (
                       <a href={earlier + "#page=" + c.prior}>
                         Earlier subject outline · p. {c.prior} ↗
                       </a>
@@ -99,7 +114,9 @@ export default function Page() {
                     )}
                     {exams.length > 0 && (
                       <div className="note-reader-actions">
-                        Past questions{" "}
+                        {c.code === "102"
+                          ? "Older C papers for revision"
+                          : "Past questions"}{" "}
                         {exams.map((e) => (
                           <Link key={e.path} href={e.path}>
                             {e.date}

@@ -62,3 +62,16 @@
     width: 100%;
   }
 }
+.transcript {
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  padding: 12px;
+}
+.transcript summary {
+  color: #234f94;
+  cursor: pointer;
+  font-weight: bold;
+}
+.transcript p:last-child {
+  white-space: pre-wrap;
+}

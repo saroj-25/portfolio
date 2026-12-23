@@ -1,3 +1,4 @@
+import texts from "@/data/scanText.json";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { scans } from "@/data/scans";
@@ -53,7 +54,25 @@ export default async function Exam({ params }: Props) {
         pages={p.pages}
         title={p.name}
         chapters={chapters}
+        texts={texts[p.id as keyof typeof texts]}
       />
+      <details className="notes-course-guide">
+        <summary style={{ cursor: "pointer" }}>
+          Read all {p.pages} pages as text
+        </summary>
+        <p>
+          Automatically transcribed. Check diagrams, equations and ambiguous
+          words against the scans.
+        </p>
+        {texts[p.id as keyof typeof texts].map((text, i) => (
+          <section key={i}>
+            <h3>
+              <a href={"#page-" + (i + 1)}>View scan · Page {i + 1} ↑</a>
+            </h3>
+            <p style={{ whiteSpace: "pre-wrap" }}>{text}</p>
+          </section>
+        ))}
+      </details>
       {chapters.length > 0 && (
         <>
           <h2>Worked examples</h2>

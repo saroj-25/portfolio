@@ -1,3 +1,4 @@
+import PaperSearch from "../PaperSearch";
 import Link from "next/link";
 import { notesMetadata } from "../metadata";
 import { paperGroups } from "@/data/paperGroups";
@@ -14,8 +15,7 @@ export default function Questions() {
         <Link href="/notes">← Study library</Link>
         <h1>Old questions by semester</h1>
         <p className="detail-description">
-          Choose your program, then select a year under a subject to read
-          hints.
+          Choose your program, then select a year under a subject to read hints.
         </p>
         <nav className={s.jump} aria-label="Programs">
           {paperGroups.map((g) => (
@@ -28,6 +28,7 @@ export default function Questions() {
           ))}
         </nav>
       </header>
+      <PaperSearch />
       {paperGroups.map((g) => (
         <section
           key={g.program}
@@ -37,7 +38,9 @@ export default function Questions() {
           <h2>{g.name}</h2>
           {g.program === "BCA" && (
             <p>
-              Earlier papers follow the previous course sequence. For example,
+              C Programming is grouped under semester 1 for BCA-102. Older C
+              papers are revision material from the previous curriculum. Other
+              earlier papers follow the previous course sequence. For example,
               DBMS appears in semester 4 here and semester 3 in the{" "}
               <Link href="/notes/tu-bca-syllabus">2025 BCA syllabus</Link>.
             </p>
@@ -56,7 +59,12 @@ export default function Questions() {
                 <h3>Semester {t.semester}</h3>
                 {t.courses.map((rows) => (
                   <div key={rows[0].course} style={{ marginBlock: 10 }}>
-                    <strong>{rows[0].name}</strong>
+                    <strong>
+                      {rows[0].name}
+                      {g.program === "BCA" && rows[0].course === "c-programming"
+                        ? " · BCA-102 revision (older papers)"
+                        : ""}
+                    </strong>
                     <div className="note-reader-actions">
                       {rows.map((p) => (
                         <Link key={p.path} href={p.path}>

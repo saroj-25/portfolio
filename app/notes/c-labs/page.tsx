@@ -22,7 +22,9 @@ export default function Labs() {
         <Link href="/notes/c-programming">C Programming</Link> / Labs
       </nav>
       <header className="detail-intro">
-        <p className="eyebrow">BCA-102 · PRACTICALS</p>
+        <p className="eyebrow">
+          TU BCA · SEMESTER 1 · BCA-102 · 2025 PRACTICALS
+        </p>
         <h1>{title}</h1>
         <p className="detail-description">{description}</p>
         <p className="detail-byline">
@@ -31,19 +33,21 @@ export default function Labs() {
         </p>
       </header>
       <div className="notes-grid">
-        {cLabs.map((l) => (
-          <Link className="notes-card" key={l.slug} href={l.path}>
-            <span className="eyebrow">
-              LAB {String(l.number).padStart(2, "0")} · UNIT {l.unit}
-            </span>
-            <h2>{l.title}</h2>
-            <p>{l.summary}</p>
-            <span className="notes-card-footer">
-              {l.questions.length}{" "}
-              {l.questions.length === 1 ? "program" : "programs"} →
-            </span>
-          </Link>
-        ))}
+        {[...cLabs]
+          .sort((a, b) => a.unit - b.unit)
+          .map((l) => (
+            <Link className="notes-card" key={l.slug} href={l.path}>
+              <span className="eyebrow">
+                LAB {String(l.number).padStart(2, "0")} · UNIT {l.unit}
+              </span>
+              <h2>{l.title}</h2>
+              <p>{l.summary}</p>
+              <span className="notes-card-footer">
+                {l.questions.length}{" "}
+                {l.questions.length === 1 ? "program" : "programs"} →
+              </span>
+            </Link>
+          ))}
       </div>
     </>
   );
