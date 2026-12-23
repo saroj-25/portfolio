@@ -1,4 +1,5 @@
-import questions from "./examQuestions.json";
+import additions from "./pastPapers.json";
+import original from "./examQuestions.json";
 
 export const subjects: Record<string, string> = {
   multimedia: "Multimedia",
@@ -11,25 +12,39 @@ export const subjects: Record<string, string> = {
     "Design and Analysis of Algorithms (DAA)",
 };
 
-export const examYears = Array.from(
-  new Set(questions.map((q) => q.subject + "/" + q.year)),
-  (key) => {
-    const [course, year] = key.split("/");
-    const rows = questions.filter(
-      (q) => q.subject === course && q.year === year,
-    );
-    const program = Array.from(new Set(rows.map((q) => q.program))).join(" & ");
-    const date = year + (Number(year) >= 2070 ? " BS" : " AD");
-    return {
-      course,
-      year,
-      rows,
-      program,
-      date,
-      path: "/notes/" + course + "/old-questions/" + year,
-    };
-  },
-);
+export const extraSubjects = additions.rows.filter((r) => !subjects[r.subject]);
+export const questions = [
+  ...additions.rows.map((r) => ({ ...r, image: "", alt: "" })),
+  ...original,
+];
+const paperKey = (q: (typeof questions)[number]) =>
+  q.subject + "/" + q.year + "/" + q.program;
+export const examYears = Array.from(new Set(questions.map(paperKey)), (key) => {
+  const [course, year, program] = key.split("/");
+  const rows = questions.filter((q) => paperKey(q) === key);
+  const name =
+    subjects[course] ?? extraSubjects.find((r) => r.subject === course)!.name;
+  const collision = questions.some(
+    (q) => q.subject === course && q.year === year && q.program !== program,
+  );
+  const legacy = original.some((q) => paperKey(q) === key);
+  const slug =
+    collision && !legacy
+      ? (program.startsWith("FWU") ? "fwu-" : "tu-") + year
+      : year;
+  const date = year + (Number(year) >= 2070 ? " BS" : " AD");
+  return {
+    course,
+    name,
+    slug,
+    legacy,
+    year,
+    rows,
+    program,
+    date,
+    path: "/notes/" + course + "/old-questions/" + slug,
+  };
+}).sort((a, b) => Number(b.year) - Number(a.year));
 
 // Original revision prompts, separate from the past paper adaptations.
 export const practice: Record<

@@ -62,7 +62,9 @@ export default function ExamFilter({
       >
         <strong>Open solved questions</strong>
         {links
-          .filter((l) => shown.some((r) => r.year === l.year))
+          .filter((l) =>
+            shown.some((r) => r.year === l.year && r.program === l.program),
+          )
           .map((l) => (
             <Link key={l.path} href={l.path}>
               {l.program} {l.date}

@@ -1,23 +1,27 @@
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { examYears, subjects, practice } from "@/data/examYears";
+import { extraSubjects, examYears, subjects, practice } from "@/data/examYears";
 import { notesMetadata } from "@/app/notes/metadata";
 import { SITE_URL } from "@/data/seo";
 import s from "./year.module.css";
 
+const extraSemester = (course: string) =>
+  extraSubjects.find((r) => r.subject === course)?.semester;
 type Props = { params: Promise<{ course: string; year: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return examYears.map(({ course, year }) => ({ course, year }));
+  return examYears.map(({ course, slug }) => ({ course, year: slug }));
 }
 
 async function getPaper(params: Props["params"]) {
   const { course, year } = await params;
-  const paper = examYears.find((p) => p.course === course && p.year === year);
+  const paper = examYears.find((p) => p.course === course && p.slug === year);
   if (!paper) notFound();
-  const name = subjects[course];
-  const [topics, exercise, solution] = practice[course][year];
+  const name = paper.name;
+  const [topics, exercise, solution] = paper.legacy
+    ? practice[course][year]
+    : [paper.rows[0].question, "", ""];
   const title =
     (paper.program.startsWith("FWU") ? "" : "TU ") +
     paper.program +
@@ -33,9 +37,8 @@ async function getPaper(params: Props["params"]) {
     name +
     " from " +
     paper.date +
-    ". " +
-    topics +
-    " with worked answers and a revision exercise by Saroj Bhandari.";
+    ". Worked solutions by Saroj Bhandari. " +
+    topics;
   return { ...paper, name, title, description, topics, exercise, solution };
 }
 export async function generateMetadata({ params }: Props) {
@@ -44,7 +47,9 @@ export async function generateMetadata({ params }: Props) {
 }
 export default async function YearPage({ params }: Props) {
   const p = await getPaper(params);
-  const base = "/notes/" + p.course;
+  const base = subjects[p.course]
+    ? "/notes/" + p.course
+    : "/notes/tu-questions";
   const url = SITE_URL + p.path;
   const schema = {
     "@context": "https://schema.org",
@@ -78,7 +83,17 @@ export default async function YearPage({ params }: Props) {
       />
       <nav className="detail-breadcrumb">
         <Link href="/notes/tu-questions">Past questions</Link> /{" "}
-        <Link href={base + "#questions"}>{p.name}</Link> / {p.date}
+        <Link
+          href={
+            base +
+            (subjects[p.course]
+              ? "#questions"
+              : "#semester-" + extraSemester(p.course))
+          }
+        >
+          {p.name}
+        </Link>{" "}
+        / {p.date}
       </nav>
       <header className="detail-intro">
         <p className="eyebrow">
@@ -88,7 +103,20 @@ export default async function YearPage({ params }: Props) {
         <h1>
           {p.name} old questions and solutions · {p.date}
         </h1>
-        <p className="detail-description">{p.topics}</p>
+        {p.exercise && <p className="detail-description">{p.topics}</p>}
+        <div className="note-reader-actions">
+          {Array.from(
+            new Set(
+              p.rows
+                .map((r) => r.source)
+                .filter((url) => url.startsWith("https://")),
+            ),
+          ).map((url, i) => (
+            <a key={url} href={url}>
+              View source paper {i + 1} ↗
+            </a>
+          ))}
+        </div>
         <p className="detail-byline">
           {p.rows.length} adapted{" "}
           {p.rows.length === 1 ? "question" : "questions"} · Worked solutions by{" "}
@@ -123,26 +151,33 @@ export default async function YearPage({ params }: Props) {
           )}
         </article>
       ))}
-      <section className="note-practice">
-        <p className="eyebrow">EXTRA PRACTICE</p>
-        <h2>{p.exercise}</h2>
-        <details>
-          <summary>Check your answer</summary>
-          <p>{p.solution}</p>
-        </details>
-      </section>
+      {p.exercise && (
+        <section className="note-practice">
+          <p className="eyebrow">EXTRA PRACTICE</p>
+          <h2>{p.exercise}</h2>
+          <details>
+            <summary>Check your answer</summary>
+            <p>{p.solution}</p>
+          </details>
+        </section>
+      )}
       <nav className="notes-course-guide" aria-label="Other exam years">
-        <h2>More {p.name} practice</h2>
+        <h2>Continue studying</h2>
         <div className="note-reader-actions">
           {examYears
-            .filter((e) => e.course === p.course && e.year !== p.year)
+            .filter((e) => e.course === p.course && e.path !== p.path)
             .map((e) => (
               <Link key={e.path} href={e.path}>
                 {e.program} {e.date}
               </Link>
             ))}
         </div>
-        <Link href={base}>Study {p.name} notes →</Link>
+        <Link href={base}>
+          {subjects[p.course]
+            ? "Study " + p.name + " notes"
+            : "Browse FWU semesters"}{" "}
+          →
+        </Link>
       </nav>
     </>
   );

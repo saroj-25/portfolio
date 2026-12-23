@@ -1,5 +1,5 @@
 import { examYears } from "@/data/examYears";
-import papers from "@/data/examQuestions.json";
+import { questions as papers } from "@/data/examYears";
 import ExamFilter from "./ExamFilter";
 export default function ExamBank({ subject }: { subject: string }) {
   return (
@@ -9,8 +9,14 @@ export default function ExamBank({ subject }: { subject: string }) {
       style={{ scrollMarginTop: "90px" }}
     >
       <p className="eyebrow">
-        {subject === "dbms" ? "TU & FWU" : "TRIBHUVAN UNIVERSITY"} · EXAM
-        PRACTICE
+        {Array.from(
+          new Set(
+            papers
+              .filter((p) => p.subject === subject)
+              .map((p) => (p.program.startsWith("FWU") ? "FWU" : "TU")),
+          ),
+        ).join(" & ")}{" "}
+        · EXAM PRACTICE
       </p>
       <h2>Past questions and solutions</h2>
       <p>
