@@ -31,7 +31,9 @@ async function getPaper(params: Props["params"]) {
     name +
     " " +
     paper.date +
-    " Old Questions & Hints";
+    (paper.coverage?.coverage === "all"
+      ? " Full Paper Questions & Hints"
+      : " Old Questions & Hints");
   const description =
     "Practice " +
     paper.program +
@@ -39,7 +41,11 @@ async function getPaper(params: Props["params"]) {
     name +
     " from " +
     paper.date +
-    ". Hints by Saroj Bhandari. " +
+    ". " +
+    (paper.coverage
+      ? paper.rows.length + " numbered questions with original hints. "
+      : "Selected revision questions. ") +
+    "Hints by Saroj Bhandari. " +
     topics;
   return { ...paper, name, title, description, topics, exercise, solution };
 }
@@ -126,10 +132,29 @@ export default async function YearPage({ params }: Props) {
           </div>
         )}
         <p className="detail-byline">
-          {p.rows.length} adapted{" "}
-          {p.rows.length === 1 ? "question" : "questions"} · Hints by{" "}
-          <Link href="/notes/author">Saroj Bhandari</Link>
+          {p.rows.length}{" "}
+          {p.coverage ? "numbered questions" : "selected revision questions"} ·
+          Hints by <Link href="/notes/author">Saroj Bhandari</Link>
         </p>
+        {p.coverage && (
+          <p className="notes-scope">
+            {p.coverage.coverage === "written"
+              ? "All available written questions (Groups B and C). The published MCQ section is missing; this is a partial paper."
+              : p.coverage.scan
+                ? "All numbered questions from the original scan, including optional questions and subparts."
+                : "All numbered questions available from the published paper, paraphrased for revision while preserving the required tasks."}{" "}
+            {p.coverage.notice}
+          </p>
+        )}
+        {p.coverage && (
+          <nav className="note-reader-actions" aria-label="Jump to questions">
+            {p.rows.map((r, i) => (
+              <a key={i} href={"#question-" + (i + 1)}>
+                Q{r.label ?? i + 1}
+              </a>
+            ))}
+          </nav>
+        )}
       </header>
       {scan && (
         <section id="exam">
@@ -147,13 +172,10 @@ export default async function YearPage({ params }: Props) {
         </section>
       )}
       {p.rows.map((r, i) => (
-        <article
-          key={r.question}
-          className={s.question}
-          id={"question-" + (i + 1)}
-        >
+        <article key={i} className={s.question} id={"question-" + (i + 1)}>
           <p className="eyebrow">
-            QUESTION {i + 1} / {p.rows.length}
+            {r.group ? "GROUP " + r.group + " · " : ""} QUESTION{" "}
+            {r.label ?? i + 1}
           </p>
           <h2>{r.question}</h2>
           {r.image && (
@@ -165,13 +187,15 @@ export default async function YearPage({ params }: Props) {
               height={r.image === "dsa-2023.png" ? 426 : 418}
             />
           )}
-          <h3>Hint</h3>
-          <p>{r.answer}</p>
-          {r.example && (
-            <pre tabIndex={0}>
-              <code>{r.example}</code>
-            </pre>
-          )}
+          <details className="lesson-check">
+            <summary>Show hint</summary>
+            <p>{r.answer}</p>
+            {r.example && (
+              <pre tabIndex={0}>
+                <code>{r.example}</code>
+              </pre>
+            )}
+          </details>
         </article>
       ))}
       {p.exercise && (

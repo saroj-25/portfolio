@@ -76,8 +76,10 @@ function Course({
         </small>{" "}
         {key.startsWith("CSIT.") ? (
           <Link href={fwuStudyPath(key)}>FWU subject notes →</Link>
+        ) : notes[key] ? (
+          <Link href={"/notes/" + notes[key]}>Notes ↗</Link>
         ) : (
-          notes[key] && <Link href={"/notes/" + notes[key]}>Notes ↗</Link>
+          <small>Coming soon</small>
         )}
       </span>
       <strong>{credits(line)} cr</strong>

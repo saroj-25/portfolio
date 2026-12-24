@@ -110,8 +110,10 @@ export default function Page() {
                         Earlier subject outline · p. {c.prior} ↗
                       </a>
                     )}
-                    {subjects[c.slug] && (
+                    {subjects[c.slug] ? (
                       <Link href={"/notes/" + c.slug}>Full study notes →</Link>
+                    ) : (
+                      <small>Coming soon</small>
                     )}
                     {exams.length > 0 && (
                       <div className="note-reader-actions">

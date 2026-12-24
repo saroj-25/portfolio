@@ -20,29 +20,46 @@ export default function ExamBank({ subject }: { subject: string }) {
       </p>
       <h2>Past questions and hints</h2>
       <p>
-        Selected questions adapted for revision. Years follow the papers.
+        Browse numbered questions and hints by program and year. Full-paper and
+        available-written-section coverage is identified on each year page.
         Hints by Saroj Bhandari.
       </p>
       <ExamFilter
         links={examYears
           .filter((e) => e.course === subject)
-          .map(({ program, date, year, path }) => ({
+          .map(({ program, date, year, path, coverage, rows }) => ({
             program,
             date,
             year,
             path,
+            coverage: coverage?.coverage,
+            count: rows.length,
           }))}
         rows={papers
           .filter((p) => p.subject === subject)
-          .map(({ program, year, question, answer, example, image, alt }) => ({
-            program,
-            year,
-            question,
-            answer,
-            example,
-            image,
-            alt,
-          }))}
+          .map(
+            ({
+              program,
+              year,
+              question,
+              answer,
+              example,
+              image,
+              alt,
+              label,
+              group,
+            }) => ({
+              program,
+              year,
+              question,
+              answer,
+              example,
+              image,
+              alt,
+              label,
+              group,
+            }),
+          )}
       />
     </section>
   );

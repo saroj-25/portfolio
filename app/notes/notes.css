@@ -70,3 +70,4 @@ body:has(.lecture-screen[open]){overflow:hidden}
   .study-navigation { width: 100%; }
   .study-author-card { padding: 16px; }
 }
+.notes-coming-soon { color: var(--muted); font-size: 14px; }

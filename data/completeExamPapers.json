@@ -1,0 +1,2717 @@
+[
+  {
+    "subject": "c-programming",
+    "program": "FWU CSIT",
+    "year": "2081",
+    "source": "/notes/fwu-exams/1-4#page-9",
+    "coverage": "all",
+    "expectedCount": 18,
+    "questions": [
+      {
+        "question": "Define control structure. What are the various decision making statements available in C?",
+        "answer": "Control structures determine execution order. Cover sequence, selection (if, if-else, nested if, switch and conditional operator), iteration and jumps.",
+        "label": "1",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "What is Pointer? What are the uses of Pointers?",
+        "answer": "A pointer stores an address. Explain indirect access, passing addresses to functions, array traversal, dynamic allocation and linked structures. Avoid dereferencing invalid pointers.",
+        "label": "2",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Name different types of errors which can occur during the execution of a program. When does a syntax error occur?",
+        "answer": "Distinguish compile-time syntax/type errors, link-time unresolved references, runtime failures and logical errors. Syntax errors violate the grammar and are diagnosed during translation.",
+        "label": "3",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Write down the difference between compiler and interpreter.",
+        "answer": "A compiler translates source into another representation before execution. An interpreter executes instructions through a runtime. Some implementations combine compilation and interpretation.",
+        "label": "4",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Write a program that inputs radius from the user and calculates area and circumference of a circle.",
+        "answer": "Read a nonnegative double r, check scanf, compute pi*r*r and 2*pi*r. Use a defined constant for pi and printf with an appropriate precision.",
+        "label": "5",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Write the features of C programming language.",
+        "answer": "Discuss structured functions, static typing, portability within the standard, efficient low-level operations, pointers, rich operators and standard library functions.",
+        "label": "6",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define dangling pointer variable.",
+        "answer": "A dangling pointer refers to storage whose lifetime has ended, such as a freed heap allocation or expired local object. Never dereference it. Free once and avoid stale aliases.",
+        "label": "7",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "What do you mean by the scope of the variable?",
+        "answer": "Scope is the region where a declaration's name is visible. Contrast block, file, function prototype and function scope for labels. Lifetime is a separate concept.",
+        "label": "8",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "What do you mean by algorithm and flowchart? Explain with examples.",
+        "answer": "An algorithm is a finite series of unambiguous steps. A flowchart uses terminators, input/output parallelograms, process boxes and decision diamonds. Example: read a and b, compare and output larger.",
+        "label": "9",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Differentiate between while and do-while loop. Write C program to perform various arithmetic operation on two operands.",
+        "answer": "while checks before entering; do-while checks afterward. Read a,b and print sum, difference, product and quotient with zero-divisor check. Include example for each loop.",
+        "label": "10",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "What is operator? Describe different types of operators in C programming with suitable examples.",
+        "answer": "Cover arithmetic, comparison, logical, bitwise, assignment, inc/dec, conditional and special operators like sizeof, & and *. Give operands and result for each.",
+        "label": "11",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Describe the working of for loop and while loop with flowchart and examples.",
+        "answer": "Draw initialize → decision → body → update → decision. for groups these expressions in the header; while writes the update explicitly. Trace counting 1 through 5 and the first false condition.",
+        "label": "12",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Write C program to enter numbers until user press 0 and display sum and average of entered number.",
+        "answer": "Use while(scanf succeeds && value != 0). Add to sum and increment count. Sentinel is excluded. If count is zero, report no average rather than divide by zero.",
+        "label": "13",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Write C program to store n numbers in a list and enter a number. Check whether the entered number is found in list or not.",
+        "answer": "Validate n, store values in an array, then use linear search. Compare every value with target until found or n exhausted. Output location or not found, O(n) time.",
+        "label": "14",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Describe string. Explain different string manipulation function with examples.",
+        "answer": "A C string is a null-terminated char array. Explain strlen, strcmp, strcpy, strcat and fgets with bounds checks. Nonstandard reverse and case functions can be implemented with loops and ctype.",
+        "label": "15",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define structure. Explain nested structure with example. Create a structure named book with name, author, and publisher as its members. Write a program using this structure to read data of 50 books and display name of those books published by “XYX” publisher.",
+        "answer": "Use struct Book containing char arrays; demonstrate a nested Date or Author structure. Read 50 records safely, iterate and print name only when strcmp(publisher,\"XYX\")==0.",
+        "label": "16",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain components of functions. Write C program to display factorial of entered number by using recursion.",
+        "answer": "Describe declaration, definition and call plus parameters and return value. Factorial has base f(0)=1 and recurrence n*f(n-1). Reject negative input and limit n to avoid overflow.",
+        "label": "17",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "What are file opening modes? Explain them. Write a program to open a new file, read name, address and marks of n students from user and write to a file.",
+        "answer": "Explain r,w,a and update or binary variants. Open with w, check FILE*, read each record, fprintf to file using a consistent format, check write errors and fclose.",
+        "label": "18",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      }
+    ],
+    "scan": {
+      "id": "1-4",
+      "start": 9,
+      "end": 10
+    }
+  },
+  {
+    "subject": "data-structures-and-algorithms",
+    "program": "FWU CSIT",
+    "year": "2081",
+    "source": "/notes/fwu-exams/2-2#page-1",
+    "coverage": "all",
+    "expectedCount": 18,
+    "questions": [
+      {
+        "question": "Write a C program for selection sort.",
+        "answer": "For i=0 to n-2, find minimum index in unsorted suffix and exchange with i. State Θ(n²) comparisons and O(1) extra space.",
+        "label": "1",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "List down any four application of data structure.",
+        "answer": "Stack for function calls/undo; queue for scheduling; tree for hierarchical indexes; graph for routes and networks. Explain why each representation fits.",
+        "label": "2",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "What are Binary Trees?",
+        "answer": "A rooted tree where every node has at most two children. Distinguish binary tree, full tree, complete tree and binary search tree. Sketch an example.",
+        "label": "3",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define the pseudograph.",
+        "answer": "A pseudograph allows loops and multiple edges between a pair of vertices. Distinguish simple graph and multigraph according to definitions used in class.",
+        "label": "4",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Write an algorithm for Breadth First Search (BFS).",
+        "answer": "Mark start seen, enqueue it; while queue nonempty dequeue u and enqueue each unseen neighbor after marking. With adjacency list complexity O(V+E).",
+        "label": "5",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define static and dynamic data structure.",
+        "answer": "Static structures have fixed capacity for their lifetime, e.g. fixed array. Dynamic structures may grow or shrink through allocation, e.g. linked list.",
+        "label": "6",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain Double Ended Queue with its types.",
+        "answer": "Deque supports insertion/deletion at both ends. Input-restricted permits insertion at only one end; output-restricted permits removal from only one end. Explain circular-array implementation.",
+        "label": "7",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Differentiate between recursion and iteration.",
+        "answer": "Recursion calls itself with smaller subproblem and a base case, using call stack. Iteration repeats with a loop and explicit state. Compare termination, memory and readability.",
+        "label": "8",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Write a program in C to implement a stack using an array.",
+        "answer": "Use top=-1, push checks top==capacity-1 then a[++top]=x, pop checks top<0 before returning a[top--]. Implement peek and sample menu.",
+        "label": "9",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define circular linked list. How do you implement linked list operation in circular linked list? Explain.",
+        "answer": "Last node links back to head. For insertion/deletion handle empty list, singleton and head/tail updates. Traverse do-while until reaching head again.",
+        "label": "10",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "What are the asymptotic notations? Explain Big O notation.",
+        "answer": "O bounds growth above, Ω below and Θ tightly. Show f(n)=3n+2≤5n for n≥1, hence O(n). State constants and threshold.",
+        "label": "11",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain Queue as an ADT. What are the different applications of Queues? Explain queue operations with example.",
+        "answer": "FIFO interface enqueue, dequeue, front and isEmpty. Trace enqueue 5,8 then dequeue returns 5. Applications include scheduling, BFS and buffering.",
+        "label": "12",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain Dijkstra algorithm for finding shortest path using suitable example.",
+        "answer": "Initialize source 0 and others infinity. Repeatedly settle minimum tentative distance, relax outgoing edges. For A→B=2, A→C=5, B→C=1, C becomes 3 via B. Requires nonnegative weights.",
+        "label": "13",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "What are the advantages and disadvantages of linked list? Why circular doubly linked list is more useful than doubly linked list?",
+        "answer": "Discuss dynamic size and local link updates versus pointer overhead, sequential access and poor locality. Circular doubly linked list supports cyclic traversal both ways without null ends, useful for repeated scheduling.",
+        "label": "14",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "How can you represent graphs? Write Kruskal's and Prim's algorithm and illustrate it with suitable example.",
+        "answer": "Compare adjacency matrix/list. Kruskal sorts edges and adds those connecting components. Prim grows from one vertex using cheapest crossing edge. Triangle weights 1,2,5 gives MST cost 3.",
+        "label": "15",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Write an algorithm for quick sort. Sort 46, 33, 97, 14, 54, 110.",
+        "answer": "Partition around a pivot, then recursively sort segments. With 110 last pivot first all smaller; continue partitioning. Sorted output 14, 33, 46, 54, 97, 110. Average Θ(n log n), worst Θ(n²).",
+        "label": "16",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "(a) Trace infix to postfix conversion for X+(((Y-Z)*(W+T)+N)/Q)$(L*M). (b) Evaluate postfix ABC+-CDB/+*B$C+ where A=6, B=2, C=3 and D=8.",
+        "answer": "Treat $ as exponentiation (confirm notation). (a) X Y Z - W T + * N + Q / L M * $ +. (b) Stack: A-(B+C)=1; C+D/B=7; product=7; exponent 2 gives 49; add C gives 52. Check original scan for symbols.",
+        "label": "17",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define AVL tree and its rotations. Construct AVL tree for 24, 13, 7, 11, 33, 28, 46, 30, 35, 88.",
+        "answer": "Insert as BST, update height and balance factor. LL right rotate, RR left rotate, LR left-right, RL right-left. Show tree after each insertion, verifying inorder 7,11,13,24,28,30,33,35,46,88 and balance factors −1,0,+1.",
+        "label": "18",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      }
+    ],
+    "scan": {
+      "id": "2-2",
+      "start": 1,
+      "end": 2
+    }
+  },
+  {
+    "subject": "dbms",
+    "program": "FWU CSIT",
+    "year": "2081",
+    "source": "/notes/fwu-exams/4-4#page-6",
+    "coverage": "all",
+    "expectedCount": 18,
+    "questions": [
+      {
+        "question": "Write any three differences between DBMS and RDBMS.",
+        "answer": "RDBMS is a kind of DBMS implementing relational tables, keys and relational operations. Contrast data model, relations/integrity and SQL support rather than claiming all other DBMS lack security.",
+        "label": "1",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "What are NULL values in DBMS?",
+        "answer": "NULL denotes missing, unknown or inapplicable data. Use IS NULL, not = NULL. Comparisons can be UNKNOWN; COUNT(column) ignores NULL.",
+        "label": "2",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "What are the uses of triggers?",
+        "answer": "Database actions executed when specified events occur. Explain auditing, complex integrity rules and derived updates. Use constraints where possible and avoid unintended recursion.",
+        "label": "3",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Why is concurrency control required?",
+        "answer": "Concurrent transactions can cause lost updates, dirty reads and inconsistent results. Locks, timestamps or MVCC enforce isolation while managing concurrency.",
+        "label": "4",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define granularity.",
+        "answer": "Granularity is the size of a lockable unit such as database, table, page or row. Coarse locking has less overhead but reduces concurrency; fine-grained increases overhead.",
+        "label": "5",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Why views are created in DBMS?",
+        "answer": "Views provide logical presentation, simplify queries, limit exposed columns/rows and support logical independence. Ordinary views store query definitions; materialized views may store results.",
+        "label": "6",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define intention and extension in DBMS.",
+        "answer": "Intension (schema) describes structure, attributes and constraints; extension (instance) is the set of actual tuples at a point in time.",
+        "label": "7",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "What is lock-compatibility matrix?",
+        "answer": "Shows which lock modes can coexist. Shared with shared is compatible, exclusive with shared or exclusive is not. In multigranularity systems include intention modes.",
+        "label": "8",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Why is database recovery needed? Explain checkpoint and shadow paging technique of recovery.",
+        "answer": "Failures may interrupt writes; recovery preserves atomicity/durability. Checkpoints reduce log replay. Shadow paging retains stable earlier page mappings, updates copies and atomically switches root on commit.",
+        "label": "9",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain state diagram of transaction with ACID properties.",
+        "answer": "Active → partially committed → committed; on failure → failed → aborted and possibly restarted. Explain atomicity, consistency, isolation and durability with bank transfer.",
+        "label": "10",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "What is data abstraction? Describe three-schema architecture of DBMS.",
+        "answer": "External schemas serve users, conceptual schema describes logical global relations and internal schema describes physical storage. Mappings support data independence.",
+        "label": "11",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "What are the advantages of DBMS over file system?",
+        "answer": "Centralized constraints, controlled redundancy, concurrent access, query languages, access control, backup/recovery and data independence. Discuss cost/overhead as trade-offs.",
+        "label": "12",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "What do you mean by Serializability? How do you test conflict and view Serializability?",
+        "answer": "Conflict test: build precedence graph for conflicting operations on same item, acyclic means conflict-serializable. View test preserves initial reads, reads-from relationships and final writers relative to a serial order.",
+        "label": "13",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Write short notes on any two: (A) Natural Join (B) Participation Constraints (C) Projection and selection operation in relational algebra.",
+        "answer": "Natural join matches common attribute names and removes duplicate join columns. Total participation requires each entity instance in relationship; partial does not. Projection chooses columns; selection filters rows.",
+        "label": "14",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "What is the importance of data integrity? Explain any three types of data integrity. Also implement primary key, foreign key and check constraints in SQL.",
+        "answer": "Entity integrity identifies rows; referential integrity ensures valid references; domain integrity constrains valid values. Example Dept(id PRIMARY KEY), Student(roll PRIMARY KEY, dept REFERENCES Dept(id), marks CHECK(marks BETWEEN 0 AND 100)).",
+        "label": "15",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Why is normalization needed? Compare and contrast 3NF, BCNF and 4NF with example.",
+        "answer": "Reduce anomalies by splitting relations using dependencies. 3NF permits a non-superkey determinant when RHS is prime; BCNF requires determinant superkey. 4NF applies superkey rule to nontrivial multivalued dependencies. Student-hobby-language decomposes independent multivalued facts.",
+        "label": "16",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain the terms generalization, specialization and Aggregation in reference to Database.",
+        "answer": "Specialization splits superclass into subclasses; generalization combines common features; aggregation treats a relationship and its entities as a higher-level object. Provide ER examples.",
+        "label": "17",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Write SQL queries for Student: (I) names starting with 'A'; (II) student with highest marks and use GROUP BY; (III) index on Name; (IV) update Roll No 50 marks to 75; (V) count marks between 50 and 70; (VI) remove Age column.",
+        "answer": "I SELECT * FROM Student WHERE Name LIKE 'A%'; II SELECT RollNo,Name,Marks FROM Student GROUP BY RollNo,Name,Marks HAVING Marks=(SELECT MAX(Marks) FROM Student); III CREATE INDEX idx_student_name ON Student(Name); IV UPDATE Student SET Marks=75 WHERE RollNo=50; V SELECT COUNT(*) FROM Student WHERE Marks BETWEEN 50 AND 70; VI ALTER TABLE Student DROP COLUMN Age. Check exact column names.",
+        "label": "18",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      }
+    ],
+    "scan": {
+      "id": "4-4",
+      "start": 6,
+      "end": 7
+    }
+  },
+  {
+    "subject": "design-and-analysis-of-algorithms",
+    "program": "FWU CSIT",
+    "year": "2081",
+    "source": "/notes/fwu-exams/5-3#page-1",
+    "coverage": "all",
+    "expectedCount": 18,
+    "questions": [
+      {
+        "question": "What do you mean by time and space complexity?",
+        "answer": "Count operations and memory as functions of input size. Distinguish auxiliary memory from total storage and specify worst, average or best case.",
+        "label": "1",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Write down Min-Max algorithm.",
+        "answer": "For an array, initialize min=max=first element, compare remaining elements and update both. Divide-and-conquer variant computes min/max in halves then combines; pairwise approach reduces comparisons.",
+        "label": "2",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Solve using master method: T(n)=4T(n/2)+n², n>1.",
+        "answer": "a=4,b=2, n^(log₂4)=n², f(n) matches. Master case 2 gives Θ(n² log n).",
+        "label": "3",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Differentiate between greedy algorithm and dynamic programming.",
+        "answer": "Greedy commits to locally optimal choice using an exchange or cut argument. DP combines optimal overlapping subproblems with memoization/tabulation. Fractional knapsack greedy, 0/1 knapsack DP.",
+        "label": "4",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Write down the algorithm of merge sort and its complexity.",
+        "answer": "Split recursively into halves, merge two sorted lists by comparing current heads. Recurrence 2T(n/2)+Θ(n)=Θ(n log n), typically O(n) auxiliary.",
+        "label": "5",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Write down an algorithm for depth first search.",
+        "answer": "Mark u visited; for each unvisited neighbor v recursively visit it. Iterate over all vertices for disconnected graph. O(V+E) adjacency lists.",
+        "label": "6",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define GCD and Euclid algorithm.",
+        "answer": "GCD is greatest positive common divisor. Repeatedly replace (a,b) by (b,a mod b) until b=0 and return a.",
+        "label": "7",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "What type of problems is called class-P, class-NP and NP-completeness?",
+        "answer": "P: decision problems solvable in deterministic polynomial time. NP: yes certificates verifiable in polynomial time. NP-complete: in NP and every NP language reduces polynomially to it.",
+        "label": "8",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "What is recurrence tree method? Solve T(n)=3T(n/2)+n using recurrence tree.",
+        "answer": "Level i costs n(3/2)^i. Height log₂n; geometric growth dominated by leaves. Θ(n^(log₂3)).",
+        "label": "9",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Trace the following data using quick sort: A[]={99,50,60,8,5,6,20,25,40}.",
+        "answer": "Choose deterministic partition e.g. last pivot 40, partition into values ≤40 and >40, recurse. Sorted 5,6,8,20,25,40,50,60,99. Show intermediate pivot placements.",
+        "label": "10",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain divide and conquer approach for algorithm design. Design binary search algorithm and analyze its time complexity.",
+        "answer": "Divide, solve recursively, combine. For sorted array compare mid, recurse on only applicable half. T(n)=T(n/2)+Θ(1) gives Θ(log n).",
+        "label": "11",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "What is the shortest path problem? Explain Dijkstra's algorithm to compute shortest path.",
+        "answer": "Minimize sum of edge weights. Initialize distances; repeatedly extract closest unsettled node and relax edges. Works for nonnegative weights; use predecessor for path reconstruction.",
+        "label": "12",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Trace matrix chain multiplication for chain ABCD with size array {5,2,3,5,4}.",
+        "answer": "DP m[i,j]=min(m[i,k]+m[k+1,j]+p[i−1]p[k]p[j]). Pair costs AB=30, BC=30, CD=60. ABC=80 and BCD=70. Compare final splits: A(BCD)=110, (AB)(CD)=150, (ABC)D=180. Minimum 110, A((BC)D).",
+        "label": "13",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "What is the application of approximation algorithm? Write algorithm to approximate vertex cover of a connected graph with example.",
+        "answer": "For hard optimization, seek provable bound. Pick an uncovered edge, add both endpoints and remove incident edges. Chosen edges form matching; any cover needs ≥ one per chosen edge, so cost ≤2 OPT. Trace triangle.",
+        "label": "14",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define algorithm and its properties. Explain Random Access Machine Model. Prove n log(n³) is O(√(n³)).",
+        "answer": "Algorithm: input, output, definiteness, finiteness and effectiveness. RAM assumes constant-time basic word operations. n log(n³)=3n log n; log n=O(√n), hence O(n^(3/2)).",
+        "label": "15",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Write down properties of greedy algorithm. Explain fractional knapsack problem with example.",
+        "answer": "Greedy choice property and optimal substructure justify local decisions. Sort value/weight and take maximum available fraction. Capacity 5, items (w=2,v=10),(w=4,v=12) yields 10+9=19.",
+        "label": "16",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "What is minimum spanning tree? Explain Prim's algorithm with example.",
+        "answer": "Connect all vertices of a connected undirected weighted graph without cycles at minimum total weight. Start any vertex, repeatedly add minimum edge crossing current cut. Triangle weights 1,2,4 gives 3.",
+        "label": "17",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define extended Euclid's algorithm. Find GCD(161,28) and values x and y.",
+        "answer": "161=5×28+21, 28=21+7, 21=3×7. gcd=7, 7=28−21=6×28−161, so x=−1,y=6.",
+        "label": "18",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      }
+    ],
+    "scan": {
+      "id": "5-3",
+      "start": 1,
+      "end": 2
+    }
+  },
+  {
+    "subject": "artificial-intelligence",
+    "program": "FWU CSIT",
+    "year": "2081",
+    "source": "/notes/fwu-exams/5-3#page-3",
+    "coverage": "all",
+    "expectedCount": 18,
+    "questions": [
+      {
+        "question": "Write down the applications of AI program.",
+        "answer": "Examples include classification, recommendation, medical decision support with oversight, machine translation, planning, robotics and speech recognition.",
+        "label": "1",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define artificial narrow intelligence.",
+        "answer": "AI designed for a limited task or domain, such as spam classification. Its capability does not imply broad general intelligence.",
+        "label": "2",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define expert system.",
+        "answer": "Knowledge base stores facts/rules and inference engine applies rules to derive conclusions. Example rule-based troubleshooting; describe knowledge acquisition and explanation.",
+        "label": "3",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Differentiate between forward and backward chaining.",
+        "answer": "Forward starts with facts and fires satisfied rules toward conclusions. Backward begins with a goal and recursively checks premises. Example facts A and A→B yield B.",
+        "label": "4",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain “single agent vs multiagent environment”.",
+        "answer": "Single agent acts alone; multiagent involves other agents whose actions affect outcomes, possibly cooperative or competitive. Compare route planning with chess.",
+        "label": "5",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain union in fuzzy subset theory.",
+        "answer": "For each element x, μ(A∪B)(x)=max(μA(x),μB(x)). Example 0.3 and 0.7 gives 0.7.",
+        "label": "6",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define the most common methods of problem representation in AI.",
+        "answer": "State-space search uses states/actions/goal/cost. Problem reduction uses AND-OR decompositions. Knowledge representations include production rules, logic, semantic networks and frames.",
+        "label": "7",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "What do you mean by admissible heuristics?",
+        "answer": "h(n) never overestimates true remaining optimal cost h*(n). With suitable graph search handling, A* can find optimal solutions; consistency is stronger.",
+        "label": "8",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "What is an Intelligent Agent? Explain its types.",
+        "answer": "Agent perceives via sensors and acts via actuators. Discuss simple reflex, model-based reflex, goal-based, utility-based and learning agents with examples.",
+        "label": "9",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain semantic network. Construct semantic network for Tweety is a bird; birds can fly; Tweety is yellow.",
+        "answer": "Represent nodes and labeled links: Tweety instanceOf Bird; Bird canFly true; Tweety hasColor Yellow. Inheritance allows default canFly with exceptions handled separately.",
+        "label": "10",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Assume A,B fuzzy subsets of X. C=A∪B and D=A∩B. Prove (a) D⊆C (b) A⊆C and B⊆C (c) D⊆A and D⊆B.",
+        "answer": "For any x, μD=min(a,b), μC=max(a,b). min≤max; a,b≤max; min≤a,b. Pointwise inequalities prove fuzzy inclusion.",
+        "label": "11",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain Natural Language Understanding and Natural Language Generation.",
+        "answer": "NLU maps text to semantic meaning, intent or entities. NLG maps information or meaning to fluent text. Example interpreting “show my marks” and generating a response.",
+        "label": "12",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define machine learning. Explain explanation based machine learning.",
+        "answer": "ML improves task performance from experience. Explanation-based learning uses domain theory to explain a training example, generalizes the proof, and operationalizes a reusable rule; depends on sound domain knowledge.",
+        "label": "13",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "What is CNF and why is it important in AI? Convert ((P→Q)→R) into CNF.",
+        "answer": "CNF conjunction of disjunctions suitable for resolution. Eliminate implications: ¬(¬P∨Q)∨R=(P∧¬Q)∨R=(P∨R)∧(¬Q∨R).",
+        "label": "14",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "What is alpha-beta pruning and how does it improve minimax? Explain an alpha cutoff.",
+        "answer": "Track α best lower bound for MAX and β upper bound for MIN. At MIN, when a child value ≤ α, remaining children cannot improve ancestor MAX choice and may be pruned. Same minimax decision with fewer nodes.",
+        "label": "15",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Write hill climbing algorithm, trace with example and describe problems.",
+        "answer": "Start state, evaluate neighbors, move to best improving neighbor until no improvement/goal. Example scores 1→4→7; stop at 7 if all neighbors ≤7. Discuss local maxima, plateau, ridge and random restarts.",
+        "label": "16",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "What is Hebbian learning? How does it differ from other paradigms? Design Hebb Net for AND.",
+        "answer": "Hebb rule Δw=ηxy strengthens coactivation; supervised variants use targets. Bipolar AND targets −1 except (1,1)=1; summing x*t gives w1=w2=2, bias −2. Sign of weighted sum outputs correct AND.",
+        "label": "17",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "(a) What is Turing Test and how can it measure machine intelligence? (b) Show [(p∧¬q)→r]→[p→(q∨r)] is a tautology.",
+        "answer": "Turing test uses text-based imitation judgments, measuring indistinguishability in conversation rather than all intelligence. Both antecedent and consequent simplify to ¬p∨q∨r. Formula is A→A, always true.",
+        "label": "18",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      }
+    ],
+    "scan": {
+      "id": "5-3",
+      "start": 3,
+      "end": 4
+    }
+  },
+  {
+    "subject": "advanced-java",
+    "program": "FWU CSIT",
+    "year": "2082",
+    "source": "/notes/fwu-exams/7-1#page-2",
+    "coverage": "all",
+    "expectedCount": 14,
+    "questions": [
+      {
+        "question": "What are the top level containers?",
+        "answer": "Swing JFrame, JDialog and JWindow are top-level windows with root panes; JApplet is historical and obsolete. Explain content pane.",
+        "label": "1",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Why is CORBA used?",
+        "answer": "Common Object Request Broker Architecture allows distributed objects across language/platform boundaries through IDL, stubs, skeletons and ORB; historical middleware.",
+        "label": "2",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "What are JavaBeans?",
+        "answer": "Reusable Java components following property/accessor conventions. Commonly public no-argument constructor, getters/setters, serialization when required, event conventions.",
+        "label": "3",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define MVC design pattern.",
+        "answer": "Model holds data and logic, view presents interface, controller maps actions to model updates/view selection. Separation aids maintenance and testing.",
+        "label": "4",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "How do you declare JFrame in Java?",
+        "answer": "Import javax.swing.JFrame, create new JFrame(\"Title\"), set default close operation, size/pack, then visible on EDT.",
+        "label": "5",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "What is JDBC? Discuss JDBC architecture in brief.",
+        "answer": "JDBC connects Java to data sources through DriverManager/DataSource, driver, Connection, Statement/PreparedStatement and ResultSet. Close resources in try-with-resources.",
+        "label": "6",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Discuss the delegation event model with example.",
+        "answer": "Event source fires event object to registered listener; listener callback handles it. JButton addActionListener(e -> label.setText(\"Clicked\")); UI work on EDT.",
+        "label": "7",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "How can you write Java programs that communicate using TCP sockets?",
+        "answer": "ServerSocket listens and accept returns Socket. Client connects by host/port. Define message framing, read/write streams, timeouts and close both ends; demonstrate localhost.",
+        "label": "8",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define servlet. Describe roles of init(), service(), destroy() methods.",
+        "answer": "Servlet container manages lifecycle: init once after initialization, service per request (dispatch to doGet/doPost for HTTP), destroy before removal. Avoid mutable request data in shared fields.",
+        "label": "9",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "What are the JSP lifecycle phases? Why do we need it?",
+        "answer": "Translate JSP into servlet, compile/load/instantiate, jspInit, _jspService per request and jspDestroy. Separates view templating and handles request processing via container.",
+        "label": "10",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define dialog box in Java and display input dialog asking user to enter name.",
+        "answer": "Dialog is a window for prompts or messages. Use String name=JOptionPane.showInputDialog(null,\"Enter your name\"); check null for cancel.",
+        "label": "11",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain Java RMI architecture and steps in creating an RMI application.",
+        "answer": "Define interface extends Remote, methods throw RemoteException. Implement/export object, bind name to registry, client looks up proxy, invokes remote calls. Explain marshaling and transport.",
+        "label": "12",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Write a Java GUI program to add two numbers, use text fields for input and display output.",
+        "answer": "JFrame with two JTextFields, JButton and JLabel; parse text inside listener, sum numbers, update label, catch NumberFormatException. Use SwingUtilities.invokeLater and layout manager.",
+        "label": "13",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Describe BorderLayout manager in Java. Explain regions, properties, behavior and program demonstrating component positioning in all five regions.",
+        "answer": "Five regions NORTH,SOUTH,EAST,WEST,CENTER; center fills remaining space, horizontal bands across width, sides use available height; gaps optional. Add five labels/buttons with corresponding constraints; pack/show frame.",
+        "label": "14",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      }
+    ],
+    "scan": {
+      "id": "7-1",
+      "start": 2,
+      "end": 2
+    }
+  },
+  {
+    "subject": "c-programming",
+    "program": "CSIT",
+    "year": "2081",
+    "source": "https://hamrocsit.com/semester/first/c-program/question-bank/2081/",
+    "coverage": "all",
+    "expectedCount": 12,
+    "questions": [
+      {
+        "question": "Enumerate C operator categories and illustrate four of them.",
+        "answer": "Arithmetic +,-,*,/; relational <,==; logical &&,||,!; bitwise &, ^ and shifts. Explain operand types and sample calculations.",
+        "label": "1",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Describe arrays and write code to process the ages of 500 people, showing their mean age and those aged 25 through 30.",
+        "answer": "Use int ages[500], read and check each input, accumulate in a wide sum. Print sum/500.0 and traverse again for ages >=25 && <=30. State array homogeneity, indexing and contiguous storage.",
+        "label": "2",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Contrast standard-library functions with programmer-defined ones. Demonstrate swapping two variables by passing addresses.",
+        "answer": "Library functions come with the implementation e.g. printf; define your own swap(int *a,int *b) {int t=*a;*a=*b;*b=t;}. Call swap(&x,&y). C passes pointer values.",
+        "label": "3",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Describe the organization of a basic C source program.",
+        "answer": "Headers and declarations precede main; main contains local declarations, statements and return. Helper function prototypes let compiler check calls.",
+        "label": "4",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain formatted C I/O functions and their purpose.",
+        "answer": "printf formats output with conversion specifications; scanf parses tokens by format, returning assignments. Show int with %d, double input %lf, double output %f; match argument types.",
+        "label": "5",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Develop a program that prints the first fifty primes.",
+        "answer": "Loop candidate from 2, test divisibility from 2 up to candidate/d, output if no divisor, increment count until 50. Last is 229.",
+        "label": "6",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Print 25 terms of the product sequence 2×3, 3×5, 4×7, 5×9, omitting term number 7.",
+        "answer": "For i=1..25, skip i==7 with continue. Product (i+1)*(2*i+1). Output 24 terms or display factors as required.",
+        "label": "7",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Demonstrate a recursive C function with an example.",
+        "answer": "Factorial base n=0 returns 1, recursive case n*f(n−1). Trace f(3)=3×2×1=6, restrict n to avoid overflow.",
+        "label": "8",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define STUDENT records with SID, name, address, CGPA. Initialize 100 records and display records whose address is KTM and GPA lies between 3.5 and 4 inclusive.",
+        "answer": "Store char fields and double CGPA in struct Student a[100]. Safely read each field; compare strcmp(address,\"KTM\")==0 and CGPA>=3.5 && CGPA<=4.0.",
+        "label": "9",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Describe available fopen modes.",
+        "answer": "r reads existing, w creates/truncates, a appends. + enables update, b binary. Check NULL and fclose; explain positioning rules when switching read/write.",
+        "label": "10",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Draw two shapes using C graphics functions.",
+        "answer": "In BGI-compatible environment initialize graphics, e.g. rectangle(50,50,150,100) and circle(200,80,40), wait and close. Note graphics.h is nonstandard; use installed lab library.",
+        "label": "11",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Short notes: global variables and debugging.",
+        "answer": "File-scope objects can be shared by functions subject to linkage and lifetime. Debugging locates defects using warnings, breakpoints, step execution, inspected variables and targeted tests.",
+        "label": "12",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      }
+    ]
+  },
+  {
+    "subject": "data-structures-and-algorithms",
+    "program": "CSIT",
+    "year": "2080",
+    "source": "https://hamrocsit.com/semester/third/dsa/question-bank/2080/",
+    "coverage": "all",
+    "expectedCount": 12,
+    "questions": [
+      {
+        "question": "Describe the queue abstraction, implement a linear queue and compare it with a circular queue.",
+        "answer": "FIFO. Array front=0,rear=-1; enqueue if space, dequeue if nonempty. Linear may waste freed earlier slots; circular wrap indices modulo capacity.",
+        "label": "1",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Describe hash table, hash function and collisions. Demonstrate linear and quadratic probing.",
+        "answer": "Hash maps key to index; collision when keys map to same slot. Try h+i or h+i² mod m. Example m=11, h=2: linear 2,3,4 vs quadratic 2,3,6; check load and termination.",
+        "label": "2",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain an AVL tree and how its balancing procedure works.",
+        "answer": "BST with balance factor within ±1. After insert/delete update heights and correct LL/RR/LR/RL with single or double rotations. Example insert 30,20,10 rotates right to root 20.",
+        "label": "3",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Describe asymptotic analysis and demonstrate Θ.",
+        "answer": "Θ gives both upper and lower bounds for sufficiently large n. 2n²+3n is Θ(n²) because it lies between 2n² and 5n² for n≥1.",
+        "label": "4",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Describe stack push/pop and give uses.",
+        "answer": "Push adds at top, pop removes top with overflow/underflow checks. LIFO applications include expression evaluation, call stack, matching brackets and undo.",
+        "label": "5",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain tail recursion with an example and contrast iteration.",
+        "answer": "Tail recursive call is final result e.g. sum(n,acc) returning sum(n−1,acc+n). A loop updates n and acc. C does not guarantee tail-call optimization.",
+        "label": "6",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Trace selection sort on 2,81,6,45,11,21,23,41,11.",
+        "answer": "Each pass finds smallest remaining item and swaps with current position. Final 2,6,11,11,21,23,41,45,81; show intermediate passes.",
+        "label": "7",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Demonstrate binary search and analyze its complexity.",
+        "answer": "On sorted [2,5,8,11,14], seek 11: mid=8, then 11. Repeatedly halve interval. Worst O(log n), iterative O(1) extra space.",
+        "label": "8",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Provide Dijkstra's algorithm to obtain a shortest path between two vertices.",
+        "answer": "Initialize dist[source]=0 and others infinity, use priority queue, relax outgoing nonnegative edges and track parents. Stop when destination settled; reconstruct.",
+        "label": "9",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Implement insertion sort.",
+        "answer": "Maintain sorted prefix; shift values larger than key right, place key in gap. Stable when using >. Best Θ(n), worst Θ(n²), O(1) extra.",
+        "label": "10",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain a linked-list implementation of stack.",
+        "answer": "Head acts as top. Push allocates node pointing to previous head; pop retrieves head, advances and frees node. O(1) each unless allocation fails.",
+        "label": "11",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Short notes: ADTs and circular linked lists.",
+        "answer": "ADT specifies operations and behavior independent of implementation; circular list tail.next=head allowing cyclic traversal. Handle empty/singleton cases.",
+        "label": "12",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      }
+    ]
+  },
+  {
+    "subject": "dbms",
+    "program": "CSIT",
+    "year": "2081",
+    "source": "https://hamrocsit.com/semester/fourth/dbms/question-bank/2081/",
+    "coverage": "all",
+    "expectedCount": 12,
+    "questions": [
+      {
+        "question": "Define an entity type and entity set. Model an online airline booking service with ticket-count discounts, repeat-visit records and visitor filtering for congestion.",
+        "answer": "Entity type defines attributes and relationships; entity set comprises instances. Model Customer, Flight, Booking, Ticket, DiscountTier and Visit. Count tickets per booking for discount, track visits, use access/rate policy for traffic. Show keys and cardinalities.",
+        "label": "1",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "For USER(UserID,User_name,Address), USES(UserID,BookID,Issued_date,Returned_date), BOOK(BookID,Book_name,Author,PublisherID), PUBLISHER(PublisherID,Publisher_name,Address), express in SQL and relational algebra: (a) book names issued to Hari (b) books published by ABC publication (c) count books by Ram.",
+        "answer": "a join USER→USES→BOOK, select User_name='Hari', project Book_name. b join BOOK→PUBLISHER, select Publisher_name='ABC publication', project Book_name. c select Author='Ram' then COUNT(*) or extended algebra γcount(BookID). Use explicit join keys.",
+        "label": "2",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "State desirable transaction properties and illustrate conflict serializability.",
+        "answer": "ACID. Example R1(X),W1(X),R2(X),W2(X) creates edge T1→T2, acyclic equivalent to serial T1 then T2. Cycles indicate conflict nonserializability.",
+        "label": "3",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain the purpose of referential integrity.",
+        "answer": "Foreign keys require each non-null referencing value to match a referenced candidate key. Prevent orphan references; choose appropriate delete/update actions.",
+        "label": "4",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Illustrate the ANSI/SPARC architecture of external, conceptual and internal schemas.",
+        "answer": "Draw external views → conceptual logical model → internal files/indexes; mappings allow physical and logical independence.",
+        "label": "5",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Outline informal guidelines for good relational schema design.",
+        "answer": "One relation per meaningful theme; avoid redundancy/anomalies and excessive NULLs; ensure lossless decomposition and avoid spurious join tuples.",
+        "label": "6",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Classify DBMSs by underlying data model.",
+        "answer": "Hierarchical tree, network graph, relational tables, object databases, object-relational and other nonrelational document/key-value/graph models. Compare representation and queries.",
+        "label": "7",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Distinguish data, database, DBMS, database system and catalog.",
+        "answer": "Data are values; database organized persistent data; DBMS management software; system includes database, software, users and environment; catalog stores metadata.",
+        "label": "8",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Describe relational natural join with example.",
+        "answer": "Combine rows on identically named compatible attributes, retaining one copy. Student(deptId,name) ⋈ Dept(deptId,title) shows names with department titles; be careful unwanted common names.",
+        "label": "9",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain deferred-update recovery.",
+        "answer": "Log updates before commit and defer database page modification to commit policy. After failure redo committed transactions as needed; no undo uncommitted data updates under no-steal design.",
+        "label": "10",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Illustrate a transaction deadlock.",
+        "answer": "T1 locks A and waits for B; T2 locks B and waits for A. Wait-for graph cycle. Detect and abort victim or prevent through ordering/timeouts.",
+        "label": "11",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define specialization and demonstrate disjoint subclass constraint.",
+        "answer": "Specialization splits Person into subclasses, e.g. employee type Permanent or Temporary under disjoint constraint. Each superclass member belongs to at most one disjoint subclass.",
+        "label": "12",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      }
+    ]
+  },
+  {
+    "subject": "artificial-intelligence",
+    "program": "CSIT",
+    "year": "2081",
+    "source": "https://hamrocsit.com/semester/fourth/ai/question-bank/2081/",
+    "coverage": "all",
+    "expectedCount": 11,
+    "questions": [
+      {
+        "question": "Map biological synapses, dendrites and axons to ANN components. Construct an input-hidden-output network and demonstrate one backpropagation update with assumed weights.",
+        "answer": "Dendrites collect inputs, synapses correspond to weights, axon transmits activation. Example x=1,w1=.5,w2=.5, linear h=.5,y=.25,target=1, loss .5(y−1)². Gradients dW2=(−.75)*.5=−.375, dW1=(−.75)*.5*1=−.375. At η=.1 both become .5375. Include biases or state omitted.",
+        "label": "1",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define Skolem constant and Skolemization during resolution. Formalize: all movies are not hit; Sarangi is a movie; movies having good scripts are hits; Sarangi has a good script and is sentimental; a comedy movie exists.",
+        "answer": "Skolem constant replaces existential variable without universal dependencies, Skolem function with dependencies. Use M,H,G,S,C predicates. If “all movies are not hit” means no movie hits, ∀x(M(x)→¬H(x)); if not all, ¬∀x(M→H). M(s); ∀x((M∧G)→H); G(s)∧S(s); ∃x(M∧C). Note first interpretation is inconsistent with premises about Sarangi.",
+        "label": "2",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Contrast informed and uninformed search. Build a heuristic state space demonstrating hill climbing success, then alter heuristic values to illustrate incompleteness.",
+        "answer": "Uninformed uses state/cost without estimated goal distance; informed uses h. For minimizing h, start 6→4→2→0 reaches goal. Change middle neighbor to 7, leaving all immediate neighbors worse at start; algorithm stops despite reachable goal.",
+        "label": "3",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define intelligence and describe disciplines underpinning AI.",
+        "answer": "Ability to perceive, reason, learn, plan and act toward goals. Foundations include philosophy, mathematics, economics, neuroscience, psychology, computer engineering, control and linguistics.",
+        "label": "4",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain reinforcement learning and configure a neuron for OR.",
+        "answer": "Agent selects actions, observes reward, learns a policy maximizing cumulative expected return. Binary OR use w1=w2=1, bias −0.5, threshold output 1 if net≥0.",
+        "label": "5",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Demonstrate how uniform-cost search reaches a goal in an example.",
+        "answer": "Priority queue by g. A→B=2,A→G=6,B→G=3. Expand A,B,G (cost5). Requires appropriate nonnegative/positive cost assumptions; mark settled when removed.",
+        "label": "6",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Represent knowledge by a script and design a sample script knowledge base.",
+        "answer": "Script models stereotyped event sequence with roles, props, entry conditions and outcomes. Restaurant: customer enters, orders, eats, pays, leaves. Infer omitted but typical steps cautiously.",
+        "label": "7",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define robotics and explain machine vision's role.",
+        "answer": "Robotic systems sense, plan and act. Cameras plus processing detect objects, estimate pose and inspect quality; controller uses result for navigation/manipulation. Discuss calibration.",
+        "label": "8",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define fuzzy logic and design a sample fuzzy-rule expert system.",
+        "answer": "Truth/membership ranges 0–1. Temperature memberships cool/warm/hot; rules IF hot THEN high fan, IF cool THEN low. Fuzzify, infer, aggregate and defuzzify.",
+        "label": "9",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Apply minimax to edges (A,B),(A,C),(B,D),(D,E),(C,F),(C,G),(D,H),(D,I),(E,J),(F,K),(F,L),(G,M),(G,N); utilities H,I,J,K,L,M,N = 1,3,2,6,3,4,1.",
+        "answer": "Assume MAX root alternating depth: B,C MIN; D,F,G MAX; E MIN with J=2 gives E=2; D=max(1,3,2)=3; B=3; F=max(6,3)=6,G=max(4,1)=4; C=4; A=max(3,4)=4 via C.",
+        "label": "10",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Classify environments for a fixed-six-state two-player mission game, changing-road driverless vehicle and game-result predictor independent of preceding state.",
+        "answer": "Game: multiagent, discrete, typically sequential and deterministic if rules specify; observability depends on hidden information. Vehicle: dynamic, continuous, stochastic and partially observable multiagent. Independent predictor: episodic; other dimensions require assumptions.",
+        "label": "11",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      }
+    ]
+  },
+  {
+    "subject": "design-and-analysis-of-algorithms",
+    "program": "CSIT",
+    "year": "2081",
+    "source": "https://hamrocsit.com/semester/fifth/daa/question-bank/2081/",
+    "coverage": "all",
+    "expectedCount": 12,
+    "questions": [
+      {
+        "question": "Compare dynamic programming and memoization; use Floyd–Warshall to find all-pairs shortest paths for the directed graph with A→B=4, B→A=1, A→C=7, B→C=2, C→A=6.",
+        "answer": "Memoization caches top-down DP calls; tabulation builds bottom-up. Initialize diagonal 0 and absent edges ∞, then d[i,j]=min(d[i,j],d[i,k]+d[k,j]). Final distance matrix rows A [0,4,6], B [1,0,2], C [6,10,0].",
+        "label": "1",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain the worst case of quicksort and random pivot selection. Sort {-2,4,-3,6,12,10,11,13,9}.",
+        "answer": "Unbalanced splits give Θ(n²). Uniform random pivots yield expected Θ(n log n). Partition and recurse; final −3,−2,4,6,9,10,11,12,13.",
+        "label": "2",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Does greedy guarantee a global optimum? Solve fractional knapsack for items 1–7 with values [12,10,20,15,2,3,50], weights [2,1,3,2,12,10,1] kg.",
+        "answer": "Greedy only guaranteed for structures such as fractional knapsack. Descending ratios: 7(50),2(10),4(7.5),3(20/3),1(6),6(.3),5(1/6). The available transcription omits capacity, so take in that order until the actual capacity is exhausted, fraction last item as needed.",
+        "label": "3",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Use backtracking to find subsets of {5,7,10,12,15,18,20} summing to 35.",
+        "answer": "Branch include/exclude each element, prune above 35 (positive input). Examples {15,20}, {5,10,20}, {5,12,18}, {7,10,18}; enumerate the include/exclude tree to find every solution.",
+        "label": "4",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Master theorem: (a) T(n)=2T(n/2)+n³ (b) T(n)=2T(n/4)+1, each T(1)=1.",
+        "answer": "(a) n^(log₂2)=n, polynomially smaller than n³; regularity holds, Θ(n³). (b) n^(log₄2)=sqrt(n), dominates constant; Θ(sqrt(n)).",
+        "label": "5",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Design an algorithm for nth Fibonacci number and analyze time and space.",
+        "answer": "Iterative a=0,b=1; loop n times shifting (a,b)=(b,a+b), then a=F(n). Θ(n) arithmetic steps and O(1) variables (integer bit cost grows).",
+        "label": "6",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define order statistics and compute edit distance of “cat” and “car” with DP.",
+        "answer": "kth smallest is kth order statistic. Initialize DP base row/column for insert/delete; each cell min insert, delete, substitute with cost 0 or1. Only last char differs, distance 1.",
+        "label": "7",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Discuss recursion and backtracking and analyze randomized Miller–Rabin primality testing complexity.",
+        "answer": "Recursion solves smaller calls; backtracking explores choices undoing infeasible branches. Miller–Rabin uses modular exponentiation and repeated squaring; for bit length L, each round O(L) modular multiplications (schoolbook O(L³) bit ops), k rounds multiply by k.",
+        "label": "8",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Apply CRT for residues x≡1 (mod3), x≡2 (mod5), x≡0 (mod7).",
+        "answer": "Product 105. Test multiples of 7: 7 satisfies mod3=1 and mod5=2. Therefore x=7 mod105; substituting confirms.",
+        "label": "9",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Demonstrate vertex-cover approximation for a connected graph.",
+        "answer": "Select uncovered edge (u,v), add endpoints and remove incident edges. Selected edges are disjoint; optimum needs at least one vertex per edge, giving 2-approximation.",
+        "label": "10",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "State Cook's theorem and discuss problem reduction.",
+        "answer": "Cook-Levin theorem: SAT is NP-complete. Polynomial mapping transforms instances while preserving yes/no status. To prove new NP-hardness reduce known NP-hard problem to it.",
+        "label": "11",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Short notes: (a) O, Ω, Θ (b) P, NP and NP-complete.",
+        "answer": "O upper, Ω lower and Θ tight asymptotic bounds. P deterministic poly-time decision, NP polynomially checkable witness, NP-complete both NP and NP-hard.",
+        "label": "12",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      }
+    ],
+    "notice": "One numerical prompt in the published text lacks clear input data. Its hint identifies the missing value and explains the method."
+  },
+  {
+    "subject": "multimedia",
+    "program": "CSIT",
+    "year": "2081",
+    "source": "https://hamrocsit.com/semester/fifth/multimedia/question-bank/2081/",
+    "coverage": "all",
+    "expectedCount": 12,
+    "questions": [
+      {
+        "question": "Explain the lifecycle of multimedia application development with an example.",
+        "answer": "Requirements and audience, storyboard/design, media acquisition, implementation, integration, testing, release and maintenance. Example interactive tutorial with user feedback and device testing.",
+        "label": "1",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Compare color models and their applications.",
+        "answer": "RGB additive displays, CMYK subtractive printing, HSV/HSL intuitive editing, YCbCr luminance/chroma separation in video. Describe gamut and conversion limitations.",
+        "label": "2",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Illustrate abstraction layers in multimedia programming.",
+        "answer": "Draw hardware/devices → drivers/codecs/platform services → media libraries/frameworks → application UI. Compare low-level buffer access with high-level player API.",
+        "label": "3",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Describe challenges faced by multimedia systems.",
+        "answer": "Large data size, compression, bandwidth, real-time timing, synchronization, interoperability, device variation, accessibility and rights/consent.",
+        "label": "4",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Describe speech synthesis within a multimedia system.",
+        "answer": "Text normalization, linguistic analysis, phoneme/prosody prediction and waveform synthesis or vocoder. Consider pronunciation, latency and intelligibility.",
+        "label": "5",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Describe image and graphics formats with examples.",
+        "answer": "Raster pixel formats JPEG, PNG, GIF; vector SVG describes paths/shapes. Distinguish lossless/lossy, alpha, scalability and suitable applications.",
+        "label": "6",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain methods for controlling animation.",
+        "answer": "Keyframes interpolate between states; procedural and physics-based update rules; motion capture records movement; event-driven animation responds to input. Explain timing curve.",
+        "label": "7",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain color dithering.",
+        "answer": "Use spatial patterns or error diffusion to approximate unavailable colors in a reduced palette. Example checkerboard black/white appears gray at distance; noise/artifacts trade off.",
+        "label": "8",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Compare JPEG and MPEG.",
+        "answer": "JPEG commonly compresses individual still images using transform quantization; MPEG family compresses moving pictures leveraging spatial and temporal redundancy with prediction. Quality depends on bitrate/settings.",
+        "label": "9",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Contrast lossless and lossy data compression.",
+        "answer": "Lossless reconstructs exact input (PNG, DEFLATE); lossy sacrifices some information for smaller size (JPEG, video codecs). Choose based on fidelity constraints.",
+        "label": "10",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain design considerations for audio interfaces.",
+        "answer": "Intelligibility, volume control, latency, feedback, background noise, spatial cues, captions/transcript and alternatives for hearing impairments.",
+        "label": "11",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Discuss multimedia use in video conferencing.",
+        "answer": "Audio/video capture and encoding, transmission with adaptive bitrate, jitter buffering, synchronization, screen sharing and chat. Security, captions and QoS matter.",
+        "label": "12",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      }
+    ]
+  },
+  {
+    "subject": "advanced-java",
+    "program": "CSIT",
+    "year": "2081",
+    "source": "https://hamrocsit.com/semester/seventh/advanced-java/question-bank/2081/",
+    "coverage": "all",
+    "expectedCount": 12,
+    "questions": [
+      {
+        "question": "Explain listener interfaces. Implement TCP file service: a client sends GET <filename>; if a file exists return OK then contents and close, otherwise ERROR then close. Assume one directory.",
+        "answer": "Listener interfaces define callbacks e.g. ActionListener. Server socket accept, read one command, validate basename and resolve within allowed directory, reject invalid/nonregular paths, send framed response and file bytes, close with try-with-resources. Client reads status and remaining bytes. Test locally.",
+        "label": "1",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Contrast PATH and CLASSPATH, explain anonymous inner class usage. For class A containing inner class B whose test() prints even integers 0 to100 with while loop, name generated class files and rewrite using for.",
+        "answer": "PATH finds executables; CLASSPATH locates classes. Anonymous classes implement/extend one-off callbacks. javac generates A.class and A$B.class. for(int i=0;i<=100;i+=2) System.out.println(i).",
+        "label": "2",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain slider and scroll pane purposes; describe four layout managers.",
+        "answer": "Slider selects numeric range; scroll pane makes larger component scrollable. FlowLayout wraps in sequence, BorderLayout five regions, GridLayout uniform grid, BoxLayout along axis.",
+        "label": "3",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Describe JavaFX Hyperlink control and give a usage example.",
+        "answer": "Hyperlink displays link-styled actionable text and emits ActionEvent. Hyperlink link=new Hyperlink(\"Open\"); link.setOnAction(e->label.setText(\"Opened\")); add to scene. Keep long operations off UI thread.",
+        "label": "4",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Describe two event types.",
+        "answer": "ActionEvent for buttons/menu activation, MouseEvent for click/press/release/movement; register ActionListener or MouseListener/adapter and explain source/event/callback.",
+        "label": "5",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Describe writing IDL and generating CORBA stubs and skeletons.",
+        "answer": "Define module/interface and operations in IDL, run compatible historical IDL compiler, implement server servant and register with ORB naming service; client uses generated proxy. CORBA removed from modern JDK standard modules.",
+        "label": "6",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Design a GUI form with name, password, hobbies and gender.",
+        "answer": "Use JLabel/JTextField, JPasswordField, independently selectable JCheckBoxes, mutually exclusive JRadioButtons in ButtonGroup. Add Submit listener, layout and validation, do not log password.",
+        "label": "7",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Copy words starting with vowels from ONE.TXT into TWO.TXT using Java.",
+        "answer": "Read tokens with Scanner or BufferedReader/split, normalize case, check first letter in aeiou, print matching words to output with try-with-resources. Empty tokens skip.",
+        "label": "8",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain JDBC SQL escape syntax and scrollable/updateable ResultSets.",
+        "answer": "JDBC escape notation such as {fn UCASE(name)} or {d '2025-01-01'} is translated by driver. Scrollable supports next/previous/absolute; updatable supports updateXXX + updateRow for suitable queries/driver.",
+        "label": "9",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Describe servlet lifecycle.",
+        "answer": "Container initializes once, calls service for requests and destroy on removal. HttpServlet dispatches doGet/doPost. Concurrency avoid shared request state.",
+        "label": "10",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Build JSP flow where a string entered on one page is shown on another.",
+        "answer": "First form method POST action display.jsp input name=text. Second page retrieves request.getParameter(\"text\"); use escaped output (JSTL c:out) to prevent HTML injection; set content type.",
+        "label": "11",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Demonstrate a popup menu and compare GET/POST.",
+        "answer": "Create JPopupMenu add JMenuItems and display on popup trigger, component-relative coords. GET retrieval safe/idempotent, params in URL; POST submits body/state changes, not generally idempotent. Both require HTTPS for confidentiality.",
+        "label": "12",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      }
+    ]
+  },
+  {
+    "subject": "c-programming",
+    "program": "BCA",
+    "year": "2023",
+    "source": "https://tupapers.com/course/bca/first-semester/programming-in-c/programming-in-c-2023/",
+    "coverage": "all",
+    "expectedCount": 20,
+    "questions": [
+      {
+        "question": "MCQ: Select the C operator that retrieves the object addressed by a pointer. Options: &, *, ->, [].",
+        "answer": "* dereferences a pointer. & obtains an address; -> accesses a member through a structure pointer.",
+        "label": "1(1)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "MCQ: Which keyword skips the rest of the current loop iteration? break, continue, return, skip.",
+        "answer": "continue goes to the next iteration, performing the loop's update/test as appropriate.",
+        "label": "1(2)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "MCQ: Array elements are accessed by pointer, loop, element index, or all listed?",
+        "answer": "Index a[i] is the direct notation; pointer arithmetic *(a+i) is equivalent. Loops commonly traverse indices, so the wording allows these related methods.",
+        "label": "1(3)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "MCQ: Choose the return type for a function returning no value: int, void, char, float.",
+        "answer": "void indicates no returned value.",
+        "label": "1(4)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "MCQ: What does -> access: pointer value, pointer address, array member, or structure member through pointer?",
+        "answer": "Structure or union member through pointer, e.g. p->mark equals (*p).mark.",
+        "label": "1(5)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "MCQ: Choose the declaration form for a union: union union name {...}, union name {...}, union name union {...}, or {...} union_name.",
+        "answer": "union Name { int x; float y; }; uses the union keyword followed by tag and member list.",
+        "label": "1(6)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "MCQ: Which reads blocks of file data: fread, fwrite, fscanf, fprintf?",
+        "answer": "fread reads elements from stream. fscanf is also a file input function but parses formatted data; fread is the block read.",
+        "label": "1(7)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "MCQ: In BGI graphics, select the drawing-color function: setcolor, color, fillcolor, none.",
+        "answer": "setcolor is the BGI line/drawing color function; nonstandard C graphics library.",
+        "label": "1(8)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "MCQ: Which build stage handles directives first: preprocessing, compilation, assembly, linking?",
+        "answer": "Preprocessing processes includes, macro replacement and conditional compilation.",
+        "label": "1(9)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "MCQ: Which feature commonly supports top-down design: recursion, functions, iteration, array?",
+        "answer": "Functions divide a problem into manageable subproblems.",
+        "label": "1(10)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain programming techniques and compare top-down and bottom-up approaches with an example.",
+        "answer": "Top-down starts at main problem and decomposes modules; bottom-up constructs tested reusable components then combines them. Example student report: break into read, calculate, display or build those independently.",
+        "label": "2",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define data type and describe C's types.",
+        "answer": "Type controls representation, operations and range. Basic char,int,float,double,void; derived arrays,pointers,functions; aggregate struct/union and enum. Sizes implementation-dependent.",
+        "label": "3",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Demonstrate C bitwise and conditional operators.",
+        "answer": "Bitwise acts on integer bits e.g. 5&3=1,5|3=7; conditional a>b?a:b selects an expression. Distinguish bitwise from logical.",
+        "label": "4",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Print pattern using loops: U, UN, UNI, UNIV, UNIVE, UNIVER, UNIVERS, UNIVERSI, UNIVERSIT, UNIVERSITY (one prefix per line).",
+        "answer": "Store \"UNIVERSITY\"; outer loop length from 1 to strlen, inner loop prints first length characters then newline. Or printf(\"%.*s\\n\",length,word).",
+        "label": "5",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define an array and write linear search for 10 numbers.",
+        "answer": "Declare int a[10]; read values, read target, compare in loop and stop on match. If none, report not found. Explain contiguous same-type storage.",
+        "label": "6",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define a function and write code to calculate x raised to y using one.",
+        "answer": "Function takes parameters and can return value. For nonnegative integer y, multiply result=1 by x y times; choose numeric type and check overflow or use pow for general exponent.",
+        "label": "7",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define pointer and calculate sum of 10 integers using pointers.",
+        "answer": "Read into int a[10]; use int *p=a; loop p<a+10 adding *p. Do not dereference one-past pointer.",
+        "label": "8",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Describe qualities of a good program, language processors and two system design tools.",
+        "answer": "Correct, efficient, readable, maintainable, testable. Assembler translates assembly, compiler translates source, interpreter executes instructions. Algorithm/pseudocode and flowchart help plan logic.",
+        "label": "9",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Describe file opening modes and delete a specified record from a file.",
+        "answer": "Explain r,w,a,+,b. Read original, write all records except matching key to temporary file; check IO and close; replace original safely only on success. Keep backup for real data.",
+        "label": "10",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Contrast structures and unions. Create student records containing roll number, name and address and display only students living in Kathmandu.",
+        "answer": "Struct members independent versus shared union storage. Read record array, compare address strcmp(address,\"Kathmandu\")==0 and print matching names. Use bounded strings.",
+        "label": "11",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      }
+    ]
+  },
+  {
+    "subject": "data-structures-and-algorithms",
+    "program": "BCA",
+    "year": "2024",
+    "source": "https://www.tupapers.com/course/bca/third-semester/data-structures-and-algorithms/data-structures-and-algorithms-2024/",
+    "coverage": "written",
+    "expectedCount": 10,
+    "questions": [
+      {
+        "question": "Compare stack and queue and give applications of stacks.",
+        "answer": "Stack LIFO, queue FIFO. Stack supports undo, recursion, parsing, DFS and infix/postfix conversion.",
+        "label": "2",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define linked list. Distinguish doubly linked and circular lists with example.",
+        "answer": "Doubly linked nodes hold prev/next, bidirectional traversal. Circular list tail points to head (can be singly or doubly linked). Show A→B→C→A.",
+        "label": "3",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain recursion and implement recursive Fibonacci.",
+        "answer": "Base F(0)=0,F(1)=1; F(n)=F(n−1)+F(n−2). Reject negative n; naive exponential calls, memoized O(n).",
+        "label": "4",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain hash collisions and describe two hash-function methods.",
+        "answer": "Collision distinct keys produce same index. Division h=k mod m; multiplication use floor(m frac(kA)) with 0<A<1. Explain collision resolution separately.",
+        "label": "5",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define AVL tree and insert 18,12,14,8,5,25,31,24,27.",
+        "answer": "Insert as BST and rebalance at first unbalanced ancestor using LL/RR/LR/RL. First 18,12,14 creates LR, root 14; continue computing heights after each insertion.",
+        "label": "6",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Contrast deterministic and nondeterministic algorithms and demonstrate Big O.",
+        "answer": "Deterministic fixed state/input determines next step; nondeterministic model permits choices and accepts if a valid branch accepts. 3n+2≤5n for n≥1 hence O(n).",
+        "label": "7",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Quicksort values 12,1,14,7,2,10,4,7,22,6,15.",
+        "answer": "Partition around chosen pivot and recursively sort lesser/greater partitions, preserving duplicates. Final 1,2,4,6,7,7,10,12,14,15,22.",
+        "label": "8",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Compare linear and circular queue and provide circular enqueue/dequeue algorithms.",
+        "answer": "Use count, front and rear modulo N. Enqueue if count<N, a[rear]=x, rear=(rear+1)%N, count++; dequeue if count>0, x=a[front], front=(front+1)%N, count--. Linear can leave unusable prefix.",
+        "label": "9",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define B-tree and explain insertions and deletions.",
+        "answer": "Balanced multiway search tree, sorted keys, equal leaf depth, min/max occupancy. Split full child on insert; deletion borrows from sibling or merges, replacing internal key appropriately. Root may shrink.",
+        "label": "10",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain graph representations and run Prim from A on edges AC=6, AB=4, BC=2, CE=8, BE=9, BD=3, ED=4, EF=3, DF=1.",
+        "answer": "List/matrix/edge list. From A choose AB4, BC2, BD3, DF1, FE3. Total MST 13.",
+        "label": "11",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      }
+    ]
+  },
+  {
+    "subject": "dbms",
+    "program": "BCA",
+    "year": "2024",
+    "source": "https://www.tupapers.com/course/bca/fourth-semester/database-management-system/database-management-system-2024/",
+    "coverage": "all",
+    "expectedCount": 20,
+    "questions": [
+      {
+        "question": "MCQ: Which is metadata: data record, information, file name, field type and size?",
+        "answer": "Field type and size describe stored data structure, so the intended option is field type and size.",
+        "label": "1(1)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "MCQ: Which is not data-dictionary content: entity, actual record, attribute, relationship?",
+        "answer": "Actual record contains application data. Catalog/data dictionary stores descriptions of structure and constraints.",
+        "label": "1(2)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "MCQ: DBA, database designers and application programmer work at which of conceptual, view, physical or internal level?",
+        "answer": "Conceptual is intended for logical overall database design; roles can also operate at other levels, so discuss architecture boundaries.",
+        "label": "1(3)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "MCQ: What translates requests and results among schema levels: mapping, query processor unit, communication interface, data independence?",
+        "answer": "Mappings translate between external, conceptual and internal schemas.",
+        "label": "1(4)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "MCQ: Select employee rows from HR with salary >20000 using selection or projection and AND or OR.",
+        "answer": "σ(Department='HR' ∧ salary>20000)(Employee). Selection filters rows; AND requires both predicates.",
+        "label": "1(5)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "MCQ: What does GROUP BY do: group by column values, row values, both, or filter rows?",
+        "answer": "Groups rows sharing selected column values, enabling aggregations. HAVING filters groups.",
+        "label": "1(6)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "MCQ: Which aggregate finds smallest value: MIN, MINIMUM, LEAST, LAST?",
+        "answer": "MIN(column) returns minimum non-null value over aggregate group.",
+        "label": "1(7)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "MCQ: Which constraint is domain-related: CHECK, UNIQUE, PRIMARY or REFERENTIAL?",
+        "answer": "CHECK restricts admissible values e.g. CHECK(marks BETWEEN 0 AND 100); data types and nullability also define domains.",
+        "label": "1(8)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "MCQ: Which ACID property preserves committed data after crashes: atomicity, durability, isolation, all?",
+        "answer": "Durability protects committed results after failure.",
+        "label": "1(9)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "MCQ: Which reduces log-recovery overhead: deadlocks, indices, checkpoints or locks?",
+        "answer": "Checkpoints limit the amount of log that must be examined or replayed, depending on recovery scheme.",
+        "label": "1(10)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define database system and discuss DBMS advantages and disadvantages.",
+        "answer": "DBMS+data+applications+users. Benefits shared data, integrity, querying, concurrency and recovery; costs licensing/training, overhead, complexity and central failure risk.",
+        "label": "2",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Draw three database schema levels and describe their roles.",
+        "answer": "External views, conceptual overall logical schema, internal storage/index organization, connected via schema mappings supporting data independence.",
+        "label": "3",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define entity and attribute; contrast strong and weak entity with example.",
+        "answer": "Entity distinguishable instance; attribute describes it. Strong has own key e.g. Employee; weak e.g. Dependent identified by employee ID plus partial name key, total identifying participation.",
+        "label": "4",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain why database integrity constraints matter and describe types.",
+        "answer": "Domain, key, entity integrity and referential constraints reject invalid states. Examples marks range, unique roll, primary key nonnull, dept foreign key.",
+        "label": "5",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define functional dependency and illustrate types.",
+        "answer": "X→Y means equal X implies equal Y. Trivial Y⊆X; full depends on entire determinant, partial on subset of composite key, transitive through intermediary. Use student/course example.",
+        "label": "6",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Contrast discretionary and mandatory access control with examples.",
+        "answer": "DAC allows authorized owner grants/revokes. MAC uses centrally enforced sensitivity labels/clearance, not owner discretion. Explain appropriate use.",
+        "label": "7",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "State ACID and explain transaction serializability.",
+        "answer": "Atomicity, consistency, isolation, durability. Serializable schedule equivalent to some serial order. Precedence graph acyclic iff conflict-serializable.",
+        "label": "8",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain normalization with 1NF, 2NF, 3NF examples.",
+        "answer": "1NF atomic fields; 2NF no partial dependency of nonprime attributes on candidate keys; 3NF eliminate relevant transitive dependency (formal superkey/prime RHS condition). Split enrollment, student, course.",
+        "label": "9",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain participation constraints and model a car insurance company: each customer owns one or more cars; each car records zero or more accidents; each policy covers one or more cars and has premium payments with period, due date and received date.",
+        "answer": "Use Customer, Car, Accident, Policy, Payment. Customer 1:N Car, car optional accidents (association may be M:N), Policy↔Car via Coverage, Policy 1:N Payment(period,due,received). Mark total/partial participation based on stated minima; identify keys.",
+        "label": "10",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Given Supplier(supplier-id,supplier-name,city), Suppliers(Supplier-id,parts-id,quantity), Parts(part-id,par-name,color,weight): (a) create tables (b) supplier names for quantity >100 and part names from RD Traders (c) number of parts supplied by S02 (d) suppliers in KTM.",
+        "answer": "Use Supplier(supplier_id PK,...), Parts(part_id PK,...), Suppliers(supplier_id FK,parts_id FK,quantity, composite PK). b SELECT DISTINCT supplier_name FROM Supplier JOIN Suppliers USING(supplier_id) WHERE quantity>100; join Suppliers and Parts on parts_id=part_id and Supplier on id WHERE supplier_name='RD Traders'. c COUNT(DISTINCT parts_id) WHERE supplier_id='S02' (SUM(quantity) if count of units). d WHERE city='KTM'.",
+        "label": "11",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      }
+    ]
+  },
+  {
+    "subject": "artificial-intelligence",
+    "program": "BCA",
+    "year": "2023",
+    "source": "https://tupapers.com/course/bca/seventh-semester/artifical-intelligence/artifical-intelligence-2023/",
+    "coverage": "all",
+    "expectedCount": 20,
+    "questions": [
+      {
+        "question": "MCQ: Weak AI describes full human capabilities, task-specific output reflecting intelligence, study of faculties via mental models, or both i and iii?",
+        "answer": "Task-specific intelligent behavior is intended; narrow AI performs restricted tasks.",
+        "label": "1(1)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "MCQ: Which term describes judgment-based problem solving: heuristic, critical, value-based, analytical?",
+        "answer": "Heuristic is a practical estimate or rule of thumb guiding search.",
+        "label": "1(2)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "MCQ: How many observability categories are typically distinguished here: 4,3,2,0?",
+        "answer": "Two: fully and partially observable (some classifications also distinguish unobservable).",
+        "label": "1(3)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "MCQ: For alpha-beta cutoff, choose among exhaustive search, pruning if values exceed both bounds, initializing α=−∞ and β=+∞ at root, or none.",
+        "answer": "Initialization α=−∞ and β=+∞ is correct. Cut off when α≥β along the relevant branch.",
+        "label": "1(4)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "MCQ: If every consistent assignment of two variables extends to a third, is CSP arc-consistent, i-consistent, path-consistent or 2-consistent?",
+        "answer": "Path consistency (3-consistency).",
+        "label": "1(5)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "MCQ: What do FOPL quantifiers represent: constants, functions, connectives or variable scope/quantity?",
+        "answer": "They express universal or existential quantification of variables, i.e. all or some.",
+        "label": "1(6)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "MCQ: Inductive reasoning follows top-down, bottom-up, no specific or precedence approach?",
+        "answer": "Bottom-up from examples to generalization, with uncertain conclusions.",
+        "label": "1(7)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "MCQ: Which learning paradigm uses rewards and penalties: active, reinforcement, supervised or unsupervised?",
+        "answer": "Reinforcement learning optimizes reward from interaction.",
+        "label": "1(8)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "MCQ: Identify a known diagnostic expert system among MYCIN (printed Mysin), Caduceus, Dendral, and smh.pal.",
+        "answer": "MYCIN and Caduceus are both medical-diagnosis expert systems; DENDRAL concerns chemical structure. The single-answer wording is ambiguous; check key.",
+        "label": "1(9)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "MCQ: Linear perceptron with w1=-3.9,w2=1.1,T=0.3; published input text is incomplete (“and 222”), choices −2.65,−2.3,1,0.",
+        "answer": "Compute y=−3.9x1+1.1x2−0.3. Numeric inputs are unreadable in the hosted text, so cannot identify a justified option. Confirm original MCQ image.",
+        "label": "1(10)",
+        "group": "A",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Compare goal-based and utility-based agents with examples.",
+        "answer": "Goal-based seeks states satisfying a goal predicate; utility-based compares degrees of desirability, useful for route travel time, cost and risk trade-offs.",
+        "label": "2",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Solve CROSS + ROADS = DANGER as a cryptarithmetic constraint problem.",
+        "answer": "Assign distinct digits to C,R,O,S,A,D,N,G,E with nonzero C,R,D. Introduce column carries and enforce each digit equation; use backtracking and all-different. One verified assignment: CROSS=96233, ROADS=62513, DANGER=158746. Check the column carries and all-different condition.",
+        "label": "3",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Identify knowledge-representation challenges and propose solutions for two.",
+        "answer": "Ambiguity, defaults/exceptions, incomplete facts, uncertainty, representation/inference efficiency. Use explicit ontology/relations for ambiguity and probabilistic model or nonmonotonic rules for uncertainty.",
+        "label": "4",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain supervised and unsupervised learning with examples.",
+        "answer": "Supervised learns from labeled examples e.g. spam/not spam; unsupervised finds patterns/clusters without targets. Compare evaluation.",
+        "label": "5",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Draw expert-system architecture and name two applications.",
+        "answer": "User interface ↔ inference engine ↔ knowledge base, working memory and explanation/knowledge acquisition. Examples troubleshooting and medical decision support with professional oversight.",
+        "label": "6",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain activation function and implement binary-input AND perceptron.",
+        "answer": "Activation determines neuron output/nonlinearity. AND with weights [1,1], bias −1.5 and step gives 1 only at (1,1). Perceptron update w+=η(target−prediction)x, bias likewise until convergence.",
+        "label": "7",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Short notes: Hopfield network and best-first search.",
+        "answer": "Hopfield recurring symmetric network minimizes energy toward stored patterns. Best-first chooses frontier node with best evaluation score, e.g. greedy h; maintain visited and queue.",
+        "label": "8",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Use resolution: Tashi only likes easy courses; science courses are hard; all Computer Application courses are easy; AI is a Computer Application course. Determine what course Tashi would like.",
+        "answer": "ComputerApp(AI), ∀x(App(x)→Easy(x)) derive Easy(AI). “Only likes easy” literally Likes→Easy, insufficient to infer Likes(AI); if intended Easy→Likes, then derive Likes(Tashi,AI) via resolution. State assumption.",
+        "label": "9",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain A* and distinguish informed from uninformed search.",
+        "answer": "A* selects minimum f=g+h. Example S→A=2,A→G=2,S→G=5, admissible h(A)=2; selects A then G cost4. Uninformed lacks domain estimate.",
+        "label": "10",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define universal and existential quantifiers, Bayesian belief networks and backpropagation.",
+        "answer": "∀ applies to all domain members; ∃ at least one. Bayes net DAG represents conditional probabilities, joint product of each node given parents. Backprop differentiates loss using chain rule, then gradient update.",
+        "label": "11",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      }
+    ],
+    "notice": "One numerical prompt in the published text lacks clear input data. Its hint identifies the missing value and explains the method."
+  },
+  {
+    "subject": "multimedia",
+    "program": "BCA",
+    "year": "2025",
+    "source": "https://www.tupapers.com/course/bca/eighth-semester/multimedia-system/multimedia-2025/",
+    "coverage": "written",
+    "expectedCount": 10,
+    "questions": [
+      {
+        "question": "Define multimedia and explain three properties of a multimedia system.",
+        "answer": "Integrates two or more media forms. Discuss digital representation, integration/interactivity, time-dependent media and synchronization.",
+        "label": "2",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Evaluate trade-offs of MIDI versus recorded digital audio for a game soundtrack.",
+        "answer": "MIDI stores performance events rather than waveform, small and editable but playback depends on synthesizer; digital audio stores sampled sound, consistent timbre, larger data and less flexible editing.",
+        "label": "3",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Compare JPEG and MPEG regarding video compression efficiency and visual quality.",
+        "answer": "JPEG intra-frame still coding; MPEG video adds temporal prediction, typically saves bits for motion sequences. Quantization/prediction affect artifacts; quality depends on bitrate and codec.",
+        "label": "4",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain why lossy compression suits 4K stereo-video transmission on a low-bandwidth connection.",
+        "answer": "Raw data rate is high; lossy codec removes less perceptible details, allowing lower bitrate. Adaptive bitrate and perceptual settings balance latency, quality and audio synchronization.",
+        "label": "5",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Encode aaaaabbbbcccdde using run-length encoding and calculate compression ratio.",
+        "answer": "5a4b3c2d1e (or a5b4c3d2e1). Original length 15, representation 10 chars if counts each one char; ratio 15/10=1.5:1, 33.3% size reduction under that encoding.",
+        "label": "6",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Compare timeline-based and tween-based animation with examples.",
+        "answer": "Timeline controls events/keyframes at times; tweening interpolates between keyframes. Example timeline schedules scene switches; tween moves sprite x=0 to x=100 over 1 second.",
+        "label": "7",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Describe multimedia programming abstraction and object-oriented approach.",
+        "answer": "Hardware, drivers/codec, platform media APIs, high-level controls and app. Classes encapsulate media state and behavior, composition combines audio/video, events drive playback.",
+        "label": "8",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Describe multimedia design phases and why evaluation/testing matters using an example.",
+        "answer": "Audience goals, requirements, storyboard, asset design, development, integration, test, deployment. For e-learning verify playback, accessibility, usability and learning feedback before release.",
+        "label": "9",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Why is compression necessary for video and animation? Explain application of lossless and lossy compression.",
+        "answer": "High pixel rates and frame counts cause huge storage/bitrate. Lossless for source assets/line art and exact data, lossy transform/prediction for delivery. Discuss motion prediction, bitrate and quality.",
+        "label": "10",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain how telemedicine and e-learning support communication, collaboration and content delivery.",
+        "answer": "Communication via audiovisual call/chat, collaboration via shared files/whiteboards/consultation, delivery via recorded lectures or authorized care data. Consider latency, accessibility, privacy and consent.",
+        "label": "11",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      }
+    ]
+  },
+  {
+    "subject": "advanced-java",
+    "program": "BCA",
+    "year": "2025",
+    "source": "https://www.tupapers.com/course/bca/sixth-semester/java-programming/java-programming-2025/",
+    "coverage": "written",
+    "expectedCount": 10,
+    "questions": [
+      {
+        "question": "Describe Java's event handling model.",
+        "answer": "Source generates event object, registered listener receives callback on event thread. Example JButton.addActionListener(e -> label.setText(\"Done\")); keep long jobs off EDT.",
+        "label": "2",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain why GUIs need layout managers and illustrate examples.",
+        "answer": "Arrange components and resize adaptively. FlowLayout sequence, BorderLayout regions, GridLayout uniform cells, BoxLayout axis. Set layout, add widgets and pack.",
+        "label": "3",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain JDBC ResultSet and its types.",
+        "answer": "Cursor over query rows, next/read values by index or label. TYPE_FORWARD_ONLY, TYPE_SCROLL_INSENSITIVE and TYPE_SCROLL_SENSITIVE; concurrency READ_ONLY/UPDATABLE subject to driver and query.",
+        "label": "4",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Define JavaBean and explain its persistence.",
+        "answer": "Reusable component with public accessors, no-arg constructor and events conventions. Persistence can serialize Serializable beans or externalize properties through XML/JSON frameworks.",
+        "label": "5",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Contrast JSP and servlet and show scriptlet syntax.",
+        "answer": "Servlet Java handlers, JSP templated view translated to servlet. Scriptlet <% int x=2; %> embeds Java historically; prefer EL/JSTL and controller separation.",
+        "label": "6",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Describe RMI stub, skeleton and registry.",
+        "answer": "Stub is client proxy marshaling calls; skeleton dispatches server calls in historical RMI, modern runtime uses dynamic dispatch. Registry maps names to remote references.",
+        "label": "7",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Write notes on any two: JSP declaration tag, Graphics class, JDBC RowSet.",
+        "answer": "Declaration <%! ... %> defines servlet fields/methods (shared caution); Graphics draws text/shapes in paintComponent; RowSet wraps tabular data, CachedRowSet can disconnect.",
+        "label": "8",
+        "group": "B",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Describe window events and WindowListener methods with example.",
+        "answer": "windowOpened, windowClosing, windowClosed, windowIconified, windowDeiconified, windowActivated, windowDeactivated. Register WindowAdapter overriding desired callback e.g. windowClosing.",
+        "label": "9",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Explain HttpServletRequest and HttpServletResponse. Build a servlet accepting student roll number, name, address, level and saving to database.",
+        "answer": "Request supplies parameters; response status/headers/body. Validate fields, use PreparedStatement INSERT, close connection and statement, return appropriate status, escape display values.",
+        "label": "10",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      },
+      {
+        "question": "Contrast RMI and CORBA. Write client/server program receiving three numbers and displaying greatest.",
+        "answer": "RMI Java remote objects, CORBA language-neutral IDL/ORB. Define remote max(a,b,c) returning Math.max(a,Math.max(b,c)); export/bind service and client lookup/read/display (or TCP framed messages).",
+        "label": "11",
+        "group": "C",
+        "example": "",
+        "image": "",
+        "alt": ""
+      }
+    ]
+  }
+]

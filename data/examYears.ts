@@ -1,3 +1,4 @@
+import complete from "./completeExamPapers.json";
 import other from "./semesterPapers.json";
 import additions from "./pastPapers.json";
 import original from "./examQuestions.json";
@@ -16,12 +17,37 @@ export const subjects: Record<string, string> = {
 export const extraSubjects = [...other, ...additions.rows].filter(
   (r) => !subjects[r.subject],
 );
-export const questions = [
-  ...[...other, ...additions.rows].map((r) => ({ ...r, image: "", alt: "" })),
-  ...original,
-];
-const paperKey = (q: (typeof questions)[number]) =>
+type Question = {
+  subject: string;
+  program: string;
+  year: string;
+  source: string;
+  question: string;
+  answer: string;
+  example: string;
+  image: string;
+  alt: string;
+  label?: string;
+  group?: string;
+};
+const paperKey = (q: Pick<Question, "subject" | "program" | "year">) =>
   q.subject + "/" + q.year + "/" + q.program;
+const completeByKey = new Map(complete.map((p) => [paperKey(p), p]));
+export const questions: Question[] = [
+  ...complete.flatMap((p) =>
+    p.questions.map((q) => ({
+      ...q,
+      subject: p.subject,
+      program: p.program,
+      year: p.year,
+      source: p.source,
+    })),
+  ),
+  ...[...other, ...additions.rows]
+    .map((r) => ({ ...r, image: "", alt: "" }))
+    .filter((q) => !completeByKey.has(paperKey(q))),
+  ...original.filter((q) => !completeByKey.has(paperKey(q))),
+];
 export const examYears = Array.from(new Set(questions.map(paperKey)), (key) => {
   const [course, year, program] = key.split("/");
   const rows = questions.filter((q) => paperKey(q) === key);
@@ -43,6 +69,7 @@ export const examYears = Array.from(new Set(questions.map(paperKey)), (key) => {
     legacy,
     year,
     rows,
+    coverage: completeByKey.get(key),
     program,
     date,
     path: "/notes/" + course + "/old-questions/" + slug,

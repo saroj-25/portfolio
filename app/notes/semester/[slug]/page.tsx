@@ -83,8 +83,10 @@ export default async function Semester({ params }: Props) {
               <Link href={c.href}>Syllabus</Link>
               {x.program.id === "fwu-csit" ? (
                 <Link href={fwuStudyPath(c.code)}>FWU subject notes →</Link>
+              ) : c.slug ? (
+                <Link href={"/notes/" + c.slug}>Study notes</Link>
               ) : (
-                c.slug && <Link href={"/notes/" + c.slug}>Study notes</Link>
+                <span className="notes-coming-soon">Coming soon</span>
               )}
             </div>
             {c.note && <p>{c.note}</p>}

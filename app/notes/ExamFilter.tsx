@@ -6,13 +6,20 @@ import s from "./ExamFilter.module.css";
 type Question = Record<
   "program" | "year" | "question" | "answer" | "example" | "image" | "alt",
   string
->;
+> & { label?: string; group?: string };
 export default function ExamFilter({
   rows,
   links,
 }: {
   rows: Question[];
-  links: { program: string; date: string; year: string; path: string }[];
+  links: {
+    program: string;
+    date: string;
+    year: string;
+    path: string;
+    coverage?: string;
+    count: number;
+  }[];
 }) {
   const [program, setProgram] = useState("");
   const [year, setYear] = useState("");
@@ -28,6 +35,7 @@ export default function ExamFilter({
         <label>
           Program
           <select
+            aria-label="Program"
             value={program}
             onChange={(e) => {
               setProgram(e.target.value);
@@ -42,7 +50,7 @@ export default function ExamFilter({
         </label>
         <label>
           Exam year
-          <select value={year} onChange={(e) => setYear(e.target.value)}>
+          <select aria-label="Exam year" value={year} onChange={(e) => setYear(e.target.value)}>
             <option value="">All years</option>
             {years.map((y) => (
               <option key={y} value={y}>
@@ -67,15 +75,22 @@ export default function ExamFilter({
           )
           .map((l) => (
             <Link key={l.path} href={l.path}>
-              {l.program} {l.date}
+              {l.program} {l.date} · {l.count}{" "}
+              {l.coverage === "all"
+                ? "paper questions"
+                : l.coverage === "written"
+                  ? "written questions"
+                  : "selected questions"}
             </Link>
           ))}
       </nav>
       {shown.map((r, i) => (
-        <details key={r.question}>
+        <details key={r.program + "-" + r.year + "-" + i}>
           <summary>
             <small>
-              {r.program} · {r.year} · Practice {i + 1}
+              {r.program} · {r.year} ·{" "}
+              {r.group ? "Group " + r.group + " · " : ""}{" "}
+              {r.label ? "Q" + r.label : "Practice"}
             </small>
             {r.question}
           </summary>
