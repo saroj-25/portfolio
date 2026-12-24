@@ -49,6 +49,7 @@ export default async function Exam({ params }: Props) {
         ← Semester {p.semester} questions
       </Link>
       <h1>{p.name}</h1>
+      <Link href={"/notes/semester/fwu-csit-" + p.semester}>FWU semester {p.semester} study notes and syllabus →</Link>
       <ExamReader
         id={p.id}
         pages={p.pages}

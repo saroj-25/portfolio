@@ -1,3 +1,4 @@
+import RelatedStudy from "@/app/notes/RelatedStudy";
 import { SqlLesson } from "../SemesterGuide";
 import TeachingBoard from "./TeachingBoard";
 import LectureBoard from "../../LectureBoard";
@@ -139,7 +140,7 @@ export default async function UnitPage({ params }: Props) {
         <h1>{u.title}</h1>
         <p className="detail-description">{u.summary}</p>
         <p className="detail-byline">
-          By <Link href="/#about">Saroj Bhandari</Link> ·{" "}
+          By <Link href="/notes/author">Saroj Bhandari</Link> ·{" "}
           {items
             ? items.length + " concepts"
             : "pages" in u
@@ -294,6 +295,7 @@ export default async function UnitPage({ params }: Props) {
       <section className="notes-course-guide">
         <References course={c} />
       </section>
+      <RelatedStudy subject={c.slug} current={path} />
     </>
   );
 }

@@ -1,3 +1,4 @@
+import RelatedStudy from "@/app/notes/RelatedStudy";
 import LectureBoard from "../../LectureBoard";
 import { detailPages } from "@/data/caseStudies";
 import Link from "next/link";
@@ -25,7 +26,7 @@ export default async function Note({ params }: Props) {
   ] };
   return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
     <nav className="detail-breadcrumb" aria-label="Breadcrumb"><Link href="/notes">Notes</Link> / <Link href={AI_NOTES_PATH}>AI</Link> / <span aria-current="page">Unit {note.unit}</span></nav>
-    <article><header className="detail-intro"><p className="eyebrow">TU CSIT 4TH SEM · CSC266 · UNIT {note.unit}</p><h1>{note.title}</h1><p className="detail-description">{note.description}</p><p className="detail-byline">Presented by <Link href="/#about">Saroj Bhandari</Link> · {note.pages} pages · PDF {note.size}</p><a href="#read-notes">Jump to PDF reader ↓</a></header>
+    <article><header className="detail-intro"><p className="eyebrow">TU CSIT 4TH SEM · CSC266 · UNIT {note.unit}</p><h1>{note.title}</h1><p className="detail-description">{note.description}</p><p className="detail-byline">Presented by <Link href="/notes/author">Saroj Bhandari</Link> · {note.pages} pages · PDF {note.size}</p><a href="#read-notes">Jump to PDF reader ↓</a></header>
     <section id="read-notes"><h2>Read the lecture slides</h2><NoteReader file={note.file} title={note.title} /></section>
     <LectureBoard note={note} />
     {note.slug === "search-algorithms" && <Link className="text-link" href="/notes/ai-search-visualizer">Try the AI search visualizer →</Link>}
@@ -35,5 +36,5 @@ export default async function Note({ params }: Props) {
     <section id="practice" className="note-practice"><p className="eyebrow">TRY IT YOURSELF</p><h2>Check your understanding</h2><p>{note.exercise}</p><p className="note-reader-help">A supplementary practice prompt to use alongside the lecture slides.</p></section>
     <section className="detail-links"><h2>Continue learning</h2>
       {note.slug === "search-algorithms" && <p><Link href={detailPages.searchExample.path}>{detailPages.searchExample.title} →</Link></p>}
-      <p><Link href={`${AI_NOTES_PATH}#course-guide`}>Course guide: TU CSIT, Far Western CSIT, and BCA AI notes</Link></p><ul>{aiNotes.filter(other => other.slug !== note.slug).map(other => <li key={other.slug}><Link href={`${AI_NOTES_PATH}/${other.slug}`}>Unit {other.unit}: {other.title}</Link></li>)}</ul></section></article></>;
+      <p><Link href={`${AI_NOTES_PATH}#course-guide`}>Course guide: TU CSIT, Far Western CSIT, and BCA AI notes</Link></p><ul>{aiNotes.filter(other => other.slug !== note.slug).map(other => <li key={other.slug}><Link href={`${AI_NOTES_PATH}/${other.slug}`}>Unit {other.unit}: {other.title}</Link></li>)}</ul></section></article><RelatedStudy subject="artificial-intelligence" current={AI_NOTES_PATH + "/" + note.slug} /></>;
 }

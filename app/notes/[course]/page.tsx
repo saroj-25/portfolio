@@ -1,3 +1,4 @@
+import RelatedStudy from "@/app/notes/RelatedStudy";
 import ExamBank from "../ExamBank";
 import dsa from "@/data/dsa.json";
 import SemesterGuide from "./SemesterGuide";
@@ -62,7 +63,7 @@ export default async function CoursePage({ params }: Props) {
         <h1>{c.title}</h1>
         <p className="detail-description">{c.description}</p>
         <p className="detail-byline">
-          Prepared by <Link href="/#about">Saroj Bhandari</Link> ·{" "}
+          Prepared by <Link href="/notes/author">Saroj Bhandari</Link> ·{" "}
           <a href="#guide">Course guide and references ↓</a>
         </p>
         {c.slug === "advanced-java" && (
@@ -186,6 +187,7 @@ export default async function CoursePage({ params }: Props) {
         )}
         <References course={c} />
       </section>
+      <RelatedStudy subject={c.slug} current={path} />
     </>
   );
 }

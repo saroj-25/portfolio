@@ -29,7 +29,7 @@ export default async function Guide({ params }: Props) {
       "@type": "Person",
       "@id": SITE_URL + "/#person",
       name: "Saroj Bhandari",
-      url: SITE_URL,
+      url: SITE_URL + "/notes/author",
     },
     citation: g.sources.map((x) => x[1]),
     inLanguage: ["en", "ne"],
@@ -45,7 +45,7 @@ export default async function Guide({ params }: Props) {
       <Link href="/notes/guides">← Degree guides</Link>
       <h1>{g.title}</h1>
       <p>
-        By <Link href="/#about">Saroj Bhandari</Link>
+        By <Link href="/notes/author">Saroj Bhandari</Link>
       </p>
       <div className={s.panel}>
         <strong>{g.answer}</strong>

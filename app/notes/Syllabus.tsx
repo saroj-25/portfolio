@@ -145,6 +145,9 @@ export default function Syllabus({ id }: { id: University }) {
           >
             <p className="eyebrow">{total} CREDIT HOURS</p>
             <h2>Semester {i + 1}</h2>
+            <Link href={"/notes/semester/" + id + "-csit-" + (i + 1)}>
+              Semester {i + 1} notes and revision →
+            </Link>
             <ul>
               {courses.map((line) => (
                 <Course

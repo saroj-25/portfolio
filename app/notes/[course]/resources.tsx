@@ -1,3 +1,4 @@
+import { subjects } from "@/data/examYears";
 import { SITE_URL } from "@/data/seo";
 import type { courses } from "@/data/programmingCourses";
 
@@ -31,23 +32,22 @@ export function Resource({
   topics?: string[];
   file?: string;
 }) {
-  const isDsa = path.startsWith("/notes/data-structures-and-algorithms");
+  const subject = path.split("/")[2];
+  const parent = subjects[subject];
   const data = {
     "@context": "https://schema.org",
     "@type": "LearningResource",
     "@id": SITE_URL + path + "#resource",
-    ...(path === "/notes/advanced-java" || isDsa || topics
+    ...(parent || topics
       ? {
-          educationalLevel: isDsa ? "Undergraduate" : "BCA 6th semester",
+          educationalLevel: "Undergraduate",
           teaches: topics,
           isPartOf: topics
             ? {
                 "@id":
                   SITE_URL + path.slice(0, path.lastIndexOf("/")) + "#resource",
                 "@type": "LearningResource",
-                name: isDsa
-                  ? "DSA Notes for BCA, TU CSIT and FWU CSIT"
-                  : "Advanced Java Notes for BCA 6th Semester (CACS354)",
+                name: parent,
               }
             : undefined,
           hasPart: topics?.map((name, i) => ({
@@ -66,7 +66,7 @@ export function Resource({
       "@type": "Person",
       "@id": SITE_URL + "/#person",
       name: "Saroj Bhandari",
-      url: SITE_URL,
+      url: SITE_URL + "/notes/author",
     },
     isAccessibleForFree: true,
     encoding: file

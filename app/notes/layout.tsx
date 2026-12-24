@@ -14,19 +14,32 @@ export default function NotesLayout({
       </a>
       <header className="detail-header">
         <Link href="/">Saroj Bhandari</Link>
-        <nav aria-label="Notes navigation">
+        <nav className="study-navigation" aria-label="Study library navigation">
           <Link href="/notes">Notes</Link>
-          <Link href="/#teaching">Teaching</Link>
-          <Link href="/#contact">Contact</Link>
+          <Link href="/notes#programs">Syllabus &amp; semesters</Link>
+          <Link href="/notes/tu-questions">Questions</Link>
+          <Link href="/notes/c-labs">Labs</Link>
+          <Link href="/notes/ai-search-visualizer">Visualizers</Link>
+          <Link href="/notes/practice">MCQ &amp; tools</Link>
+          <Link href="/notes/guides">Blog</Link>
+          <Link href="/notes/author">Author</Link>
         </nav>
       </header>
       <main id="notes-main" className="detail-page notes-page">
         <Continue />
         {children}
+        <aside className="study-author-card" aria-label="About this learning resource">
+          <div>
+            <strong><Link href="/notes/author">Saroj Bhandari</Link></strong>
+            <p>Software engineer, AI/ML researcher and computer science educator in Nepal.</p>
+            <Link href="/notes/author">Teaching, research and author profile →</Link>
+          </div>
+          <Link href="/notes">Explore all study resources →</Link>
+        </aside>
       </main>
       <footer className="detail-header">
         <Link href="/#teaching">← Back to teaching</Link>
-        <span>Learn. Question. Build.</span>
+        <Link href="/#contact">Contact Saroj</Link>
       </footer>
     </>
   );

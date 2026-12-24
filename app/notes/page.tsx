@@ -32,8 +32,8 @@ export default function Notes() {
         <Link href="/notes/fwu-bsccsit-syllabus">FWU BSc CSIT syllabus →</Link>
         <Link href="/notes/tu-bsccsit-syllabus">TU BSc CSIT syllabus →</Link>
       </div>
-      <Library items={library()} />
       <StudyNav />
+      <Library items={library()} />
     </>
   );
 }

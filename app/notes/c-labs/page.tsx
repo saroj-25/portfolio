@@ -1,3 +1,4 @@
+import RelatedStudy from "@/app/notes/RelatedStudy";
 import Link from "next/link";
 import { cLabs, cLabPath, programCount } from "@/data/cLabs";
 import { notesMetadata } from "../metadata";
@@ -28,7 +29,7 @@ export default function Labs() {
         <h1>{title}</h1>
         <p className="detail-description">{description}</p>
         <p className="detail-byline">
-          By <Link href="/#about">Saroj Bhandari</Link> · Choose a lab, copy a
+          By <Link href="/notes/author">Saroj Bhandari</Link> · Choose a lab, copy a
           program and compare your result with the sample run.
         </p>
       </header>
@@ -49,6 +50,7 @@ export default function Labs() {
             </Link>
           ))}
       </div>
+      <RelatedStudy subject="c-programming" current={cLabPath} />
     </>
   );
 }

@@ -47,6 +47,7 @@ export default async function Semester({ params }: Props) {
       />
       <Link href="/notes">← Study library</Link>
       <h1>{x.title}</h1>
+      <div className={s.row}><Link href={x.program.path}>Full {x.program.name} syllabus</Link><Link href={"/notes/tu-questions#" + x.term.id}>All semester {x.term.semester} questions</Link></div>
       <nav className={s.row} aria-label="Semester">
         {semesters
           .filter((t) => t.program.id === x.program.id)

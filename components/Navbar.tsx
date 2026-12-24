@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { MotionToggle } from "./Motion";
@@ -93,6 +94,7 @@ export default function Navbar() {
               {s}
             </a>
           ))}
+          <Link href="/notes" onClick={closeMenu}>Study notes</Link>
         </nav>
         <div className="nav-controls">
           <MotionToggle />

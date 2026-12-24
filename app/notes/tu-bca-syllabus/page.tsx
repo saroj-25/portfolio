@@ -54,6 +54,7 @@ export default function Page() {
           >
             <span className="eyebrow">TU BCA · 2025</span>
             <h2>Semester {n}</h2>
+            <Link href={"/notes/semester/tu-bca-" + n}>Semester {n} notes and revision →</Link>
             {courses
               .filter((c) => c.semester === n)
               .map((c) => {

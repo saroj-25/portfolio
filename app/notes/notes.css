@@ -42,3 +42,31 @@ body:has(.lecture-screen[open]){overflow:hidden}
 .array-demo button:disabled{opacity:.55;cursor:default}
 .notes-page .detail-footer{flex-wrap:wrap;gap:16px}
 .notes-page .text-link{display:inline-block;margin:16px 0}
+
+/* Reading navigation and author information */
+.detail-header .study-navigation {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+.study-navigation a { white-space: nowrap; }
+#programs { scroll-margin-top: 28px; }
+.study-author-card, .study-author-profile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  margin-top: 32px;
+}
+.study-author-card p { margin: 6px 0 12px; color: var(--muted); }
+.study-author-profile { justify-content: flex-start; }
+.study-author-profile img { border-radius: 50%; object-fit: cover; }
+.study-author-profile h1 { margin: 0 0 8px; }
+@media (max-width: 640px) {
+  .study-navigation { width: 100%; }
+  .study-author-card { padding: 16px; }
+}

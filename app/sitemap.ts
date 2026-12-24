@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/`, images: [`${SITE_URL}/image/profile.webp`] },
     { url: `${SITE_URL}/notes/ai-search-visualizer` },
     { url: `${SITE_URL}/notes` },
+    { url: SITE_URL + "/notes/author" },
     { url: `${SITE_URL}/notes/tu-questions` },
     { url: SITE_URL + "/notes/fwu-bsccsit-syllabus" },
     { url: SITE_URL + "/notes/tu-bsccsit-syllabus" },

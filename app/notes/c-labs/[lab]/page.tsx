@@ -1,3 +1,4 @@
+import RelatedStudy from "@/app/notes/RelatedStudy";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cLabs, cLabPath } from "@/data/cLabs";
@@ -45,7 +46,7 @@ export default async function Lab({ params }: Props) {
         <h1>{l.title}</h1>
         <p className="detail-description">{l.summary}</p>
         <p className="detail-byline">
-          By <Link href="/#about">Saroj Bhandari</Link> ·{" "}
+          By <Link href="/notes/author">Saroj Bhandari</Link> ·{" "}
           <Link href={"/notes/c-programming#unit-" + l.unit}>
             Review Unit {l.unit} →
           </Link>
@@ -104,6 +105,7 @@ export default async function Lab({ params }: Props) {
         <Link href={cLabPath}>All labs</Link>
         {next && <Link href={next.path}>Lab {next.number} →</Link>}
       </nav>
+      <RelatedStudy subject="c-programming" current={l.path} />
     </>
   );
 }

@@ -1,6 +1,7 @@
 import PaperSearch from "../PaperSearch";
 import Link from "next/link";
 import { notesMetadata } from "../metadata";
+import { programs } from "@/data/study";
 import { paperGroups } from "@/data/paperGroups";
 import s from "../syllabus.module.css";
 export const metadata = notesMetadata(
@@ -57,6 +58,7 @@ export default function Questions() {
               <section key={t.id} id={t.id} className={"notes-card " + s.term}>
                 <span className="eyebrow">{g.name}</span>
                 <h3>Semester {t.semester}</h3>
+                <Link href={"/notes/semester/" + programs.find(p => p.exam === g.program)!.id + "-" + t.semester}>Study notes and syllabus for semester {t.semester} →</Link>
                 {t.courses.map((rows) => (
                   <div key={rows[0].course} style={{ marginBlock: 10 }}>
                     <strong>

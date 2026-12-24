@@ -1,3 +1,4 @@
+import RelatedStudy from "@/app/notes/RelatedStudy";
 import ExamReader from "@/app/notes/ExamReader";
 import { scans } from "@/data/scans";
 import Link from "next/link";
@@ -127,7 +128,7 @@ export default async function YearPage({ params }: Props) {
         <p className="detail-byline">
           {p.rows.length} adapted{" "}
           {p.rows.length === 1 ? "question" : "questions"} · Hints by{" "}
-          <Link href="/#about">Saroj Bhandari</Link>
+          <Link href="/notes/author">Saroj Bhandari</Link>
         </p>
       </header>
       {scan && (
@@ -201,6 +202,7 @@ export default async function YearPage({ params }: Props) {
           →
         </Link>
       </nav>
+      <RelatedStudy subject={p.course} current={p.path} program={p.program} />
     </>
   );
 }
