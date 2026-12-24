@@ -1,0 +1,267 @@
+[
+  {
+    "unit": 1,
+    "checklist": [
+      "Language evolution and C history",
+      "Source structure, preprocessing, compilation, linking and execution",
+      "Keywords, identifiers, literals and operators",
+      "Variable declaration, scope, lifetime and types",
+      "Conversions, casting and operator precedence"
+    ],
+    "review": [
+      [
+        "Why use an explicit cast in average calculations?",
+        "Integer division discards the fractional part before assignment. Convert an operand before division."
+      ],
+      [
+        "What is the difference between compilation and linking?",
+        "Compilation translates one translation unit. Linking resolves references between object files and libraries."
+      ]
+    ],
+    "programs": [
+      {
+        "title": "Integer and floating-point averages",
+        "task": "Calculate a mean using operand conversion. Trace which operations use integer arithmetic.",
+        "code": "#include <stdio.h>\nint main(void) {\n    int total = 17, count = 4;\n    printf(\"%d\\n\", total / count);\n    printf(\"%.2f\\n\", (double)total / count);\n    return 0;\n}",
+        "input": "",
+        "output": "4\n4.25",
+        "hint": "Casting the numerator before division changes the arithmetic to floating-point.",
+        "args": []
+      },
+      {
+        "title": "Bit masks and logical operators",
+        "task": "Set, clear and test bits using unsigned integers. Predict the values after each operation.",
+        "code": "#include <stdio.h>\nint main(void) {\n    unsigned flags = 2u;\n    flags |= 4u;\n    printf(\"%u\\n\", flags);\n    flags &= ~2u;\n    printf(\"%u\\n\", flags);\n    printf(\"%s\\n\", (flags & 4u) != 0u ? \"set\" : \"clear\");\n    return 0;\n}",
+        "input": "",
+        "output": "6\n4\nset",
+        "hint": "OR sets selected bits, AND with an inverted mask clears selected bits. The test evaluates whether bit 2 is set.",
+        "args": []
+      }
+    ]
+  },
+  {
+    "unit": 2,
+    "checklist": [
+      "Formatted printf and scanf, character I/O",
+      "Portable getchar and putchar, legacy getch/getche/putch",
+      "if, nested if, else-if, switch and ternary",
+      "while, do-while, for and nested loops",
+      "break, continue and goto"
+    ],
+    "review": [
+      [
+        "What is the difference between while and do-while?",
+        "while tests before its body. do-while tests after its body and executes at least once."
+      ],
+      [
+        "Why check scanf's return count?",
+        "It tells how many conversions succeeded. Stop or recover on failure rather than use an uninitialized or stale value."
+      ]
+    ],
+    "programs": [
+      {
+        "title": "Validated marks and nested decisions",
+        "task": "Read a mark and select a grade. Test boundary marks such as 39, 40 and 80.",
+        "code": "#include <stdio.h>\nint main(void) {\n    int mark;\n    if (scanf(\"%d\", &mark) != 1 || mark < 0 || mark > 100) {\n        puts(\"Invalid mark\");\n        return 1;\n    }\n    if (mark >= 80) puts(\"Distinction\");\n    else if (mark >= 40) puts(\"Pass\");\n    else puts(\"Fail\");\n    return 0;\n}",
+        "input": "80\n",
+        "output": "Distinction",
+        "hint": "Check the highest threshold first. Otherwise, 80 would match the pass branch.",
+        "args": []
+      },
+      {
+        "title": "Nested loops and skipping values",
+        "task": "Print pairs, skipping diagonal pairs with continue.",
+        "code": "#include <stdio.h>\nint main(void) {\n    for (int row = 1; row <= 3; ++row) {\n        for (int col = 1; col <= 3; ++col) {\n            if (row == col) continue;\n            printf(\"(%d,%d) \", row, col);\n        }\n    }\n    puts(\"\");\n    return 0;\n}",
+        "input": "",
+        "output": "(1,2) (1,3) (2,1) (2,3) (3,1) (3,2)",
+        "hint": "The outer loop selects the row and the inner loop visits columns. continue skips only the current inner iteration.",
+        "args": []
+      }
+    ]
+  },
+  {
+    "unit": 3,
+    "checklist": [
+      "Function prototypes, definitions, calls and return values",
+      "Library or user-defined functions, value and address parameters, recursion",
+      "One-, two- and multidimensional arrays, search, sorting, matrices",
+      "Passing array length alongside its pointer",
+      "String arrays, input and output, strlen, strcmp, copy and concatenation",
+      "Portable alternatives to removed gets and nonstandard strrev, strupr and strlwr"
+    ],
+    "review": [
+      [
+        "Does C actually pass by reference?",
+        "C passes values. Passing an address by value lets a function access the caller's object through a pointer."
+      ],
+      [
+        "Why must a string buffer contain one more byte than its visible text?",
+        "A C string ends with a null character."
+      ]
+    ],
+    "programs": [
+      {
+        "title": "Selection sort and binary search",
+        "task": "Sort an array in ascending order and locate 7. Record the minimum index at each selection pass.",
+        "code": "#include <stdio.h>\nint main(void) {\n    int a[] = {7, 2, 9, 4, 1};\n    int n = (int)(sizeof a / sizeof a[0]);\n    for (int i = 0; i < n - 1; ++i) {\n        int m = i;\n        for (int j = i + 1; j < n; ++j)\n            if (a[j] < a[m]) m = j;\n        int temp = a[i];\n        a[i] = a[m];\n        a[m] = temp;\n    }\n    for (int i = 0; i < n; ++i) printf(\"%d \", a[i]);\n    puts(\"\");\n    int lo = 0, hi = n - 1;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        if (a[mid] == 7) {\n            printf(\"Index %d\\n\", mid);\n            return 0;\n        }\n        if (a[mid] < 7) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    puts(\"Not found\");\n    return 0;\n}",
+        "input": "",
+        "output": "1 2 4 7 9\nIndex 3",
+        "hint": "Selection sort fixes the minimum each pass. Binary search requires sorted input and halves the remaining interval.",
+        "args": []
+      },
+      {
+        "title": "Matrix multiplication",
+        "task": "Multiply two 2×2 matrices using three nested loops. Initialize every result cell before accumulating.",
+        "code": "#include <stdio.h>\nint main(void) {\n    int a[2][2] = {{1,2},{3,4}};\n    int b[2][2] = {{2,0},{1,3}};\n    int c[2][2] = {{0}};\n    for (int i=0; i<2; ++i)\n        for (int j=0; j<2; ++j)\n            for (int k=0; k<2; ++k)\n                c[i][j] += a[i][k] * b[k][j];\n    for (int i=0; i<2; ++i)\n        printf(\"%d %d\\n\", c[i][0], c[i][1]);\n    return 0;\n}",
+        "input": "",
+        "output": "4 6\n10 12",
+        "hint": "Each result cell is a dot product of one row and one column.",
+        "args": []
+      },
+      {
+        "title": "Reverse and normalize text",
+        "task": "Read a line safely and reverse it while converting letters to uppercase using standard C.",
+        "code": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\nint main(void) {\n    char s[80];\n    if (!fgets(s, sizeof s, stdin)) return 1;\n    s[strcspn(s, \"\\n\")] = '\\0';\n    for (size_t n = strlen(s); n > 0; --n)\n        putchar(toupper((unsigned char)s[n - 1]));\n    putchar('\\n');\n    return 0;\n}",
+        "input": "Nepal\n",
+        "output": "LAPEN",
+        "hint": "strlen excludes the null byte. Iterate from length down to one and use unsigned-char values for toupper.",
+        "args": []
+      }
+    ]
+  },
+  {
+    "unit": 4,
+    "checklist": [
+      "Structure declarations, member access and arrays of records",
+      "Nested records and functions taking structure values or addresses",
+      "Union storage compared with structure storage",
+      "Enumeration and typedef"
+    ],
+    "review": [
+      [
+        "Why track an enum tag for a union?",
+        "The tag indicates which union member holds the current value, so readers interpret it correctly."
+      ],
+      [
+        "What happens when a structure is passed by value?",
+        "A copy of its value is passed to the function. Use a pointer to modify the original."
+      ]
+    ],
+    "programs": [
+      {
+        "title": "Nested structures and arrays",
+        "task": "Create two student records with nested date values and display the older enrollment.",
+        "code": "#include <stdio.h>\ntypedef struct { int year, month, day; } Date;\ntypedef struct { char name[16]; Date joined; } Student;\nint main(void) {\n    Student s[] = {{\"Asha\",{2025,2,1}}, {\"Ram\",{2024,11,10}}};\n    int best = 0;\n    for (int i=1; i<2; ++i)\n        if (s[i].joined.year < s[best].joined.year) best=i;\n    printf(\"%s %d\\n\", s[best].name, s[best].joined.year);\n    return 0;\n}",
+        "input": "",
+        "output": "Ram 2024",
+        "hint": "Compare nested year fields. A full date ordering would also compare month and day when years match.",
+        "args": []
+      },
+      {
+        "title": "Tagged union with enum",
+        "task": "Represent data that can hold either a score or a grade and display only the active member.",
+        "code": "#include <stdio.h>\ntypedef enum { SCORE, GRADE } Kind;\ntypedef struct {\n    Kind kind;\n    union { int score; char grade; } value;\n} Result;\nint main(void) {\n    Result r = {SCORE, {.score=82}};\n    if (r.kind == SCORE) printf(\"%d\\n\", r.value.score);\n    r.kind = GRADE;\n    r.value.grade = 'A';\n    if (r.kind == GRADE) printf(\"%c\\n\", r.value.grade);\n    return 0;\n}",
+        "input": "",
+        "output": "82\nA",
+        "hint": "The separate tag records how to interpret shared union storage.",
+        "args": []
+      }
+    ]
+  },
+  {
+    "unit": 5,
+    "checklist": [
+      "Pointer declarations, initialization, dereferencing and arithmetic",
+      "Pointers to arrays, strings, functions and structures",
+      "malloc, calloc, realloc and free",
+      "Dynamic arrays of structures",
+      "Leaks, dangling pointers, allocation failure and array bounds"
+    ],
+    "review": [
+      [
+        "Why assign realloc to a temporary pointer?",
+        "On failure, realloc returns NULL and the original allocation remains valid for a nonzero size."
+      ],
+      [
+        "When may one-past-the-end pointer be used?",
+        "It can be formed and compared within the array, but must not be dereferenced."
+      ]
+    ],
+    "programs": [
+      {
+        "title": "Resize allocated records safely",
+        "task": "Grow a dynamic structure array, preserve existing data and release resources on all paths.",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\ntypedef struct { int id; int mark; } Student;\nint main(void) {\n    Student *a = calloc(2, sizeof *a);\n    if (!a) return 1;\n    a[0] = (Student){1,70};\n    a[1] = (Student){2,80};\n    Student *grown = realloc(a, 3 * sizeof *a);\n    if (!grown) {\n        free(a);\n        return 1;\n    }\n    a = grown;\n    a[2] = (Student){3,90};\n    for (int i=0; i<3; ++i)\n        printf(\"%d %d\\n\", a[i].id, a[i].mark);\n    free(a);\n    return 0;\n}",
+        "input": "",
+        "output": "1 70\n2 80\n3 90",
+        "hint": "Use a temporary pointer for realloc. Initialize the new element before reading it and free the resulting allocation exactly once.",
+        "args": []
+      },
+      {
+        "title": "Function pointer and pointer traversal",
+        "task": "Pass a comparison function through a pointer and walk an array without indexing.",
+        "code": "#include <stdio.h>\nint greater(int a, int b) { return a > b; }\nint select_value(const int *a, int n, int (*better)(int,int)) {\n    int best = *a;\n    for (const int *p=a+1; p<a+n; ++p)\n        if (better(*p,best)) best=*p;\n    return best;\n}\nint main(void) {\n    int marks[] = {12, 38, 21, 7};\n    printf(\"%d\\n\", select_value(marks,4,greater));\n    return 0;\n}",
+        "input": "",
+        "output": "38",
+        "hint": "The function assumes n is positive. The end pointer a+n is valid to compare, but is never dereferenced.",
+        "args": []
+      }
+    ]
+  },
+  {
+    "unit": 6,
+    "checklist": [
+      "Text and binary file modes, opening and closing streams",
+      "Character, line, formatted and block I/O",
+      "fseek, ftell, rewind and error checks",
+      "argc and argv, input validation",
+      "Graphics coordinates, points, lines, shapes, text, colors and fills",
+      "Simple animation using frames, redraws and delays"
+    ],
+    "review": [
+      [
+        "Why store fgetc's result in an int?",
+        "It must represent all unsigned-char values and the separate EOF sentinel."
+      ],
+      [
+        "What is the purpose of argv[0]?",
+        "It normally identifies the invoked program. Check argc before using any other argument."
+      ],
+      [
+        "Is graphics.h a portable C header?",
+        "It is a legacy graphics library, not part of ISO C. The course includes graphics; use a supported BGI environment or a portable SVG output exercise."
+      ]
+    ],
+    "programs": [
+      {
+        "title": "Binary records and random access",
+        "task": "Write three integers to a temporary binary file, seek to the second record, then read it.",
+        "code": "#include <stdio.h>\nint main(void) {\n    FILE *f = tmpfile();\n    if (!f) return 1;\n    int values[] = {12, 34, 56}, x;\n    if (fwrite(values, sizeof values[0], 3, f) != 3 ||\n        fseek(f, (long)sizeof values[0], SEEK_SET) != 0 ||\n        fread(&x, sizeof x, 1, f) != 1) {\n        fclose(f);\n        return 1;\n    }\n    printf(\"%d\\n\", x);\n    return fclose(f) != 0;\n}",
+        "input": "",
+        "output": "34",
+        "hint": "Check element counts and fseek's return code. The binary representation is for the same platform and integer format.",
+        "args": []
+      },
+      {
+        "title": "Command-line numeric arguments",
+        "task": "Read exactly one integer from argv, rejecting incomplete conversions and range errors.",
+        "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <errno.h>\nint main(int argc, char **argv) {\n    if (argc != 2) {\n        puts(\"Usage: ./main integer\");\n        return 1;\n    }\n    char *end;\n    errno = 0;\n    long v = strtol(argv[1], &end, 10);\n    if (end == argv[1] || *end != '\\0' || errno == ERANGE) {\n        puts(\"Invalid integer\");\n        return 1;\n    }\n    printf(\"Value: %ld\\n\", v);\n    return 0;\n}",
+        "input": "",
+        "output": "Value: 42",
+        "hint": "Run ./main 42. argv[1] is used only after checking argc. strtol provides the end pointer and range indication.",
+        "args": [
+          "42"
+        ]
+      },
+      {
+        "title": "Portable graphics frames",
+        "task": "Emit positions of a moving circle as SVG elements. Use a browser to view an SVG document containing these circles.",
+        "code": "#include <stdio.h>\nint main(void) {\n    puts(\"<svg xmlns=\\\"http://www.w3.org/2000/svg\\\" width=\\\"100\\\" height=\\\"40\\\">\");\n    for (int x=10; x<=50; x+=20)\n        printf(\"<circle cx=\\\"%d\\\" cy=\\\"20\\\" r=\\\"8\\\" fill=\\\"blue\\\"/>\\n\", x);\n    puts(\"</svg>\");\n    return 0;\n}",
+        "input": "",
+        "output": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"40\">\n<circle cx=\"10\" cy=\"20\" r=\"8\" fill=\"blue\"/>\n<circle cx=\"30\" cy=\"20\" r=\"8\" fill=\"blue\"/>\n<circle cx=\"50\" cy=\"20\" r=\"8\" fill=\"blue\"/>\n</svg>",
+        "hint": "The static SVG shows three positions. Actual animation displays one position per frame, clears/redraws and pauses between updates. This is portable ISO C output.",
+        "args": []
+      }
+    ]
+  }
+]

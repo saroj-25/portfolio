@@ -295,6 +295,11 @@ export default async function UnitPage({ params }: Props) {
       <section className="notes-course-guide">
         <References course={c} />
       </section>
+      {isC && group && (
+        <Link href={"/notes/bca-102/unit-" + group.number}>
+          BCA-102 Unit {group.number} practice and viva →
+        </Link>
+      )}
       <RelatedStudy subject={c.slug} current={path} />
     </>
   );

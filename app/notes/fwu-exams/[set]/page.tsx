@@ -1,3 +1,4 @@
+import { scanStatus, scanLabel } from "@/data/scanReview";
 import texts from "@/data/scanText.json";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -49,7 +50,9 @@ export default async function Exam({ params }: Props) {
         ← Semester {p.semester} questions
       </Link>
       <h1>{p.name}</h1>
-      <Link href={"/notes/semester/fwu-csit-" + p.semester}>FWU semester {p.semester} study notes and syllabus →</Link>
+      <Link href={"/notes/semester/fwu-csit-" + p.semester}>
+        FWU semester {p.semester} study notes and syllabus →
+      </Link>
       <ExamReader
         id={p.id}
         pages={p.pages}
@@ -62,14 +65,16 @@ export default async function Exam({ params }: Props) {
           Read all {p.pages} pages as text
         </summary>
         <p>
-          Automatically transcribed. Check diagrams, equations and ambiguous
-          words against the scans.
+          Text is automatically extracted unless marked checked. Low-confidence
+          pages are marked for comparison with the original image. Check
+          diagrams, equations and ambiguous words against the scans.
         </p>
         {texts[p.id as keyof typeof texts].map((text, i) => (
           <section key={i}>
             <h3>
               <a href={"#page-" + (i + 1)}>View scan · Page {i + 1} ↑</a>
             </h3>
+            <small>{scanLabel(scanStatus(p.id, i + 1))}</small>
             <p style={{ whiteSpace: "pre-wrap" }}>{text}</p>
           </section>
         ))}

@@ -1,0 +1,1550 @@
+{
+  "CSIT.111": {
+    "sections": [
+      {
+        "title": "Grammar and academic writing",
+        "text": "A complete clause normally has a subject and a finite verb. Maintain tense and subject–verb agreement when moving between sentences. Articles distinguish an identifiable noun from a general one, while conjunctions show reason, contrast or sequence."
+      },
+      {
+        "title": "Reading comprehension",
+        "text": "Identify the author's claim, evidence and intended audience. Paraphrase a paragraph without changing its meaning and distinguish factual details from inference."
+      },
+      {
+        "title": "Composition",
+        "text": "Plan a topic sentence, supporting reasons and a conclusion. In a formal letter or report, use clear paragraphs, consistent terminology and revise punctuation before submission."
+      }
+    ],
+    "question": "Correct “The results of the experiment shows that the method work.”",
+    "hint": "The results of the experiment show that the method works. The plural subject results takes show and the singular subject method takes works.",
+    "checklist": [
+      "Grammar and sentence construction",
+      "Reading comprehension",
+      "Paragraph and essay composition",
+      "Vocabulary development",
+      "Critical reasoning"
+    ]
+  },
+  "CSIT.112": {
+    "sections": [
+      {
+        "title": "Computer hardware and data",
+        "text": "A processor fetches, decodes and executes instructions. RAM retains working data while powered, SSDs provide persistent storage and input/output devices connect computation to the environment."
+      },
+      {
+        "title": "Representation",
+        "text": "Binary uses powers of two. One byte can represent 256 distinct patterns. Text, images and audio require an agreed encoding. An RGB image uses separate red, green and blue values."
+      },
+      {
+        "title": "Software and communication",
+        "text": "Distinguish operating systems, applications, files and programming language translators. Networked machines exchange frames and packets through protocols, while the web is an application that uses the Internet."
+      }
+    ],
+    "question": "Convert decimal 45 to binary and hexadecimal.",
+    "hint": "45 = 32 + 8 + 4 + 1, so binary 101101 and hexadecimal 2D.",
+    "checklist": [
+      "Computer concepts, components and hardware",
+      "Data and input/output technologies",
+      "Storage and binary representation",
+      "Programming languages and files",
+      "Telecommunication and applications",
+      "Networks and the Internet"
+    ]
+  },
+  "CSIT.113": {
+    "sections": [
+      {
+        "title": "Sequences and series",
+        "text": "A sequence assigns one number to each positive integer. A series sums those terms. A geometric series with ratio r has finite sum a(1−rⁿ)/(1−r), and converges to a/(1−r) for abs(r) < 1."
+      },
+      {
+        "title": "Integration and coordinates",
+        "text": "Integrals accumulate quantities. Evaluate definite integrals by antiderivatives, substitution or integration by parts. Polar and cylindrical coordinates describe positions using angles and distances, so transformations change the area or volume element."
+      },
+      {
+        "title": "Vectors and multivariable calculus",
+        "text": "Vector dot products measure alignment and cross products yield perpendicular vectors. Partial derivatives vary one coordinate at a time. A gradient points toward the greatest local increase of a scalar field."
+      }
+    ],
+    "question": "Find the sum of the first four terms of 2 + 6 + 18 + 54 and calculate the integral of 3x² from 0 to 2.",
+    "hint": "The geometric sum is 80. The antiderivative of 3x² is x³, giving 8−0 = 8.",
+    "checklist": [
+      "Real-number sequences and series",
+      "Integral calculus and reduction methods",
+      "Vector-valued functions",
+      "Cylindrical coordinates",
+      "Multivariable calculus"
+    ]
+  },
+  "CSIT.114": {
+    "sections": [
+      {
+        "title": "Circuit analysis and semiconductors",
+        "text": "Ohm's law V=IR links voltage, current and resistance. Kirchhoff's current law balances currents at a junction, while the voltage law balances voltage changes in a loop. Forward bias permits current through a diode more readily than reverse bias."
+      },
+      {
+        "title": "Transistors and amplification",
+        "text": "A BJT uses base current to control collector current. A FET uses a gate voltage to control a channel. An amplifier requires biasing, a signal source and a load to operate near its intended region."
+      },
+      {
+        "title": "Oscillators and power supplies",
+        "text": "An oscillator uses feedback to sustain a periodic signal. A rectifier converts AC to pulsating DC, a filter reduces ripple and a regulator stabilizes output. Use low-voltage lab supplies within component ratings."
+      }
+    ],
+    "question": "A 6 V source drives two series resistors of 1 kΩ and 2 kΩ. Find the current and voltage across each.",
+    "hint": "The total resistance is 3 kΩ and current is 2 mA. The voltage drops are 2 V and 4 V.",
+    "checklist": [
+      "Circuit laws and analysis",
+      "Semiconductor behavior",
+      "Bipolar and field-effect transistors",
+      "Amplification",
+      "Oscillation",
+      "Regulated supplies"
+    ]
+  },
+  "CSIT.115": {
+    "sections": [
+      {
+        "title": "Algorithms and C basics",
+        "text": "Describe inputs, outputs and terminating steps before coding. Use typed variables, operators, branches and loops. Check scanf's return value and avoid reading uninitialized values."
+      },
+      {
+        "title": "Arrays, records and functions",
+        "text": "Arrays store same-type elements and strings end with a null byte. Functions receive values, so pass addresses to modify caller objects. Structures group fields, unions share storage and recursive calls need a base case."
+      },
+      {
+        "title": "Pointers, files and introductory ADTs",
+        "text": "Use valid pointers within object bounds, allocate and free dynamic memory, and check file-open results. Linked lists store references between nodes. Stack operations follow last-in, first-out order."
+      }
+    ],
+    "question": "Trace push(4), push(7), pop(), push(2), pop().",
+    "hint": "The two pop results are 7 and 2. The remaining stack contains 4.",
+    "checklist": [
+      "Algorithms and introductory C",
+      "Types, expressions, control flow",
+      "Arrays, strings and sorting",
+      "Functions, storage and recursion",
+      "Structures and unions",
+      "Pointers and files",
+      "Linked lists and stacks"
+    ]
+  },
+  "CSIT.121": {
+    "sections": [
+      {
+        "title": "Complexity and linear structures",
+        "text": "The cost of an algorithm grows with input size. Arrays give constant-time indexing but shifting an interior element costs linear time. Linked lists support local insertion after a known node but require traversal to find a position."
+      },
+      {
+        "title": "Stacks, queues and trees",
+        "text": "A stack removes the latest item, a queue removes the earliest. A binary search tree partitions keys using ordering, and its operations depend on height. Traversals visit nodes in preorder, inorder or postorder."
+      },
+      {
+        "title": "Graphs and algorithm choice",
+        "text": "Represent edges with adjacency lists for sparse graphs or matrices for dense graphs. BFS layers vertices by distance in unweighted graphs. DFS explores a branch before backtracking. Compare sorting methods by time, space and stability."
+      }
+    ],
+    "question": "Insert 5, 2, 8, 1, 3 into a binary search tree. Give inorder traversal.",
+    "hint": "Visit left subtree, root, then right subtree. The result is 1, 2, 3, 5, 8.",
+    "checklist": [
+      "Data structure fundamentals and cost analysis",
+      "Arrays and linked lists",
+      "Stacks and queues",
+      "Trees and graph algorithms"
+    ]
+  },
+  "CSIT.122": {
+    "sections": [
+      {
+        "title": "Binary and Boolean logic",
+        "text": "Represent unsigned and signed binary numbers carefully. AND, OR and NOT are basic Boolean operations. De Morgan's laws transform negated conjunctions and disjunctions. Truth tables enumerate outputs across input combinations."
+      },
+      {
+        "title": "Combinational circuits",
+        "text": "Adders, decoders and multiplexers depend only on current inputs. A half adder returns XOR as sum and AND as carry. Use Karnaugh maps to combine adjacent minterms and remove changing literals."
+      },
+      {
+        "title": "Sequential design and HDL",
+        "text": "Latches and flip-flops retain state, counters and registers update with clock events, and memory addresses select stored words. Describe concurrent hardware in VHDL and simulate before synthesis."
+      }
+    ],
+    "question": "Simplify F(A,B)=AB + A¬B.",
+    "hint": "Factor A: A(B+¬B)=A. The value no longer depends on B.",
+    "checklist": [
+      "Data, numbers and logic",
+      "Boolean gates and simplification",
+      "Combinational design",
+      "Clocked sequential design",
+      "Registers, memory and programmable logic",
+      "VHDL"
+    ]
+  },
+  "CSIT.123": {
+    "sections": [
+      {
+        "title": "Matrices and equations",
+        "text": "A matrix represents a linear system. Elementary row operations preserve its solution set. Rank determines whether a consistent system has a unique solution. A nonzero determinant implies an invertible square matrix."
+      },
+      {
+        "title": "Vector spaces and transformations",
+        "text": "A basis is a linearly independent spanning set. Linear maps preserve addition and scalar multiplication. Their matrix columns describe the images of the basis vectors."
+      },
+      {
+        "title": "Inner products and eigenvectors",
+        "text": "Orthogonal vectors have zero inner product. A normalized orthogonal basis simplifies projections. Eigenvectors satisfy Av=λv for nonzero v, which identifies directions scaled by a linear map."
+      }
+    ],
+    "question": "Solve x+y=5 and x−y=1.",
+    "hint": "Add both equations to obtain 2x=6, giving x=3 and y=2.",
+    "checklist": [
+      "Linear equations and matrices",
+      "Matrix algebra",
+      "Vector spaces",
+      "Linear maps",
+      "Inner products",
+      "Eigenvalues and eigenvectors"
+    ]
+  },
+  "CSIT.124": {
+    "sections": [
+      {
+        "title": "Mechanics and oscillations",
+        "text": "Newton's second law relates net force to mass and acceleration. Momentum changes by impulse, while work changes kinetic energy. For an ideal spring, restoring force is −kx and angular frequency is sqrt(k/m)."
+      },
+      {
+        "title": "Electrostatics and dielectrics",
+        "text": "Coulomb force varies inversely with distance squared. Electric potential changes by work per unit charge. A capacitor stores energy CV²/2 and a dielectric changes capacitance."
+      },
+      {
+        "title": "Magnetostatics and fields",
+        "text": "Current creates magnetic fields and changing magnetic flux induces electromotive force. Maxwell's equations connect electric and magnetic fields, sources and induction."
+      }
+    ],
+    "question": "Calculate the kinetic energy of a 2 kg body moving at 3 m/s.",
+    "hint": "Use mv²/2 = 2×9/2 = 9 joules.",
+    "checklist": [
+      "Mechanics and particle motion",
+      "Harmonic oscillation",
+      "Electric fields and potentials",
+      "Dielectrics",
+      "Magnetic fields",
+      "Maxwell equations"
+    ]
+  },
+  "CSIT.125": {
+    "sections": [
+      {
+        "title": "CPU organization and instruction cycle",
+        "text": "A processor contains registers, an arithmetic logic unit and control logic. The program counter identifies the next instruction and the instruction register holds the fetched instruction. Instructions are decoded before the operation executes."
+      },
+      {
+        "title": "8085 and 8086 assembly",
+        "text": "Compare register widths, flag registers and addressing modes. Transfer, arithmetic, logic and branch instructions manipulate bytes or words. Trace values and flags explicitly for each operation."
+      },
+      {
+        "title": "Memory and interfacing",
+        "text": "Address lines select locations, data lines transfer values and control signals distinguish read and write operations. Interrupts suspend normal execution and pass control to a handler. Interfaces adapt timing and electrical requirements."
+      }
+    ],
+    "question": "An address bus has 16 lines and locations each hold one byte. What is addressable capacity?",
+    "hint": "2¹⁶ locations = 65,536 bytes or 64 KiB.",
+    "checklist": [
+      "Processor fundamentals and simple architectures",
+      "Instruction cycle",
+      "8085 and 8086",
+      "Assembly programs",
+      "I/O, memory and interrupts",
+      "Interfacing and modern processors"
+    ]
+  },
+  "CSIT.211": {
+    "sections": [
+      {
+        "title": "Representation and microoperations",
+        "text": "Encode integers with two's complement and distinguish overflow from carry. Register transfers copy values along buses. Arithmetic, logic and shift microoperations form instructions."
+      },
+      {
+        "title": "CPU datapath and pipelining",
+        "text": "Control logic coordinates fetch, decode, execute, memory and write-back. Microprogramming represents control as sequences of control words. Pipelining overlaps stages but data and control hazards limit throughput."
+      },
+      {
+        "title": "Memory, I/O and multiple processors",
+        "text": "Cache exploits temporal and spatial locality, main memory supports active programs, and I/O controllers transfer data. DMA can transfer blocks while the processor does other work. Multiprocessors require coherent communication and synchronization."
+      }
+    ],
+    "question": "A cache has a 2 ns hit time, 10% miss rate and 50 ns additional miss penalty. Find average access time.",
+    "hint": "2 + 0.10×50 = 7 ns.",
+    "checklist": [
+      "Data encoding",
+      "Register transfers and microoperations",
+      "CPU organization",
+      "Microprogrammed control",
+      "Pipelining and arithmetic",
+      "I/O and memory organization",
+      "Multiprocessor architecture"
+    ]
+  },
+  "CSIT.212": {
+    "sections": [
+      {
+        "title": "Sets, relations and logic",
+        "text": "Union combines membership and intersection retains common elements. Relations can be reflexive, symmetric or transitive. Quantifiers and connectives express propositions, with truth tables verifying equivalence."
+      },
+      {
+        "title": "Proof and counting",
+        "text": "Direct proofs establish an implication, contradiction assumes its negation and induction proves a base case and step. Permutations count orders, combinations count subsets and the pigeonhole principle proves unavoidable repetition."
+      },
+      {
+        "title": "Discrete probability and graphs",
+        "text": "Compute probabilities using counting and conditional probability. Graphs model relationships and trees are connected acyclic undirected graphs. Network flow obeys edge capacities and conservation at intermediate vertices."
+      }
+    ],
+    "question": "How many unordered pairs can be selected from six distinct people?",
+    "hint": "C(6,2) = 6×5/2 = 15.",
+    "checklist": [
+      "Sets, functions and relations",
+      "Propositional logic and proofs",
+      "Counting and discrete probability",
+      "Graph and tree theory",
+      "Flow networks"
+    ]
+  },
+  "CSIT.213": {
+    "sections": [
+      {
+        "title": "Planning and decision making",
+        "text": "Managers coordinate people and resources toward objectives. Planning sets targets and alternatives. Decisions compare benefits, risks and resources. Make objectives measurable and assign responsibility."
+      },
+      {
+        "title": "Organization and staffing",
+        "text": "Organizational structure distributes authority and tasks. Staffing recruits, trains and develops workers. Leadership and motivation influence how teams execute plans. Communication reduces ambiguity."
+      },
+      {
+        "title": "Control and feedback",
+        "text": "Control establishes standards, measures actual results, identifies deviations and takes corrective action. Financial, operational and quality indicators provide different views of performance."
+      }
+    ],
+    "question": "A project target is 40 completed tasks, with 32 done. Calculate completion and suggest a control action.",
+    "hint": "32/40 = 80%. Identify bottlenecks and adjust scope, resources or schedule based on evidence.",
+    "checklist": [
+      "Management responsibilities",
+      "Planning and decisions",
+      "Organizational design",
+      "Staffing and HR",
+      "Leadership and coordination",
+      "Control processes"
+    ]
+  },
+  "CSIT.214": {
+    "sections": [
+      {
+        "title": "C++ classes and functions",
+        "text": "Objects combine data and behavior. Constructors initialize state and member functions access it. Use references and const correctness to express whether a function changes an argument."
+      },
+      {
+        "title": "Inheritance and polymorphism",
+        "text": "Inheritance models an is-a relationship while composition embeds another object. Virtual functions choose implementations at runtime through base references or pointers. Use a virtual destructor in polymorphic base classes."
+      },
+      {
+        "title": "Exceptions, templates and files",
+        "text": "Exceptions separate error reporting from ordinary control flow. Templates parameterize types, and RAII binds resource lifetime to object lifetime. Streams support formatted and unformatted file operations."
+      }
+    ],
+    "question": "Explain why a virtual destructor is needed when deleting Derived through a Base pointer.",
+    "hint": "Without a suitable virtual destructor the deletion has undefined behavior. With it, Derived's destructor and then Base's destructor run.",
+    "checklist": [
+      "C++ basics and functions",
+      "Classes and objects",
+      "Operator overloading",
+      "Inheritance and aggregation",
+      "Virtual dispatch",
+      "Exceptions",
+      "Generic programming and streams"
+    ]
+  },
+  "CSIT.215": {
+    "sections": [
+      {
+        "title": "Processes and scheduling",
+        "text": "Processes have address spaces and execution state. Threads share process resources. Schedulers choose ready work using policies such as FCFS, shortest job first and round robin. Context switches also have cost."
+      },
+      {
+        "title": "Synchronization and deadlocks",
+        "text": "Critical sections protect shared state. Mutexes provide mutual exclusion and semaphores track permits. Deadlock requires mutual exclusion, hold-and-wait, no preemption and circular wait. Prevent or detect it based on system requirements."
+      },
+      {
+        "title": "Memory, files and devices",
+        "text": "Virtual memory translates virtual pages to physical frames. Page faults require loading unavailable pages. Filesystems manage blocks and metadata, while device drivers abstract hardware and I/O queues. Linux utilities expose processes, permissions and storage."
+      }
+    ],
+    "question": "Three jobs arrive together with burst times 5, 2, 3. Calculate FCFS waiting times in that order.",
+    "hint": "Waiting times are 0, 5 and 7. Average waiting time = 12/3 = 4 units.",
+    "checklist": [
+      "OS overview and processes",
+      "Scheduling and deadlocks",
+      "Memory management",
+      "Files and storage",
+      "Device management",
+      "Linux"
+    ]
+  },
+  "CSIT.216": {
+    "sections": [
+      {
+        "title": "Data and descriptive statistics",
+        "text": "Distinguish population from sample and discrete from continuous variables. Mean summarizes central position, median resists extreme observations and variance describes squared spread."
+      },
+      {
+        "title": "Probability and distributions",
+        "text": "Conditional probability restricts the sample space. Binomial models fixed independent trials, Poisson models counts under a constant rate assumption and Normal models continuous bell-shaped variation."
+      },
+      {
+        "title": "Inference and relationships",
+        "text": "Sampling distributions explain estimator variation. Confidence intervals and hypothesis tests quantify uncertainty under assumptions. Correlation measures linear association, while regression models a response given predictors."
+      }
+    ],
+    "question": "For data 2, 4, 6, find mean and sample variance.",
+    "hint": "Mean is 4. Squared deviations sum to 8, divided by n−1=2 gives sample variance 4.",
+    "checklist": [
+      "Population, sample and descriptive statistics",
+      "Probability rules",
+      "Distributions",
+      "Chi-square, t and F",
+      "Inference",
+      "Correlation and regression"
+    ]
+  },
+  "CSIT.221": {
+    "sections": [
+      {
+        "title": "Survey and sampling",
+        "text": "A sampling frame identifies units eligible for selection. Random sampling reduces selection bias, stratification samples important subgroups and clustering selects groups of units. Nonresponse can still distort estimates."
+      },
+      {
+        "title": "Models and nonparametric tests",
+        "text": "Regression estimates how responses change with predictors. Inspect residuals before interpreting coefficients. Rank-based tests can help when distribution assumptions are unsuitable, while matched and independent samples require different designs."
+      },
+      {
+        "title": "Experiments and quality control",
+        "text": "Random allocation reduces confounding and replication estimates variability. Compare variation between treatments to within groups for ANOVA. Control charts distinguish ordinary process variation from signals that warrant investigation."
+      }
+    ],
+    "question": "A sample mean is 50, sample SD 10 and n=25. Approximate its standard error.",
+    "hint": "SE = s/sqrt(n)=10/5=2. Confidence intervals also require an appropriate critical value and assumptions.",
+    "checklist": [
+      "Applied statistics and surveys",
+      "Sampling",
+      "Regression and correlation",
+      "Nonparametric methods",
+      "Experimental design",
+      "Quality control",
+      "Inference"
+    ]
+  },
+  "CSIT.222": {
+    "sections": [
+      {
+        "title": "Transmission and architecture",
+        "text": "Bandwidth limits signal throughput, latency measures delay and attenuation reduces received signal strength. Compare serial and parallel transmission, guided and wireless media, and baseband and modulated signals."
+      },
+      {
+        "title": "Network layers and protocols",
+        "text": "The data-link layer transfers local frames, IP routes packets and transport protocols exchange end-to-end data. TCP provides ordered reliable byte streams and UDP datagrams have lower protocol overhead without that guarantee."
+      },
+      {
+        "title": "Efficiency, flow and networks",
+        "text": "Error detection identifies damaged data; retransmission recovers loss. Sliding windows allow multiple outstanding frames and flow control protects receiver capacity. Compare Ethernet LAN, routed WAN and cellular handoff."
+      }
+    ],
+    "question": "A 1,500-byte packet uses a 10 Mb/s link. Calculate serialization delay.",
+    "hint": "1,500×8/10,000,000=0.0012 s or 1.2 ms, excluding propagation and queueing.",
+    "checklist": [
+      "Communication fundamentals",
+      "Transmission techniques",
+      "Network architecture",
+      "Internet protocols",
+      "Efficiency",
+      "Error and flow control",
+      "LAN, WAN and cellular networks"
+    ]
+  },
+  "CSIT.223": {
+    "sections": [
+      {
+        "title": "Data modeling and relational theory",
+        "text": "An ER diagram identifies entities, relationships and cardinalities. Relations contain rows and attributes. Keys uniquely identify rows. Relational algebra uses selection, projection and joins to describe queries."
+      },
+      {
+        "title": "SQL, normalization and constraints",
+        "text": "SQL queries combine filters, joins and aggregates. Primary and foreign keys enforce identity and references. Normalize tables by analyzing functional dependencies to avoid insertion, update and deletion anomalies."
+      },
+      {
+        "title": "Security, indexing and transactions",
+        "text": "Use role-based permissions and parameterized queries. Indexes accelerate suitable searches but consume space and add write costs. ACID properties, locks and logging protect consistency and recovery."
+      }
+    ],
+    "question": "Why split Student(id,name,courseId,courseName) into Student, Course and Enrollment?",
+    "hint": "Student and course names depend on their own identifiers. Separating them avoids repeated names and inconsistent updates while Enrollment represents the many-to-many relation.",
+    "checklist": [
+      "Database concepts and ER modeling",
+      "Relational algebra and calculus",
+      "SQL and integrity",
+      "Relational design and normalization",
+      "Authentication and authorization",
+      "Indexes",
+      "Transactions and recovery"
+    ]
+  },
+  "CSIT.224": {
+    "sections": [
+      {
+        "title": "Errors, roots and interpolation",
+        "text": "Distinguish absolute, relative and truncation error. Bisection maintains a sign-changing bracket, Newton's method uses a derivative and may fail near zero derivative. Interpolation fits values within known data, while regression estimates trends."
+      },
+      {
+        "title": "Linear systems and differentiation",
+        "text": "Gaussian elimination reduces a system to triangular form and iterative methods converge under appropriate conditions. Finite differences approximate derivatives, with step size balancing truncation and rounding error."
+      },
+      {
+        "title": "Integration and differential equations",
+        "text": "Trapezoidal and Simpson rules approximate integrals. Euler and Runge–Kutta methods step through initial-value problems. Finite differences discretize partial differential equations with boundary conditions."
+      }
+    ],
+    "question": "Approximate integral of f(x)=x² on [0,2] with two trapezoids of width 1.",
+    "hint": "(1/2)[0+2×1+4]=3. The exact integral is 8/3, so the approximation overestimates.",
+    "checklist": [
+      "Errors and nonlinear equations",
+      "Interpolation and regression",
+      "Linear systems",
+      "Numerical derivatives and integrals",
+      "Ordinary and partial differential equations"
+    ]
+  },
+  "CSIT.225": {
+    "sections": [
+      {
+        "title": "Lifecycle and feasibility",
+        "text": "A system combines people, processes, data and technology. Compare technical, economic, operational and schedule feasibility. Define scope and success criteria before selecting a development methodology."
+      },
+      {
+        "title": "Requirements and models",
+        "text": "Collect requirements through interviews, observations and document analysis. Distinguish functional behaviors from constraints such as performance. ER diagrams model data and data-flow diagrams model movement and transformation."
+      },
+      {
+        "title": "Implementation and OO modeling",
+        "text": "Design interfaces and architecture, then test and deploy in stages. UML use cases capture actor goals, class diagrams model data and behavior, sequence diagrams show ordered messages. Maintenance responds to defects and changing needs."
+      }
+    ],
+    "question": "For a library system, identify one functional and one nonfunctional requirement.",
+    "hint": "Functional: allow a member to borrow an available book. Nonfunctional: complete a catalog search within a specified response-time target.",
+    "checklist": [
+      "Systems and development lifecycles",
+      "Project management and feasibility",
+      "Requirements",
+      "Data and process models",
+      "Implementation and operation",
+      "Object-oriented analysis and design"
+    ]
+  },
+  "CSIT.226": {
+    "sections": [
+      {
+        "title": "Finite automata and languages",
+        "text": "A formal alphabet defines symbols and a language is a set of strings. A DFA follows one transition per symbol, whereas an NFA can have multiple choices. Regular expressions characterize exactly regular languages."
+      },
+      {
+        "title": "Context-free grammars and PDA",
+        "text": "Productions generate terminal strings from nonterminals. Parse trees reveal syntax and ambiguity. Pushdown automata add a stack, recognizing patterns such as balanced parentheses."
+      },
+      {
+        "title": "Turing machines and decidability",
+        "text": "A Turing machine reads/writes a tape according to finite control. Decidable languages have an algorithm halting on all inputs. Recognizability alone permits some inputs to run forever. Computational complexity distinguishes resource requirements."
+      }
+    ],
+    "question": "Give a two-state DFA description for binary strings containing an even number of ones.",
+    "hint": "Start and accept in Even. On 1 toggle Even↔Odd. On 0 stay in the current state.",
+    "checklist": [
+      "Foundations and finite automata",
+      "Regular expressions",
+      "Context-free languages and grammars",
+      "Pushdown automata",
+      "Turing machines",
+      "Decidability and complexity"
+    ]
+  },
+  "CSIT.311": {
+    "sections": [
+      {
+        "title": "Analysis and iterative algorithms",
+        "text": "Estimate run time by counting dominant operations and express growth with O, Ω and Θ. Analyze loops and recurrences while specifying assumptions on input size and worst or expected cases."
+      },
+      {
+        "title": "Design paradigms",
+        "text": "Divide and conquer splits and combines independent subproblems. Greedy methods require a justification for locally optimal choices. Dynamic programming stores overlapping subproblem results and reconstructs optimal choices."
+      },
+      {
+        "title": "Graphs, number theory and complexity",
+        "text": "Use BFS, DFS, shortest paths and minimum spanning trees under their relevant assumptions. Euclid's algorithm reduces gcd by remainders. NP-completeness combines efficient verification with polynomial-time reductions from known hard problems."
+      }
+    ],
+    "question": "Compute gcd(48,18) using Euclid's algorithm.",
+    "hint": "48 mod 18=12, 18 mod 12=6, 12 mod 6=0. The answer is 6.",
+    "checklist": [
+      "Complexity foundations and iterative algorithms",
+      "Divide and conquer",
+      "Greedy methods",
+      "Dynamic programming",
+      "Graph algorithms",
+      "Number-theoretic algorithms",
+      "NP-completeness"
+    ]
+  },
+  "CSIT.312": {
+    "sections": [
+      {
+        "title": "Agents and search",
+        "text": "An agent observes its environment and chooses actions. A search problem specifies initial state, successors, goal test and cost. BFS optimizes unweighted path length, uniform-cost uses accumulated nonnegative edge cost and A* uses g+h."
+      },
+      {
+        "title": "Knowledge and reasoning",
+        "text": "Represent facts and rules using propositional or predicate logic. Inference derives supported conclusions. In probabilistic reasoning a posterior updates prior beliefs based on evidence and likelihood."
+      },
+      {
+        "title": "Machine learning and applications",
+        "text": "Supervised learning predicts labeled outcomes, unsupervised learning finds patterns and reinforcement learning optimizes rewards. Neural models combine weighted inputs and optimize loss. Evaluate on held-out observations and check limitations before deploying."
+      }
+    ],
+    "question": "A frontier has nodes A(g=4,h=5), B(g=6,h=1), C(g=2,h=9). Which does A* expand next?",
+    "hint": "Scores are 9, 7 and 11. It selects B, the lowest f-score.",
+    "checklist": [
+      "AI introduction and agents",
+      "Problem solving and search",
+      "Knowledge representation",
+      "Machine learning",
+      "Neural networks",
+      "Applications"
+    ]
+  },
+  "CSIT.313": {
+    "sections": [
+      {
+        "title": "Compiler phases and scanning",
+        "text": "A compiler transforms source into a target representation. A lexer groups characters into tokens using regular-language patterns, tracking source locations for error diagnostics."
+      },
+      {
+        "title": "Parsing and semantic checks",
+        "text": "A parser constructs syntax structure from a token stream. Top-down methods expand productions and bottom-up methods reduce handles. Type and scope checks establish semantic constraints and symbol tables record declarations."
+      },
+      {
+        "title": "Intermediate code and generation",
+        "text": "Syntax-directed translation attaches meaning to constructs. Intermediate representations expose data flow and enable transformations such as constant folding. Code generation maps operations to instructions and registers while preserving behavior."
+      }
+    ],
+    "question": "What tokens occur in x = 3 + y; and what can constant folding do to 2+3?",
+    "hint": "Identifier, assignment, integer, plus, identifier, semicolon. Constant folding replaces 2+3 with 5 where semantics permit.",
+    "checklist": [
+      "Compiler architecture",
+      "Lexical analysis",
+      "Parsing",
+      "Syntax-directed translation",
+      "Type checking",
+      "Intermediate representation",
+      "Code generation and optimization"
+    ]
+  },
+  "CSIT.314": {
+    "sections": [
+      {
+        "title": "Simulation and modeling",
+        "text": "A model abstracts a real system for a goal. Discrete-event models update at event times and continuous models use changing state equations. Clarify initial state, stopping conditions and assumptions."
+      },
+      {
+        "title": "Randomness and queues",
+        "text": "Use reproducible pseudo-random samples and choose a distribution that matches observations. Queue models describe arrivals, service and waiting. Validate against real data and run independent replications."
+      },
+      {
+        "title": "Experiments and output analysis",
+        "text": "Simulation software records state transitions and metrics. Warm-up reduces transient bias in steady-state runs, and confidence intervals communicate replication variability. Compare alternatives under comparable input conditions."
+      }
+    ],
+    "question": "A stable queue completes 12 jobs per hour and the average time in system is 0.5 h. Estimate average number in system.",
+    "hint": "Little's law L=λW gives 12×0.5=6 jobs under stable conditions.",
+    "checklist": [
+      "Modeling and simulation principles",
+      "Simulation software",
+      "Statistical models",
+      "Continuous simulation",
+      "Random number generation",
+      "Input modeling",
+      "Verification and validation",
+      "Output analysis"
+    ]
+  },
+  "CSIT.315": {
+    "sections": [
+      {
+        "title": "Raster and drawing primitives",
+        "text": "Pixels represent discrete positions and color values. Line and circle algorithms approximate geometric curves on a raster. Rasterization fills primitives, and clipping discards portions outside a view region."
+      },
+      {
+        "title": "Transformations and projections",
+        "text": "Represent translations, rotations and scaling with matrices in homogeneous coordinates. Matrix multiplication order matters. Orthographic projection preserves parallelism, while perspective projection shrinks distant objects."
+      },
+      {
+        "title": "Rendering and interaction",
+        "text": "Visibility algorithms determine surfaces facing or hidden from the viewer. Illumination and shading approximate light behavior. Animation updates scene state over time, and input events control viewpoint or objects."
+      }
+    ],
+    "question": "Translate point (2,3) by (5,−1), then scale by 2 about the origin.",
+    "hint": "After translation (7,2), after scaling (14,4). Reversing the operations produces a different point.",
+    "checklist": [
+      "Graphics devices and software",
+      "Raster primitives",
+      "2D transformations and clipping",
+      "3D representation and transformations",
+      "Visibility",
+      "Surface rendering",
+      "Color models"
+    ]
+  },
+  "CSIT.316": {
+    "sections": [
+      {
+        "title": "HTML and network fundamentals",
+        "text": "HTTP exchanges requests and responses with status codes and headers. HTML structures documents using semantic elements, links, forms and alternative text. Distinguish GET for retrieving data from POST for submitting it."
+      },
+      {
+        "title": "CSS and JavaScript",
+        "text": "CSS selectors style elements and the cascade resolves conflicts. Flexbox and grid arrange responsive content. JavaScript handles DOM events and validation using scoped variables and functions. Server validation remains necessary."
+      },
+      {
+        "title": "XML and web data",
+        "text": "XML encodes hierarchical data with matching tags and one root element. Schemas constrain expected structures. Client scripts can request resources asynchronously and update the DOM without full navigation."
+      }
+    ],
+    "question": "Explain why semantic labels matter for a form.",
+    "hint": "A label associated with the input's id communicates purpose to assistive technology and increases the usable click target.",
+    "checklist": [
+      "Web fundamentals",
+      "HTML, XHTML and HTML5",
+      "CSS",
+      "JavaScript and advanced events",
+      "XML and schema",
+      "Web services and server scripting"
+    ]
+  },
+  "CSIT.321": {
+    "sections": [
+      {
+        "title": "Security goals and primitives",
+        "text": "Confidentiality limits access, integrity detects alteration and authentication confirms identity. Encryption protects readable content, while a hash maps data to a fixed-length digest. Security depends on correct implementation and key management."
+      },
+      {
+        "title": "Symmetric and public-key systems",
+        "text": "Symmetric systems share a secret key. Public-key systems use a mathematically related key pair to support key establishment or signatures. Modern secure protocols combine appropriate primitives and authenticated encryption."
+      },
+      {
+        "title": "Signatures and trust",
+        "text": "A digital signature binds a message to a signing key and can be verified by its public key. Certificates connect keys to identities through a trust system. Keep secrets private, verify certificate validity and use audited libraries."
+      }
+    ],
+    "question": "Should you store passwords as ordinary reversible encryption or use a dedicated password-hashing scheme?",
+    "hint": "Use a dedicated salted, cost-adjustable password-hashing scheme. Verify supplied passwords using the library rather than retrieving plaintext.",
+    "checklist": [
+      "Classical and modern encryption concepts",
+      "Symmetric and asymmetric systems",
+      "Hashing",
+      "Signatures and authentication",
+      "Network security"
+    ]
+  },
+  "CSIT.322": {
+    "sections": [
+      {
+        "title": "Java fundamentals",
+        "text": "Java uses typed variables, control flow, arrays and methods. The compiler produces bytecode that runs on a JVM. Class constructors initialize objects and access modifiers establish boundaries."
+      },
+      {
+        "title": "Inheritance and polymorphism",
+        "text": "Subclasses extend behavior, interfaces declare contracts and overridden methods dispatch based on runtime type. Use composition for replaceable dependencies and distinguish overload resolution from overriding."
+      },
+      {
+        "title": "Exceptions, files and threads",
+        "text": "Handle exceptions with appropriate recovery or propagation. Try-with-resources closes files. Threads can interleave operations, so protect shared mutable state through synchronization or concurrent containers."
+      }
+    ],
+    "question": "What prints when a base reference points to a subclass overriding greet()?",
+    "hint": "Calling greet invokes the subclass implementation through dynamic dispatch, assuming an ordinary instance method.",
+    "checklist": [
+      "Java basics and control flow",
+      "Classes and objects",
+      "Inheritance and polymorphism",
+      "Packages and interfaces",
+      "File I/O",
+      "Exceptions",
+      "Multithreading",
+      "Generics and collections"
+    ]
+  },
+  "CSIT.323": {
+    "sections": [
+      {
+        "title": "Research questions and design",
+        "text": "Convert a broad interest into an answerable question and cite prior work. A hypothesis states a testable expectation. Choose qualitative, quantitative or mixed methods according to the evidence required."
+      },
+      {
+        "title": "Measurement and sampling",
+        "text": "Operationalize variables with well-defined scales and evaluate validity and reliability. Choose a sample matching the population, record inclusion criteria and address selection bias. Obtain consent where needed."
+      },
+      {
+        "title": "Analysis and reporting",
+        "text": "Summarize observations, choose methods appropriate to distribution and design, and describe uncertainty and limitations. Separate findings from interpretation. Use reproducible methods, citations and honest reporting."
+      }
+    ],
+    "question": "Design an experiment comparing two sorting algorithms.",
+    "hint": "Use equivalent input arrays across sizes and distributions, control hardware and language, repeat timings, report variability and verify sorted outputs.",
+    "checklist": [
+      "Scientific research approach",
+      "Design and research types",
+      "Measurements and scales",
+      "Sampling and analysis",
+      "Writing and presentation"
+    ]
+  },
+  "CSIT.324": {
+    "sections": [
+      {
+        "title": "Process and requirements",
+        "text": "Software development balances user needs, quality, cost and delivery. Sequential, iterative and agile models organize work differently. Define verifiable requirements and trace them to acceptance tests."
+      },
+      {
+        "title": "Architecture and design",
+        "text": "Separate responsibilities using cohesive modules and clear interfaces. Model behavior, data and interactions before implementation. Version control and configuration management preserve reproducible changes."
+      },
+      {
+        "title": "Testing, quality and project management",
+        "text": "Unit tests target components, integration tests interactions, and acceptance tests user goals. Track defects and risks, estimate work, review changes and plan maintenance. Quality includes correctness and maintainability."
+      }
+    ],
+    "question": "Give a test case for a login requirement.",
+    "hint": "With a valid account and correct password, expect authorized access. With an incorrect password, expect denial and no exposure of credentials.",
+    "checklist": [
+      "Software engineering process models",
+      "Requirements",
+      "System modeling and architecture",
+      "Object-oriented design",
+      "Configuration management",
+      "Quality and testing",
+      "Project management"
+    ]
+  },
+  "CSIT.325": {
+    "sections": [
+      {
+        "title": "PHP language and functions",
+        "text": "PHP executes on the server and can generate HTML. Variables, strings, arrays, functions and objects model inputs and behavior. Escape untrusted output according to its HTML context."
+      },
+      {
+        "title": "Forms and databases",
+        "text": "Handle request methods deliberately, validate data on the server and protect session state. Use parameterized SQL and appropriate authorization. Send user-friendly errors without leaking internals."
+      },
+      {
+        "title": "Frameworks, CMS and application security",
+        "text": "Framework routing connects requests to handlers, models represent data and templates present responses. CMS systems manage structured content. Keep dependencies updated, limit uploads and store secrets outside public directories."
+      }
+    ],
+    "question": "Why use prepared statements for a form-driven database lookup?",
+    "hint": "The query structure and submitted values are sent separately. Input is treated as data, reducing SQL injection risk.",
+    "checklist": [
+      "PHP foundations, functions and strings",
+      "Arrays and objects",
+      "Forms",
+      "Database connections",
+      "Graphics and security",
+      "Frameworks and content management"
+    ]
+  },
+  "CSIT.326": {
+    "sections": [
+      {
+        "title": "Project scope",
+        "text": "Select a realistic Web Technology II project with a clear audience and problem statement. Document user stories, acceptance criteria, deliverables and constraints. Plan incremental milestones."
+      },
+      {
+        "title": "Design and implementation",
+        "text": "Create a data model and interface sketches, implement a small vertical slice, use version control and review input validation. Test the critical workflow with representative data."
+      },
+      {
+        "title": "Report and demonstration",
+        "text": "Describe requirements, architecture, testing results and limitations. Include a setup guide and demonstration script. Record contributions and feedback and follow the department's project rubric."
+      }
+    ],
+    "question": "Propose a feasible minor project and success criterion.",
+    "hint": "For a study library, users can search documents, open a note and save bookmarks. Demonstrate each workflow with sample data and tests.",
+    "checklist": [
+      "Project proposal and requirements",
+      "Design, development and testing",
+      "Documentation and presentation"
+    ]
+  },
+  "CSIT.411": {
+    "sections": [
+      {
+        "title": "Electronic commerce systems",
+        "text": "E-commerce supports discovery, transactions, payment and fulfillment over networks. Compare B2B, B2C and C2C models with marketplaces, direct sellers and subscriptions."
+      },
+      {
+        "title": "Payments and marketing",
+        "text": "Checkout tracks cart, order and payment states. Use secure third-party payment flows and reconciliation. Marketing funnels measure acquisition, conversion and retention, while mobile design reduces friction."
+      },
+      {
+        "title": "Ethics and local context",
+        "text": "Collect only necessary personal information, state prices and policies clearly and address accessibility, fraud prevention and consumer trust. Use lawful consent and secure records."
+      }
+    ],
+    "question": "If 40 of 2,000 visitors buy, what is conversion rate?",
+    "hint": "40/2000=0.02 or 2%. Compare by acquisition channel and device before drawing conclusions.",
+    "checklist": [
+      "E-commerce foundations",
+      "Payments",
+      "Business models",
+      "Marketing and advertising",
+      "Mobile and social commerce",
+      "Ethics and law"
+    ]
+  },
+  "CSIT.412": {
+    "sections": [
+      {
+        "title": "Desktop GUI and events",
+        "text": "AWT and Swing provide Java components and layout managers. Events are delivered to listeners, and long-running tasks should avoid blocking the UI event thread."
+      },
+      {
+        "title": "Data and networking",
+        "text": "JDBC opens connections, executes parameterized statements and processes results. Always close resources. Socket-based programs exchange data according to a protocol, and clients need suitable timeout and error handling."
+      },
+      {
+        "title": "Beans and web applications",
+        "text": "JavaBeans use encapsulated properties. Servlets handle HTTP requests and JSP renders views; RMI invokes remote methods and CORBA is a historical interoperability approach. Separate presentation, logic and persistence."
+      }
+    ],
+    "question": "Why use PreparedStatement instead of string concatenation for SQL?",
+    "hint": "It binds values separately from SQL syntax and supports reuse, reducing injection risks.",
+    "checklist": [
+      "AWT layouts and Swing",
+      "Event handling",
+      "JDBC",
+      "Network programming",
+      "JavaBeans",
+      "Servlets and JSP",
+      "RMI and CORBA"
+    ]
+  },
+  "CSIT.413": {
+    "sections": [
+      {
+        "title": "Objects and methodology",
+        "text": "Object-oriented analysis captures domain concepts and actor goals independently of code. UML provides notation for use cases, classes, behavior and interactions."
+      },
+      {
+        "title": "Analysis to design",
+        "text": "Translate responsibilities into classes and collaborations. Select associations, composition or inheritance based on relationships. Sequence diagrams describe a scenario; state diagrams clarify transitions."
+      },
+      {
+        "title": "Quality and evaluation",
+        "text": "Favor low coupling and coherent responsibilities. Review designs against requirements and verify with tests. Refine interfaces without leaking implementation details."
+      }
+    ],
+    "question": "Model a student borrowing a library book.",
+    "hint": "Student, BookCopy and Loan are entities. Borrow creates a Loan linking the student and copy and changes availability, subject to due-date and eligibility rules.",
+    "checklist": [
+      "Object systems and methodology",
+      "UML modeling",
+      "Object analysis",
+      "Object design",
+      "Quality evaluation"
+    ]
+  },
+  "CSIT.414": {
+    "sections": [
+      {
+        "title": "Project planning",
+        "text": "Choose an Advanced Java application with bounded requirements, milestones and a target deployment environment. Define measurable quality goals and identify risks early."
+      },
+      {
+        "title": "Engineering and validation",
+        "text": "Separate UI, service and persistence layers. Manage resources and errors, store credentials securely and test edge cases. Keep version history and document dependency versions."
+      },
+      {
+        "title": "Report and presentation",
+        "text": "Explain architecture choices using diagrams and show end-to-end workflows. Record tests, unresolved limitations and maintainability considerations. Follow supervisor guidance and department assessment rules."
+      }
+    ],
+    "question": "Propose a Java project test.",
+    "hint": "A student record system should reject a duplicate ID while preserving the original record. Test both valid insertion and duplicate rejection.",
+    "checklist": [
+      "Project proposal and requirements",
+      "Advanced Java design and implementation",
+      "Validation, report and demonstration"
+    ]
+  },
+  "CSIT.415.1": {
+    "sections": [
+      {
+        "title": "ASP.NET and C# foundations",
+        "text": "C# provides typed classes, interfaces, properties and exception handling. ASP.NET applications respond to HTTP requests and generate pages or data. Distinguish server-side processing from browser behavior."
+      },
+      {
+        "title": "Controls and validation",
+        "text": "The historical Web Forms model uses server controls, lifecycle events and state. Validate request values and display clear errors. Maintain accessible labels and appropriate data binding."
+      },
+      {
+        "title": "Data and application features",
+        "text": "Connect to a database with parameterized commands, manage state deliberately and handle errors. Later ASP.NET models use controllers or endpoints and views. Separate data access and presentation."
+      }
+    ],
+    "question": "Why validate a form on both browser and server?",
+    "hint": "Browser validation helps users quickly. The server is the trust boundary and must enforce all rules even if the client is bypassed.",
+    "checklist": [
+      "ASP.NET concepts and C#",
+      "Server controls",
+      "Validation and richer controls",
+      "Database access and presentation",
+      "Advanced framework features"
+    ]
+  },
+  "CSIT.415.2": {
+    "sections": [
+      {
+        "title": "Database organization",
+        "text": "Oracle describes logical structures such as tablespaces, segments and extents, mapped to physical datafiles. The instance manages memory and background processes."
+      },
+      {
+        "title": "Security and operations",
+        "text": "Assign least-privilege roles, manage connections and monitor sessions and storage. Update schema and indexes through reviewed changes and inspect execution plans for slow queries."
+      },
+      {
+        "title": "Backup, recovery and performance",
+        "text": "Backups preserve recoverable data and redo records support changes after backup. Test recovery procedures separately. Tune using measured workload, waits and query plans."
+      }
+    ],
+    "question": "Why is a verified restore test important?",
+    "hint": "A backup only proves that data was copied. A restore test demonstrates whether recovery works within required time and data-loss limits.",
+    "checklist": [
+      "Oracle introduction and database creation",
+      "Logical and physical storage",
+      "Account security and network environments",
+      "Backup and recovery",
+      "Recovery Manager",
+      "Performance tuning"
+    ]
+  },
+  "CSIT.415.3": {
+    "sections": [
+      {
+        "title": "Accounts and filesystems",
+        "text": "Create individual accounts and groups, apply least privilege and maintain correct permissions. Filesystem mount points and capacity determine availability. Inspect ownership and access before changing permissions."
+      },
+      {
+        "title": "Processes and networking",
+        "text": "Monitor running processes, resource use, services and logs. Understand IP configuration, DNS and interface status. Apply reviewed changes and record baselines."
+      },
+      {
+        "title": "Maintenance and resource management",
+        "text": "Keep packages and kernels supported, rotate logs, schedule backups, monitor CPU and memory, and test restoration. Protect service credentials and restrict administrative access."
+      }
+    ],
+    "question": "A server disk is nearly full. What should an administrator do first?",
+    "hint": "Identify the affected filesystem and largest legitimate consumers, inspect logs and application retention, then plan safe cleanup or expansion.",
+    "checklist": [
+      "System fundamentals and users",
+      "Storage and filesystems",
+      "Processes and network services",
+      "Kernel management",
+      "Security and resources"
+    ]
+  },
+  "CSIT.415.4": {
+    "sections": [
+      {
+        "title": "Digital image representation",
+        "text": "An image is a grid of intensity or color samples. Resolution and quantization influence detail, noise and storage. Histograms describe the distribution of pixel values."
+      },
+      {
+        "title": "Filtering and restoration",
+        "text": "Convolution applies a kernel to neighboring pixels. Smoothing reduces noise and edge filters emphasize changes. Restoration models blur or noise and estimates the original image under constraints."
+      },
+      {
+        "title": "Compression and segmentation",
+        "text": "Lossless compression preserves pixel data, while lossy methods trade distortion for size. Thresholding separates regions by intensity and segmentation can use edges, regions or learned features."
+      }
+    ],
+    "question": "A 100×100 grayscale image uses 8 bits per pixel. How many bytes uncompressed?",
+    "hint": "10,000×8 bits = 80,000 bits = 10,000 bytes before headers or metadata.",
+    "checklist": [
+      "Image fundamentals",
+      "Filtering",
+      "Restoration",
+      "Compression",
+      "Image processing",
+      "Segmentation"
+    ]
+  },
+  "CSIT.416.1": {
+    "sections": [
+      {
+        "title": "Warehousing and preprocessing",
+        "text": "A warehouse integrates historical data for analysis. Fact tables store measurements and dimensions describe context. ETL cleans and transforms records. OLAP supports roll-up, drill-down and slicing."
+      },
+      {
+        "title": "Association and classification",
+        "text": "Association measures include support and confidence. Classifiers predict labels using features, with train/test separation and metrics such as precision and recall. Regression predicts numeric values."
+      },
+      {
+        "title": "Clustering and evaluation",
+        "text": "Cluster methods group similar observations without labels. Normalize features when scale affects distance. Validate cluster quality and interpret associations with domain knowledge rather than causality claims."
+      }
+    ],
+    "question": "A pattern A and B occurs in 30 of 100 baskets, and A appears in 50. Compute support and confidence A→B.",
+    "hint": "Support is 30%. Confidence is 30/50=60%.",
+    "checklist": [
+      "Mining foundations",
+      "Warehouse and OLAP",
+      "Association rules",
+      "Classification and prediction",
+      "Clustering",
+      "Advanced mining"
+    ]
+  },
+  "CSIT.416.2": {
+    "sections": [
+      {
+        "title": "Spatial data",
+        "text": "GIS represents places as raster cells or vector points, lines and polygons. Attribute tables describe features. Coordinate reference systems determine how positions relate to geography."
+      },
+      {
+        "title": "Data preparation and spatial analysis",
+        "text": "Reproject layers to consistent coordinates, validate geometries and join attributes. Buffering finds nearby regions and overlay combines spatial relationships. Use appropriate projected units for distance."
+      },
+      {
+        "title": "Mapping and visualization",
+        "text": "Choose meaningful symbols, scale, legend and labels. Open GIS tools support reproducible processing. Document coordinate system, data source and spatial accuracy."
+      }
+    ],
+    "question": "How would you identify schools within 500 m of a road?",
+    "hint": "Use a projected metric coordinate system, buffer the road layer by 500 m and intersect or select school points within the buffer.",
+    "checklist": [
+      "GIS foundations and spatial data",
+      "Data management",
+      "Spatial reference and positioning",
+      "Data preparation",
+      "Analysis",
+      "Visualization and open GIS"
+    ]
+  },
+  "CSIT.416.3": {
+    "sections": [
+      {
+        "title": "Information in organizations",
+        "text": "Information systems transform data into useful outputs using people, processes and technology. Transaction processing handles routine records and MIS summarizes operational status."
+      },
+      {
+        "title": "Strategy and decision support",
+        "text": "Systems support coordination, service differentiation and managerial decisions. Dashboards and analytical models should connect indicators to decisions, with attention to data quality."
+      },
+      {
+        "title": "Ethics, security and projects",
+        "text": "Protect privacy through access control, collect appropriate data and assign accountability. Manage implementations through stakeholder communication, milestones and risk assessment."
+      }
+    ],
+    "question": "Distinguish TPS and MIS using a retail store.",
+    "hint": "TPS records each sale. MIS summarizes sales by product, day or branch to help managers plan inventory.",
+    "checklist": [
+      "Information systems in business",
+      "Organizations and strategy",
+      "Ethics and social issues",
+      "Security",
+      "Decision making",
+      "Project management"
+    ]
+  },
+  "CSIT.416.4": {
+    "sections": [
+      {
+        "title": "Neuron models",
+        "text": "An artificial neuron combines weighted inputs and bias with an activation function. A perceptron uses a decision threshold. Linear classifiers cannot solve all nonlinear patterns."
+      },
+      {
+        "title": "Learning and multilayer models",
+        "text": "Compare supervised and unsupervised training. Gradient descent updates weights to reduce loss and backpropagation computes derivatives through layers. Nonlinear activations allow networks to model complex functions."
+      },
+      {
+        "title": "RBF and fuzzy models",
+        "text": "Radial basis functions respond to distances from centers. Fuzzy membership represents graded membership instead of only true or false. Evaluate trained models on unseen data and monitor overfitting."
+      }
+    ],
+    "question": "For x=(2,3), w=(0.5,−1), b=1, compute preactivation.",
+    "hint": "z=2×0.5+3×(−1)+1=−1.",
+    "checklist": [
+      "Biological and artificial neuron concepts",
+      "Learning processes",
+      "Perceptrons",
+      "Multilayer feed-forward models",
+      "Radial basis functions",
+      "Fuzzy neural models"
+    ]
+  },
+  "CSIT.421": {
+    "sections": [
+      {
+        "title": "Parallel performance",
+        "text": "Parallelism divides work across processing elements. Speedup T1/Tp compares serial and parallel times and efficiency divides speedup by processor count. Serial fractions and communication limit scaling."
+      },
+      {
+        "title": "Message passing and shared memory",
+        "text": "MPI processes exchange messages, while shared-memory threads coordinate through shared data. Avoid races with appropriate synchronization and partition work to balance load."
+      },
+      {
+        "title": "Parallel algorithms",
+        "text": "Parallel reductions combine partial results through a tree. Divide tasks for matrix operations and sorting, accounting for communication and memory locality. Measure both elapsed time and correctness."
+      }
+    ],
+    "question": "A program requires 80 s on one processor and 20 s on eight. Calculate speedup and efficiency.",
+    "hint": "Speedup=4 and efficiency=4/8=0.5 or 50%.",
+    "checklist": [
+      "Parallel programming fundamentals",
+      "Message passing",
+      "Shared memory",
+      "Parallel algorithms and scaling"
+    ]
+  },
+  "CSIT.422": {
+    "sections": [
+      {
+        "title": "Preparation",
+        "text": "Choose a placement aligned with computing and agree on learning goals, responsibilities and supervision. Confirm department requirements and maintain a weekly record of assigned work."
+      },
+      {
+        "title": "Professional conduct",
+        "text": "Communicate progress, respect confidentiality, request feedback and follow workplace policies. Track problems and evidence of learning without exposing private systems or data."
+      },
+      {
+        "title": "Report and assessment",
+        "text": "Summarize tasks, tools, outcomes, difficulties and reflection. Include authorized evidence, demonstrate completed work where permitted and obtain supervisor evaluation according to department policy."
+      }
+    ],
+    "question": "What should a weekly internship log contain?",
+    "hint": "Dates, goals, tasks completed, skills practiced, blockers, feedback and next steps, without confidential details.",
+    "checklist": [
+      "Placement objectives",
+      "Supervised work and journal",
+      "Internship report and evaluation"
+    ]
+  },
+  "CSIT.423.1": {
+    "sections": [
+      {
+        "title": "Enterprise Java architecture",
+        "text": "Enterprise Java separates client, web, business and persistence responsibilities. Containers manage component lifecycles and configured services. Historical Java EE terminology corresponds to later Jakarta EE APIs."
+      },
+      {
+        "title": "Beans, clients and servlets",
+        "text": "Enterprise beans encapsulate service operations, while servlets handle HTTP and JSP creates server-rendered views. Persistence query languages operate on managed entities. Keep transactions centered on business operations."
+      },
+      {
+        "title": "Transactions and security",
+        "text": "Transaction boundaries protect consistent multi-step updates, and container-managed authentication and roles enforce access. Validate input, handle errors and test deployment configuration."
+      }
+    ],
+    "question": "Why should a transfer between two accounts use one transaction?",
+    "hint": "Both balance changes should commit together or roll back together, avoiding a partial transfer.",
+    "checklist": [
+      "Java EE and J2EE architecture",
+      "EJB and queries",
+      "Web clients",
+      "Servlets and JSP",
+      "Transactions and security"
+    ]
+  },
+  "CSIT.423.2": {
+    "sections": [
+      {
+        "title": "Storage and indexes",
+        "text": "Pages organize persistent records and disk I/O often dominates query cost. B-trees support ordered lookup and range scans. Hash access suits equality lookup with suitable distribution."
+      },
+      {
+        "title": "Execution and optimization",
+        "text": "A relational query can be executed with different join algorithms and access paths. Optimizers estimate cardinalities and compare costs. Use execution plans and representative statistics to identify bottlenecks."
+      },
+      {
+        "title": "Concurrency and recovery",
+        "text": "Transactions isolate concurrent updates using locking or multiversion schemes. Logging supports redo and undo as required after a failure. Checkpointing bounds recovery work."
+      }
+    ],
+    "question": "Why might a B-tree index on date help a range query?",
+    "hint": "Leaves are ordered, so the engine can seek the start date and scan nearby keys until the end of the range.",
+    "checklist": [
+      "File organization and storage",
+      "Indexing and hashing",
+      "Query execution and optimization",
+      "Transactions",
+      "Concurrency",
+      "Recovery"
+    ]
+  },
+  "CSIT.423.3": {
+    "sections": [
+      {
+        "title": "Security layers",
+        "text": "Threat modeling identifies assets, trust boundaries and adversaries. Network security uses appropriate access policies, secure protocols, monitored services and defense in depth."
+      },
+      {
+        "title": "Transport and network security",
+        "text": "TLS authenticates endpoints and protects application data in transit. IP-layer protections secure traffic under their configuration. Secure wireless deployments require appropriate authentication and encryption."
+      },
+      {
+        "title": "Administration and monitoring",
+        "text": "Firewalls enforce traffic policy, logs assist detection and network management monitors availability. Maintain patches, restrict privileged services, document changes and verify recovery."
+      }
+    ],
+    "question": "Why is HTTPS valuable even when a user logs in with a password?",
+    "hint": "TLS protects application traffic in transit and authenticates the server with certificate verification, helping protect credentials and sessions.",
+    "checklist": [
+      "Network security foundations",
+      "Application and transport protection",
+      "IP and link-layer security",
+      "Wireless protection",
+      "Firewalls and network management security"
+    ]
+  },
+  "CSIT.423.4": {
+    "sections": [
+      {
+        "title": "Real-time requirements",
+        "text": "A real-time system must satisfy timing constraints as well as produce logically correct results. Hard deadlines must be met under stated assumptions, while soft deadline misses degrade service."
+      },
+      {
+        "title": "Hardware and operating systems",
+        "text": "Timers and interrupts trigger work. RTOS scheduling uses priorities and predictable synchronization. Priority inversion can delay urgent tasks and priority inheritance mitigates it in supported lock protocols."
+      },
+      {
+        "title": "Design and testing",
+        "text": "Specify periods, deadlines, execution bounds and resource limits. Estimate worst-case behavior under load. Review concurrent interactions, latency and failure handling and validate on representative hardware."
+      }
+    ],
+    "question": "Two periodic tasks require 2 ms every 10 ms and 3 ms every 15 ms. Compute utilization.",
+    "hint": "2/10+3/15=0.4 or 40%. Schedulability additionally depends on scheduling policy and assumptions.",
+    "checklist": [
+      "Real-time fundamentals",
+      "Hardware and RTOS",
+      "Languages",
+      "Requirements",
+      "Design approaches and trends"
+    ]
+  },
+  "CSIT.424.1": {
+    "sections": [
+      {
+        "title": "Mobile design",
+        "text": "Mobile applications must accommodate small displays, touch input, limited battery and intermittent connections. Design accessible screens, preserve user state and separate presentation from data."
+      },
+      {
+        "title": "Platform development",
+        "text": "Android and iOS apps use platform-specific lifecycles, components and permission systems. Historical platforms in the curriculum are useful for comparison. Use current supported SDKs for practice."
+      },
+      {
+        "title": "Data, testing and deployment",
+        "text": "Persist necessary local data, synchronize changes carefully and handle offline failures. Use scoped permissions and secure storage. Test rotation, lifecycle transitions, network loss and multiple devices."
+      }
+    ],
+    "question": "How should an app respond when a network request fails?",
+    "hint": "Keep useful local state, explain the failure and offer safe retry. Avoid duplicate writes by using idempotent operations where appropriate.",
+    "checklist": [
+      "Mobile applications and UI",
+      "Mobile web",
+      "Android",
+      "iOS",
+      "Historical Windows Phone and BlackBerry"
+    ]
+  },
+  "CSIT.424.2": {
+    "sections": [
+      {
+        "title": "Distribution and fragmentation",
+        "text": "A distributed database stores data across networked sites. Horizontal fragmentation partitions rows, vertical fragmentation partitions columns, and replication maintains copies. Design must account for placement, consistency and availability."
+      },
+      {
+        "title": "Distributed query processing",
+        "text": "Queries may combine data from several sites. Moving data is expensive, so push filters and aggregation toward source nodes and choose appropriate join placement."
+      },
+      {
+        "title": "Transactions and recovery",
+        "text": "Distributed transactions coordinate outcomes across participants. Two-phase commit may block during certain failures. Replication and consensus protocols address different coordination requirements. Model failures before choosing guarantees."
+      }
+    ],
+    "question": "Why apply a selection before transferring rows from a remote server?",
+    "hint": "Filtering reduces network transfer and processing at the receiving site, assuming the remote server can apply the predicate.",
+    "checklist": [
+      "Distributed database concepts",
+      "Distributed design",
+      "Query processing",
+      "Transactions",
+      "Concurrency",
+      "Reliability",
+      "Parallel database architecture"
+    ]
+  },
+  "CSIT.424.3": {
+    "sections": [
+      {
+        "title": "Wireless channels",
+        "text": "Radio channels experience path loss, interference, fading and multipath. Transmission bandwidth, power and noise determine achievable performance. Antennas and coding affect reliability."
+      },
+      {
+        "title": "Modulation and multiple access",
+        "text": "Digital modulation represents symbols with changes in carrier properties. Error coding, equalization and diversity improve robustness. Multiple-access methods organize shared spectrum by time, frequency, code or related techniques."
+      },
+      {
+        "title": "Cellular mobility",
+        "text": "Cells reuse spectrum under interference constraints and handoff manages movement between access points or base stations. Compare wireless and wired link characteristics, coverage and capacity."
+      }
+    ],
+    "question": "Why does moving a receiver sometimes cause rapid signal variation?",
+    "hint": "Different propagation paths add with changing phases. Their constructive and destructive interference creates multipath fading.",
+    "checklist": [
+      "Wireless communication and channel behavior",
+      "Transmission and modulation",
+      "Equalization, diversity and coding",
+      "Cellular systems",
+      "Multiple access",
+      "Mobility",
+      "Wireless and wired internetworking"
+    ]
+  },
+  "CSIT.424.4": {
+    "sections": [
+      {
+        "title": "Cloud service models",
+        "text": "Cloud systems provide on-demand resources, pooling and measured usage. IaaS exposes infrastructure, PaaS manages application environments and SaaS supplies an application. Public, private and hybrid deployments differ in control and ownership."
+      },
+      {
+        "title": "Virtualization and migration",
+        "text": "Virtual machines abstract hardware, and containers share an OS kernel while isolating processes. Migration planning considers data transfer, compatibility and downtime. Service-oriented design exposes clear interfaces."
+      },
+      {
+        "title": "Reliability, security and cost",
+        "text": "Spread workloads across failure domains when requirements justify it. Apply least privilege, encrypt suitable data, monitor resource consumption and test restoration. Elasticity scales capacity according to demand."
+      }
+    ],
+    "question": "Compare IaaS and SaaS for a college.",
+    "hint": "IaaS lets the college manage an OS and hosted application. SaaS supplies the application itself and the provider handles more operational responsibilities.",
+    "checklist": [
+      "Cloud foundations",
+      "Virtualization",
+      "Migration",
+      "Service models",
+      "Service-oriented architecture",
+      "Security"
+    ]
+  },
+  "CSIT.425.1": {
+    "sections": [
+      {
+        "title": "Text representation and indexing",
+        "text": "Tokenize documents, normalize text and construct an inverted index mapping terms to document IDs. Term frequency and inverse document frequency help rank documents by relevance."
+      },
+      {
+        "title": "Retrieval and evaluation",
+        "text": "Boolean retrieval matches logical conditions, while vector and probabilistic methods rank by a score. Precision measures relevant results among retrieved results; recall measures retrieved results among all known relevant results."
+      },
+      {
+        "title": "Crawling and text mining",
+        "text": "Crawlers discover links within access and politeness rules. Deduplicate pages and extract useful text. Search engines rank indexed documents and text mining analyzes patterns, topics and classifications."
+      }
+    ],
+    "question": "A system returns 10 documents, of which 6 are relevant. There are 15 relevant documents overall. Find precision and recall.",
+    "hint": "Precision=6/10=60%. Recall=6/15=40%.",
+    "checklist": [
+      "Information retrieval foundations",
+      "Indexing and ranking",
+      "Web crawling",
+      "Web search",
+      "Text mining"
+    ]
+  },
+  "CSIT.425.2": {
+    "sections": [
+      {
+        "title": "Digital public services",
+        "text": "E-government uses information technology to deliver public administration and services. Compare interactions between government and citizens, businesses and other agencies. Transparent processes and accessibility affect trust."
+      },
+      {
+        "title": "Infrastructure and readiness",
+        "text": "Identity, networks, interoperable data and staff readiness support service delivery. Plan change management, privacy, resilience and digital inclusion. Analytics can support resource allocation if data quality is verified."
+      },
+      {
+        "title": "Nepal context and evaluation",
+        "text": "Study local public service workflows and barriers such as connectivity, language and skills. Evaluate outcomes through completion rate, time, user satisfaction and error rate. Confirm changing laws and services from official sources."
+      }
+    ],
+    "question": "Evaluate a digital certificate application service.",
+    "hint": "Measure submission success, turnaround, accessibility and complaint rate. Compare results with prior process and include non-digital access needs.",
+    "checklist": [
+      "Digital governance concepts and models",
+      "Infrastructure and readiness",
+      "Data warehousing and mining applications",
+      "E-governance in Nepal",
+      "Trends and case studies"
+    ]
+  },
+  "CSIT.425.3": {
+    "sections": [
+      {
+        "title": "Embedded hardware and software",
+        "text": "An embedded system performs a defined function using a processor, memory and peripherals. Resource limits and timing constraints shape architecture. Firmware controls hardware through documented interfaces."
+      },
+      {
+        "title": "Memory, interrupts and peripherals",
+        "text": "Memory-mapped I/O exposes peripheral registers. Timers and interrupts handle events without continuous polling. Use bounded handlers, protect shared state and consult device manuals for safe hardware setup."
+      },
+      {
+        "title": "Operating systems and application design",
+        "text": "Embedded schedulers manage periodic and event-driven tasks. Design state machines for device behavior, consider power consumption and handle faults. Test on representative hardware and respect electrical ratings."
+      }
+    ],
+    "question": "Why use a timer interrupt instead of continuously polling a periodic sensor?",
+    "hint": "A timer schedules sampling at predictable intervals while the CPU can perform other work. Handle latency and shared-state access carefully.",
+    "checklist": [
+      "Embedded systems overview",
+      "Hardware and firmware",
+      "Memory",
+      "Peripherals and interrupts",
+      "Operating systems"
+    ]
+  },
+  "CSIT.425.4": {
+    "sections": [
+      {
+        "title": "Human factors",
+        "text": "Design for human perception, cognition, memory and motor behavior. Identify user goals, tasks and accessibility needs through observation. Reduce avoidable memory load and provide feedback."
+      },
+      {
+        "title": "Design and prototyping",
+        "text": "Sketch flows, develop prototypes and evaluate consistency, discoverability and error recovery. Use standard controls, meaningful labels and visible state. Iterate with representative users."
+      },
+      {
+        "title": "Evaluation and collaborative systems",
+        "text": "Usability testing observes task completion, errors and time. Heuristic reviews identify likely issues and accessibility checks test keyboard and assistive technology support. Groupware supports coordination, and immersive systems introduce spatial interaction challenges."
+      }
+    ],
+    "question": "How would you evaluate a new notes-search interface?",
+    "hint": "Ask students to find a specified chapter, measure completion, time and errors, observe confusing labels, then revise and retest.",
+    "checklist": [
+      "HCI foundations",
+      "Design processes",
+      "Implementation",
+      "Evaluation and user assistance",
+      "User models",
+      "Collaborative, ubiquitous and immersive computing"
+    ]
+  }
+}

@@ -1,6 +1,7 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
+import { scanStatus, scanLabel } from "@/data/scanReview";
 import s from "./reader.module.css";
 export default function ExamReader({
   id,
@@ -135,8 +136,8 @@ export default function ExamReader({
         <details className={s.transcript}>
           <summary>Searchable text · page {page}</summary>
           <p>
-            Automatic transcription. Verify formulas, tables and unclear text
-            against the scan.
+            {scanLabel(scanStatus(id, page))}. Check formulas, tables and
+            unclear text against the scan.
           </p>
           <p>{texts[page - 1] || "See the scan for this page."}</p>
         </details>

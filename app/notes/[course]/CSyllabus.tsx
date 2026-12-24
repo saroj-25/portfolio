@@ -46,6 +46,12 @@ export default function CSyllabus({
             {unit.topics.length === 1 ? "LESSON" : "LESSONS"}
           </p>
           <h2>{unit.title}</h2>
+          <Link
+            className="text-link"
+            href={"/notes/bca-102/unit-" + unit.number}
+          >
+            Unit {unit.number} syllabus checklist, practice programs and viva →
+          </Link>
           <p>{unit.summary}</p>
           <div className="lesson-index">
             {unit.topics.map((slug) => {

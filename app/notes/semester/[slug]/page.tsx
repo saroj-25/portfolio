@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { fwuStudyPath } from "@/data/fwuStudy";
 import { semesters } from "@/data/study";
 import { notesMetadata } from "../../metadata";
 import { SITE_URL } from "@/data/seo";
@@ -47,7 +48,12 @@ export default async function Semester({ params }: Props) {
       />
       <Link href="/notes">← Study library</Link>
       <h1>{x.title}</h1>
-      <div className={s.row}><Link href={x.program.path}>Full {x.program.name} syllabus</Link><Link href={"/notes/tu-questions#" + x.term.id}>All semester {x.term.semester} questions</Link></div>
+      <div className={s.row}>
+        <Link href={x.program.path}>Full {x.program.name} syllabus</Link>
+        <Link href={"/notes/tu-questions#" + x.term.id}>
+          All semester {x.term.semester} questions
+        </Link>
+      </div>
       <nav className={s.row} aria-label="Semester">
         {semesters
           .filter((t) => t.program.id === x.program.id)
@@ -75,7 +81,11 @@ export default async function Semester({ params }: Props) {
                 {c.code} · {c.title}
               </strong>
               <Link href={c.href}>Syllabus</Link>
-              {c.slug && <Link href={"/notes/" + c.slug}>Study notes</Link>}
+              {x.program.id === "fwu-csit" ? (
+                <Link href={fwuStudyPath(c.code)}>FWU subject notes →</Link>
+              ) : (
+                c.slug && <Link href={"/notes/" + c.slug}>Study notes</Link>
+              )}
             </div>
             {c.note && <p>{c.note}</p>}
           </div>

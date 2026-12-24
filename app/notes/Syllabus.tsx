@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { fwuStudyPath } from "@/data/fwuStudy";
 import { syllabi, syllabusPath, type University } from "@/data/syllabi";
 import { notesMetadata } from "./metadata";
 import s from "./syllabus.module.css";
@@ -73,7 +74,11 @@ function Course({
             ? " · Listed as Network Security in the detailed outline."
             : ""}
         </small>{" "}
-        {notes[key] && <Link href={"/notes/" + notes[key]}>Notes ↗</Link>}
+        {key.startsWith("CSIT.") ? (
+          <Link href={fwuStudyPath(key)}>FWU subject notes →</Link>
+        ) : (
+          notes[key] && <Link href={"/notes/" + notes[key]}>Notes ↗</Link>
+        )}
       </span>
       <strong>{credits(line)} cr</strong>
     </li>

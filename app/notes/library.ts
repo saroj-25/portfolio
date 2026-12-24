@@ -1,3 +1,4 @@
+import { fwuSubjects } from "@/data/fwuStudy";
 import { bcaUnits } from "@/data/bcaC";
 import { semesters } from "@/data/study";
 import { guides } from "@/data/guides";
@@ -41,6 +42,18 @@ export function library() {
   ) {
     entries.push({ folder, kind, title, href, keywords, group });
   }
+  for (const subject of fwuSubjects)
+    add(
+      "FWU CSIT Notes",
+      "Notes",
+      subject.code + " · " + subject.name,
+      subject.path,
+      "FWU Far Western University BSc CSIT " +
+        subject.checklist.join(" ") +
+        " " +
+        subject.sections.map((x) => x.title).join(" "),
+      "Semester " + subject.semester,
+    );
   for (const [slug, name] of Object.entries(subjects)) {
     const base = "/notes/" + slug;
     const units =
@@ -63,7 +76,7 @@ export function library() {
           name,
           "Notes",
           "Unit overview and worked examples",
-          base + "#unit-" + unit.number,
+          "/notes/bca-102/unit-" + unit.number,
           keywords + " " + title + " " + unit.summary,
           group,
         );

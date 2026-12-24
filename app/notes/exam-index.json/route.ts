@@ -1,3 +1,4 @@
+import { scanStatus } from "@/data/scanReview";
 import texts from "@/data/scanText.json";
 import { examYears } from "@/data/examYears";
 import { scans } from "@/data/scans";
@@ -25,7 +26,7 @@ export function GET() {
           " · Page " +
           (i + 1),
         path: s.path + "#page-" + (i + 1),
-        text: t.replace(/\s+/g, " "),
+        text: scanStatus(s.id, i + 1) === "check" ? "" : t.replace(/\s+/g, " "),
       })),
     ),
   ]);

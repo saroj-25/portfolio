@@ -54,7 +54,9 @@ export default function Page() {
           >
             <span className="eyebrow">TU BCA · 2025</span>
             <h2>Semester {n}</h2>
-            <Link href={"/notes/semester/tu-bca-" + n}>Semester {n} notes and revision →</Link>
+            <Link href={"/notes/semester/tu-bca-" + n}>
+              Semester {n} notes and revision →
+            </Link>
             {courses
               .filter((c) => c.semester === n)
               .map((c) => {
@@ -81,9 +83,7 @@ export default function Page() {
                       <ol>
                         {bcaUnits.map((u) => (
                           <li key={u.number}>
-                            <Link
-                              href={"/notes/c-programming#unit-" + u.number}
-                            >
+                            <Link href={"/notes/bca-102/unit-" + u.number}>
                               {u.title} · {u.hours} hours
                             </Link>
                           </li>
