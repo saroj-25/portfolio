@@ -2,7 +2,7 @@ import { fwuSubjects } from "@/data/fwuStudy";
 import { bcaUnits } from "@/data/bcaC";
 import { semesters } from "@/data/study";
 import { guides } from "@/data/guides";
-import { cLabs, cLabPath } from "@/data/cLabs";
+import { cLabPath } from "@/data/cLabs";
 import { courses } from "@/data/programmingCourses";
 import { aiNotes } from "@/data/notes";
 import { daaNotes } from "@/data/daaNotes";
@@ -72,38 +72,10 @@ export function library() {
       for (const unit of bcaUnits) {
         const title = "Unit " + unit.number + " · " + unit.title;
         const group = title + " · " + unit.hours + " hrs";
-        add(
-          name,
-          "Notes",
-          "Unit overview and worked examples",
-          "/notes/bca-102/unit-" + unit.number,
-          keywords + " " + title + " " + unit.summary,
-          group,
-        );
-        for (const topic of unit.topics) {
-          const u = units.find((item) => item.slug === topic)!;
-          add(
-            name,
-            "Notes",
-            u.title,
-            base + "/" + topic,
-            keywords +
-              " " +
-              title +
-              " " +
-              ("summary" in u ? u.summary : u.description),
-            group,
-          );
-        }
-        for (const lab of cLabs.filter((l) => l.unit === unit.number))
-          add(
-            name,
-            "Labs",
-            "Lab " + lab.number + " · " + lab.title,
-            lab.path,
-            keywords + " " + title + " " + lab.summary,
-            group,
-          );
+        add(name, "Notes", "Chapter notes · " + unit.title,
+          "/notes/bca-102/unit-" + unit.number, keywords + " " + title + " " + unit.summary, group);
+        add(name, "Labs", "Chapter lab · " + unit.title,
+          "/notes/bca-102/unit-" + unit.number + "/lab", keywords + " " + title + " " + unit.lab, group);
       }
       continue;
     }

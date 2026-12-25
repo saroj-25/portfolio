@@ -1,3 +1,4 @@
+import { bcaUnits } from "./bcaC";
 import { library } from "@/app/notes/library";
 import { subjects } from "./examYears";
 import { syllabusFolders, questionPdf } from "./studyFolders";
@@ -23,6 +24,14 @@ export function explorerTree(scope: "notes" | "syllabus" | "questions" | "labs" 
   const notes = subjectsInOrder.map(([name, slug]) => {
     const items = entries.filter((e) => e.folder === subjects[slug] && ["Notes", "PDF"].includes(e.kind));
     const id = "notes/" + slug;
+    if (slug === "c-programming") return folder(id, name, bcaUnits.map((u) => {
+      const chapter = id + "/chapter-" + u.number;
+      const path = "/notes/bca-102/unit-" + u.number;
+      return folder(chapter, "Chapter " + u.number + " · " + u.title, [
+        { id: chapter + "/notes", name: "Chapter notes", kind: "page", href: path },
+        { id: chapter + "/lab", name: "Chapter lab", kind: "page", href: path + "/lab" },
+      ]);
+    }), "/notes/" + slug);
     const file = (e: typeof items[number], key: string): ExplorerNode => ({
       id: key, name: e.title, kind: e.href.endsWith(".pdf") ? "pdf" : "page",
       href: e.href, file: e.href.endsWith(".pdf") ? e.href : undefined,

@@ -7,7 +7,6 @@ import { syllabusFolders } from "@/data/studyFolders";
 import { semesters } from "@/data/study";
 import { scans } from "@/data/scans";
 import { examYears } from "@/data/examYears";
-import { cLabPath, cLabs } from "@/data/cLabs";
 import { courses } from "@/data/programmingCourses";
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/data/seo";
@@ -43,7 +42,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: SITE_URL + "/notes/tu-bsccsit-syllabus" },
     { url: SITE_URL + "/notes/tu-bca-syllabus" },
     { url: `${SITE_URL}${AI_NOTES_PATH}` },
-    { url: SITE_URL + cLabPath },
     { url: SITE_URL + "/notes/advanced-java/advanced-java-complete.pdf" },
     { url: SITE_URL + "/notes/dbms/sql-practice.pdf" },
     ...courses
@@ -62,13 +60,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...bcaUnits.map((u) => ({
       url: SITE_URL + "/notes/bca-102/unit-" + u.number,
     })),
+    ...bcaUnits.map((u) => ({ url: SITE_URL + "/notes/bca-102/unit-" + u.number + "/lab" })),
     ...fwuSubjects.map((s) => ({ url: SITE_URL + s.path })),
     ...scans.map((s) => ({ url: SITE_URL + s.path })),
     ...examYears.map((e) => ({ url: SITE_URL + e.path })),
-    ...cLabs.map((l) => ({ url: SITE_URL + l.path })),
     ...courses.flatMap((c) => [
       { url: SITE_URL + "/notes/" + c.slug },
-      ...c.units.map((u) => ({
+      ...(c.slug === "c-programming" ? [] : c.units).map((u) => ({
         url: SITE_URL + "/notes/" + c.slug + "/" + u.slug,
       })),
     ]),

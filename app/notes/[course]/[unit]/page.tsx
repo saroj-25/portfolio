@@ -14,7 +14,7 @@ import CPractice from "../CPractice";
 import "../c-course.css";
 import { bcaUnits, practiceCode } from "@/data/bcaC";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { courses } from "@/data/programmingCourses";
 import { notesMetadata } from "../../metadata";
 import NoteReader from "@/components/NoteReader";
@@ -107,6 +107,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function UnitPage({ params }: Props) {
   const { c, u, base, path, title, prev, next, isC, group, label } =
     await lesson(params);
+  if (isC) permanentRedirect(group ? "/notes/bca-102/unit-" + group.number : "/notes/c-programming");
   const demos =
     c.slug === "data-structures-and-algorithms"
       ? dsa.filter((t) => t.unit === u.slug)

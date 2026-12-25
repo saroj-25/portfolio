@@ -251,7 +251,7 @@ export default function Lessons({
                 <Flowchart steps={e.flow} />
               </details>
             )}
-            {graphics && i === 2 && <GraphicsDemo />}
+            {graphics && e.title === "Circles, ellipses, arcs and polygons" && <GraphicsDemo />}
           </section>
         ),
       )}
@@ -263,7 +263,7 @@ export default function Lessons({
           {active + 1 < items.length ? (
             <button onClick={() => jump(active + 1)}>Next concept →</button>
           ) : (
-            <a href="#practice">Try the practice question ↓</a>
+            <button onClick={() => setSingle(false)}>Review all notes</button>
           )}
         </div>
       )}

@@ -1,3 +1,4 @@
+import TuPaperDirectory from "../TuPaperDirectory";
 import { notFound } from "next/navigation";
 import { programs } from "@/data/study";
 import ExplorerFolderPage from "../../ExplorerFolderPage";
@@ -15,5 +16,9 @@ export async function generateMetadata({ params }: Props) {
 }
 export default async function Page({ params }: Props) {
   const p = await get(params);
-  return <ExplorerFolderPage folder={"questions/" + p.id} title={p.name + " old questions"} description="Select a subject and exam year to read the available questions." />;
+  return <>
+    <ExplorerFolderPage folder={"questions/" + p.id} title={p.name + " old questions"} description="Select a subject and exam year to read the available questions." />
+    {p.id === "tu-bca" && <TuPaperDirectory program="bca" />}
+    {p.id === "tu-csit" && <TuPaperDirectory program="csit" />}
+  </>;
 }
