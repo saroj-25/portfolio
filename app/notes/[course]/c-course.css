@@ -342,3 +342,57 @@
     sans-serif;
   fill: #1d3555;
 }
+
+/* The current BCA-102 outline and lesson controls */
+.c-outline {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.c-outline a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #f2f6ff;
+  color: #21467e;
+  border-radius: 9px;
+  text-decoration: none;
+  line-height: 1.5;
+}
+.c-outline a:hover { background: #e1ebff; }
+.c-outline a span:first-child { font-weight: 700; flex-shrink: 0; }
+.c-classroom-board {
+  margin: 24px 0;
+  border: 1px solid #c8d7e8;
+  border-radius: 14px;
+  padding: 12px;
+}
+.c-classroom-board > summary {
+  cursor: pointer;
+  color: #244b88;
+  font-weight: 650;
+  padding: 6px;
+}
+.c-reading, .concept, .c-example, .c-unit { min-width: 0; }
+.c-example pre { overflow-x: auto; white-space: pre; overflow-wrap: normal; }
+@media (max-width: 640px) {
+  .c-unit, .concept { padding: 15px; margin: 14px 0; border-radius: 14px; }
+  .c-reading { margin: 16px 0; }
+  .c-outline a { padding: 12px 10px; font-size: 15px; }
+  .c-jump { gap: 6px; margin: 16px 0; }
+  .c-jump a { flex: 1 0 27%; text-align: center; padding: 9px 6px; font-size: 14px; }
+  .reading-controls { gap: 12px; }
+  .reading-controls > div { width: 100%; }
+  .reading-controls > div button { flex: 1; min-height: 44px; justify-content: center; }
+  .reading-controls label { display: grid; gap: 5px; }
+  .reading-controls select { min-height: 44px; }
+  .c-step button, .c-toolbar button { min-height: 40px; }
+  .c-toolbar, .c-input, .c-example pre, .c-result, .c-syntax { padding: 10px; }
+  .c-example pre, .c-syntax { font-size: 13px; line-height: 1.6; }
+  .concept-task, .predict { padding: 12px; }
+  .concept h3 { margin-top: 16px; }
+  .lesson-index > a { padding: 12px; }
+  .c-classroom-board { padding: 8px; }
+}

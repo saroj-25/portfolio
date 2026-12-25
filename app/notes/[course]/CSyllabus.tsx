@@ -1,6 +1,7 @@
 import { cLabPath, cLabs, programCount } from "@/data/cLabs";
 import Link from "next/link";
 import content from "@/data/cLessons.json";
+import { cOutline, cOutlineConcepts } from "@/data/cOutline";
 import { bcaUnits, labs } from "@/data/bcaC";
 import type { courses } from "@/data/programmingCourses";
 import CPractice from "./CPractice";
@@ -20,9 +21,9 @@ export default function CSyllabus({
         <Link href="/notes/practice#code">Run C code</Link>
       </div>
       <p className="notes-scope">
-        Read the key points and definition, then try the question before
-        checking the program and output. In Classroom mode, predict the output
-        one concept at a time.
+        Follow the six units of the 2025 TU BCA-102 syllabus. Each lesson
+        includes a definition, key points, syntax, a program and its output.
+        Use Classroom mode to work through concepts one at a time.
       </p>
       <Link href={cLabPath} className="text-link">
         {cLabs.length} practical labs · {programCount} programs with outputs →
@@ -33,7 +34,7 @@ export default function CSyllabus({
             Unit {unit.number}
           </a>
         ))}
-        <a href="#extra">Supplement</a>
+
       </nav>
       {bcaUnits.map((unit) => (
         <section
@@ -52,6 +53,16 @@ export default function CSyllabus({
           >
             Unit {unit.number} syllabus checklist, practice programs and viva →
           </Link>
+          <h3>Topics in the 2025 syllabus</h3>
+          <ul className="c-outline">
+            {cOutline[unit.number - 1].map(([number, title, slug], index) => (
+              <li key={number + title}>
+                <Link href={"/notes/c-programming/" + slug + "#concept-" + cOutlineConcepts[unit.number - 1][index]}>
+                  <span>{number}</span> {title} <span aria-hidden="true">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
           <p>{unit.summary}</p>
           <div className="lesson-index">
             {unit.topics.map((slug) => {
@@ -111,12 +122,7 @@ export default function CSyllabus({
           </div>
         </section>
       ))}
-      <section className="notes-course-guide" id="extra">
-        <h2>Supplementary reading</h2>
-        <Link href="/notes/c-programming/programming-techniques">
-          Programming techniques and modular design →
-        </Link>
-      </section>
+
     </>
   );
 }

@@ -105,14 +105,6 @@ export function library() {
             group,
           );
       }
-      add(
-        name,
-        "Notes",
-        "Programming techniques and modular design",
-        base + "/programming-techniques",
-        keywords,
-        "Supplement",
-      );
       continue;
     }
     add(name, "Notes", "Course overview", base, tags[slug]);

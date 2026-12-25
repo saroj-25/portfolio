@@ -601,6 +601,51 @@
       ]
     },
     {
+      "title": "Linear search in an array",
+      "definition": "Linear search checks elements in order until the target is found or the array ends.",
+      "points": [
+        "It works with sorted and unsorted arrays.",
+        "Stop when an element equals the target.",
+        "Use -1 to indicate that no match was found."
+      ],
+      "syntax": "for (int i = 0; i < n; ++i) { if (a[i] == target) return i; }",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int a[] = {8, 3, 6, 4}, target = 6, index = -1;\n    for (int i = 0; i < 4; ++i) {\n        if (a[i] == target) { index = i; break; }\n    }\n    printf(\"Index = %d\\n\", index);\n    return 0;\n}",
+      "output": "Index = 2",
+      "question": "Find 6 in the array 8, 3, 6, 4. What index is returned?",
+      "why": "The first matching element is at index 2. The loop stops immediately.",
+      "alternative": "Index = 3"
+    },
+    {
+      "title": "Bubble sort",
+      "definition": "Bubble sort repeatedly compares adjacent elements and swaps them when they are out of order.",
+      "points": [
+        "Each pass moves a large element toward the end.",
+        "The inner loop can skip the sorted suffix.",
+        "For n elements the worst-case time is O(n²)."
+      ],
+      "syntax": "if (a[j] > a[j + 1]) { int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; }",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int a[] = {5, 1, 4, 2};\n    for (int i = 0; i < 3; ++i) {\n        for (int j = 0; j < 3 - i; ++j) {\n            if (a[j] > a[j + 1]) {\n                int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t;\n            }\n        }\n    }\n    for (int i = 0; i < 4; ++i) printf(\"%d \", a[i]);\n    return 0;\n}",
+      "output": "1 2 4 5",
+      "question": "Sort 5, 1, 4, 2 in ascending order.",
+      "why": "The first pass moves 5 to the end. Later passes sort the remaining prefix.",
+      "alternative": "5 4 2 1"
+    },
+    {
+      "title": "Matrix multiplication",
+      "definition": "Matrix multiplication forms each result element from the dot product of a row of the first matrix and a column of the second.",
+      "points": [
+        "The first matrix column count must equal the second matrix row count.",
+        "Use three loops for row, column and shared dimension.",
+        "Initialize each result cell to zero before accumulating."
+      ],
+      "syntax": "c[i][j] += a[i][k] * b[k][j];",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int a[2][2] = {{1, 2}, {3, 4}};\n    int b[2][2] = {{2, 0}, {1, 2}};\n    int c[2][2] = {{0}};\n    for (int i = 0; i < 2; ++i)\n        for (int j = 0; j < 2; ++j)\n            for (int k = 0; k < 2; ++k)\n                c[i][j] += a[i][k] * b[k][j];\n    for (int i = 0; i < 2; ++i)\n        printf(\"%d %d\\n\", c[i][0], c[i][1]);\n    return 0;\n}",
+      "output": "4 4\n10 8",
+      "question": "Multiply the two 2 × 2 matrices shown in the program.",
+      "why": "The first cell is 1 × 2 + 2 × 1 = 4. Repeat the row-column calculation for every cell.",
+      "alternative": "2 4\n6 8"
+    },
+    {
       "title": "String storage and line input",
       "definition": "A C string ends with a null byte. Reserve space for it. fgets limits input to the buffer size and may retain the newline. puts prints a string followed by a newline. The old gets function was removed from C11 because it cannot limit input.",
       "syntax": "char text[40];   fgets(text, sizeof text, stdin);",
@@ -830,6 +875,21 @@
         "Return 1",
         "End"
       ]
+    },
+    {
+      "title": "Pointers to structures",
+      "definition": "A structure pointer stores the address of a structure object. The arrow operator accesses a member through the pointer.",
+      "points": [
+        "Declare a pointer using the structure type.",
+        "Use & to obtain the address of an existing record.",
+        "p->mark is equivalent to (*p).mark."
+      ],
+      "syntax": "struct Student *p = &student; p->mark = 85;",
+      "code": "#include <stdio.h>\n\nstruct Student { int mark; };\n\nint main(void) {\n    struct Student student = {70};\n    struct Student *p = &student;\n    p->mark = 85;\n    printf(\"Mark = %d\\n\", student.mark);\n    return 0;\n}",
+      "output": "Mark = 85",
+      "question": "Update a student record through a pointer.",
+      "why": "The pointer refers to student, so the arrow assignment changes its mark.",
+      "alternative": "Mark = 70"
     },
     {
       "title": "Resizing, leaks and dangling pointers",

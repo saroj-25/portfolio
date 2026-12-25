@@ -8,7 +8,7 @@ export const courses = [
     description:
       "Study all six units of the 2025 TU BCA-102 syllabus with interactive lessons, syntax, worked C programs, output quizzes and lab exercises.",
     guide:
-      "The 2025 TU BCA syllabus allocates 48 theory hours and 48 practical hours. Compile the practice programs with a C11 compiler. For older graphics.h examples, use a compatible graphics library. CSIT students can use the topic links for shared material.",
+      "The 2025 TU BCA syllabus allocates 48 theory hours and 48 practical hours. Compile the practice programs with a C11 compiler. Graphics exercises require a compatible BGI graphics library. Follow the official TU BCA-102 outline for unit order.",
     refs: [
       [
         "TU BCA 2025 · BCA-102 syllabus, pages 14–19",
@@ -19,14 +19,6 @@ export const courses = [
         "https://www.geeksforgeeks.org/c/getting-started-with-c/",
       ],
       ["Programiz · Learn C", "https://www.programiz.com/c-programming"],
-      [
-        "TU CSIT · C Programming",
-        "https://cdcsit.edu.np/wp-content/uploads/2023/05/B.Sc_.-CSIT-Syllabus-Grading_2079.pdf#page=11",
-      ],
-      [
-        "FWU · C Programming",
-        "https://cdc.fwu.edu.np/assets/uploads/curriculum/syllabus-1665988864-gsms.pdf#page=27",
-      ],
       [
         "TU · BCA syllabus by batch",
         "https://fohss.tu.edu.np/downloads?category=352",
@@ -42,16 +34,6 @@ export const courses = [
           "A function is declared and called, but its definition is missing from the build. Which stage typically reports the error?",
         answer:
           "The linker cannot resolve the function name. Compile its definition and include the object file in the link step.",
-      },
-      {
-        slug: "programming-techniques",
-        title: "Programming techniques",
-        summary:
-          "Top-down design splits a large task into smaller responsibilities. Bottom-up design starts with reusable operations and combines them into a program.",
-        question:
-          "How would you split a marksheet program so that the grading rules can change independently?",
-        answer:
-          "Read marks, calculate grades and display results in separate functions. Test the grading function with marks just above and below each threshold.",
       },
       {
         slug: "basics-of-c",

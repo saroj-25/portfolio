@@ -2,7 +2,7 @@ export const bcaUnits = [
   {
     number: 1,
     hours: 5,
-    title: "C language and programming basics",
+    title: "Introduction to C programming language and basics",
     topics: [
       "programming-languages",
       "basics-of-c",
@@ -27,7 +27,7 @@ export const bcaUnits = [
   {
     number: 2,
     hours: 11,
-    title: "Input, output and control structures",
+    title: "Input/Output and Control Structures",
     topics: ["input-output", "control-structures"],
     summary:
       "Read numbers and characters, select branches with if or switch, and trace nested loops. Compare break, continue and goto by tracking where execution resumes.",
@@ -48,10 +48,10 @@ export const bcaUnits = [
   {
     number: 3,
     hours: 11,
-    title: "Functions, arrays and strings",
+    title: "Functions, Arrays and String",
     topics: ["functions", "arrays"],
     summary:
-      "Write prototypes, pass arguments and trace recursion. Process vectors and matrices, pass arrays to functions and store multiple strings. Use the optional programming techniques lesson for modular design.",
+      "Write prototypes, pass arguments and trace recursion. Process vectors and matrices, pass arrays to functions and store multiple strings. Practise searching, sorting and matrix multiplication.",
     lab: "Write a function that totals each row of a marks matrix. Print the matching student name beside each total.",
     examples: [
       [
@@ -74,7 +74,7 @@ export const bcaUnits = [
   {
     number: 4,
     hours: 5,
-    title: "Structures, unions and enumerations",
+    title: "Structures, Unions and Enumerations",
     topics: ["structures"],
     summary:
       "Group related fields in a struct, work with nested records and pass records to functions. Compare shared union storage with separate struct fields. Use enum and typedef to name states and types.",
@@ -95,7 +95,7 @@ export const bcaUnits = [
   {
     number: 5,
     hours: 5,
-    title: "Pointers and memory management",
+    title: "Pointers and Memory Management",
     topics: ["pointers"],
     summary:
       "Trace addresses, dereference pointers and use pointer arithmetic within arrays. Allocate structures with malloc or calloc, resize with realloc and release memory with free.",
@@ -116,7 +116,7 @@ export const bcaUnits = [
   {
     number: 6,
     hours: 11,
-    title: "Files, command-line arguments and graphics",
+    title: "File Handling, Command-Line Arguments and Graphics",
     topics: ["file-handling", "graphics"],
     summary:
       "Read and write text and binary data, check errors and reposition a file cursor. Pass filenames to main. Draw shapes, apply colour and animate a moving object.",

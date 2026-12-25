@@ -180,6 +180,11 @@ export default async function UnitPage({ params }: Props) {
         />
       )}
       {isC && items && (
+        <>
+        <h2>Lecture notes</h2>
+        <Lessons key={u.slug} items={items} graphics={u.slug === "graphics"} />
+        <details className="c-classroom-board">
+          <summary>Open classroom teaching board</summary>
         <TeachingBoard
           key={u.slug}
           cards={content[u.slug as keyof typeof content]}
@@ -194,6 +199,8 @@ export default async function UnitPage({ params }: Props) {
             explain: [],
           }}
         />
+        </details>
+        </>
       )}
       {c.slug === "dbms" &&
         (u.slug === "creating-tables" || u.slug === "querying-data") && (
@@ -250,7 +257,7 @@ export default async function UnitPage({ params }: Props) {
           </div>
         </>
       )}
-      {items && (
+      {!isC && items && (
         <Lessons key={u.slug} items={items} graphics={u.slug === "graphics"} />
       )}
       {u.slug === "arrays" && <ArrayTrace />}
