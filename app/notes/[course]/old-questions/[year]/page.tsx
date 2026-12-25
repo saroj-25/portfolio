@@ -1,3 +1,4 @@
+import PdfViewer from "@/components/PdfViewer";
 import RelatedStudy from "@/app/notes/RelatedStudy";
 import { questionPdf } from "@/data/studyFolders";
 import { scans } from "@/data/scans";
@@ -159,7 +160,7 @@ export default async function YearPage({ params }: Props) {
       {scan && (
         <section id="exam">
           <h2>Original question paper</h2>
-          <iframe className="note-pdf" src={questionPdf(p.program, p.course, p.year)} title={p.name + " " + p.date + " question paper"} />
+          <PdfViewer file={questionPdf(p.program, p.course, p.year)!} title={p.name + " " + p.date + " question paper"} />
         </section>
       )}
       {p.rows.map((r, i) => (

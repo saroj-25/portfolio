@@ -1,4 +1,5 @@
 "use client";
+import PdfViewer from "@/components/PdfViewer";
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -25,7 +26,7 @@ export default function QuestionYear({ title, file, path, endpoint, coverage }: 
     <summary>{title}</summary>
     {open && <div className="document-content">
       {file ? <>
-        <iframe className="note-pdf" src={file} title={title + " question paper PDF"} />
+        <PdfViewer file={file} title={title + " question paper"} />
         <div className="note-reader-actions"><a href={file} download>Download PDF ↓</a></div>
       </> : <>
         <p>{coverage}</p>

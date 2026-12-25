@@ -1,4 +1,5 @@
 "use client";
+import PdfViewer from "@/components/PdfViewer";
 import { useId, useRef, useState } from "react";
 export default function NoteReader({
   file,
@@ -44,11 +45,7 @@ export default function NoteReader({
       </p>
       <div id={readerId} hidden={!open}>
         {open && (
-          <iframe
-            src={file + "#view=FitH"}
-            title={title + " — PDF notes"}
-            className="note-pdf"
-          />
+          <PdfViewer file={file} title={title} />
         )}
       </div>
       <dialog
@@ -64,10 +61,7 @@ export default function NoteReader({
           </button>
         </div>
         {teaching && (
-          <iframe
-            title={title + " — classroom"}
-            src={file + "#view=Fit&pagemode=none"}
-          />
+          <PdfViewer file={file} title={title + " classroom"} />
         )}
       </dialog>
     </div>

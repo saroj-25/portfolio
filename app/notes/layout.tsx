@@ -1,4 +1,5 @@
 import Continue from "./Continue";
+import StudyEmbed from "./StudyEmbed";
 import Link from "next/link";
 import "@/components/detail-page.css";
 import "./notes.css";
@@ -9,6 +10,7 @@ export default function NotesLayout({
 }) {
   return (
     <>
+      <StudyEmbed />
       <a className="skip-link" href="#notes-main">
         Skip to notes
       </a>
@@ -26,7 +28,7 @@ export default function NotesLayout({
         </nav>
       </header>
       <main id="notes-main" className="detail-page notes-page">
-        <Continue />
+        <div className="study-shell-chrome"><Continue /></div>
         {children}
         <aside className="study-author-card" aria-label="About this learning resource">
           <div>

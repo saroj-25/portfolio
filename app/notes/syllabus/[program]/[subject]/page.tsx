@@ -1,3 +1,4 @@
+import PdfViewer from "@/components/PdfViewer";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { syllabusFolders } from "@/data/studyFolders";
@@ -29,7 +30,7 @@ export default async function Page({ params }: Props) {
     <p>{c.code}</p>
     {p.id === "tu-bca" && c.semester > 2 && <p>The 2025 document provides the course table for this semester.</p>}
     {c.pdf && <>
-      <iframe className="note-pdf" src={c.pdf} title={c.title + " syllabus PDF"} />
+      <PdfViewer file={c.pdf} title={c.title + " syllabus"} />
       <div className="note-reader-actions">
         <a href={c.pdf} target="_blank" rel="noreferrer">Open PDF ↗</a>
         <a href={c.pdf.split("#")[0]} download>Download syllabus document ↓</a>

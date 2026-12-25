@@ -104,3 +104,9 @@ body:has(.lecture-screen[open]){overflow:hidden}
 .document-content li { margin-block: 10px; line-height: 1.6; }
 .document-content li img { display: block; max-width: 100%; height: auto; margin-block: 10px; }
 .document-folder[open] { width: 100%; }
+.notes-page:has([aria-label="Study file explorer"]) { max-width: 1440px; }
+html.study-embedded .detail-header,
+html.study-embedded .skip-link,
+html.study-embedded .study-shell-chrome,
+html.study-embedded .study-author-card { display: none !important; }
+html.study-embedded #notes-main { width: 100%; max-width: none; padding: 12px; margin: 0; }
