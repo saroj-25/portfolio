@@ -1,3 +1,6 @@
+import { bcaAi, BCA_AI_PATH } from "./bcaAi";
+import { aiNotes, AI_NOTES_PATH } from "./notes";
+import { courses as programmingCourses } from "./programmingCourses";
 import { cProgrammingPdfs } from "./cProgrammingPdfs";
 import { dbmsPapers } from "./dbmsPapers";
 import { dsaTracks, trackKeys, chapterPath, trackPath } from "./dsaCatalog";
@@ -39,6 +42,20 @@ export function explorerTree(scope: "notes" | "syllabus" | "questions" | "labs" 
             })), trackPath(t));
           }), "/notes/dsa/" + university);
       }), "/notes/dsa");
+    if (slug === "artificial-intelligence") return folder(id, name, [
+      folder(id + "/bca", "TU BCA · CACS410", bcaAi.map(u => ({
+        id: id + "/bca/unit-" + u.unit, name: "Unit " + u.unit + " · " + u.title, kind: "page" as const, href: u.path,
+      })), BCA_AI_PATH),
+      folder(id + "/tu-csit", "TU BSc CSIT · CSC266", aiNotes.map(u => ({
+        id: id + "/tu-csit/unit-" + u.unit, name: "Unit " + u.unit + " · " + u.title,
+        kind: "page" as const, href: AI_NOTES_PATH + "/" + u.slug,
+      })), AI_NOTES_PATH + "/tu-csit"),
+    ], AI_NOTES_PATH);
+    if (slug === "advanced-java") return folder(id, name,
+      programmingCourses.find(c => c.slug === slug)!.units.map((u, i) => ({
+        id: id + "/unit-" + (i + 1), name: "Unit " + (i + 1) + " · " + u.title,
+        kind: "page" as const, href: "/notes/advanced-java/" + u.slug,
+      })), "/notes/advanced-java");
     if (slug === "c-programming") return folder(id, name, bcaUnits.map((u) => {
       const chapter = id + "/chapter-" + u.number;
       const path = "/notes/bca-102/unit-" + u.number;

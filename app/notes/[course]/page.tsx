@@ -10,7 +10,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { courses } from "@/data/programmingCourses";
 import { notesMetadata } from "../metadata";
-import NoteReader from "@/components/NoteReader";
 import { References, Resource } from "./resources";
 
 type Props = { params: Promise<{ course: string }> };
@@ -88,9 +87,6 @@ export default async function CoursePage({ params }: Props) {
           Prepared by <Link href="/notes/author">Saroj Bhandari</Link> ·{" "}
           <a href="#guide">Course guide and references ↓</a>
         </p>
-        {c.slug === "advanced-java" && (
-          <NoteReader file="/notes/advanced-java/advanced-java-complete.pdf" title="Complete Advanced Java notes" />
-        )}
       </header>
       <a className="text-link" href="#questions">
         Past questions by year ↓
@@ -181,10 +177,7 @@ export default async function CoursePage({ params }: Props) {
         {c.slug === "advanced-java" && (
           <>
             <h3>BCA course outline · CACS354</h3>
-            <NoteReader
-              title="Advanced Java course outline"
-              file="/notes/advanced-java/course-outline.pdf"
-            />
+            <a href="/notes/advanced-java/course-outline.pdf" target="_blank" rel="noopener noreferrer">View course outline ↗</a>
           </>
         )}
         {c.slug === "data-structures-and-algorithms" && (

@@ -1,3 +1,4 @@
+import { bcaAi, BCA_AI_PATH } from "@/data/bcaAi";
 import { dbmsPapers } from "@/data/dbmsPapers";
 import { cProgrammingPdfs } from "@/data/cProgrammingPdfs";
 import { fwuSubjects } from "@/data/fwuStudy";
@@ -48,6 +49,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: SITE_URL + "/notes/tu-bsccsit-syllabus" },
     { url: SITE_URL + "/notes/tu-bca-syllabus" },
     { url: `${SITE_URL}${AI_NOTES_PATH}` },
+    { url: SITE_URL + BCA_AI_PATH },
+    { url: SITE_URL + AI_NOTES_PATH + "/tu-csit" },
+    ...bcaAi.map(u => ({ url: SITE_URL + u.path })),
     { url: SITE_URL + "/notes/advanced-java/advanced-java-complete.pdf" },
     { url: SITE_URL + "/notes/dbms/sql-practice.pdf" },
     ...courses
