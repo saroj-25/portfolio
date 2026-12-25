@@ -1,5 +1,5 @@
 import RelatedStudy from "@/app/notes/RelatedStudy";
-import ExamReader from "@/app/notes/ExamReader";
+import { questionPdf } from "@/data/studyFolders";
 import { scans } from "@/data/scans";
 import Link from "next/link";
 import Image from "next/image";
@@ -128,7 +128,7 @@ export default async function YearPage({ params }: Props) {
         {scan && (
           <div className="note-reader-actions">
             <a href="#exam">Read exam pages ↓</a>
-            <a href="#question-1">Hints ↓</a>
+            <a href="#question-1">Questions ↓</a>
           </div>
         )}
         <p className="detail-byline">
@@ -158,17 +158,8 @@ export default async function YearPage({ params }: Props) {
       </header>
       {scan && (
         <section id="exam">
-          <h2>Exam questions</h2>
-          <p>
-            Starts on the first page of this subject. Use Next to continue
-            through the semester papers.
-          </p>
-          <ExamReader
-            title={p.name + " " + p.date}
-            pages={scan.pages}
-            start={scan.starts[p.course]}
-            id={scan.id}
-          />
+          <h2>Original question paper</h2>
+          <iframe className="note-pdf" src={questionPdf(p.program, p.course, p.year)} title={p.name + " " + p.date + " question paper"} />
         </section>
       )}
       {p.rows.map((r, i) => (
@@ -188,7 +179,7 @@ export default async function YearPage({ params }: Props) {
             />
           )}
           <details className="lesson-check">
-            <summary>Show hint</summary>
+            <summary>Read explanation</summary>
             <p>{r.answer}</p>
             {r.example && (
               <pre tabIndex={0}>

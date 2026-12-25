@@ -5,6 +5,7 @@ import { scans } from "@/data/scans";
 import { SITE_URL } from "@/data/seo";
 import { notesMetadata } from "../../metadata";
 import styles from "../../study.module.css";
+import InlinePdf from "../../InlinePdf";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -87,8 +88,8 @@ export default async function Subject({ params }: Props) {
           Prepared by <Link href="/notes/author">Saroj Bhandari</Link>.
         </p>
         <div className={styles.row}>
-          <a href={s.source} target="_blank" rel="noreferrer">View subject syllabus PDF ↗</a>
-          <a href={s.source} download={s.slug + "-syllabus.pdf"}>Download syllabus PDF ↓</a>
+
+
           {s.sharedPath && (
             <Link href={s.sharedPath}>Full shared-topic lecture notes →</Link>
           )}
@@ -96,6 +97,7 @@ export default async function Subject({ params }: Props) {
           <Link href="#papers">Exam papers</Link>
         </div>
       </header>
+      <InlinePdf file={s.source} title="View subject syllabus PDF" />
       <section className={styles.panel}>
         <h2>Curriculum revision checklist</h2>
         <ul>

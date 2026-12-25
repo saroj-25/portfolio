@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { questionCatalog } from "@/data/questionCatalog";
 import { notesMetadata } from "../../../metadata";
 import s from "../../../study.module.css";
+import QuestionYear from "../../../QuestionYear";
+import { questionPdf } from "@/data/studyFolders";
 type Props = { params: Promise<{ program: string; subject: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -29,9 +31,10 @@ export default async function Page({ params }: Props) {
     </header>
     <section className={s.panel}>
       <h2>Questions by year</h2>
-      <div className={s.row}>{c.years.map((y) =>
-        <Link key={y.path} href={y.path}>{y.date} · {y.rows.length} questions →</Link>
-      )}</div>
+      {c.years.map((y) => <QuestionYear key={y.path} title={y.date}
+        file={questionPdf(p.exam, c.course, y.year)} path={y.path}
+        endpoint={"/notes/question-content/" + p.id + "/" + c.course + "/" + y.slug}
+        coverage={y.coverage ? "Available paper questions" : "Selected revision questions"} />)}
       {c.copies.length > 0 && <details>
         <summary>Scanned papers</summary>
         {c.copies.map((scan) => <p key={scan.path}><Link href={scan.path}>{scan.title} →</Link></p>)}

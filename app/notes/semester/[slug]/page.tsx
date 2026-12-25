@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { subjectSyllabus } from "@/data/syllabusPages";
 import { SubjectQuestions } from "../../SubjectQuestions";
+import InlinePdf from "../../InlinePdf";
 import { semesters } from "@/data/study";
 import { notesMetadata } from "../../metadata";
 import { SITE_URL } from "@/data/seo";
@@ -75,7 +76,7 @@ export default async function Semester({ params }: Props) {
           return <div key={c.code} className={s.panel}>
             <h3>{c.code} · {c.title}</h3>
             <div className={s.row}>
-              {pdf && <a href={pdf} target="_blank" rel="noreferrer">View syllabus ↗</a>}
+              {pdf && <InlinePdf file={pdf} title="View syllabus" />}
               <SubjectQuestions program={x.program.id} code={c.code} title={c.title} />
             </div>
           </div>;

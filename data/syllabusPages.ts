@@ -18,7 +18,9 @@ export const startPages = {
 export function subjectSyllabus(program: string, code: string): string | undefined {
   if (program === "tu-bca") {
     const c = bca.find((x) => x.code === code.replace(/^BCA /, ""));
-    return c ? "https://portal.tu.edu.np/downloads/2025_12_02_14_12_19.pdf#page=" + c.page : undefined;
+    if (!c) return undefined;
+    return c.semester <= 2 ? "/notes/syllabus/tu-bca-" + c.code + ".pdf"
+      : "/notes/syllabus/tu-bca.pdf#page=" + c.page;
   }
   const id: University = program === "fwu-csit" ? "fwu" : "tu";
   if (id === "fwu") return fwuSubjectPdf(code);
@@ -28,5 +30,5 @@ export function subjectSyllabus(program: string, code: string): string | undefin
     ...u.electives.filter((g) => g.semester === i + 1).flatMap((g) => g.options),
   ]);
   const index = lines.findIndex((line) => line.split(" ")[0] === code);
-  return index < 0 ? undefined : u.pdf + "#page=" + startPages[id][index];
+  return index < 0 ? undefined : "/notes/syllabus/tu-csit-p" + startPages[id][index] + ".pdf";
 }

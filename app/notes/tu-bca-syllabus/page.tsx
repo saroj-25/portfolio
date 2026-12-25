@@ -1,12 +1,14 @@
 import OpenSubject from "./OpenSubject";
 import { SubjectQuestions } from "../SubjectQuestions";
+import InlinePdf from "../InlinePdf";
+import { subjectSyllabus } from "@/data/syllabusPages";
 import { bcaUnits } from "@/data/bcaC";
 import Link from "next/link";
 import courses from "@/data/bcaStudy.json";
 
 import { notesMetadata } from "../metadata";
 import s from "../syllabus.module.css";
-const current = "https://portal.tu.edu.np/downloads/2025_12_02_14_12_19.pdf",
+const current = "/notes/syllabus/tu-bca.pdf",
   earlier =
     "https://portal.tu.edu.np/downloads/BCA_Syllabus-compressed_compre_2024_01_30_18_33_22.pdf";
 export const metadata = notesMetadata(
@@ -99,10 +101,8 @@ export default function Page() {
                       Revision notes
                     </small>
                     <p>{c.note}</p>
-                    <a href={current + "#page=" + c.page}>
-                      {n <= 2 ? "Detailed syllabus" : "2025 course table"} · p.{" "}
-                      {c.page} ↗
-                    </a>
+                    <InlinePdf file={subjectSyllabus("tu-bca", c.code)!}
+                      title={n <= 2 ? "View detailed syllabus" : "View course table"} />
                     {c.code !== "102" && c.prior > 0 && (
                       <a href={earlier + "#page=" + c.prior}>
                         Earlier subject outline · p. {c.prior} ↗

@@ -9,7 +9,7 @@ export default function NoteReader({
 }) {
   const readerId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   const [teaching, setTeaching] = useState(false);
   return (
     <div className="note-reader">

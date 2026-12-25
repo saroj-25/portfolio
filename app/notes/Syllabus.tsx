@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { fwuSubjectPdf } from "@/data/fwuStudy";
 import { syllabi, syllabusPath, type University } from "@/data/syllabi";
 import { notesMetadata } from "./metadata";
 import s from "./syllabus.module.css";
-import { startPages } from "@/data/syllabusPages";
+import { startPages, subjectSyllabus } from "@/data/syllabusPages";
 import { SubjectQuestions } from "./SubjectQuestions";
+import InlinePdf from "./InlinePdf";
 
 
 const hours: Record<string, number> = {
@@ -40,16 +40,10 @@ function Course({
   const key = code(line);
   return (
     <li>
-      <span>
+      <div>
         <small>{key}</small>
-        <a href={key.startsWith("CSIT.") ? fwuSubjectPdf(key) : pdf + "#page=" + page}>{line.slice(key.length + 1)} ↗</a>
-        {key.startsWith("CSIT.") && (
-          <small>
-            <a href={fwuSubjectPdf(key)} target="_blank" rel="noreferrer">View PDF ↗</a>
-            {" · "}
-            <a href={fwuSubjectPdf(key)} download={key.toLowerCase().replaceAll(".", "-") + "-syllabus.pdf"}>Download PDF ↓</a>
-          </small>
-        )}
+        <InlinePdf file={subjectSyllabus(key.startsWith("CSIT.") ? "fwu-csit" : "tu-csit", key)!}
+          title={line.slice(key.length + 1) + " · View syllabus"} />
         <small>
           Detailed syllabus · p. {page}
           {key === "CSIT.423.3"
@@ -57,7 +51,7 @@ function Course({
             : ""}
         </small>{" "}
         <SubjectQuestions program={key.startsWith("CSIT.") ? "fwu-csit" : "tu-csit"} code={key} title={line.slice(key.length + 1)} />
-      </span>
+      </div>
       <strong>{credits(line)} cr</strong>
     </li>
   );
@@ -94,7 +88,7 @@ export default function Syllabus({ id }: { id: University }) {
           university PDF.
         </p>
         <div className="note-reader-actions">
-          <a href={id === "fwu" ? "/notes/fwu-syllabus/bsccsit-2074.pdf" : u.pdf}>Full syllabus PDF ↗</a>
+          <a href={id === "fwu" ? "/notes/fwu-syllabus/bsccsit-2074.pdf" : "/notes/syllabus/tu-csit.pdf"}>Full syllabus PDF ↗</a>
           <Link href={syllabusPath(other)}>
             {other.toUpperCase()} syllabus →
           </Link>

@@ -1,15 +1,6 @@
-import Link from "next/link";
-import StudyNav from "../StudyNav";
+import SyllabusFolders from "../SyllabusFolders";
 import { notesMetadata } from "../metadata";
-export const metadata = notesMetadata("BCA and CSIT Syllabus by Semester | TU and FWU", "Choose TU BCA, TU BSc CSIT or FWU BSc CSIT to view subjects and syllabuses by semester.", "/notes/syllabus");
+export const metadata = notesMetadata("BCA and CSIT Syllabus by Subject | TU and FWU", "Read TU BCA, TU BSc CSIT and FWU BSc CSIT syllabuses by subject in the online PDF viewer.", "/notes/syllabus");
 export default function Page() {
-  return <>
-    <header className="detail-intro">
-      <p className="eyebrow">CURRICULUM</p>
-      <h1>Syllabus and semesters</h1>
-      <p>Choose a program and semester to view its subjects and syllabus.</p>
-    </header>
-    <StudyNav />
-    <Link href="/notes/tu-questions">Browse old questions by subject and year →</Link>
-  </>;
+  return <><h1>Subject syllabuses</h1><SyllabusFolders /></>;
 }

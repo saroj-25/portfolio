@@ -67,16 +67,7 @@ export default async function CoursePage({ params }: Props) {
           <a href="#guide">Course guide and references ↓</a>
         </p>
         {c.slug === "advanced-java" && (
-          <p>
-            <a
-              className="text-link"
-              href="/notes/advanced-java/advanced-java-complete.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Complete Advanced Java notes · 195 pages · PDF (27 MB) ↗
-            </a>
-          </p>
+          <NoteReader file="/notes/advanced-java/advanced-java-complete.pdf" title="Complete Advanced Java notes" />
         )}
       </header>
       <a className="text-link" href="#questions">

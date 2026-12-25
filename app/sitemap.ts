@@ -2,6 +2,7 @@ import { fwuSubjects } from "@/data/fwuStudy";
 import { bcaUnits } from "@/data/bcaC";
 import { guides } from "@/data/guides";
 import { questionCatalog } from "@/data/questionCatalog";
+import { syllabusFolders } from "@/data/studyFolders";
 import { semesters } from "@/data/study";
 import { scans } from "@/data/scans";
 import { examYears } from "@/data/examYears";
@@ -26,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: SITE_URL + "/notes/author" },
     { url: `${SITE_URL}/notes/tu-questions` },
     { url: SITE_URL + "/notes/syllabus" },
+    ...syllabusFolders.flatMap((p) => p.subjects.map((c) => ({ url: SITE_URL + c.path }))),
     ...questionCatalog.flatMap((p) => p.subjects.map((c) => ({ url: SITE_URL + c.path }))),
     { url: SITE_URL + "/notes/fwu-bsccsit-syllabus" },
     { url: SITE_URL + "/notes/tu-bsccsit-syllabus" },
