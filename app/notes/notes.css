@@ -117,3 +117,18 @@ html.study-embedded #notes-main { width: 100%; max-width: none; padding: 12px; m
   color: #245496; background: #f5f8fd; font-weight: 600;
 }
 .study-resource-links a[aria-current="page"] { background: #245496; color: white; }
+
+.study-header { align-items: center; }
+.study-header .study-brand { display: inline-flex; align-items: center; gap: 10px; }
+.study-brand img { object-fit: contain; flex-shrink: 0; }
+.study-brand span, .study-brand small { display: block; }
+.study-brand small { font-size: 12px; color: var(--muted); font-weight: 500; }
+.study-header .study-navigation { gap: 14px; align-items: center; }
+.study-navigation a[aria-current="page"] { color: var(--accent); text-decoration: underline; text-underline-offset: 5px; }
+.study-mobile-menu { display: none; }
+@media (max-width: 850px) {
+  .study-header .study-desktop-nav { display: none; }
+  .study-mobile-menu { display: block; }
+  .study-mobile-menu summary { cursor: pointer; font-weight: 600; }
+  .study-mobile-menu nav { margin-top: 12px; flex-wrap: wrap; }
+}

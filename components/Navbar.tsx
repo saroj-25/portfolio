@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { MotionToggle } from "./Motion";
 const sections = [
   "About",
@@ -20,6 +21,7 @@ export default function Navbar() {
   const [compact, setCompact] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
+  const teachingMenu = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     if (!open) return;
     const outside = (event: PointerEvent) => {
@@ -62,7 +64,16 @@ export default function Navbar() {
       cancelAnimationFrame(frame);
     };
   }, []);
+  useEffect(() => {
+    const closeOutside = (event: PointerEvent) => {
+      if (event.target instanceof Node && !teachingMenu.current?.contains(event.target) && teachingMenu.current)
+        teachingMenu.current.open = false;
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    return () => document.removeEventListener("pointerdown", closeOutside);
+  }, []);
   function closeMenu() {
+    if (teachingMenu.current) teachingMenu.current.open = false;
     setOpen(false);
   }
   return (
@@ -83,7 +94,21 @@ export default function Navbar() {
             }
           }}
         >
-          {sections.map((s) => (
+          {sections.map((s) => s === "Teaching" ? (
+            <details className="teaching-menu" key={s} ref={teachingMenu} onKeyDown={(e) => {
+              if (e.key === "Escape" && teachingMenu.current?.open) {
+                e.stopPropagation();
+                teachingMenu.current.open = false;
+                teachingMenu.current.querySelector("summary")?.focus();
+              }
+            }}>
+              <summary>Teaching <ChevronDown size={15} aria-hidden="true" /></summary>
+              <div className="teaching-menu-panel">
+                <a href="/#teaching" onClick={closeMenu}>Teaching overview</a>
+                <Link href="/notes" onClick={closeMenu}>Study notes</Link>
+              </div>
+            </details>
+          ) : (
             <a
               key={s}
               aria-current={active === s ? "location" : undefined}

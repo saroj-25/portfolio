@@ -2930,3 +2930,22 @@ textarea {
   .site-header .navigation.is-open { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px 20px; }
   .site-header .navigation a { padding: 10px 0; }
 }
+
+.teaching-menu { position: relative; }
+.teaching-menu > summary {
+  display: flex; align-items: center; gap: 4px; cursor: pointer;
+  list-style: none; font-size: 14px; color: var(--muted); padding: 5px 0;
+}
+.teaching-menu > summary::-webkit-details-marker { display: none; }
+.teaching-menu[open] > summary svg { transform: rotate(180deg); }
+.teaching-menu-panel {
+  position: absolute; top: calc(100% + 12px); left: -14px; z-index: 30;
+  min-width: 170px; padding: 6px; border: 1px solid var(--line);
+  border-radius: 10px; background: white; box-shadow: 0 8px 24px #26313918;
+}
+.site-header .teaching-menu-panel a { display: block; padding: 9px 10px; border-radius: 6px; white-space: nowrap; }
+.site-header .teaching-menu-panel a::after { display: none; }
+.site-header .teaching-menu-panel a:hover { background: #edf4fa; }
+@media (max-width: 1100px) {
+  .teaching-menu-panel { position: static; min-width: 0; margin-top: 4px; box-shadow: none; }
+}

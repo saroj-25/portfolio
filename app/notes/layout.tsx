@@ -1,5 +1,6 @@
 import Continue from "./Continue";
 import StudyEmbed from "./StudyEmbed";
+import StudyHeader from "./StudyHeader";
 import Link from "next/link";
 import "@/components/detail-page.css";
 import "./notes.css";
@@ -14,19 +15,7 @@ export default function NotesLayout({
       <a className="skip-link" href="#notes-main">
         Skip to notes
       </a>
-      <header className="detail-header">
-        <Link href="/">Saroj Bhandari</Link>
-        <nav className="study-navigation" aria-label="Study resources navigation">
-          <Link href="/notes">Notes</Link>
-          <Link href="/notes/syllabus">Syllabus</Link>
-          <Link href="/notes/questions">Old questions</Link>
-          <Link href="/notes/labs">Labs</Link>
-          <Link href="/notes/ai-search-visualizer">Visualizers</Link>
-          <Link href="/notes/practice">MCQ &amp; tools</Link>
-          <Link href="/notes/guides">Blog</Link>
-          <Link href="/notes/author">Author</Link>
-        </nav>
-      </header>
+      <StudyHeader />
       <main id="notes-main" className="detail-page notes-page">
         <div className="study-shell-chrome"><Continue /></div>
         {children}
