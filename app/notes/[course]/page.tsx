@@ -35,6 +35,17 @@ export default async function CoursePage({ params }: Props) {
   const isDsa = c.slug === "data-structures-and-algorithms";
   const isC = c.slug === "c-programming";
   const path = "/notes/" + c.slug;
+  if (isC) return <>
+    <Resource title={c.title} description={c.description} path={path} />
+    <nav className="detail-breadcrumb"><Link href="/notes">Notes</Link> / C Programming</nav>
+    <header className="detail-intro">
+      <p className="eyebrow">TU BCA · BCA-102 · 2025 SYLLABUS</p>
+      <h1>{c.title}</h1>
+      <p>{c.description}</p>
+      <p>By <Link href="/notes/author">Saroj Bhandari</Link></p>
+    </header>
+    <CSyllabus lessons={c.units} />
+  </>;
   return (
     <>
       <Resource title={c.title} description={c.description} path={path} />

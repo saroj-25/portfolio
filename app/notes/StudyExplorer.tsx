@@ -38,7 +38,7 @@ function readTrail(): Trail {
 function saveTrail(trail: Trail) {
   try { sessionStorage.setItem("study.explorer.trail", JSON.stringify(trail)); } catch { /* Storage is optional. */ }
 }
-export default function StudyExplorer({ root, initialFolder = "root" }: { root: ExplorerNode; initialFolder?: string }) {
+export default function StudyExplorer({ root, initialFolder = "root", folderOnly = false }: { root: ExplorerNode; initialFolder?: string; folderOnly?: boolean }) {
   const router = useRouter();
   const index = useMemo(() => indexTree(root), [root]);
   const [folder, setFolder] = useState(initialFolder);
@@ -174,7 +174,7 @@ export default function StudyExplorer({ root, initialFolder = "root" }: { root: 
   }
   function choose(node: ExplorerNode) {
     if (node.kind === "folder") navigate(node.id);
-    else {
+    else if (!folderOnly) {
       const parent = index.get(node.id)?.parents.at(-1) || folder;
       navigate(parent, node.id);
       setPreview(true);
@@ -222,8 +222,8 @@ export default function StudyExplorer({ root, initialFolder = "root" }: { root: 
       </nav>
       <label className={s.search}><Search size={17} /><input type="search" placeholder={"Search " + current.name}
         value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search this folder" /></label>
-      <button aria-label="Grid view" aria-pressed={view === "grid"} onClick={() => setView("grid")}><Grid2X2 size={18} /></button>
-      <button aria-label="List view" aria-pressed={view === "list"} onClick={() => setView("list")}><List size={19} /></button>
+      {!folderOnly && <><button aria-label="Grid view" aria-pressed={view === "grid"} onClick={() => setView("grid")}><Grid2X2 size={18} /></button>
+      <button aria-label="List view" aria-pressed={view === "list"} onClick={() => setView("list")}><List size={19} /></button></>}
     </div>
     <div ref={bodyRef} className={s.body} data-sidebar={sidebarOpen}
       style={{ "--sidebar-width": sidebarWidth + "px" } as CSSProperties}>
@@ -236,8 +236,8 @@ export default function StudyExplorer({ root, initialFolder = "root" }: { root: 
       </>}
       <div className={s.workspace}>
         <div className={s.heading}><h2>{query ? "Search results" : current.name}</h2><span>{results.length} items</span></div>
-        {current.href && <Link className={s.folderLink} href={current.href} prefetch={false}>Open folder page ↗</Link>}
-        {chosen && preview && <div className={s.paneControls}>
+        {!folderOnly && current.href && <Link className={s.folderLink} href={current.href} prefetch={false}>Open folder page ↗</Link>}
+        {!folderOnly && chosen && preview && <div className={s.paneControls}>
           <button type="button" aria-expanded={filesOpen} aria-controls="study-file-list" onClick={() => setFilesOpen(!filesOpen)}>
             <Columns2 size={16} /> {filesOpen ? "Collapse file list" : "Expand file list"}
           </button>
@@ -246,7 +246,7 @@ export default function StudyExplorer({ root, initialFolder = "root" }: { root: 
           style={{ "--files-width": filesWidth + "%" } as CSSProperties}>
           {filesOpen && <div id="study-file-list" className={s.files}>
             {results.length === 0 && <p>No matching items.</p>}
-            <div className={view === "grid" ? s.grid : s.list}>
+            <div className={folderOnly || view === "grid" ? s.grid : s.list}>
               {results.map((node) => {
                 const content = <>
                   {node.kind === "folder" ? <Folder className={s.folderIcon} size={view === "grid" ? 38 : 23} /> : <FileText className={s.fileIcon} size={view === "grid" ? 32 : 22} />}
@@ -255,7 +255,7 @@ export default function StudyExplorer({ root, initialFolder = "root" }: { root: 
                 </>;
                 return node.href ? <Link key={node.id} href={node.href} prefetch={false} className={s.item}
                   data-selected={selected === node.id} onClick={(e) => {
-                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (folderOnly && node.kind !== "folder")) return;
                     e.preventDefault(); choose(node);
                   }} onDoubleClick={() => { if (node.kind !== "folder") window.location.assign(node.href!); }}>
                   {content}
@@ -264,13 +264,13 @@ export default function StudyExplorer({ root, initialFolder = "root" }: { root: 
               })}
             </div>
           </div>}
-          {chosen && preview && filesOpen && <div className={s.filesDivider} role="separator" tabIndex={0}
+          {!folderOnly && chosen && preview && filesOpen && <div className={s.filesDivider} role="separator" tabIndex={0}
             aria-label="Resize file list and preview" aria-orientation="vertical" aria-valuemin={20} aria-valuemax={70} aria-valuenow={Math.round(filesWidth)}
             title="Drag to resize the file list"
             onPointerDown={(e) => resizeStart(e, "files")} onPointerMove={(e) => resizeMove(e, "files")}
             onPointerUp={resizeEnd} onPointerCancel={resizeEnd} onLostPointerCapture={resizeEnd} onKeyDown={(e) => resizeKey(e, "files")}
             onDoubleClick={() => setFilesWidth(35)} />}
-          {chosen && preview && <section className={s.preview} aria-label="File preview">
+          {!folderOnly && chosen && preview && <section className={s.preview} aria-label="File preview">
             <header><strong>{chosen.name}</strong><div className={s.previewActions}>
               <button type="button" aria-label={filesOpen ? "Collapse file list" : "Expand file list"} title={filesOpen ? "Collapse file list" : "Expand file list"}
                 aria-expanded={filesOpen} onClick={() => setFilesOpen(!filesOpen)}><Columns2 size={17} /></button>

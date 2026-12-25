@@ -411,3 +411,26 @@
 @media (max-width: 700px) {
   .reading-controls input[type="search"] { min-height: 44px; width: 100%; }
 }
+
+.c-folder-library { margin: 24px 0; }
+.c-folder-list { display: grid; gap: 10px; margin: 20px 0; }
+.c-folder, .c-folder-labs {
+  border: 1px solid #c9d8e9;
+  border-radius: 12px;
+  background: #fff;
+}
+.c-folder summary, .c-folder-labs, .c-folder-files a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+}
+.c-folder summary { cursor: pointer; list-style: none; }
+.c-folder summary::-webkit-details-marker { display: none; }
+.c-folder summary svg { flex-shrink: 0; color: #a16b20; fill: #f8d989; }
+.c-folder summary::after { content: "+"; margin-left: auto; color: #315b94; }
+.c-folder[open] summary::after { content: "−"; }
+.c-folder-files { border-top: 1px solid #dce5f0; padding: 4px 12px 8px 30px; }
+.c-folder-files a, .c-folder-labs { color: #24558c; text-decoration: none; }
+.c-folder-files a:hover, .c-folder-labs:hover { background: #edf4ff; border-radius: 10px; }
+.c-folder summary:focus-visible, .c-folder-files a:focus-visible, .c-folder-labs:focus-visible { outline: 2px solid #2868c7; outline-offset: 2px; }

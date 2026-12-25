@@ -19,7 +19,7 @@ async function find(params: Props["params"]) {
 }
 export async function generateMetadata({ params }: Props) {
   const u = await find(params);
-  return notesMetadata("BCA-102 Chapter " + u.number + " · " + u.title,
+  return notesMetadata("C Programming Notes · TU BCA-102 Chapter " + u.number + " · " + u.title,
     "TU BCA new syllabus C programming chapter notes, definitions, code and outputs. " + u.summary,
     "/notes/bca-102/unit-" + u.number);
 }
