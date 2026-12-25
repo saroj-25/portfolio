@@ -4,3 +4,6 @@
 .tools button:disabled { opacity: .45; cursor: default; }
 .area { width: 100%; height: clamp(320px, 65vh, 780px); overflow: auto; overflow-anchor: none; scroll-behavior: auto; scrollbar-gutter: stable; overscroll-behavior: contain; padding: 12px; box-sizing: border-box; min-height: 130px; }
 .area canvas { background: white; margin: 0 auto; max-width: none; box-shadow: 0 2px 9px #19365725; }
+.fallback object { display: block; width: 100%; height: max(240px, 48vh); margin-top: 12px; border: 0; }
+.fallback button { padding: 8px 12px; border: 1px solid #aabed7; border-radius: 7px; background: white; color: #173454; cursor: pointer; }
+.fallback a { text-decoration: underline; }
