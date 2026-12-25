@@ -110,3 +110,10 @@ html.study-embedded .skip-link,
 html.study-embedded .study-shell-chrome,
 html.study-embedded .study-author-card { display: none !important; }
 html.study-embedded #notes-main { width: 100%; max-width: none; padding: 12px; margin: 0; }
+
+.study-resource-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.study-resource-links a {
+  border: 1px solid #c5d3e3; border-radius: 9px; padding: 9px 14px;
+  color: #245496; background: #f5f8fd; font-weight: 600;
+}
+.study-resource-links a[aria-current="page"] { background: #245496; color: white; }

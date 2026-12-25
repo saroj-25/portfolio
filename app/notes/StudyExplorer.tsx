@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerE
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUp, ChevronDown, ChevronRight, FileText, Folder, FolderOpen, Grid2X2, Home, List, PanelLeftClose, PanelLeftOpen, Columns2, Search, X } from "lucide-react";
-import type { ExplorerNode } from "@/data/explorerTypes";
+import { folderRoute, type ExplorerNode } from "@/data/explorerTypes";
 import PdfViewer from "@/components/PdfViewer";
 import ExplorerQuestions from "./ExplorerQuestions";
 import s from "./explorer.module.css";
@@ -101,6 +101,15 @@ export default function StudyExplorer({ root, initialFolder = "root" }: { root: 
   useEffect(() => {
     function restore() {
       const params = new URLSearchParams(location.hash.slice(1));
+      const legacyFolder = params.get("folder");
+      if (root.id === "root" && legacyFolder && /^(syllabus|questions)(\/|$)/.test(legacyFolder)) {
+        const destination = folderRoute(legacyFolder);
+        if (destination) {
+          const file = params.get("file");
+          router.replace(destination + (file ? "#file=" + encodeURIComponent(file) : ""), { scroll: false });
+          return;
+        }
+      }
       const routeFolder = Array.from(index.values()).find((item) => item.node.route === location.pathname)?.node.id;
       const target = index.get(params.get("folder") || routeFolder || initialFolder);
       const id = target?.node.kind === "folder" ? target.node.id : root.id;
@@ -128,7 +137,7 @@ export default function StudyExplorer({ root, initialFolder = "root" }: { root: 
       window.removeEventListener("popstate", restore);
       window.removeEventListener("hashchange", restore);
     };
-  }, [index, root.id, initialFolder]);
+  }, [index, root.id, initialFolder, router]);
   const current = index.get(folder)?.node || root;
   const chosen = index.get(selected)?.node;
   const crumbs = [...(index.get(folder)?.parents || []), folder];

@@ -29,7 +29,7 @@ export default function Navbar() {
     const escape = (event: KeyboardEvent) => {
       if (event.key === "Escape") { setOpen(false); toggle.current?.focus(); }
     };
-    const desktop = window.matchMedia("(min-width: 951px)");
+    const desktop = window.matchMedia("(min-width: 1101px)");
     const resize = () => { if (desktop.matches) setOpen(false); };
     document.addEventListener("pointerdown", outside);
     document.addEventListener("keydown", escape);
@@ -95,6 +95,8 @@ export default function Navbar() {
             </a>
           ))}
           <Link href="/notes" onClick={closeMenu}>Study notes</Link>
+          <Link href="/notes/syllabus" onClick={closeMenu}>Syllabus</Link>
+          <Link href="/notes/questions" onClick={closeMenu}>Old questions</Link>
         </nav>
         <div className="nav-controls">
           <MotionToggle />

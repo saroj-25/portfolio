@@ -16,10 +16,10 @@ export default function NotesLayout({
       </a>
       <header className="detail-header">
         <Link href="/">Saroj Bhandari</Link>
-        <nav className="study-navigation" aria-label="Study library navigation">
+        <nav className="study-navigation" aria-label="Study resources navigation">
           <Link href="/notes">Notes</Link>
-          <Link href="/notes/syllabus">Syllabus &amp; semesters</Link>
-          <Link href="/notes/questions">Questions</Link>
+          <Link href="/notes/syllabus">Syllabus</Link>
+          <Link href="/notes/questions">Old questions</Link>
           <Link href="/notes/c-labs">Labs</Link>
           <Link href="/notes/ai-search-visualizer">Visualizers</Link>
           <Link href="/notes/practice">MCQ &amp; tools</Link>

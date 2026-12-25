@@ -2,7 +2,7 @@ import { library } from "@/app/notes/library";
 import { subjects } from "./examYears";
 import { syllabusFolders, questionPdf } from "./studyFolders";
 import { questionCatalog } from "./questionCatalog";
-import type { ExplorerNode } from "./explorerTypes";
+import { folderRoute, type ExplorerNode } from "./explorerTypes";
 
 const subjectsInOrder = [
   ["C Programming", "c-programming"],
@@ -12,22 +12,12 @@ const subjectsInOrder = [
   ["Artificial Intelligence (AI)", "artificial-intelligence"],
   ["Design and Analysis of Algorithms (DAA)", "design-and-analysis-of-algorithms"],
 ];
-function folderRoute(id: string) {
-  if (id === "root") return "/notes";
-  if (id === "syllabus") return "/notes/syllabus";
-  if (id === "questions") return "/notes/questions";
-  const syllabus = id.match(/^syllabus\/([^/]+)(?:\/semester-([0-9]+))?$/);
-  if (syllabus) return "/notes/syllabus/" + syllabus[1] + (syllabus[2] ? "/semester/" + syllabus[2] : "");
-  const questions = id.match(/^questions\/([^/]+)(?:\/([^/]+))?$/);
-  if (questions) return "/notes/questions/" + questions[1] + (questions[2] ? "/" + questions[2] : "");
-  return undefined;
-}
 const folder = (id: string, name: string, children: ExplorerNode[], href?: string): ExplorerNode => {
   const route = folderRoute(id);
   return { id, name, kind: "folder", children, href: route || href, route };
 };
 
-export function explorerTree(): ExplorerNode {
+export function explorerTree(scope: "notes" | "syllabus" | "questions" = "notes"): ExplorerNode {
   const entries = library();
   const notes = subjectsInOrder.map(([name, slug]) => {
     const items = entries.filter((e) => e.folder === subjects[slug] && ["Notes", "Labs", "PDF"].includes(e.kind));
@@ -76,9 +66,7 @@ export function explorerTree(): ExplorerNode {
       }), c.path);
     }));
   });
-  return folder("root", "Study library", [
-    ...notes,
-    folder("syllabus", "Syllabus", syllabus, "/notes/syllabus"),
-    folder("questions", "Old questions", questions, "/notes/tu-questions"),
-  ], "/notes");
+  if (scope === "syllabus") return folder("syllabus", "Syllabus", syllabus, "/notes/syllabus");
+  if (scope === "questions") return folder("questions", "Old questions", questions, "/notes/questions");
+  return folder("root", "Study notes", notes, "/notes");
 }
