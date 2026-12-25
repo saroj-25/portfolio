@@ -34,3 +34,6 @@
 .rod { min-height:125px; display:flex; flex-direction:column-reverse; align-items:center; justify-content:flex-start; gap:3px; border-bottom:4px solid #93acc2; background:linear-gradient(90deg,transparent 48%,#8ba2b5 48% 52%,transparent 52%); }
 .rod span { display:block; padding:3px; background:#dceaff; border-radius:5px; color:#173047; font-weight:700; }
 .rods [data-active=true] .rod span { background:#63e9bd; }
+.mstDiagram { display:block; width:100%; max-width:700px; margin:14px auto; }
+.mstLegend { font-size:.8rem; color:#c5d9e8; text-align:center; }
+.mstToggle { display:flex; align-items:center; justify-content:center; gap:8px; font-size:.85rem; }

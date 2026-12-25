@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import KruskalWalkthrough from "./KruskalWalkthrough";
 import CPractice from "@/app/notes/[course]/CPractice";
 import examples from "@/data/dsa.json";
 import { makeTrace, type Frame } from "@/data/dsaTraces";
@@ -63,6 +64,7 @@ export default function TraceViewer({ ids }: { ids: string[] }) {
         {traces.map((t,i)=><option value={i} key={t.id}>{t.title}</option>)}
       </select>
     </label>
+    {trace.id === "kruskal" ? <KruskalWalkthrough /> : <>
     <div className={s.board}>
       <div className={s.controls}><strong>Step {index+1} / {trace.frames.length}</strong><button onClick={()=>step(0)}>Restart</button></div>
       <progress value={index+1} max={trace.frames.length} aria-label="Trace progress" />
@@ -73,6 +75,7 @@ export default function TraceViewer({ ids }: { ids: string[] }) {
         <button disabled={index===trace.frames.length-1} onClick={()=>step(index+1)}>Next →</button>
       </div>
     </div>
+    </>}
     {example && <details><summary>Code example and output</summary>
       <label>Language <select value={language} onChange={e=>setLanguage(e.target.value as typeof language)}>
         <option>C</option><option>Java</option><option>Python</option>
@@ -80,8 +83,8 @@ export default function TraceViewer({ ids }: { ids: string[] }) {
       <CPractice code={example.codes[language]} file={{C:"main.c",Java:"Main.java",Python:"main.py"}[language]} />
       <pre className={s.slideText}>{example.out}</pre>
     </details>}
-    <details><summary>Read all trace steps</summary>
+    {trace.id !== "kruskal" && <details><summary>Read all trace steps</summary>
       <ol>{trace.frames.map((f,i)=><li key={i}><button onClick={()=>step(i)}>{f.action}</button> {f.detail}</li>)}</ol>
-    </details>
+    </details>}
   </section>;
 }
