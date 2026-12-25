@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cProgrammingPdfs } from "@/data/cProgrammingPdfs";
 
 const source = "https://www.tupapers.com/course/bca/first-semester/programming-in-c/";
 const papers = [
@@ -18,6 +19,15 @@ export default function CBcaPaperYears() {
     <p className="eyebrow">TU BCA · C PROGRAMMING</p>
     <h2 id="c-bca-paper-years">Question papers by year</h2>
     <p>Expand a year for a paraphrased revision question and hint. Read the full paper on TU Papers. Check the course code before studying.</p>
+    <h3>Available on-site PDFs</h3>
+    <div className="c-paper-years">
+      {cProgrammingPdfs.map((paper) => <div className="c-paper-year c-paper-content" key={paper.year}>
+        <p><strong>{paper.year} · CACS-151</strong></p>
+        <Link href={paper.path}>View paper here →</Link>
+        <p><a href={paper.file} download>Download PDF ↓</a></p>
+      </div>)}
+    </div>
+    <h3>Year-wise revision and reference papers</h3>
     <div className="c-paper-years">
       {papers.map((paper) => <details className="c-paper-year" key={paper.path}>
         <summary><strong>{paper.label}</strong><span>{paper.syllabus}</span></summary>
