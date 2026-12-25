@@ -1,5 +1,6 @@
 import { cLabs } from "./cLabs";
 import dsa from "./dsa.json";
+import { chapterPath } from "./dsaCatalog";
 import java from "./javaLessons.json";
 
 export const labSubjects = [
@@ -17,10 +18,9 @@ export const labSubjects = [
     name: "Data Structures and Algorithms",
     description: "Step-by-step DSA labs with C, Java and Python examples.",
     items: dsa.filter((topic) => topic.lab).sort((a, b) => a.lab - b.lab).map((topic) => {
-      const position = dsa.filter((t) => t.unit === topic.unit).indexOf(topic) + 1;
       return {
         title: "Lab " + topic.lab + " · " + topic.title,
-        href: "/notes/data-structures-and-algorithms/" + topic.unit + "#concept-" + position,
+        href: chapterPath("tu-bca", [0,2,3,5,6,8,9,10,10][topic.lab]) + "#traces",
       };
     }),
   },

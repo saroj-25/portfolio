@@ -1,3 +1,4 @@
+import { dsaTracks, trackKeys, chapterPath, trackPath } from "@/data/dsaCatalog";
 import { fwuSubjects } from "@/data/fwuStudy";
 import { bcaUnits } from "@/data/bcaC";
 import { semesters } from "@/data/study";
@@ -59,6 +60,15 @@ export function library() {
     const units =
       courses.find((c) => c.slug === slug)?.units ??
       (slug === "artificial-intelligence" ? aiNotes : daaNotes);
+    if (slug === "data-structures-and-algorithms") {
+      add(name, "Notes", "DSA university folders", base, "TU BCA CSIT FWU");
+      for (const track of trackKeys) {
+        add(name, "Notes", dsaTracks[track].label + " DSA", trackPath(track), "data structures algorithms", dsaTracks[track].label);
+        dsaTracks[track].chapters.forEach((title,i) => add(name, "Notes", "Unit " + (i+1) + " · " + title,
+          chapterPath(track,i+1), dsaTracks[track].label + " DSA diagrams tracing", dsaTracks[track].label));
+      }
+      continue;
+    }
     if (slug === "c-programming") {
       const keywords =
         tags[slug] + " BCA 102 TU 2025 semester 1 first semester";
@@ -97,12 +107,11 @@ export function library() {
   for (const lab of cLabs)
     add(c, "Labs", "Lab " + lab.number + " · " + lab.title, lab.path, lab.summary, "Chapter " + lab.unit);
   for (const t of dsa.filter((t) => t.lab).sort((a, b) => a.lab - b.lab)) {
-    const index = dsa.filter((x) => x.unit === t.unit).indexOf(t) + 1;
     add(
       algorithms,
       "Labs",
       "Lab " + t.lab + " · " + t.title,
-      "/notes/data-structures-and-algorithms/" + t.unit + "#concept-" + index,
+      chapterPath("tu-bca", [0,2,3,5,6,8,9,10,10][t.lab]) + "#traces",
       "C Java Python " + t.task,
     );
   }

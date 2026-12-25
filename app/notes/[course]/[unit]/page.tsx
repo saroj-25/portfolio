@@ -107,6 +107,11 @@ export async function generateMetadata({ params }: Props) {
 export default async function UnitPage({ params }: Props) {
   const { c, u, base, path, title, prev, next, isC, group, label } =
     await lesson(params);
+  if (c.slug === "data-structures-and-algorithms") {
+    const order = ["introduction","stacks","queues","lists","linked-lists","recursion","trees","sorting","searching","graphs","algorithms"];
+    const slug = u.slug === "introduction" ? "introduction" : u.slug;
+    permanentRedirect("/notes/dsa/tu/bca/unit-" + (order.indexOf(slug) + 1 || 1));
+  }
   if (isC) permanentRedirect(group ? "/notes/bca-102/unit-" + group.number : "/notes/c-programming");
   const demos =
     c.slug === "data-structures-and-algorithms"

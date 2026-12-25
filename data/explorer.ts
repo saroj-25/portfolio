@@ -1,3 +1,4 @@
+import { dsaTracks, trackKeys, chapterPath, trackPath } from "./dsaCatalog";
 import { bcaUnits } from "./bcaC";
 import { library } from "@/app/notes/library";
 import { subjects } from "./examYears";
@@ -24,6 +25,18 @@ export function explorerTree(scope: "notes" | "syllabus" | "questions" | "labs" 
   const notes = subjectsInOrder.map(([name, slug]) => {
     const items = entries.filter((e) => e.folder === subjects[slug] && ["Notes", "PDF"].includes(e.kind));
     const id = "notes/" + slug;
+    if (slug === "data-structures-and-algorithms") return folder(id, name,
+      ["tu", "fwu"].map((university) => {
+        const uni = id + "/" + university;
+        return folder(uni, university === "tu" ? "Tribhuvan University (TU)" : "Far Western University (FWU)",
+          trackKeys.filter(t => dsaTracks[t].university === university).map(t => {
+            const program = uni + "/" + dsaTracks[t].program;
+            return folder(program, dsaTracks[t].label, dsaTracks[t].chapters.map((title, i) => ({
+              id: program + "/unit-" + (i+1), name: "Unit " + (i+1) + " · " + title,
+              kind: "page" as const, href: chapterPath(t, i+1),
+            })), trackPath(t));
+          }), "/notes/dsa/" + university);
+      }), "/notes/dsa");
     if (slug === "c-programming") return folder(id, name, bcaUnits.map((u) => {
       const chapter = id + "/chapter-" + u.number;
       const path = "/notes/bca-102/unit-" + u.number;

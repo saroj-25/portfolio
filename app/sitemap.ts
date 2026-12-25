@@ -1,4 +1,5 @@
 import { fwuSubjects } from "@/data/fwuStudy";
+import { dsaTracks, trackKeys, trackPath, chapterPath } from "@/data/dsaCatalog";
 import { cLabs } from "@/data/cLabs";
 import { bcaUnits } from "@/data/bcaC";
 import { guides } from "@/data/guides";
@@ -58,6 +59,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...guides.map((g) => "/notes/guides/" + g.slug),
       ...semesters.map((x) => x.path),
     ].map((path) => ({ url: SITE_URL + path })),
+    ...["/notes/dsa", "/notes/dsa/tu", "/notes/dsa/fwu"].map(p => ({ url: SITE_URL + p })),
+    ...trackKeys.flatMap(t => [
+      { url: SITE_URL + trackPath(t) },
+      ...dsaTracks[t].chapters.map((_,i) => ({ url: SITE_URL + chapterPath(t,i+1) })),
+    ]),
     ...bcaUnits.map((u) => ({
       url: SITE_URL + "/notes/bca-102/unit-" + u.number,
     })),
@@ -68,7 +74,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...examYears.map((e) => ({ url: SITE_URL + e.path })),
     ...courses.flatMap((c) => [
       { url: SITE_URL + "/notes/" + c.slug },
-      ...(c.slug === "c-programming" ? [] : c.units).map((u) => ({
+      ...(["c-programming", "data-structures-and-algorithms"].includes(c.slug) ? [] : c.units).map((u) => ({
         url: SITE_URL + "/notes/" + c.slug + "/" + u.slug,
       })),
     ]),
