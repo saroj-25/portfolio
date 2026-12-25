@@ -2,6 +2,7 @@ import { library } from "@/app/notes/library";
 import { subjects } from "./examYears";
 import { syllabusFolders, questionPdf } from "./studyFolders";
 import { questionCatalog } from "./questionCatalog";
+import { labSubjects } from "./labFolders";
 import { folderRoute, type ExplorerNode } from "./explorerTypes";
 
 const subjectsInOrder = [
@@ -17,10 +18,10 @@ const folder = (id: string, name: string, children: ExplorerNode[], href?: strin
   return { id, name, kind: "folder", children, href: route || href, route };
 };
 
-export function explorerTree(scope: "notes" | "syllabus" | "questions" = "notes"): ExplorerNode {
+export function explorerTree(scope: "notes" | "syllabus" | "questions" | "labs" = "notes"): ExplorerNode {
   const entries = library();
   const notes = subjectsInOrder.map(([name, slug]) => {
-    const items = entries.filter((e) => e.folder === subjects[slug] && ["Notes", "Labs", "PDF"].includes(e.kind));
+    const items = entries.filter((e) => e.folder === subjects[slug] && ["Notes", "PDF"].includes(e.kind));
     const id = "notes/" + slug;
     const file = (e: typeof items[number], key: string): ExplorerNode => ({
       id: key, name: e.title, kind: e.href.endsWith(".pdf") ? "pdf" : "page",
@@ -66,6 +67,12 @@ export function explorerTree(scope: "notes" | "syllabus" | "questions" = "notes"
       }), c.path);
     }));
   });
+  if (scope === "labs") return folder("labs", "Labs", labSubjects.map((subject) =>
+    folder("labs/" + subject.slug, subject.name, subject.items.map((item, i) => ({
+      id: "labs/" + subject.slug + "/item-" + (i + 1),
+      name: item.title, kind: "page", href: item.href,
+    })))
+  ));
   if (scope === "syllabus") return folder("syllabus", "Syllabus", syllabus, "/notes/syllabus");
   if (scope === "questions") return folder("questions", "Old questions", questions, "/notes/questions");
   return folder("root", "Study notes", notes, "/notes");

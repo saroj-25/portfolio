@@ -287,7 +287,7 @@ export default async function UnitPage({ params }: Props) {
         </Link>
       )}
       {j && (
-        <div className="c-lab">
+        <div className="c-lab" id="lab-assignment">
           <h3>Lab assignment</h3>
           <p>{j.lab}</p>
         </div>

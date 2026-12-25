@@ -20,7 +20,7 @@ export default function NotesLayout({
           <Link href="/notes">Notes</Link>
           <Link href="/notes/syllabus">Syllabus</Link>
           <Link href="/notes/questions">Old questions</Link>
-          <Link href="/notes/c-labs">Labs</Link>
+          <Link href="/notes/labs">Labs</Link>
           <Link href="/notes/ai-search-visualizer">Visualizers</Link>
           <Link href="/notes/practice">MCQ &amp; tools</Link>
           <Link href="/notes/guides">Blog</Link>

@@ -117,7 +117,7 @@ export default function SemesterGuide({ course }: { course: string }) {
 
 export function SqlLesson() {
   return (
-    <section className="notes-course-guide">
+    <section className="notes-course-guide" id="sql-lab">
       <h2>SQL lab · Count reservations</h2>
       <p>
         Use a fresh SQLite database with autocommit enabled. Run each step in sequence. Mina has two

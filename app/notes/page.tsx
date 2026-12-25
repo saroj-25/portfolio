@@ -18,6 +18,7 @@ export default function Notes() {
       <Link href="/notes" aria-current="page">Study notes</Link>
       <Link href="/notes/syllabus">Syllabus ↗</Link>
       <Link href="/notes/questions">Old questions ↗</Link>
+      <Link href="/notes/labs">Labs ↗</Link>
     </nav>
     <StudyExplorer root={explorerTree()} />
   </>;

@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 export default function ExplorerFolderPage({ folder, title, description }: {
   folder: string; title: string; description: string;
 }) {
-  const root = explorerTree(folder.startsWith("syllabus") ? "syllabus" : "questions");
+  const root = explorerTree(folder.startsWith("labs") ? "labs" : folder.startsWith("syllabus") ? "syllabus" : "questions");
   function find(node: ExplorerNode, parents: ExplorerNode[]): ExplorerNode[] | undefined {
     if (node.id === folder) return [...parents, node];
     for (const child of node.children || []) {

@@ -1,6 +1,7 @@
 import { fwuSubjects } from "@/data/fwuStudy";
 import { bcaUnits } from "@/data/bcaC";
 import { guides } from "@/data/guides";
+import { labSubjects } from "@/data/labFolders";
 import { questionCatalog } from "@/data/questionCatalog";
 import { syllabusFolders } from "@/data/studyFolders";
 import { semesters } from "@/data/study";
@@ -27,6 +28,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: SITE_URL + "/notes/author" },
     { url: SITE_URL + "/notes/syllabus" },
     { url: SITE_URL + "/notes/questions" },
+    { url: SITE_URL + "/notes/labs" },
+    ...labSubjects.map((s) => ({ url: SITE_URL + "/notes/labs/" + s.slug })),
     ...syllabusFolders.flatMap((p) => [
       { url: SITE_URL + "/notes/syllabus/" + p.id },
       { url: SITE_URL + "/notes/questions/" + p.id },
