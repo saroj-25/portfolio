@@ -87,7 +87,8 @@ export default async function Subject({ params }: Props) {
           Prepared by <Link href="/notes/author">Saroj Bhandari</Link>.
         </p>
         <div className={styles.row}>
-          <a href={s.source}>Official detailed syllabus ↗</a>
+          <a href={s.source} target="_blank" rel="noreferrer">View subject syllabus PDF ↗</a>
+          <a href={s.source} download={s.slug + "-syllabus.pdf"}>Download syllabus PDF ↓</a>
           {s.sharedPath && (
             <Link href={s.sharedPath}>Full shared-topic lecture notes →</Link>
           )}

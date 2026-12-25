@@ -28,6 +28,8 @@ const shared = new Set([
   "artificial-intelligence",
   "advanced-java",
 ]);
+export const fwuSubjectPdf = (code: string) =>
+  "/notes/fwu-syllabus/" + code.toLowerCase().replaceAll(".", "-") + ".pdf";
 export const fwuStudyPath = (code: string) =>
   "/notes/fwu-subjects/" + code.toLowerCase().replaceAll(".", "-");
 export const fwuSubjects = syllabi.fwu.semesters
@@ -44,6 +46,7 @@ export const fwuSubjects = syllabi.fwu.semesters
       ),
   ])
   .map(({ line, elective, semester }, index) => {
+    if (!pages[index]) throw new Error("Missing FWU syllabus page");
     const [code, ...rest] = line.split(" ");
     const name = rest.join(" ").replace(/ \(3 theory \+ 1 practical\)$/, "");
     const subject =
@@ -61,7 +64,7 @@ export const fwuSubjects = syllabi.fwu.semesters
       subject,
       path: fwuStudyPath(code),
       slug: code.toLowerCase().replaceAll(".", "-"),
-      source: syllabi.fwu.pdf + "#page=" + pages[index],
+      source: fwuSubjectPdf(code),
       sharedPath: shared.has(subject) ? "/notes/" + subject : undefined,
       ...content[code as keyof typeof content],
       papers: examYears.filter(
