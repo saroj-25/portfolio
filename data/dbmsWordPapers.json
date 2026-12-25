@@ -1,0 +1,511 @@
+{
+  "2020": [
+    {
+      "type": "paragraph",
+      "text": "Tribhuvan University"
+    },
+    {
+      "type": "paragraph",
+      "text": "Faculty of Humanities & Social Sciences"
+    },
+    {
+      "type": "paragraph",
+      "text": "OFFICE OF THE DEAN"
+    },
+    {
+      "type": "paragraph",
+      "text": "2020"
+    },
+    {
+      "type": "paragraph",
+      "text": "Bachelor in Computer Applications \t\t\t\t\t\tFull Marks: 60"
+    },
+    {
+      "type": "paragraph",
+      "text": "Course Title: Database Management System \t\t\t\t\tPass Marks: 24"
+    },
+    {
+      "type": "paragraph",
+      "text": "Code No: CACS225\t\t\t\t\t\t\t\tTime: 3 hours"
+    },
+    {
+      "type": "paragraph",
+      "text": "Semester: IV"
+    },
+    {
+      "type": "paragraph",
+      "text": "Candidates are required to answer the questions in their own words as far as possible."
+    },
+    {
+      "type": "paragraph",
+      "text": "Group B"
+    },
+    {
+      "type": "paragraph",
+      "text": "Attempt any SIX questions. [6x5=30]"
+    },
+    {
+      "type": "paragraph",
+      "text": "What is a database? Discuss the importance of DBMS. [l+4]"
+    },
+    {
+      "type": "paragraph",
+      "text": "Define union compatibility. Given the following relations, show the resulting relation of Director Actor and Actor Director? [2+3]"
+    },
+    {
+      "type": "paragraph",
+      "text": "Director\t\t\t\t\t\t\t\tActor"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          [
+            {
+              "type": "paragraph",
+              "text": "Fname"
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "text": "Lname"
+            }
+          ],
+          [],
+          [
+            {
+              "type": "paragraph",
+              "text": "Firstname"
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "text": "Lastname"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "paragraph",
+              "text": "Deepak"
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "text": "Giri"
+            }
+          ],
+          [],
+          [
+            {
+              "type": "paragraph",
+              "text": "Deepak"
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "text": "Giri"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "paragraph",
+              "text": "Bhuwan"
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "text": "KC"
+            }
+          ],
+          [],
+          [
+            {
+              "type": "paragraph",
+              "text": "Rajesh"
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "text": "Hamal"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "paragraph",
+              "text": "Dipendra"
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "text": "Khanal"
+            }
+          ],
+          [],
+          [
+            {
+              "type": "paragraph",
+              "text": "Bhuwan"
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "text": "KC"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "How Order by and Group BY Having Clause in SQL are different? Illustrate with suitable examples. [3+2]"
+    },
+    {
+      "type": "paragraph",
+      "text": "Why is normalization needed? When is any relation said to be in 1NF and 2NF? [1+4]"
+    },
+    {
+      "type": "paragraph",
+      "text": "How is the cost of query measured during query processing? Construct query expression tree for the relational algebra query; [3+2]"
+    },
+    {
+      "type": "paragraph",
+      "text": "FName LName, Address(DName=”Researh” (Department Dnumber=fno (Employee * Works_on )))"
+    },
+    {
+      "type": "paragraph",
+      "text": "How is wait-for-graph constructed? -How can you use it to detect deadlocks in a schedule of transactions? Support your answer with an example. [2+2+1]"
+    },
+    {
+      "type": "paragraph",
+      "text": "How are read and write operations performed in a transaction? List the various states where transactions can enter. [3+2]"
+    },
+    {
+      "type": "paragraph",
+      "text": "How are read and write operations performed in a transaction? List the various states where transactions can enter into. [3+2]"
+    },
+    {
+      "type": "paragraph",
+      "text": "Group C"
+    },
+    {
+      "type": "paragraph",
+      "text": "Attempt any TWO questions. [2x10 = 20]"
+    },
+    {
+      "type": "paragraph",
+      "text": "Given the schema as below, write relational algebra and SQL queries for following; [10]"
+    },
+    {
+      "type": "paragraph",
+      "text": "Sailors(sid, sname. rating, age)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Boats(bid, bname, colour)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Reserves(sid, bid, reservedate)"
+    },
+    {
+      "type": "paragraph",
+      "text": "a) Find name, rating and age of all the sailors."
+    },
+    {
+      "type": "paragraph",
+      "text": "b) Find the name and color of boats having color blue."
+    },
+    {
+      "type": "paragraph",
+      "text": "c) Find name of the boats reserved on date 2021/07/20."
+    },
+    {
+      "type": "paragraph",
+      "text": "d) Find the names of boats and sailors who have reserved boats having color green."
+    },
+    {
+      "type": "paragraph",
+      "text": "e) Use Left and Right Outer Join between Sailors and Reserves."
+    },
+    {
+      "type": "paragraph",
+      "text": "11. a) Design an ER diagram of your choice. The ER diagram should contain at least five entities."
+    },
+    {
+      "type": "paragraph",
+      "text": "Out of those entities, one should be weak entity. Your entities should have appropriate"
+    },
+    {
+      "type": "paragraph",
+      "text": "attributes including primary key attributes, if any. There should be presence of one to one"
+    },
+    {
+      "type": "paragraph",
+      "text": "relationship, one to many relationship and many to many relationships in your ER diagram."
+    },
+    {
+      "type": "paragraph",
+      "text": "       b) Convert the ER diagram in Q9 a. into equivalent relational tables."
+    },
+    {
+      "type": "paragraph",
+      "text": "12. Define stored procedures and triggers. How they are applicable in database? Illustrate with"
+    },
+    {
+      "type": "paragraph",
+      "text": "      examples, how can you create before and after triggers on INSERT query. [3+2+5]"
+    }
+  ],
+  "2021": [
+    {
+      "type": "paragraph",
+      "text": " Tribhuvan University"
+    },
+    {
+      "type": "image",
+      "src": "/notes/exams/dbms/2021-image-1.jpeg"
+    },
+    {
+      "type": "paragraph",
+      "text": "Faculty of Humanities & Social Sciences OFFICE OF THE DEAN"
+    },
+    {
+      "type": "paragraph",
+      "text": "2021"
+    },
+    {
+      "type": "paragraph",
+      "text": "Bachelor in Computer Applications"
+    },
+    {
+      "type": "paragraph",
+      "text": "Course Title: Database Management System"
+    },
+    {
+      "type": "paragraph",
+      "text": "Code No: CACS255"
+    },
+    {
+      "type": "paragraph",
+      "text": "Semester: IV"
+    },
+    {
+      "type": "paragraph",
+      "text": "\nFull Marks: 60"
+    },
+    {
+      "type": "paragraph",
+      "text": "Pass Marks: 24"
+    },
+    {
+      "type": "paragraph",
+      "text": "Time: 3 hours"
+    },
+    {
+      "type": "paragraph",
+      "text": "Candidates are required to answer the questions in their own words as far as possible."
+    },
+    {
+      "type": "paragraph",
+      "text": "Group B"
+    },
+    {
+      "type": "paragraph",
+      "text": "\tAttempt any SIX questions.\t(6x5 = 30)"
+    },
+    {
+      "type": "paragraph",
+      "text": "\t2. What is DBMS? Describe the advantages and disadvantages of using DBMS.\t(1+4]"
+    },
+    {
+      "type": "paragraph",
+      "text": "\t3.  Describe 3-schema architecture of database.\t[5]"
+    },
+    {
+      "type": "paragraph",
+      "text": "\t4. What are roles and responsibilities of DBA?\t[5]"
+    },
+    {
+      "type": "paragraph",
+      "text": "\t5.  Why indexing is essential in database? Differentiate dense index from sparse index with suitable example.\t(1+4]"
+    },
+    {
+      "type": "paragraph",
+      "text": "What are the states of transaction model? Describe the ACID properties of transaction.    [2+3]  7. Describe the use of ER diagram. Draw an ER diagram for a university to design a database for it."
+    },
+    {
+      "type": "paragraph",
+      "text": "8. What is DDL and DML queries?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Consider the following relation."
+    },
+    {
+      "type": "paragraph",
+      "text": "\n[3+2]"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          [
+            {
+              "type": "paragraph",
+              "text": "Customer name"
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "text": "Loan number"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "paragraph",
+              "text": "X"
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "text": "L01"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "paragraph",
+              "text": "Y"
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "text": "L02"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Relation Borrower"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          [
+            {
+              "type": "paragraph",
+              "text": "Loan number"
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "text": "Branch name "
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "text": "Amount"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "paragraph",
+              "text": "L01"
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "text": "B1"
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "text": "5000"
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "type": "paragraph",
+              "text": "L02"
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "text": "B2"
+            }
+          ],
+          [
+            {
+              "type": "paragraph",
+              "text": "6000"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Relation loan"
+    },
+    {
+      "type": "paragraph",
+      "text": "Write a relational algebra expression to find all customer who taken loan from branch \"BI\"."
+    },
+    {
+      "type": "paragraph",
+      "text": "Group C"
+    },
+    {
+      "type": "paragraph",
+      "text": "\tAttempt any TWO questions.\t[2x10 = 20)"
+    },
+    {
+      "type": "paragraph",
+      "text": "\t\t9.\tDefine normalization. Describe the importance of normalization in DBMS. Describe INF, 2NF and 3NF with examples.\t(2+2+6]"
+    },
+    {
+      "type": "paragraph",
+      "text": "10.  Differentiate between stored procedure and trigger.  Why concurrency control is needed?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Describe timestamp based concurrency protocol.  (2+2+6]"
+    },
+    {
+      "type": "paragraph",
+      "text": "11. What is data model? What are its types? Describe the structure of database. (2+4+4]"
+    }
+  ]
+}

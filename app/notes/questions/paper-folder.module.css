@@ -1,0 +1,19 @@
+.folder { margin: 20px 0 32px; }
+.heading { margin-bottom: 16px; }
+.heading p { color: #42627e; font-size: .85rem; font-weight: 700; letter-spacing: .08em; }
+.heading h1 { margin: 4px 0; }
+.panes { display: grid; grid-template-columns: minmax(145px, 210px) minmax(0, 1fr); border: 1px solid #c5d4e3; border-radius: 14px; overflow: hidden; background: #fff; }
+.files { display: flex; flex-direction: column; gap: 7px; padding: 14px; background: #f1f6fb; border-right: 1px solid #c5d4e3; }
+.files strong { color: #37536d; font-size: .85rem; margin-bottom: 4px; }
+.files button { text-align: left; padding: 11px; border: 1px solid transparent; border-radius: 9px; color: #173c63; background: transparent; cursor: pointer; font: inherit; }
+.files button:hover, .files button[aria-pressed="true"] { border-color: #a7c3e4; background: #dceafb; }
+.files button small { float: right; font-size: .72rem; }
+.preview { min-width: 0; padding: 12px; }
+.toolbar { display: flex; gap: 10px; justify-content: space-between; flex-wrap: wrap; align-items: center; padding: 4px 0 12px; }
+.toolbar a { color: #18549a; font-size: .85rem; text-decoration: underline; }
+@media (max-width: 640px) {
+  .panes { grid-template-columns: minmax(0, 1fr); }
+  .files { flex-direction: row; flex-wrap: wrap; align-items: center; border-right: 0; border-bottom: 1px solid #c5d4e3; padding: 9px; }
+  .files strong { width: 100%; }
+  .preview { padding: 7px; }
+}

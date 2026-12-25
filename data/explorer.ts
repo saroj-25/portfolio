@@ -1,3 +1,5 @@
+import { cProgrammingPdfs } from "./cProgrammingPdfs";
+import { dbmsPapers } from "./dbmsPapers";
 import { dsaTracks, trackKeys, chapterPath, trackPath } from "./dsaCatalog";
 import { bcaUnits } from "./bcaC";
 import { library } from "@/app/notes/library";
@@ -81,6 +83,13 @@ export function explorerTree(scope: "notes" | "syllabus" | "questions" | "labs" 
     const id = "questions/" + p.id;
     return folder(id, p.name, p.subjects.map((c) => {
       const subject = id + "/" + c.course;
+      const uploads = p.id === "tu-bca"
+        ? c.course === "c-programming" ? cProgrammingPdfs : c.course === "dbms" ? dbmsPapers : undefined
+        : undefined;
+      if (uploads) return folder(subject, c.name, uploads.map((paper) => ({
+        id: subject + "/" + paper.year, name: paper.year + " · PDF",
+        kind: "pdf" as const, href: paper.path, file: paper.file,
+      })), c.path);
       return folder(subject, c.name, c.years.map((y) => {
         const pdf = questionPdf(p.exam, c.course, y.year);
         return { id: subject + "/" + y.slug, name: y.date, kind: pdf ? "pdf" as const : "questions" as const,

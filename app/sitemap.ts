@@ -1,3 +1,4 @@
+import { dbmsPapers } from "@/data/dbmsPapers";
 import { cProgrammingPdfs } from "@/data/cProgrammingPdfs";
 import { fwuSubjects } from "@/data/fwuStudy";
 import { dsaTracks, trackKeys, trackPath, chapterPath } from "@/data/dsaCatalog";
@@ -30,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: SITE_URL + "/notes/author" },
     { url: SITE_URL + "/notes/syllabus" },
     { url: SITE_URL + "/notes/questions" },
+    ...dbmsPapers.flatMap((p) => [{ url: SITE_URL + p.path }, { url: SITE_URL + p.file }]),
     ...cProgrammingPdfs.flatMap((p) => [{ url: SITE_URL + p.path }, { url: SITE_URL + p.file }]),
     { url: SITE_URL + "/notes/labs" },
     ...labSubjects.map((s) => ({ url: SITE_URL + "/notes/labs/" + s.slug })),

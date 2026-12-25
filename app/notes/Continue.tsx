@@ -48,6 +48,7 @@ export default function Continue() {
       setFailed(true);
     }
   }
+  if (/^\/notes\/questions\/tu-bca\/(c-programming|dbms)(\/\d+)?\/?$/.test(path)) return null;
   if (failed)
     return (
       <small>
