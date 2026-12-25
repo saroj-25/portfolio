@@ -1,4 +1,5 @@
 
+import CBcaPaperYears from "../../CBcaPaperYears";
 import { notFound } from "next/navigation";
 import { questionCatalog } from "@/data/questionCatalog";
 import { notesMetadata } from "../../../metadata";
@@ -24,5 +25,6 @@ export default async function Page({ params }: Props) {
   const { p, c } = await get(params);
   return <ExplorerFolderPage folder={"questions/" + p.id + "/" + c.course}
     title={p.name + " " + c.name + " old questions"}
-    description="Select an exam year to read the questions in the preview." />;
+    description="Select an exam year to read the questions in the preview."
+    resources={p.id === "tu-bca" && c.course === "c-programming" ? <CBcaPaperYears /> : undefined} />;
 }

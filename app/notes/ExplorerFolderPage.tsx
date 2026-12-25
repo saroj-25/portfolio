@@ -3,8 +3,8 @@ import { explorerTree } from "@/data/explorer";
 import type { ExplorerNode } from "@/data/explorerTypes";
 import StudyExplorer from "./StudyExplorer";
 import { notFound } from "next/navigation";
-export default function ExplorerFolderPage({ folder, title, description }: {
-  folder: string; title: string; description: string;
+export default function ExplorerFolderPage({ folder, title, description, resources }: {
+  folder: string; title: string; description: string; resources?: React.ReactNode;
 }) {
   const root = explorerTree(folder.startsWith("labs") ? "labs" : folder.startsWith("syllabus") ? "syllabus" : "questions");
   function find(node: ExplorerNode, parents: ExplorerNode[]): ExplorerNode[] | undefined {
@@ -26,6 +26,7 @@ export default function ExplorerFolderPage({ folder, title, description }: {
       <h1>{title}</h1>
       <p className="detail-description">{description}</p>
     </header>
+    {resources}
     <StudyExplorer root={root} initialFolder={folder} />
   </>;
 }
