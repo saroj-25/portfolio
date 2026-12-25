@@ -24,7 +24,7 @@ export default function StudyHeader() {
     {label}
   </Link>);
   return <header className="detail-header study-header">
-    <Link className="study-brand" href="/notes">
+    <Link className="study-brand" href="/" aria-label="Saroj Bhandari homepage">
       <Image src="/image/logo-mark.png" alt="" width={40} height={40} sizes="40px" />
       <span><strong>Saroj Bhandari</strong><small>Teaching library</small></span>
     </Link>
