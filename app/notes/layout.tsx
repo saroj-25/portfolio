@@ -16,7 +16,7 @@ export default function NotesLayout({
         <Link href="/">Saroj Bhandari</Link>
         <nav className="study-navigation" aria-label="Study library navigation">
           <Link href="/notes">Notes</Link>
-          <Link href="/notes#programs">Syllabus &amp; semesters</Link>
+          <Link href="/notes/syllabus">Syllabus &amp; semesters</Link>
           <Link href="/notes/tu-questions">Questions</Link>
           <Link href="/notes/c-labs">Labs</Link>
           <Link href="/notes/ai-search-visualizer">Visualizers</Link>

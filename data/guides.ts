@@ -116,4 +116,21 @@ export const guides = [
       ["Search past papers", "/notes/tu-questions"],
     ],
   },
+  {
+    slug: "tu-vs-fwu-csit-which-to-choose",
+    title: "TU or FWU BSc CSIT: how to choose a university",
+    answer: "Compare the course sequence with your interests, then check the colleges you can realistically attend. Ask about travel, total fees, lab access and project supervision before deciding.",
+    ne: "आफ्नो रुचिअनुसार विषय र सेमेस्टर तुलना गर्नुहोस्। कलेजको शुल्क, यात्रा, प्रयोगशाला र परियोजनाको अवसर बुझेर निर्णय गर्नुहोस्।",
+    sections: [
+      ["When do you start algorithms?", "The TU 2079 plan lists Data Structure and Algorithms in semester 3. FWU’s 2074 plan lists it in semester 2. Both plans place database systems in semester 4 and algorithm design in semester 5. Compare the unit outlines before sharing notes across programs."],
+      ["If you want to build AI applications", "TU lists Artificial Intelligence in semester 4 and FWU lists it in semester 5. Try a small route search project after learning queues and graphs. Check which electives and project supervision your college offers."],
+      ["Check the practical details", "Ask each college for its current fee schedule, class timetable, lab hours and admission notice. Estimate travel and living costs for a full year. Elective availability and teaching arrangements can vary by campus."],
+    ],
+    sources: [csit, fwu],
+    links: [
+      ["Compare subjects", "/notes/guides#compare"],
+      ["TU syllabus", "/notes/tu-bsccsit-syllabus"],
+      ["FWU syllabus", "/notes/fwu-bsccsit-syllabus"],
+    ],
+  },
 ];

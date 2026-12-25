@@ -1,8 +1,9 @@
 import OpenSubject from "./OpenSubject";
+import { SubjectQuestions } from "../SubjectQuestions";
 import { bcaUnits } from "@/data/bcaC";
 import Link from "next/link";
 import courses from "@/data/bcaStudy.json";
-import { examYears, subjects } from "@/data/examYears";
+
 import { notesMetadata } from "../metadata";
 import s from "../syllabus.module.css";
 const current = "https://portal.tu.edu.np/downloads/2025_12_02_14_12_19.pdf",
@@ -60,9 +61,6 @@ export default function Page() {
             {courses
               .filter((c) => c.semester === n)
               .map((c) => {
-                const exams = examYears.filter(
-                  (e) => e.program === "BCA" && e.course === c.slug,
-                );
                 return (
                   <details
                     key={c.code}
@@ -110,23 +108,7 @@ export default function Page() {
                         Earlier subject outline · p. {c.prior} ↗
                       </a>
                     )}
-                    {subjects[c.slug] ? (
-                      <Link href={"/notes/" + c.slug}>Full study notes →</Link>
-                    ) : (
-                      <small>Coming soon</small>
-                    )}
-                    {exams.length > 0 && (
-                      <div className="note-reader-actions">
-                        {c.code === "102"
-                          ? "Older C papers for revision"
-                          : "Past questions"}{" "}
-                        {exams.map((e) => (
-                          <Link key={e.path} href={e.path}>
-                            {e.date}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
+                    <SubjectQuestions program="tu-bca" code={c.code} title={c.title} />
                   </details>
                 );
               })}

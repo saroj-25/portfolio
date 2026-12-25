@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { fwuStudyPath } from "@/data/fwuStudy";
+import { subjectSyllabus } from "@/data/syllabusPages";
+import { SubjectQuestions } from "../../SubjectQuestions";
 import { semesters } from "@/data/study";
 import { notesMetadata } from "../../metadata";
 import { SITE_URL } from "@/data/seo";
@@ -50,7 +51,7 @@ export default async function Semester({ params }: Props) {
       <h1>{x.title}</h1>
       <div className={s.row}>
         <Link href={x.program.path}>Full {x.program.name} syllabus</Link>
-        <Link href={"/notes/tu-questions#" + x.term.id}>
+        <Link href="/notes/tu-questions">
           All semester {x.term.semester} questions
         </Link>
       </div>
@@ -68,75 +69,19 @@ export default async function Semester({ params }: Props) {
           ))}
       </nav>
       <section className={s.panel}>
-        <h2>Subjects and study notes</h2>
-        <p>
-          {x.program.id === "tu-bca"
-            ? "TU 2025 curriculum. Earlier exam papers may place a subject in a different semester."
-            : "Check the semester syllabus for available elective choices."}
-        </p>
-        {x.subjects.map((c) => (
-          <div key={c.code}>
+        <h2>Subjects</h2>
+        {x.subjects.map((c) => {
+          const pdf = subjectSyllabus(x.program.id, c.code);
+          return <div key={c.code} className={s.panel}>
+            <h3>{c.code} · {c.title}</h3>
             <div className={s.row}>
-              <strong>
-                {c.code} · {c.title}
-              </strong>
-              <Link href={c.href}>Syllabus</Link>
-              {x.program.id === "fwu-csit" ? (
-                <Link href={fwuStudyPath(c.code)}>FWU subject notes →</Link>
-              ) : c.slug ? (
-                <Link href={"/notes/" + c.slug}>Study notes</Link>
-              ) : (
-                <span className="notes-coming-soon">Coming soon</span>
-              )}
+              {pdf && <a href={pdf} target="_blank" rel="noreferrer">View syllabus ↗</a>}
+              <SubjectQuestions program={x.program.id} code={c.code} title={c.title} />
             </div>
-            {c.note && <p>{c.note}</p>}
-          </div>
-        ))}
+          </div>;
+        })}
       </section>
-      <section className={s.panel}>
-        <h2>Important questions for revision</h2>
-        <p>
-          Try answering aloud before opening each hint. These are selected past
-          questions, not predictions.
-        </p>
-        {x.term.courses
-          .flatMap((list) => list[0].rows.slice(0, 3))
-          .map((q) => (
-            <details key={q.question}>
-              <summary>{q.question}</summary>
-              <p>{q.answer}</p>
-              {q.example && <pre>{q.example}</pre>}
-            </details>
-          ))}
-      </section>
-      <section className={s.panel}>
-        <h2>Old questions by year</h2>
-        {x.term.courses.map((list) => (
-          <div className={s.row} key={list[0].course}>
-            <strong>{list[0].name}</strong>
-            {list.map((p) => (
-              <Link key={p.path} href={p.path}>
-                {p.date}
-              </Link>
-            ))}
-          </div>
-        ))}
-        {x.term.scans.length > 0 && (
-          <div className={s.row}>
-            Exam collections{" "}
-            {x.term.scans.map((p) => (
-              <Link key={p.path} href={p.path}>
-                {p.title}
-              </Link>
-            ))}
-          </div>
-        )}
-      </section>
-      <div className={s.row}>
-        <Link href="/notes/practice">MCQs and viva practice</Link>
-        <Link href="/notes/tu-questions">All exam papers</Link>
-        <Link href="/notes/guides">Degree guides</Link>
-      </div>
+      <Link href="/notes/tu-questions">Browse all old questions →</Link>
     </>
   );
 }

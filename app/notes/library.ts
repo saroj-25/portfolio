@@ -281,5 +281,9 @@ export function library() {
     "/notes/practice#code",
     "compiler online editor",
   );
-  return entries;
+  return entries.filter(
+    (entry) =>
+      ["Notes", "Labs", "PDF"].includes(entry.kind) &&
+      !["TU BCA", "Semester guides"].includes(entry.folder),
+  );
 }

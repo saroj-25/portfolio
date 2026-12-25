@@ -4,6 +4,8 @@ import { guides } from "@/data/guides";
 import { SITE_URL } from "@/data/seo";
 import { notesMetadata } from "../../metadata";
 import s from "../../study.module.css";
+import CompareCourses from "../CompareCourses";
+import { comparisons } from "@/data/comparisons";
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -57,6 +59,7 @@ export default async function Guide({ params }: Props) {
           <p>{body}</p>
         </section>
       ))}
+      {g.slug === "tu-vs-fwu-bsc-csit-syllabus" && <CompareCourses items={comparisons} />}
       <h2>University course documents</h2>
       <ul>
         {g.sources.map(([label, url]) => (

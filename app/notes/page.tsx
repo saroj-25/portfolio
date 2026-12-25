@@ -1,7 +1,5 @@
-import StudyNav from "./StudyNav";
 import Library from "./Library";
 import { library } from "./library";
-import Link from "next/link";
 import { notesMetadata } from "./metadata";
 export const metadata = notesMetadata(
   "BCA & CSIT Notes — DBMS, Multimedia, C, DSA, Java, AI and DAA | Saroj Bhandari",
@@ -20,19 +18,9 @@ export default function Notes() {
           <em>Study notes</em>
         </h1>
         <p className="detail-description">
-          Open a subject folder or search across notes, labs, the syllabus and
-          past papers.
+          Open a subject folder or search for a topic, lecture note or lab.
         </p>
       </header>
-      <div className="note-reader-actions">
-        <Link href="/notes/guides">Which degree should I choose?</Link>
-        <Link href="/notes/practice">MCQs, viva and coding</Link>
-        <Link href="/notes/tu-bca-syllabus">TU BCA syllabus →</Link>
-        <Link href="/notes/tu-questions">Exam papers →</Link>
-        <Link href="/notes/fwu-bsccsit-syllabus">FWU BSc CSIT syllabus →</Link>
-        <Link href="/notes/tu-bsccsit-syllabus">TU BSc CSIT syllabus →</Link>
-      </div>
-      <StudyNav />
       <Library items={library()} />
     </>
   );

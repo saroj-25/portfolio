@@ -11,7 +11,7 @@ export default function StudyNav() {
           <summary>
             {p.name} <span>8 semesters</span>
           </summary>
-          <Link href={p.path}>{p.name} syllabus →</Link>
+          <Link href={p.path}>{p.name} full syllabus →</Link>
           <nav className={s.row} aria-label={p.name}>
             {semesters
               .filter((x) => x.program.id === p.id)

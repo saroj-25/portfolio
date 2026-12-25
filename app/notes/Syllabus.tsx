@@ -1,23 +1,12 @@
 import Link from "next/link";
-import { fwuStudyPath, fwuSubjectPdf } from "@/data/fwuStudy";
+import { fwuSubjectPdf } from "@/data/fwuStudy";
 import { syllabi, syllabusPath, type University } from "@/data/syllabi";
 import { notesMetadata } from "./metadata";
 import s from "./syllabus.module.css";
+import { startPages } from "@/data/syllabusPages";
+import { SubjectQuestions } from "./SubjectQuestions";
 
-const startPages = {
-  tu: [
-    9, 11, 14, 16, 18, 20, 22, 24, 26, 28, 31, 33, 35, 38, 41, 44, 47, 50, 53,
-    55, 58, 60, 62, 64, 66, 68, 70, 72, 74, 76, 78, 79, 81, 83, 85, 87, 89, 91,
-    94, 96, 98, 100, 102, 105, 107, 109, 116, 118, 120, 122, 124, 126, 128, 130,
-    135, 138, 140, 142, 144, 146, 148, 150, 153, 155, 158, 160,
-  ],
-  fwu: [
-    9, 13, 19, 22, 27, 35, 39, 44, 46, 50, 56, 62, 67, 72, 77, 82, 90, 97, 103,
-    109, 114, 121, 128, 133, 138, 143, 148, 153, 159, 164, 169, 174, 179, 184,
-    188, 194, 199, 204, 207, 212, 217, 222, 227, 232, 236, 242, 248, 253, 256,
-    261, 266, 271, 276, 281, 286, 292, 297, 301, 306, 311,
-  ],
-};
+
 const hours: Record<string, number> = {
   "CSIT.114": 4,
   "CSIT.124": 4,
@@ -25,21 +14,7 @@ const hours: Record<string, number> = {
   "CSIT.422": 4,
   CSC476: 6,
 };
-const notes: Record<string, string> = {
-  CSC115: "c-programming",
-  "CSIT.115": "c-programming",
-  CSC211: "data-structures-and-algorithms",
-  "CSIT.121": "data-structures-and-algorithms",
-  CSC265: "dbms",
-  "CSIT.223": "dbms",
-  CSC266: "artificial-intelligence",
-  "CSIT.312": "artificial-intelligence",
-  CSC325: "design-and-analysis-of-algorithms",
-  "CSIT.311": "design-and-analysis-of-algorithms",
-  CSC330: "multimedia",
-  CSC419: "advanced-java",
-  "CSIT.412": "advanced-java",
-};
+
 const code = (line: string) => line.split(" ")[0];
 const credits = (line: string) => hours[code(line)] ?? 3;
 export function syllabusMeta(id: University) {
@@ -81,13 +56,7 @@ function Course({
             ? " · Listed as Network Security in the detailed outline."
             : ""}
         </small>{" "}
-        {key.startsWith("CSIT.") ? (
-          <Link href={fwuStudyPath(key)}>FWU subject notes →</Link>
-        ) : notes[key] ? (
-          <Link href={"/notes/" + notes[key]}>Notes ↗</Link>
-        ) : (
-          <small>Coming soon</small>
-        )}
+        <SubjectQuestions program={key.startsWith("CSIT.") ? "fwu-csit" : "tu-csit"} code={key} title={line.slice(key.length + 1)} />
       </span>
       <strong>{credits(line)} cr</strong>
     </li>

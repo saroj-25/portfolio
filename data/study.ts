@@ -17,7 +17,7 @@ export const programs = [
     path: syllabusPath("fwu"),
   },
 ];
-const courses: Record<string, string> = {
+export const courses: Record<string, string> = {
   "102": "c-programming",
   CSC115: "c-programming",
   "CSIT.115": "c-programming",
