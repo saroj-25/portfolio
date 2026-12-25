@@ -133,11 +133,15 @@ function GraphicsDemo() {
 export default function Lessons({
   items,
   graphics,
+  classroom = false,
+  controlled = false,
 }: {
   items: Example[];
   graphics: boolean;
+  classroom?: boolean;
+  controlled?: boolean;
 }) {
-  const [single, setSingle] = useState(false);
+  const [single, setSingle] = useState(classroom);
   const [active, setActive] = useState(0);
   const start = useRef<HTMLDivElement>(null);
   function jump(i: number) {
@@ -147,7 +151,7 @@ export default function Lessons({
   }
   return (
     <div className="c-reading" ref={start} tabIndex={-1}>
-      <div className="reading-controls">
+      {!controlled && <div className="reading-controls">
         <div role="group" aria-label="Reading layout">
           <button
             aria-pressed={!single}
@@ -184,7 +188,7 @@ export default function Lessons({
             ))}
           </select>
         </label>
-      </div>
+      </div>}
       {single && (
         <div className="c-step">
           <button disabled={!active} onClick={() => jump(active - 1)}>
@@ -263,7 +267,7 @@ export default function Lessons({
           {active + 1 < items.length ? (
             <button onClick={() => jump(active + 1)}>Next concept →</button>
           ) : (
-            <button onClick={() => setSingle(false)}>Review all notes</button>
+            controlled ? <button onClick={() => jump(0)}>Restart class view</button> : <button onClick={() => setSingle(false)}>Review all notes</button>
           )}
         </div>
       )}

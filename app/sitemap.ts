@@ -1,4 +1,5 @@
 import { fwuSubjects } from "@/data/fwuStudy";
+import { cLabs } from "@/data/cLabs";
 import { bcaUnits } from "@/data/bcaC";
 import { guides } from "@/data/guides";
 import { labSubjects } from "@/data/labFolders";
@@ -61,6 +62,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: SITE_URL + "/notes/bca-102/unit-" + u.number,
     })),
     ...bcaUnits.map((u) => ({ url: SITE_URL + "/notes/bca-102/unit-" + u.number + "/lab" })),
+    ...cLabs.map((l) => ({ url: SITE_URL + l.path })),
     ...fwuSubjects.map((s) => ({ url: SITE_URL + s.path })),
     ...scans.map((s) => ({ url: SITE_URL + s.path })),
     ...examYears.map((e) => ({ url: SITE_URL + e.path })),

@@ -29,7 +29,6 @@ export function explorerTree(scope: "notes" | "syllabus" | "questions" | "labs" 
       const path = "/notes/bca-102/unit-" + u.number;
       return folder(chapter, "Chapter " + u.number + " · " + u.title, [
         { id: chapter + "/notes", name: "Chapter notes", kind: "page", href: path },
-        { id: chapter + "/lab", name: "Chapter lab", kind: "page", href: path + "/lab" },
       ]);
     }), "/notes/" + slug);
     const file = (e: typeof items[number], key: string): ExplorerNode => ({

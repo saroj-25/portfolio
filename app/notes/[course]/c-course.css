@@ -396,3 +396,18 @@
   .lesson-index > a { padding: 12px; }
   .c-classroom-board { padding: 8px; }
 }
+
+.reading-controls input[type="search"] {
+  min-width: 0;
+  max-width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #bdcce0;
+  border-radius: 10px;
+  background: white;
+  color: #172c49;
+  font: inherit;
+}
+.c-reading .c-reading { margin-top: 0; }
+@media (max-width: 700px) {
+  .reading-controls input[type="search"] { min-height: 44px; width: 100%; }
+}

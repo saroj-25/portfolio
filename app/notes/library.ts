@@ -2,7 +2,7 @@ import { fwuSubjects } from "@/data/fwuStudy";
 import { bcaUnits } from "@/data/bcaC";
 import { semesters } from "@/data/study";
 import { guides } from "@/data/guides";
-import { cLabPath } from "@/data/cLabs";
+import { cLabs } from "@/data/cLabs";
 import { courses } from "@/data/programmingCourses";
 import { aiNotes } from "@/data/notes";
 import { daaNotes } from "@/data/daaNotes";
@@ -74,8 +74,6 @@ export function library() {
         const group = title + " · " + unit.hours + " hrs";
         add(name, "Notes", "Chapter notes · " + unit.title,
           "/notes/bca-102/unit-" + unit.number, keywords + " " + title + " " + unit.summary, group);
-        add(name, "Labs", "Chapter lab · " + unit.title,
-          "/notes/bca-102/unit-" + unit.number + "/lab", keywords + " " + title + " " + unit.lab, group);
       }
       continue;
     }
@@ -95,7 +93,9 @@ export function library() {
   }
   const c = subjects["c-programming"],
     algorithms = subjects["data-structures-and-algorithms"];
-  add(c, "Labs", "C practical manual", cLabPath);
+  add(c, "Labs", "C practical manual", "/notes/labs/c-programming");
+  for (const lab of cLabs)
+    add(c, "Labs", "Lab " + lab.number + " · " + lab.title, lab.path, lab.summary, "Chapter " + lab.unit);
   for (const t of dsa.filter((t) => t.lab).sort((a, b) => a.lab - b.lab)) {
     const index = dsa.filter((x) => x.unit === t.unit).indexOf(t) + 1;
     add(

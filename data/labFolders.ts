@@ -1,4 +1,4 @@
-import { bcaUnits } from "./bcaC";
+import { cLabs } from "./cLabs";
 import dsa from "./dsa.json";
 import java from "./javaLessons.json";
 
@@ -7,9 +7,9 @@ export const labSubjects = [
     slug: "c-programming",
     name: "C Programming",
     description: "BCA-102 programs, sample outputs and graphics exercises.",
-    items: bcaUnits.map((u) => ({
-      title: "Chapter " + u.number + " · " + u.title,
-      href: "/notes/bca-102/unit-" + u.number + "/lab",
+    items: cLabs.map((lab) => ({
+      title: "Lab " + lab.number + " · " + lab.title,
+      href: lab.path,
     })),
   },
   {
