@@ -12,8 +12,20 @@ const subjectsInOrder = [
   ["Artificial Intelligence (AI)", "artificial-intelligence"],
   ["Design and Analysis of Algorithms (DAA)", "design-and-analysis-of-algorithms"],
 ];
-const folder = (id: string, name: string, children: ExplorerNode[], href?: string): ExplorerNode =>
-  ({ id, name, kind: "folder", children, href });
+function folderRoute(id: string) {
+  if (id === "root") return "/notes";
+  if (id === "syllabus") return "/notes/syllabus";
+  if (id === "questions") return "/notes/questions";
+  const syllabus = id.match(/^syllabus\/([^/]+)(?:\/semester-([0-9]+))?$/);
+  if (syllabus) return "/notes/syllabus/" + syllabus[1] + (syllabus[2] ? "/semester/" + syllabus[2] : "");
+  const questions = id.match(/^questions\/([^/]+)(?:\/([^/]+))?$/);
+  if (questions) return "/notes/questions/" + questions[1] + (questions[2] ? "/" + questions[2] : "");
+  return undefined;
+}
+const folder = (id: string, name: string, children: ExplorerNode[], href?: string): ExplorerNode => {
+  const route = folderRoute(id);
+  return { id, name, kind: "folder", children, href: route || href, route };
+};
 
 export function explorerTree(): ExplorerNode {
   const entries = library();

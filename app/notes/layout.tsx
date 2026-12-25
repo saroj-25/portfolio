@@ -19,7 +19,7 @@ export default function NotesLayout({
         <nav className="study-navigation" aria-label="Study library navigation">
           <Link href="/notes">Notes</Link>
           <Link href="/notes/syllabus">Syllabus &amp; semesters</Link>
-          <Link href="/notes/tu-questions">Questions</Link>
+          <Link href="/notes/questions">Questions</Link>
           <Link href="/notes/c-labs">Labs</Link>
           <Link href="/notes/ai-search-visualizer">Visualizers</Link>
           <Link href="/notes/practice">MCQ &amp; tools</Link>

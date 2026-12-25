@@ -25,8 +25,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/notes/ai-search-visualizer` },
     { url: `${SITE_URL}/notes` },
     { url: SITE_URL + "/notes/author" },
-    { url: `${SITE_URL}/notes/tu-questions` },
     { url: SITE_URL + "/notes/syllabus" },
+    { url: SITE_URL + "/notes/questions" },
+    ...syllabusFolders.flatMap((p) => [
+      { url: SITE_URL + "/notes/syllabus/" + p.id },
+      { url: SITE_URL + "/notes/questions/" + p.id },
+      ...Array.from(new Set(p.subjects.map((c) => c.semester))).map((n) => ({
+        url: SITE_URL + "/notes/syllabus/" + p.id + "/semester/" + n,
+      })),
+    ]),
     ...syllabusFolders.flatMap((p) => p.subjects.map((c) => ({ url: SITE_URL + c.path }))),
     ...questionCatalog.flatMap((p) => p.subjects.map((c) => ({ url: SITE_URL + c.path }))),
     { url: SITE_URL + "/notes/fwu-bsccsit-syllabus" },
