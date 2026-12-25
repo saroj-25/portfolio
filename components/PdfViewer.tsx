@@ -35,18 +35,27 @@ function Viewer({ file, title }: { file: string; title: string }) {
   useEffect(() => {
     const el = area.current;
     if (!el) return;
-    const measure = () => setWidth(Math.max(1, el.clientWidth - 24));
-    measure();
-    const observer = new ResizeObserver(measure);
+    let frame = 0;
+    let lastWidth = 0;
+    const measure = (measured: number) => {
+      if (!Number.isFinite(measured) || measured <= 0) return;
+      const next = Math.floor(measured);
+      if (next === lastWidth) return;
+      lastWidth = next;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => setWidth(next));
+    };
+    const padding = getComputedStyle(el);
+    measure(el.clientWidth - parseFloat(padding.paddingLeft) - parseFloat(padding.paddingRight));
+    const observer = new ResizeObserver(([entry]) => measure(entry.contentRect.width));
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
   }, []);
   useEffect(() => {
     if (!doc || !width) return;
     let live = true;
     let render: import("pdfjs-dist").RenderTask | undefined;
     async function draw(pdf: PDFDocumentProxy) {
-      setReady(false);
       const sheet = await pdf.getPage(page);
       if (!live) return;
       const base = sheet.getViewport({ scale: 1 });
@@ -65,11 +74,13 @@ function Viewer({ file, title }: { file: string; title: string }) {
       target.style.height = viewport.height + "px";
       target.getContext("2d")?.drawImage(buffer, 0, 0);
       setReady(true);
-      area.current?.scrollTo(0, 0);
     }
     void draw(doc).catch(() => { if (live) setError(true); });
     return () => { live = false; render?.cancel(); };
   }, [doc, page, zoom, width]);
+  useEffect(() => {
+    area.current?.scrollTo(0, 0);
+  }, [page]);
   const count = doc?.numPages || 1;
   return <section className={s.viewer} aria-label={title + " PDF viewer"}>
     <div className={s.tools}>

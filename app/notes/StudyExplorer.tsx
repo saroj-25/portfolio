@@ -47,7 +47,6 @@ export default function StudyExplorer({ root, initialFolder = "root" }: { root: 
   const [query, setQuery] = useState("");
   const [view, setView] = useState<"grid" | "list">("grid");
   const [preview, setPreview] = useState(true);
-  const previewRef = useRef<HTMLElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const panesRef = useRef<HTMLDivElement>(null);
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -133,11 +132,6 @@ export default function StudyExplorer({ root, initialFolder = "root" }: { root: 
   const current = index.get(folder)?.node || root;
   const chosen = index.get(selected)?.node;
   const crumbs = [...(index.get(folder)?.parents || []), folder];
-  useEffect(() => {
-    if (selected && preview && window.matchMedia("(max-width: 1119px)").matches) {
-      previewRef.current?.scrollIntoView({ block: "start", behavior: "auto" });
-    }
-  }, [selected, preview]);
   function url(id: string, file = "") {
     const params = new URLSearchParams();
     const route = index.get(id)?.node.route;
@@ -267,7 +261,7 @@ export default function StudyExplorer({ root, initialFolder = "root" }: { root: 
             onPointerDown={(e) => resizeStart(e, "files")} onPointerMove={(e) => resizeMove(e, "files")}
             onPointerUp={resizeEnd} onPointerCancel={resizeEnd} onLostPointerCapture={resizeEnd} onKeyDown={(e) => resizeKey(e, "files")}
             onDoubleClick={() => setFilesWidth(35)} />}
-          {chosen && preview && <section ref={previewRef} className={s.preview} aria-label="File preview">
+          {chosen && preview && <section className={s.preview} aria-label="File preview">
             <header><strong>{chosen.name}</strong><div className={s.previewActions}>
               <button type="button" aria-label={filesOpen ? "Collapse file list" : "Expand file list"} title={filesOpen ? "Collapse file list" : "Expand file list"}
                 aria-expanded={filesOpen} onClick={() => setFilesOpen(!filesOpen)}><Columns2 size={17} /></button>

@@ -2,5 +2,5 @@
 .tools { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; padding: 9px; background: #f7faff; border-bottom: 1px solid #c5d2e2; }
 .tools button, .tools a { font: inherit; font-size: 14px; border: 1px solid #c5d2e2; background: white; color: #173454; padding: 7px 11px; border-radius: 7px; cursor: pointer; }
 .tools button:disabled { opacity: .45; cursor: default; }
-.area { width: 100%; max-height: 75vh; overflow: auto; padding: 12px; box-sizing: border-box; min-height: 130px; }
+.area { width: 100%; height: clamp(320px, 65vh, 780px); overflow: auto; overflow-anchor: none; scroll-behavior: auto; scrollbar-gutter: stable; overscroll-behavior: contain; padding: 12px; box-sizing: border-box; min-height: 130px; }
 .area canvas { background: white; margin: 0 auto; max-width: none; box-shadow: 0 2px 9px #19365725; }

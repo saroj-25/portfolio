@@ -210,14 +210,14 @@ export default function Lessons({
               CONCEPT {i + 1} / {items.length}
             </p>
             <h2>{e.title}</h2>
+            <h3>Definition</h3>
+            <p>{e.definition}</p>
             <h3>Key points</h3>
             <ul className="concept-points">
               {e.points.map((point) => (
                 <li key={point}>{point}</li>
               ))}
             </ul>
-            <h3>Definition</h3>
-            <p>{e.definition}</p>
             <h3>Syntax</h3>
             <pre className="c-syntax">{e.syntax}</pre>
             <div className="concept-task">

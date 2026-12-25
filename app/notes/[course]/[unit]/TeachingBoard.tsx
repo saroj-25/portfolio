@@ -29,6 +29,8 @@ type Props = {
     definition: string;
     points: string[];
     syntax: string;
+    code?: string;
+    question?: string;
   }[];
   summary?: string;
 };
@@ -148,7 +150,7 @@ export default function TeachingBoard({
         tabIndex={0}
         aria-label="Lesson content"
       >
-        {!code && chapter && (
+        {!code && !cards && chapter && (
           <div className={s.prompt}>
             <b>Discuss · </b>
             {prompts[chapter[0]]}
@@ -178,16 +180,28 @@ export default function TeachingBoard({
         ) : cards && !code ? (
           <div className={s.writing} style={{ fontSize: zoom / 100 + "em" }}>
             <strong>{cards[page].title}</strong>
-            {mode === "Slide" ? (
-              <ul>
-                {cards[page].points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-            ) : (
-              <p>{cards[page].definition}</p>
-            )}
+            <b>Definition</b>
+            <p>{cards[page].definition}</p>
+            <b>Key points</b>
+            <ul>
+              {cards[page].points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+            <b>Syntax</b>
             <pre>{cards[page].syntax}</pre>
+            {cards[page].question && (
+              <>
+                <b>Practice question</b>
+                <p>{cards[page].question}</p>
+              </>
+            )}
+            {cards[page].code && (
+              <details>
+                <summary>Show program</summary>
+                <pre>{cards[page].code}</pre>
+              </details>
+            )}
           </div>
         ) : mode === "Slide" ? (
           <div
@@ -216,6 +230,18 @@ export default function TeachingBoard({
             {code ? (
               <>
                 <strong>{item.title}</strong>
+                {cards?.[index] && (
+                  <>
+                    <b>Definition</b>
+                    <p>{cards[index].definition}</p>
+                    <b>Key points</b>
+                    <ul>
+                      {cards[index].points.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
                 <p>{item.question}</p>
                 {item.code && <pre>{item.code}</pre>}
                 {item.input && <pre>Input · {item.input}</pre>}

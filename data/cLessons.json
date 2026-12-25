@@ -10,7 +10,8 @@
       "output": "8",
       "points": [
         "A CPU executes instructions encoded as numbers.",
-        "The same C source can be compiled for different processors."
+        "The same C source can be compiled for different processors.",
+        "C source must be translated before the processor can execute it."
       ],
       "question": "How would you add 5 and 3 in C and print the result as an integer?"
     },
@@ -24,7 +25,8 @@
       "output": "14",
       "points": [
         "A macro is expanded before compilation.",
-        "A missing function definition can stop linking even when the source compiles."
+        "A missing function definition can stop linking even when the source compiles.",
+        "Object files can be linked with separately compiled libraries."
       ],
       "question": "How can a program use a DAYS macro to display the number of days in two weeks?",
       "flow": [
@@ -48,7 +50,8 @@
       "output": "120",
       "points": [
         "Give each function a single responsibility.",
-        "Keep calculation separate from user input and display."
+        "Keep calculation separate from user input and display.",
+        "Test each small function with known inputs before combining the modules."
       ],
       "question": "How would you write a reusable function to calculate the cost of three items priced at 40 each?"
     },
@@ -62,7 +65,8 @@
       "output": "6",
       "points": [
         "Choose a starting value and a stopping condition.",
-        "Check that each pass moves towards the stopping condition."
+        "Check that each pass moves towards the stopping condition.",
+        "Every recursive call needs its own state until it returns."
       ],
       "question": "How can a loop add the integers from 3 down to 1 without counting zero?",
       "flow": [
@@ -86,7 +90,8 @@
       "output": "Hello, class!",
       "points": [
         "Start a hosted program with main.",
-        "Include stdio.h before using standard input or output functions."
+        "Include stdio.h before using standard input or output functions.",
+        "Execution normally begins at main and returns an exit status."
       ],
       "question": "How can you display “Hello, class!” on its own line and exit successfully?"
     },
@@ -100,7 +105,8 @@
       "output": "Total 10",
       "points": [
         "Keywords such as int have reserved meanings.",
-        "Capitalization changes which variable an identifier refers to."
+        "Capitalization changes which variable an identifier refers to.",
+        "An identifier cannot start with a digit."
       ],
       "question": "Can score and Score hold different numbers? Write a program that adds them and prints a label."
     },
@@ -114,7 +120,8 @@
       "output": "A 86.0",
       "points": [
         "Choose a type that can represent the result you need.",
-        "Match each printf conversion to the type of its argument."
+        "Match each printf conversion to the type of its argument.",
+        "The limits of integer types depend on the implementation."
       ],
       "question": "How can you store two marks and print a letter grade alongside their mean to one decimal place?"
     },
@@ -128,7 +135,8 @@
       "output": "9 4",
       "points": [
         "A declaration and an assignment do different jobs.",
-        "A nested block can introduce another variable with the same name."
+        "A nested block can introduce another variable with the same name.",
+        "An initializer supplies the first value when an object is defined."
       ],
       "question": "What happens to an outer x initialized to 4 when an inner block declares x as 9?"
     },
@@ -142,7 +150,8 @@
       "output": "1 2",
       "points": [
         "Visibility and lifetime are independent.",
-        "A static local keeps its value across calls."
+        "A static local keeps its value across calls.",
+        "Use a static local variable to retain a count between function calls."
       ],
       "question": "How can tick count consecutive calls without using a global variable?"
     }
@@ -158,7 +167,8 @@
       "output": "3.0 3.5",
       "points": [
         "Check the operand types before evaluating division.",
-        "Converting a truncated result cannot restore its fraction."
+        "Converting a truncated result cannot restore its fraction.",
+        "Assigning an integer to a floating type preserves the integer value, subject to precision."
       ],
       "question": "What difference does casting the numerator before dividing 7 by 2 make?"
     },
@@ -172,7 +182,8 @@
       "output": "14 1 4",
       "points": [
         "Apply multiplication before addition.",
-        "Group consecutive subtractions from left to right."
+        "Group consecutive subtractions from left to right.",
+        "Use parentheses when the intended grouping differs from precedence."
       ],
       "question": "How do multiplication, remainder and chained subtraction affect the three expressions below?"
     },
@@ -186,7 +197,8 @@
       "output": "0",
       "points": [
         "A comparison produces 0 or 1.",
-        "Put a necessary safety check on the left of a short-circuit operator."
+        "Put a necessary safety check on the left of a short-circuit operator.",
+        "Zero is false and a nonzero value is true in a condition."
       ],
       "question": "How can you test whether 10 divided by n exceeds 1 without dividing by zero?",
       "flow": [
@@ -208,7 +220,8 @@
       "output": "5 6",
       "points": [
         "Compound assignment updates the original object.",
-        "Postfix increment yields the value from before the change."
+        "Postfix increment yields the value from before the change.",
+        "Avoid modifying the same variable multiple times without sequencing."
       ],
       "question": "If x starts at 3, what values do old and x hold after adding 2 and using x++?"
     },
@@ -222,7 +235,8 @@
       "output": "2 7 5",
       "points": [
         "Align the operands by bit position.",
-        "Compare AND, OR and XOR using the same two unsigned values."
+        "Compare AND, OR and XOR using the same two unsigned values.",
+        "Unsigned operands are useful for inspecting individual bits."
       ],
       "question": "Which bits survive each operation when you combine 6 and 3?"
     },
@@ -236,7 +250,8 @@
       "output": "9 3",
       "points": [
         "Parentheses distinguish the comma operator from argument separators.",
-        "The array length formula works where the object is still an array."
+        "The array length formula works where the object is still an array.",
+        "sizeof returns a size in bytes with type size_t."
       ],
       "question": "How can you change the first array element through a pointer, select the larger of it and 5, and count the elements?"
     }
@@ -253,7 +268,8 @@
       "output": "7.50",
       "points": [
         "Check how many fields scanf assigned.",
-        "Choose a precision that matches the display format."
+        "Choose a precision that matches the display format.",
+        "Check the return value before using a newly read number."
       ],
       "question": "How do you read an integer quantity and a decimal price, then display the total to two places?",
       "flow": [
@@ -276,7 +292,8 @@
       "output": "N",
       "points": [
         "Store getchar’s result in an int until you check for EOF.",
-        "A single call reads just one byte."
+        "A single call reads just one byte.",
+        "Use fgetc or getchar when end-of-file must be detected."
       ],
       "question": "What does a single getchar and putchar pair display when the user types Nepal?"
     },
@@ -290,7 +307,8 @@
       "output": "[0023]\n3.13",
       "points": [
         "A field width sets a minimum, so longer values still print in full.",
-        "A newline moves the next output to a new line."
+        "A newline moves the next output to a new line.",
+        "Use a precision such as %.2f to display two digits after the decimal point."
       ],
       "question": "How do you pad 23 to four digits and print 3.1251 to two decimal places on the next line?"
     }
@@ -306,7 +324,8 @@
       "output": "Pass\nEven",
       "points": [
         "Include the boundary value when the rule says “at least”.",
-        "A conditional expression can select a label for printing."
+        "A conditional expression can select a label for printing.",
+        "Use braces to group several statements in a branch."
       ],
       "question": "How would you classify a mark of 40 as pass or retry and also report whether it is odd or even?",
       "flow": [
@@ -328,7 +347,8 @@
       "output": "Pass",
       "points": [
         "Reject invalid input before grading it.",
-        "Test a more specific condition inside the branch where it applies."
+        "Test a more specific condition inside the branch where it applies.",
+        "Order overlapping tests from most specific to least specific."
       ],
       "question": "How can you classify a score of 75 using a pass mark of 40 and a distinction threshold of 80?",
       "flow": [
@@ -350,7 +370,8 @@
       "output": "Write",
       "points": [
         "Case labels must be distinct constant values.",
-        "Use break to prevent accidental fall-through."
+        "Use break to prevent accidental fall-through.",
+        "A default label can handle unmatched values."
       ],
       "question": "Which menu action runs for choice 2, and what prevents the default action from running?",
       "flow": [
@@ -372,7 +393,8 @@
       "output": "-1",
       "points": [
         "A pre-test loop may skip its body entirely.",
-        "A post-test loop always executes its body once."
+        "A post-test loop always executes its body once.",
+        "Choose do-while when the body must run before the first test."
       ],
       "question": "Starting with zero, how many times does each loop decrement the counter?",
       "flow": [
@@ -394,7 +416,8 @@
       "output": "*\n**\n***",
       "points": [
         "The outer loop selects a row.",
-        "Restart the inner counter for every row."
+        "Restart the inner counter for every row.",
+        "For a matrix, use one counter for rows and another for columns."
       ],
       "question": "How do you draw a three-row triangle with one additional star per row?",
       "flow": [
@@ -416,7 +439,8 @@
       "output": "1 3 End",
       "points": [
         "continue skips the rest of one iteration.",
-        "break exits the loop while goto transfers control to a label."
+        "break exits the loop while goto transfers control to a label.",
+        "A goto label must be in the same function as the jump."
       ],
       "question": "How would you skip 2, stop at 4, and jump past the extra message?",
       "flow": [
@@ -440,7 +464,8 @@
       "output": "16",
       "points": [
         "A prototype lets the compiler check the call.",
-        "A return statement passes a value back to the caller."
+        "A return statement passes a value back to the caller.",
+        "The argument types in a call should agree with the prototype."
       ],
       "question": "How do you declare, define and call a function that squares 4?"
     },
@@ -454,7 +479,8 @@
       "output": "1",
       "points": [
         "Include the appropriate header for a library function.",
-        "A custom function can turn a numeric result into a yes-or-no decision."
+        "A custom function can turn a numeric result into a yes-or-no decision.",
+        "Include math.h when using standard mathematical functions."
       ],
       "question": "How can a function use strlen to test whether Saroj has at least five characters?"
     },
@@ -468,7 +494,8 @@
       "output": "4 5",
       "points": [
         "A numeric parameter receives its own copy.",
-        "A copied address can still refer to the caller’s object."
+        "A copied address can still refer to the caller’s object.",
+        "To update a caller variable, dereference the pointer parameter."
       ],
       "question": "Which of the two functions actually increments x in main?"
     },
@@ -482,7 +509,8 @@
       "output": "24",
       "points": [
         "Choose a base case that can return immediately.",
-        "Reduce the problem on every recursive call."
+        "Reduce the problem on every recursive call.",
+        "For factorial, return 1 at the base case n = 0."
       ],
       "question": "How can factorial calculate 4! by multiplying each number by the factorial of the previous number?",
       "flow": [
@@ -506,7 +534,8 @@
       "output": "5 0",
       "points": [
         "The first valid index is zero.",
-        "In a partially initialized array, omitted elements start at zero."
+        "In a partially initialized array, omitted elements start at zero.",
+        "For an array of length n, the last valid index is n - 1."
       ],
       "question": "What values are stored at indices 1 and 3 when only three of four scores are supplied?"
     },
@@ -520,7 +549,8 @@
       "output": "55\n55",
       "points": [
         "Use separate row and column counters.",
-        "Add entries at matching positions."
+        "Add entries at matching positions.",
+        "Nested loops can visit every row and column."
       ],
       "question": "How can nested loops add two 2 × 2 matrices and print one row per line?",
       "flow": [
@@ -542,7 +572,8 @@
       "output": "7",
       "points": [
         "Read subscripts from the outermost dimension inward.",
-        "Every dimension has its own bounds."
+        "Every dimension has its own bounds.",
+        "A three-dimensional element can be selected with three indices."
       ],
       "question": "How do you select the second value of the first row in the second layer?"
     },
@@ -556,7 +587,8 @@
       "output": "10",
       "points": [
         "Pass the element count alongside the array.",
-        "Use const when a function only reads elements."
+        "Use const when a function only reads elements.",
+        "Use the same element type in the caller and parameter declaration."
       ],
       "question": "How can a single function add the three numbers 2, 3 and 5 without modifying the array?",
       "flow": [
@@ -579,7 +611,8 @@
       "output": "Nepal\n5",
       "points": [
         "Reserve one byte for the null terminator.",
-        "Remove a retained newline before measuring the entered text."
+        "Remove a retained newline before measuring the entered text.",
+        "A string literal includes a terminating null character."
       ],
       "question": "How do you read Nepal as a line and print its length without counting the newline?",
       "flow": [
@@ -601,7 +634,8 @@
       "output": "BCA-102 0",
       "points": [
         "Check destination capacity before copying or appending.",
-        "A zero comparison result means equality."
+        "A zero comparison result means equality.",
+        "Include string.h for the standard string functions."
       ],
       "question": "How do you build BCA-102 from two strings and check it against the expected course code?"
     },
@@ -615,7 +649,8 @@
       "output": "TACc",
       "points": [
         "Start a reverse traversal at the last character before the terminator.",
-        "Convert each character to unsigned char before calling the case functions."
+        "Convert each character to unsigned char before calling the case functions.",
+        "Start at strlen(text) - 1 only when the string is nonempty."
       ],
       "question": "How can you print Cat backwards in uppercase, then append its first character in lowercase?"
     },
@@ -629,7 +664,8 @@
       "output": "Ram s",
       "points": [
         "Each row must hold a complete string and its terminator.",
-        "One subscript selects a string and two select a character."
+        "One subscript selects a string and two select a character.",
+        "Allow enough columns in each row for the longest string."
       ],
       "question": "How do you print the second name and the second character of the first name?"
     }
@@ -645,7 +681,8 @@
       "output": "120 250.5",
       "points": [
         "Use a record when related values have different types.",
-        "Access a named field on an object with the dot operator."
+        "Access a named field on an object with the dot operator.",
+        "Use the struct keyword to define a record type."
       ],
       "question": "How would you store a book’s page count and price together and print both?"
     },
@@ -659,7 +696,8 @@
       "output": "9",
       "points": [
         "Choose the correct array element before selecting a field.",
-        "A nested record can keep a date’s components together."
+        "A nested record can keep a date’s components together.",
+        "An array of structs can hold several student records."
       ],
       "question": "How can you find the joining day of the second student in an array of records?"
     },
@@ -673,7 +711,8 @@
       "output": "75",
       "points": [
         "Passing the record itself copies its fields.",
-        "Use the arrow operator to reach a field through a pointer."
+        "Use the arrow operator to reach a field through a pointer.",
+        "Use const with a pointer parameter when the function only reads the record."
       ],
       "question": "How can a function add five marks to a student’s original record?"
     },
@@ -687,7 +726,8 @@
       "output": "65 B",
       "points": [
         "Union members start at the same address.",
-        "Read the intended value before storing a different member."
+        "Read the intended value before storing a different member.",
+        "The size of a union can include padding for alignment."
       ],
       "question": "How do you display an integer and then reuse the same storage for a letter?"
     },
@@ -701,7 +741,8 @@
       "output": "5",
       "points": [
         "A named constant makes a state easier to recognize.",
-        "Explicit numbering changes the value assigned to the next constant."
+        "Explicit numbering changes the value assigned to the next constant.",
+        "A typedef alias can simplify declarations without creating a distinct type."
       ],
       "question": "If READY is assigned 4, which number will the compiler assign to DONE?"
     }
@@ -717,7 +758,8 @@
       "output": "25",
       "points": [
         "The address operator locates a variable.",
-        "Writing through a valid pointer changes the object at that address."
+        "Writing through a valid pointer changes the object at that address.",
+        "The address-of operator & obtains the address of an object."
       ],
       "question": "How can you change x from 10 to 25 without assigning directly to x again?"
     },
@@ -731,7 +773,8 @@
       "output": "8 13",
       "points": [
         "Adding one advances by the size of the pointed-to type.",
-        "Read only elements within the bounds of the array."
+        "Read only elements within the bounds of the array.",
+        "Array indexing and pointer arithmetic can access the same element."
       ],
       "question": "After advancing a pointer once, how can you print the second and third elements without subscripts?"
     },
@@ -745,7 +788,8 @@
       "output": "pal",
       "points": [
         "A pointer into a string can represent a suffix.",
-        "Moving the pointer leaves the original characters unchanged."
+        "Moving the pointer leaves the original characters unchanged.",
+        "Check for the null terminator when traversing a string."
       ],
       "question": "Which part of Nepal will puts display after advancing the pointer twice?"
     },
@@ -759,7 +803,8 @@
       "output": "12",
       "points": [
         "The return type and parameter types must match the callback.",
-        "The caller chooses which operation to pass."
+        "The caller chooses which operation to pass.",
+        "Declare a function pointer with parentheses around the pointer name."
       ],
       "question": "How can you pass addition to a function that applies it to 8 and 4?"
     },
@@ -773,7 +818,8 @@
       "output": "7",
       "points": [
         "Allocate enough space for the entire object.",
-        "Check the allocation before accessing a member, then release it."
+        "Check the allocation before accessing a member, then release it.",
+        "Include stdlib.h for malloc, calloc and free."
       ],
       "question": "How do you allocate a record, set its count to 7 and free it after printing?",
       "flow": [
@@ -795,7 +841,8 @@
       "output": "7 0 9",
       "points": [
         "Keep the old address until resizing succeeds.",
-        "Initialize any extra elements before reading them."
+        "Initialize any extra elements before reading them.",
+        "Set a pointer to NULL after freeing it when it will remain in scope."
       ],
       "question": "How can you grow an array from two integers to three without losing the original allocation if resizing fails?",
       "flow": [
@@ -819,7 +866,8 @@
       "output": "First second",
       "points": [
         "Opening a file in write mode replaces its previous contents.",
-        "Append mode adds data at the end."
+        "Append mode adds data at the end.",
+        "Check fopen for NULL before reading or writing."
       ],
       "question": "How do you write First, append a second word, and read both words back?"
     },
@@ -833,7 +881,8 @@
       "output": "C lab",
       "points": [
         "Keep the result of fgetc in an int until checking for EOF.",
-        "Reposition the stream before switching from writing to reading."
+        "Reposition the stream before switching from writing to reading.",
+        "Check ferror when a read ends unexpectedly."
       ],
       "question": "How can you write a character followed by text and read the entire message one byte at a time?",
       "flow": [
@@ -855,7 +904,8 @@
       "output": "Asha 82",
       "points": [
         "Use matching formats when writing and reading fields.",
-        "Check the assignment count before using a record."
+        "Check the assignment count before using a record.",
+        "Limit the width of a %s conversion when reading into a fixed buffer."
       ],
       "question": "How would you read a name and mark from a file and display one extra mark?"
     },
@@ -869,7 +919,8 @@
       "output": "19",
       "points": [
         "A binary record’s size determines its offset.",
-        "Verify both the seek result and the number of records read."
+        "Verify both the seek result and the number of records read.",
+        "Use binary mode when working with raw binary records."
       ],
       "question": "How do you read only the second integer from a file containing 7, 19 and 32?",
       "flow": [
@@ -888,11 +939,15 @@
       "code": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    if (argc != 3) return 1;\n    printf(\"%d %s\", argc, argv[2]);\n    return 0;\n}",
       "why": "The program name is argv[0]. The two supplied words occupy positions 1 and 2.",
       "alternative": "2 Nepal",
-      "args": ["Hello", "Nepal"],
+      "args": [
+        "Hello",
+        "Nepal"
+      ],
       "output": "3 Nepal",
       "points": [
         "The program name normally occupies the first argument slot.",
-        "Validate the argument count before accessing a position."
+        "Validate the argument count before accessing a position.",
+        "argv[0] usually contains the program name."
       ],
       "question": "When launched with Hello and Nepal, how can the program print the argument count and the last word?",
       "flow": [
@@ -916,7 +971,8 @@
       "output": "639 479",
       "points": [
         "A display mode determines the available pixel grid.",
-        "The first pixel has coordinates (0, 0)."
+        "The first pixel has coordinates (0, 0).",
+        "Coordinates are measured from the upper-left corner in common screen systems."
       ],
       "question": "What are the coordinates of the bottom-right pixel on a 640 × 480 screen?"
     },
@@ -930,7 +986,8 @@
       "output": "130 100",
       "points": [
         "A rectangle can be specified by opposite corners.",
-        "In screen coordinates, moving down increases y."
+        "In screen coordinates, moving down increases y.",
+        "Use a loop to draw a sequence of connected line segments."
       ],
       "question": "Where is the opposite corner of a rectangle starting at (30, 40) with width 100 and height 60?"
     },
@@ -944,7 +1001,8 @@
       "output": "110 50",
       "points": [
         "An ellipse can have different horizontal and vertical radii.",
-        "A bounding box encloses the entire shape."
+        "A bounding box encloses the entire shape.",
+        "Check the graphics library documentation for supported shape functions."
       ],
       "question": "How do you calculate the top-right corner of the bounding box for an ellipse centred at (80, 60)?"
     },
@@ -958,7 +1016,8 @@
       "output": "148",
       "points": [
         "Measure the full label before positioning it.",
-        "Divide the remaining width equally between the two sides."
+        "Divide the remaining width equally between the two sides.",
+        "Filling a region requires a suitable boundary for floodfill."
       ],
       "question": "Where should BCA start to appear centred on a 320-pixel canvas with eight pixels per character?"
     },
@@ -972,10 +1031,18 @@
       "output": "20 40 60 80",
       "points": [
         "Each frame displays a position before the next update.",
-        "The step size controls how far the object moves per frame."
+        "The step size controls how far the object moves per frame.",
+        "Clear the previous frame before drawing the next one."
       ],
       "question": "Which positions will a circle visit if it moves from 20 through 80 in steps of 20?",
-      "flow": ["loop", "x = 20", "x ≤ 80?", "Print x", "Add 20 to x", "End"]
+      "flow": [
+        "loop",
+        "x = 20",
+        "x ≤ 80?",
+        "Print x",
+        "Add 20 to x",
+        "End"
+      ]
     }
   ]
 }
