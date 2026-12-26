@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { visualizers } from "@/data/dsaInteractive";
 import { notFound } from "next/navigation";
 import { dsaTracks, trackKeys, findTrack, trackPath, chapterPath, chapterTraces } from "@/data/dsaCatalog";
 import slides from "@/data/dsaSlides.json";
@@ -28,6 +29,7 @@ export async function generateMetadata({params}:Props){
 export default async function Page({params}:Props){
   const {t,number,title,chapter}=await get(params);
   const path=chapterPath(t,number);
+  const interactive=visualizers.filter(v=>chapterTraces(t,number).includes(v.id));
   return <>
     <Resource title={dsaTracks[t].label+" DSA Unit "+number+" · "+title} description={"Lecture notes and algorithm traces for "+title} path={path}/>
     <nav className="detail-breadcrumb"><Link href="/notes/dsa">DSA</Link> / <Link href={"/notes/dsa/"+dsaTracks[t].university}>{dsaTracks[t].university.toUpperCase()}</Link> / <Link href={trackPath(t)}>{dsaTracks[t].label}</Link> / Unit {number}</nav>
@@ -35,6 +37,9 @@ export default async function Page({params}:Props){
       <h1>Unit {number} · {title}</h1><p>Lecture notes by <Link href="/notes/author">Saroj Bhandari</Link></p>
       <nav className={s.controls} aria-label="Chapter sections"><a href="#slides">Lecture slides</a><a href="#traces">Interactive traces</a></nav>
     </header>
+    {interactive.length>0 && <nav className={s.controls} aria-label="See algorithms">
+      {interactive.map(v=><Link key={v.id} href={"/notes/dsa/visualizer/"+v.id}>See algorithm · {v.title} →</Link>)}
+    </nav>}
     <SlideReader decks={chapter.decks}/>
     <TraceViewer ids={chapterTraces(t,number)}/>
 

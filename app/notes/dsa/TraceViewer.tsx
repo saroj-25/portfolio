@@ -1,6 +1,9 @@
 "use client";
 import { useMemo, useState } from "react";
+import Link from "next/link";
+import InteractiveVisualizer from "./InteractiveVisualizer";
 import KruskalWalkthrough from "./KruskalWalkthrough";
+import { visualizers } from "@/data/dsaInteractive";
 import CPractice from "@/app/notes/[course]/CPractice";
 import examples from "@/data/dsa.json";
 import { makeTrace, type Frame } from "@/data/dsaTraces";
@@ -55,6 +58,7 @@ export default function TraceViewer({ ids }: { ids: string[] }) {
   const trace=traces[selected];
   if (!trace) return null;
   const f=trace.frames[index];
+  const interactive=visualizers.find(v=>v.id===trace.id);
   const example=examples.find(e=>e.title===exampleTitles[trace.id]);
   return <section id="traces" className={s.trace}>
     <h2>Interactive algorithm tracing</h2>
@@ -64,7 +68,8 @@ export default function TraceViewer({ ids }: { ids: string[] }) {
         {traces.map((t,i)=><option value={i} key={t.id}>{t.title}</option>)}
       </select>
     </label>
-    {trace.id === "kruskal" ? <KruskalWalkthrough /> : <>
+    {interactive && <p><Link href={"/notes/dsa/visualizer/"+interactive.id}>See algorithm · Open full visualizer →</Link></p>}
+    {interactive ? <InteractiveVisualizer key={interactive.id} id={interactive.id}/> : <>
     <div className={s.board}>
       <div className={s.controls}><strong>Step {index+1} / {trace.frames.length}</strong><button onClick={()=>step(0)}>Restart</button></div>
       <progress value={index+1} max={trace.frames.length} aria-label="Trace progress" />
@@ -76,6 +81,7 @@ export default function TraceViewer({ ids }: { ids: string[] }) {
       </div>
     </div>
     </>}
+    {trace.id==="kruskal" && <details><summary>Additional nine-vertex worked example</summary><KruskalWalkthrough /></details>}
     {example && <details><summary>Code example and output</summary>
       <label>Language <select value={language} onChange={e=>setLanguage(e.target.value as typeof language)}>
         <option>C</option><option>Java</option><option>Python</option>
@@ -83,7 +89,7 @@ export default function TraceViewer({ ids }: { ids: string[] }) {
       <CPractice code={example.codes[language]} file={{C:"main.c",Java:"Main.java",Python:"main.py"}[language]} />
       <pre className={s.slideText}>{example.out}</pre>
     </details>}
-    {trace.id !== "kruskal" && <details><summary>Read all trace steps</summary>
+    {!interactive && <details><summary>Read all trace steps</summary>
       <ol>{trace.frames.map((f,i)=><li key={i}><button onClick={()=>step(i)}>{f.action}</button> {f.detail}</li>)}</ol>
     </details>}
   </section>;

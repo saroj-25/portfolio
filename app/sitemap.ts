@@ -1,3 +1,4 @@
+import { visualizers } from "@/data/dsaInteractive";
 import { tuCsitPapers } from "@/data/tuCsitPapers";
 import { projectProgramIds, projectPrograms } from "@/data/projectSupervision";
 import { fwuPapers } from "@/data/fwuPapers";
@@ -86,7 +87,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...guides.map((g) => "/notes/guides/" + g.slug),
       ...semesters.map((x) => x.path),
     ].map((path) => ({ url: SITE_URL + path })),
-    ...["/notes/dsa", "/notes/dsa/tu", "/notes/dsa/fwu"].map(p => ({ url: SITE_URL + p })),
+    ...["/notes/dsa", "/notes/dsa/visualizer", "/notes/dsa/tu", "/notes/dsa/fwu"].map(p => ({ url: SITE_URL + p })),
+    ...visualizers.map(v => ({ url: SITE_URL + "/notes/dsa/visualizer/" + v.id })),
     ...trackKeys.flatMap(t => [
       { url: SITE_URL + trackPath(t) },
       ...dsaTracks[t].chapters.map((_,i) => ({ url: SITE_URL + chapterPath(t,i+1) })),
