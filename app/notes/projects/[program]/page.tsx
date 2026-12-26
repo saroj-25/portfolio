@@ -36,7 +36,9 @@ export default async function Page({ params }: Props) {
       <h2 id="project-list">Projects by semester</h2>
       <div className={s.grid}>{projects.map(project => <article key={project.slug} className={s.card}>
         <span className={s.label}>Semester {project.semester} · {project.courseCode}</span>
-        <h3><Link href={"/notes/projects/" + id + "/" + project.slug}>{project.title}</Link></h3>
+        <h3><Link href={"/notes/projects/" + id + "/" + project.slug}>
+          {id === "tu-bca" ? project.courseTitle + " · " : ""}{project.title}
+        </Link></h3>
         <p>Related syllabus course · {project.courseTitle}</p>
         {project.note && <p>{project.note}</p>}
       </article>)}</div>

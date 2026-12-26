@@ -17,11 +17,11 @@ export const projectPrograms = {
     projects: [
       { slug: "mini-project", title: "Mini Project", semester: 4, courseCode: "256", courseTitle: "Project I",
         focus: ["Problem statement and objectives", "Requirements and a small prototype", "Testing and demonstration"] },
-      { slug: "minor-project", title: "Minor Project", semester: 6, courseCode: "356", courseTitle: "Project III",
+      { slug: "minor-project", title: "Minor Project", semester: 6, courseCode: "CAPJ356", courseTitle: "Project II",
         focus: ["System design and module interfaces", "Implementation and integration", "Test cases and technical report"] },
-      { slug: "major-project", title: "Major Project", semester: 8, courseCode: "452", courseTitle: "Internship",
+      { slug: "major-project", title: "Major Project", semester: 8, courseCode: "CACS452", courseTitle: "Project III",
         focus: ["Project scope and work plan", "Implementation and evaluation", "Complete documentation and presentation"],
-        note: "Major Project is the supervision track name. The linked 2025 TU BCA semester-eight syllabus lists Internship." },
+        note: "The supplied syllabus identifies this course as Project III. The separate 2025 program listing uses Internship; check your batch’s curriculum." },
     ],
   },
   "tu-csit": {

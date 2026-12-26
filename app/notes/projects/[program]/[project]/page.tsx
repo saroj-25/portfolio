@@ -5,6 +5,8 @@ import { subjectSyllabus } from "@/data/syllabusPages";
 import PdfViewer from "@/components/PdfViewer";
 import { notesMetadata } from "../../../metadata";
 import DefenseGuide from "../../DefenseGuide";
+import BcaSyllabusReader from "../../BcaSyllabusReader";
+import { bcaProjectSyllabuses } from "@/data/bcaProjectSyllabuses";
 import s from "../../projects.module.css";
 
 type Props = { params: Promise<{ program: string; project: string }> };
@@ -23,14 +25,16 @@ async function get(params: Props["params"]) {
 }
 export async function generateMetadata({ params }: Props) {
   const { id, program, project } = await get(params);
-  return notesMetadata(program.name + " " + project.title + " | Semester " + project.semester,
+  const course = id === "tu-bca" && bcaProjectSyllabuses[project.slug];
+  return notesMetadata(program.name + " " + (course ? course.title + " · " : "") + project.title + " | Semester " + project.semester,
     "Syllabus reference, suggested project work and defense requirements for " + program.name + " semester " + project.semester + ".",
     "/notes/projects/" + id + "/" + project.slug);
 }
 export default async function Page({ params }: Props) {
   const { id, program, project } = await get(params);
   const suppliedProjectI = id === "tu-bca" && project.slug === "mini-project";
-  const outline = suppliedProjectI
+  const suppliedText = id === "tu-bca" && !!bcaProjectSyllabuses[project.slug];
+  const outline = suppliedText ? undefined : suppliedProjectI
     ? "/notes/projects/tu-bca-project-i-syllabus.pdf"
     : subjectSyllabus(id, project.courseCode);
   return <>
@@ -39,7 +43,9 @@ export default async function Page({ params }: Props) {
     </nav>
     <header className={s.intro}>
       <p className="eyebrow">{program.name} · Semester {project.semester}</p>
-      <h1>{project.title}</h1>
+      <h1>{id === "tu-bca" && bcaProjectSyllabuses[project.slug]
+        ? bcaProjectSyllabuses[project.slug].title + " · " + project.title
+        : project.title}</h1>
       <p className="detail-description">Project guidance under Saroj Bhandari’s supervision.</p>
     </header>
     <nav className={s.actions} aria-label="Project page sections">
@@ -52,10 +58,11 @@ export default async function Page({ params }: Props) {
     <section className={s.syllabus} aria-labelledby="syllabus-reference">
       <h2 id="syllabus-reference">Project syllabus</h2>
       <p><strong>{project.courseCode} · {project.courseTitle}</strong></p>
-      <p>{program.university} · Semester {project.semester} · {program.edition}</p>
+      <p>{program.university} · Semester {project.semester}{!suppliedText && " · " + program.edition}</p>
       {project.note && <p>{project.note}</p>}
       {suppliedProjectI && <p>Complete supplied TU Faculty of Humanities and Social Science Project I syllabus (CACS256). The program link below also includes the newer BCA course listing.</p>}
-      {id === "tu-bca" && !suppliedProjectI && <p>The available PDF is the full program syllabus, opened at the related course listing.</p>}
+      {suppliedText && <p>Read the supplied {project.courseTitle} syllabus below. The program syllabus link may use different course names for other batches.</p>}
+      {suppliedText && <BcaSyllabusReader project={project.slug} />}
       {outline && <PdfViewer file={outline} title={program.name + " " + project.courseTitle + " syllabus"} />}
       <div className={s.actions}>
         {outline && <a href={outline} target="_blank" rel="noreferrer">Open syllabus PDF ↗</a>}

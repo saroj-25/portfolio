@@ -1,0 +1,58 @@
+[
+  {
+    "title": "Course description",
+    "body": "Project III, the final year project is a practical course where students are expected to implement the concepts learnt during four years of their study so as to build a system. The course includes realization of project management, software development, and programming skills."
+  },
+  {
+    "title": "Course objectives",
+    "body": "The objective of this course is to make students able to design and develop software applications by following appropriate development methodology."
+  },
+  {
+    "title": "Nature of the project",
+    "body": "Students should develop a complete functioning system. The system should not be limited to the basic CRUD operations only. Being a final year project, students are highly recommended to implement appropriate algorithms relevant to the project. The project should include precise system analysis, design, implementation and result analysis. The students can work in group of at most two members. The students can choose appropriate language technologies that they have learnt till eighth semester; however, it is not limited. While implementing the project, students should be able to write their own program modules rather than relying on predefined APIs or Plugins except in some unavoidable circumstances."
+  },
+  {
+    "title": "Project phases",
+    "body": "The following are the phases of project work:\n\nProposal Submission: Students must submit and present project proposal after 3rd week of start of the eighth semester.\nMid-Term: Students must submit progress report and defend midterm progress of their project work in the 12th week of the eighth semester.\nFinal Submission: Students must submit and orally defend the project work during last week of the eight semester but before final board examination. Students must have to submit the project final report to their respective department before at least ten days of final defense date. The report should be submitted in standard format as prescribed. The hard/soft copy of report should be made available to the external expert before a week of presentation date. The final presentation should be followed by the demonstration session, where students have to demonstrate the project. A viva voice will be conducted by evaluation committee."
+  },
+  {
+    "title": "Supervision",
+    "body": "There should be a regular faculty of the campus/college assigned as a supervisor. The role of supervisor is to guide the students throughout the project and provide constructive suggestions.\n\nA supervisor can supervise at most four groups of the project in a class section. The supervisor should rigorously supervise, monitor and feedback the project groups under supervision."
+  },
+  {
+    "title": "Evaluation scheme",
+    "body": "Proposal Defense of 10% of total marks based on project proposal and its presentation.\nMidterm of 70% of total marks based on;\na.     Work Done 60%\n\ni.      System Analysis and Design\n\nii.    Implementation\n\niii.   Understanding of methods used in project\n\niv.   Ability to work with others\n\nv.     Ability to identify problems\n\nvi.   Amount of work performed\n\nb.     Documentation 10%\n\ni.      Report Organization\n\nii.    Writing Style\n\niii.   Completeness of Report\n\niv.   Readability\n\nv.     Organization and analysis of data and result\n\nFinal Defense of 20% of total marks based on presentation and project demonstration and viva-voice. Each group member should present about the project followed by the demonstration of project developed. The project should be ready to run for the demo session.\nThe 10 marks of the proposal defense will be evaluated by the research committee formed by HOD/Coordinator as a part of proposal defense. The 70 marks of the midterm will be evaluated by the supervisor and internal examiner as a part of midterm defense. Out of the 70 marks, the supervisor will evaluate for 60 marks and internal examiner will evaluate for 10 marks. The remaining 20 marks of final defense will be evaluated by the external examiner from the university.\n\nOut of 100 marks, the 80 marks (Proposal+ Midterm Evaluation) will be considered as internal assessment while the 20 marks (Final Defense) will be considered as external assessment. Each student in the project should get passed in each of the internal and external assessments individually. Any student failing to pass each of the assessments will be considered as fail."
+  },
+  {
+    "title": "Evaluation committee and criteria",
+    "body": "c. Evaluation committee\n\nProject Supervisor\nHOD/Coordinator\nInternal Examiner (Regular Faculty)\nExternal Examiner\nd. Focus of the evaluation\n\nPresentation Skills\nProject Demonstration\nProject Report\nViva/ Question Answer\nLevel of Work and Understanding\nTeamwork and Contribution"
+  },
+  {
+    "title": "Proposal report structure",
+    "body": "Introduction\nProblem Statement\nObjectives\nMethodology\nRequirement Identification\nStudy of Existing System\nLiterature Review\nRequirement Analysis\nFeasibility Study\nTechnical\nOperational\nEconomic\nHigh Level Design of System (Methodology of the proposed system/ Flow Chart/ Working Mechanism of Proposed System/ Description of Algorithms)\nGantt Chart (showing the project timeline)\nExpected Outcome·\nReferences"
+  },
+  {
+    "title": "Final report structure",
+    "body": "Cover & Title Page\nCertificate Page\nSupervisor Recommendation\nInternal and External Examiners’ Approval Letter\nAcknowledgement\nAbstract Page\nTable of Contents\nList of Abbreviations, List of Figures, List of Tables, List of Abbreviations\nMain Report\nReferences\nBibliography (if any)\nAppendices (Screen Shots/ Source Codes)"
+  },
+  {
+    "title": "Report chapters",
+    "body": "6.1. Introduction\n\n6.2. Problem Statement\n\n6.3. Objectives\n\n6.4. Scope and Limitation\n\n6.5. Development Methodology\n\n6.6. Report Organization\n\n7.     Chapter 2: Background Study and Literature Review\n\nBackground Study (Description of fundamental theories, general concepts and terminologies related to the project)\nLiterature Review (Review of the similar projects, theories and results by other researchers)\n8.      Chapter 3: System Analysis and Design\n\nSystem Analysis\nRequirement Analysis\n!.        Functional Requirements (Illustrated using use case diagram and use case descriptions)\n\nii.      Non-Functional Requirements\n\nFeasibility Analysis\ni.           Technical\n\nii.          Operational\n\niii.         Economic\n\niv.     Schedule\n\nObject Modelling using Class and Object Diagrams\nDynamic Modelling using State and Sequence Diagrams\nProcess Modelling using Activity Diagrams\nSystem Design\nRefinement of Class, Object, State, Sequence and Activity diagrams\nComponent Diagrams\nDeployment Diagrams\nAlgorithm Details (if any)\n9.     Chapter 4: Implementation and Testing\n\nImplementation\nTools Used (CASE tools, Programming languages, Database platforms)\nImplementation        Details     of                             Modules     (Description             of classes/procedures/functions/methods/algorithms)\nTesting\nTest Cases for Unit Testing\nTest Cases for System Testing\nResult Analysis\n10.  Chapter 5: Conclusion and Future Recommendations\n\nConclusion\nFuture Recommendations\nWhile writing above chapters students should avoid basic definitions. They should relate and contextualize the above-mentioned concepts with their project work."
+  },
+  {
+    "title": "Citation and referencing",
+    "body": "The listing of references should be listed in the references section. The references contain the list of articles, books, urls, etc. that are cited in the documents . The books, articles, and others that are studied during the study but are not cited in the document can be listed in the bibliography section. The citation and referencing standards should be IEEE refrencing standard. The text inside the document should be cited in IEEE style. The IEEE referencing standard can be found in the web."
+  },
+  {
+    "title": "Report formatting standards",
+    "body": "Page Number\n\nThe pages from certificate page to the list of tables/figures/abbreviations/approvals should be numbered in roman starting from i. The pages from chapter 1 onwards should be numbered in numeric starting from 1. The page number should be inserted at bottom, aligned center.\n\nPage Size and Margin\n\nThe paper size must be a page size corresponding to A4. The margins must be set as Top= 1; Bottom= 1; Right= 1; Left 1.25\n\nParagraph Style\n\nAll paragraphs must be justified and have spacing of 1.5.\n\nText Font of Document\n\nThe contents in the document should be in Times New Roman font.\n\nThe font size in the paragraphs of document should be 12.\n\nSection Headings\n\nFont size for the headings should be 16 for chapter headings, 14 for section headings, 1 for sub-section headings. All the headings should be bold faced.\n\nFigures and Tables\n\nPosition of figures and tables should be aligned center. The figure caption should be centered below the figure and table captions should be centered above the table. All the captions should be of bold face with 12 font size."
+  },
+  {
+    "title": "Final binding and submission",
+    "body": "No of Copies: 3 (College Library+ Self+ Dean Office) Look and Feel: Golden Embracing with Black Binding\n\nA final approved signed copy of the report should be submitted to the Dean Office, Exam Section, FOHSS."
+  },
+  {
+    "title": "Teaching methods",
+    "body": "The major teaching methods that can be followed for this course includes class lectures, laboratory activity, group discussions, presentations, and demonstrations."
+  }
+]

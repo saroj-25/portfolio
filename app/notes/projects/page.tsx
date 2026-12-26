@@ -26,7 +26,9 @@ export default function Projects() {
             <span className={s.label}>{program.university}</span>
             <h3><Link href={"/notes/projects/" + id}>{program.name} projects</Link></h3>
             <ul>{program.projects.map(project => <li key={project.slug}>
-              <Link href={"/notes/projects/" + id + "/" + project.slug}>{project.title} · Semester {project.semester}</Link>
+              <Link href={"/notes/projects/" + id + "/" + project.slug}>
+                {id === "tu-bca" ? project.courseTitle + " · " : ""}{project.title} · Semester {project.semester}
+              </Link>
             </li>)}</ul>
           </article>;
         })}
