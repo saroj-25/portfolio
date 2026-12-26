@@ -2,7 +2,7 @@
   "programming-languages": [
     {
       "title": "From machine code to C",
-      "definition": "A programming language describes operations a computer can perform. Early programmers wrote numeric machine instructions. Assembly gave them names such as ADD. High-level languages let one expression describe several instructions.",
+      "definition": "A programming language is a language used to give instructions to a computer. Machine language uses binary instructions, while assembly language uses short names for those instructions. C is a high-level language in which we write programs using statements and functions.",
       "syntax": "result = left + right;",
       "code": "#include <stdio.h>\n\nint main(void) {\n    int result = 5 + 3;\n    printf(\"%d\", result);\n    return 0;\n}",
       "why": "The compiler translates the addition for the target processor. %d prints the resulting integer.",
@@ -17,7 +17,7 @@
     },
     {
       "title": "How a program becomes an executable",
-      "definition": "The preprocessor expands includes and macros. The compiler translates C into assembly, the assembler makes object files and the linker resolves functions across them. The operating system then loads the executable.",
+      "definition": "Compilation is the process of converting a C source program into an executable program. The preprocessor handles directives such as #include, and the compiler and assembler produce object code. The linker combines object code with the required libraries to make the executable.",
       "syntax": "gcc -std=c11 main.c -o main  →  ./main",
       "code": "#include <stdio.h>\n\n#define DAYS 7\n\nint main(void) {\n    printf(\"%d\", DAYS * 2);\n    return 0;\n}",
       "why": "The preprocessor substitutes 7 for DAYS. The linker resolves printf from the C library. A missing definition would stop the build before execution.",
@@ -42,7 +42,7 @@
   "programming-techniques": [
     {
       "title": "Top-down design and modules",
-      "definition": "A module groups related responsibilities. In top-down design, split a goal such as preparing a receipt into small jobs. In bottom-up design, combine existing operations to build the receipt.",
+      "definition": "Top-down design is a technique in which we divide a large problem into smaller problems. Each smaller task can be written as a separate function or module. Bottom-up design builds a larger program by combining smaller working modules.",
       "syntax": "return_type function_name(parameters) { statements }",
       "code": "#include <stdio.h>\n\nint total(int count, int price) {\n    return count * price;\n}\n\nint main(void) {\n    printf(\"%d\", total(3, 40));\n    return 0;\n}",
       "why": "The function calculates a price independently of how the caller displays it. This separation makes it easy to test.",
@@ -57,7 +57,7 @@
     },
     {
       "title": "Iteration and recursion",
-      "definition": "Iteration repeats a step in a loop. Recursion calls the same function on a smaller problem until a base case ends the chain.",
+      "definition": "Iteration means repeating a set of statements using a loop. Recursion is a technique in which a function calls itself to solve a smaller part of the problem. A base case stops the recursive calls.",
       "syntax": "while (condition) { update; }",
       "code": "#include <stdio.h>\n\nint main(void) {\n    int n = 3, sum = 0;\n    while (n > 0) sum += n--;\n    printf(\"%d\", sum);\n    return 0;\n}",
       "why": "The loop adds 3, 2 and 1. The counter reaches zero before the next test.",
@@ -82,7 +82,7 @@
   "basics-of-c": [
     {
       "title": "C and the structure of a program",
-      "definition": "Dennis Ritchie developed C at Bell Labs in the early 1970s. Its functions and direct memory access suit operating systems and embedded devices. A hosted C program starts in main. Headers declare library functions.",
+      "definition": "C is a general-purpose programming language developed by Dennis Ritchie at Bell Labs. A C program normally starts execution from the main() function. We use header files such as stdio.h to access declarations for library functions like printf() and scanf().",
       "syntax": "#include <stdio.h>\nint main(void) { statements; return 0; }",
       "code": "#include <stdio.h>\n\nint main(void) {\n    /* Send one line to standard output. */\n    puts(\"Hello, class!\");\n    return 0;\n}",
       "why": "puts prints its string and adds a newline. Returning zero signals success to the operating system.",
@@ -97,7 +97,7 @@
     },
     {
       "title": "Tokens and identifiers",
-      "definition": "Tokens are the smallest meaningful parts of C source. They include keywords, identifiers, constants, string literals and punctuation such as operators. An identifier starts with a letter or underscore and is case sensitive.",
+      "definition": "A token is the smallest meaningful unit of a C program. Keywords, identifiers, constants, string literals and operators are examples of tokens. An identifier is a name we give to a variable, function or other program element.",
       "syntax": "type identifier = constant;",
       "code": "#include <stdio.h>\n\nint main(void) {\n    int score = 3;\n    int Score = 7;\n    printf(\"Total %d\", score + Score);\n    return 0;\n}",
       "why": "int is a keyword, score and Score are distinct identifiers, and the quoted format is a string literal.",
@@ -112,7 +112,7 @@
     },
     {
       "title": "Basic and derived types",
-      "definition": "A type specifies how values are represented and used. char stores a character-sized integer, int stores whole numbers, and float and double represent real numbers approximately. Arrays and pointers derive types from others. A struct groups named fields.",
+      "definition": "A data type tells us what kind of value a variable can store and what operations we can perform on it. Basic data types include int, char, float and double. Arrays and pointers are derived types built from other types, while a structure groups related fields.",
       "syntax": "type name;   type array[length];   type *pointer;",
       "code": "#include <stdio.h>\n\nint main(void) {\n    char grade = 'A';\n    int marks[] = {82, 90};\n    double mean = (marks[0] + marks[1]) / 2.0;\n    printf(\"%c %.1f\", grade, mean);\n    return 0;\n}",
       "why": "The array holds two integers. Dividing by 2.0 uses floating-point arithmetic. %.1f requests one decimal place.",
@@ -127,7 +127,7 @@
     },
     {
       "title": "Declaration, initialization and scope",
-      "definition": "A declaration introduces a name. An initializer gives it a starting value. Block scope limits where the name is visible. An inner block can hide an outer name temporarily.",
+      "definition": "A declaration introduces the name and type of a variable. Initialization gives the variable its first value, such as int age = 20. Scope tells us where we can use the name, and a local variable is usually visible only inside its block.",
       "syntax": "type name = initial_value;",
       "code": "#include <stdio.h>\n\nint main(void) {\n    int x = 4;\n    {\n        int x = 9;\n        printf(\"%d \", x);\n    }\n    printf(\"%d\", x);\n    return 0;\n}",
       "why": "The inner declaration creates a separate object. Leaving the block reveals the original x.",
@@ -142,7 +142,7 @@
     },
     {
       "title": "Lifetime and static storage",
-      "definition": "Lifetime describes how long an object exists. An ordinary local variable is recreated on each call. A static local object lives for the entire run while its name remains local.",
+      "definition": "Lifetime is the period for which an object exists in memory. An automatic local variable normally exists until execution leaves its block. A static local variable keeps its value between function calls, although its name is visible only in its block.",
       "syntax": "static type name = value;",
       "code": "#include <stdio.h>\n\nvoid tick(void) {\n    static int n = 0;\n    printf(\"%d \", ++n);\n}\n\nint main(void) {\n    tick();\n    tick();\n    return 0;\n}",
       "why": "The initializer runs once. The second call starts with the value saved by the first call.",
@@ -159,7 +159,7 @@
   "operators-and-expressions": [
     {
       "title": "Implicit conversion and explicit casts",
-      "definition": "An implicit conversion follows the language’s rules. A cast requests a conversion at a particular point in the expression. Integer division discards the fractional part toward zero.",
+      "definition": "Type conversion means changing a value from one data type to another. C can do this automatically, which is called implicit conversion. We use a cast such as (float)7 to request a conversion explicitly.",
       "syntax": "(type) expression",
       "code": "#include <stdio.h>\n\nint main(void) {\n    double a = 7 / 2;\n    double b = (double)7 / 2;\n    printf(\"%.1f %.1f\", a, b);\n    return 0;\n}",
       "why": "The assignment converts 3 to 3.0 after the first division. The cast makes the second division floating point.",
@@ -174,7 +174,7 @@
     },
     {
       "title": "Arithmetic, precedence and associativity",
-      "definition": "Operators combine operands. Multiplication, division and remainder bind more tightly than addition and subtraction. Equal-precedence subtraction groups from the left. Parentheses make grouping explicit.",
+      "definition": "An operator is a symbol used to perform an operation on values. Arithmetic operators include +, -, *, / and %. Precedence decides which operation groups first, while associativity decides the grouping of operators at the same precedence.",
       "syntax": "a + b * c   ·   a / b   ·   a % b",
       "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"%d %d %d\", 2 + 3 * 4, 9 % 4, 8 - 3 - 1);\n    return 0;\n}",
       "why": "Multiply before adding. The remainder of 9 divided by 4 is 1. The last expression groups as (8 − 3) − 1.",
@@ -189,7 +189,7 @@
     },
     {
       "title": "Comparison and logical operators",
-      "definition": "Relational operators compare values. The operators &&, || and ! combine or invert conditions. Logical AND skips the second test if the first one is false. Logical OR skips it if the first is true.",
+      "definition": "Relational operators compare two values and give a result of 1 or 0 in C. Logical operators such as &&, || and ! combine or reverse conditions. For example, age >= 18 && age <= 60 checks whether age is in the given range.",
       "syntax": "a == b   ·   a != b   ·   a >= b && a < c",
       "code": "#include <stdio.h>\n\nint main(void) {\n    int n = 0;\n    printf(\"%d\", n != 0 && 10 / n > 1);\n    return 0;\n}",
       "why": "The first comparison is false, so the division is skipped. A false logical result is 0.",
@@ -212,7 +212,7 @@
     },
     {
       "title": "Assignment, increment and decrement",
-      "definition": "Assignment stores a value. Compound assignment combines an operation with a write. A postfix increment yields the old value, while a prefix operation yields the updated value.",
+      "definition": "An assignment operator stores a value in a variable. The ++ operator increases a value by one, and -- decreases it by one. In x++, the expression gives the old value of x before the increment, while ++x gives the new value.",
       "syntax": "x += n;   old = x++;   now = --x;",
       "code": "#include <stdio.h>\n\nint main(void) {\n    int x = 3;\n    x += 2;\n    int old = x++;\n    printf(\"%d %d\", old, x);\n    return 0;\n}",
       "why": "The compound assignment makes x equal to 5. The postfix increment saves 5 in old and leaves x at 6.",
@@ -227,7 +227,7 @@
     },
     {
       "title": "Bitwise operations",
-      "definition": "Bitwise AND keeps common set bits. OR combines them, XOR marks differences and ~ flips bits. Shifts move bits left or right. Use unsigned values for bit masks.",
+      "definition": "Bitwise operators perform operations on the individual bits of integer values. The operators include &, |, ^, ~, << and >>. For example, 5 & 3 gives 1 because only the lowest bit is set in both values.",
       "syntax": "a & b   ·   a | b   ·   a ^ b   ·   a << n   ·   a >> n",
       "code": "#include <stdio.h>\n\nint main(void) {\n    unsigned a = 6, b = 3;\n    printf(\"%u %u %u\", a & b, a | b, a ^ b);\n    return 0;\n}",
       "why": "In binary, 110 and 011 give 010, 111 and 101 respectively.",
@@ -242,7 +242,7 @@
     },
     {
       "title": "Conditional and special operators",
-      "definition": "The ternary operator chooses one of two expressions. The comma operator evaluates the left expression then yields the right one. sizeof measures bytes. Unary & takes an address and unary * accesses its object.",
+      "definition": "The conditional operator ?: selects one of two expressions based on a condition. The sizeof operator gives the size of an object or type in bytes. Other operators, such as & and *, can be used to obtain an address and access the object at that address.",
       "syntax": "test ? yes : no   ·   sizeof object   ·   (first, second)",
       "code": "#include <stdio.h>\n\nint main(void) {\n    int a[] = {4, 8, 6};\n    int *p = &a[0];\n    int x = (*p = 9, *p > 5 ? *p : 5);\n    printf(\"%d %zu\", x, sizeof a / sizeof a[0]);\n    return 0;\n}",
       "why": "The write changes the first element to 9. The condition selects 9, and the ratio of byte sizes counts three elements.",
@@ -259,7 +259,7 @@
   "input-output": [
     {
       "title": "Formatted input and output",
-      "definition": "scanf reads values that match a format and returns the count assigned. Pass addresses for numeric destinations. printf formats values for display. Use %d for int, %f for a float input and %lf for a double input.",
+      "definition": "Formatted input and output mean reading and displaying values using a specified format. The scanf() function reads input, and printf() displays output. For example, scanf(\"%d\", &n) reads an integer into n when the conversion succeeds.",
       "syntax": "scanf(\"%d\", &n);   printf(\"%d\", n);",
       "code": "#include <stdio.h>\n\nint main(void) {\n    int qty;\n    double price;\n    if (scanf(\"%d %lf\", &qty, &price) != 2) return 1;\n    printf(\"%.2f\", qty * price);\n    return 0;\n}",
       "why": "Two conversions succeed. The product of 3 and 2.5 is printed with two digits after the decimal point.",
@@ -283,7 +283,7 @@
     },
     {
       "title": "Character input and output",
-      "definition": "getchar reads one byte as an int so it can also signal EOF. putchar writes one character. Older conio.h systems use getch for an un-echoed key, getche for an echoed key and putch for output. Those calls depend on the platform.",
+      "definition": "Character input and output mean reading or writing one character at a time. We use getchar() to read a byte from standard input and putchar() to write a character. Older systems may provide getch(), getche() and putch(), but these are not standard C functions.",
       "syntax": "int ch = getchar();   putchar(ch);",
       "code": "#include <stdio.h>\n\nint main(void) {\n    int ch = getchar();\n    if (ch != EOF) putchar(ch);\n    return 0;\n}",
       "why": "Only the first character is read. The remaining letters stay in the input stream.",
@@ -299,7 +299,7 @@
     },
     {
       "title": "Escape sequences and field widths",
-      "definition": "An escape sequence represents a special character such as a newline or tab. A field width sets a minimum display width, while precision controls digits after a decimal point for %f.",
+      "definition": "An escape sequence is a combination starting with a backslash that represents a special character. For example, \\n starts a new line and \\t inserts a horizontal tab. A field width such as %5d sets the minimum width of the printed value.",
       "syntax": "printf(\"%6.2f\\n\", value);",
       "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"[%04d]\\n\", 23);\n    printf(\"%.2f\", 3.1251);\n    return 0;\n}",
       "why": "The first field pads 23 with two leading zeros. The newline moves the rounded value to a second line.",
@@ -316,7 +316,7 @@
   "control-structures": [
     {
       "title": "if, else and the conditional operator",
-      "definition": "An if statement runs its body when the condition is nonzero. An else handles the alternative. The conditional operator selects a value using the same test.",
+      "definition": "An if statement runs a block of code when its condition is true. The else part runs when the condition is false. We can use the conditional operator ? : to select between two values.",
       "syntax": "if (test) { ... } else { ... }   ·   test ? a : b",
       "code": "#include <stdio.h>\n\nint main(void) {\n    int mark = 40;\n    if (mark >= 40) puts(\"Pass\");\n    else puts(\"Retry\");\n    printf(\"%s\", mark % 2 ? \"Odd\" : \"Even\");\n    return 0;\n}",
       "why": "Equality satisfies >=. The remainder is zero, so the conditional expression selects Even.",
@@ -339,7 +339,7 @@
     },
     {
       "title": "Nested decisions and else-if ladders",
-      "definition": "Nest an if when a second test depends on the first. An else-if ladder checks alternatives in order and stops at the first match.",
+      "definition": "A nested if is an if statement placed inside another if or else block. It is useful when one decision depends on another. An else-if ladder checks several conditions in order and runs the first matching block.",
       "syntax": "if (a) { if (b) { ... } } else if (c) { ... }",
       "code": "#include <stdio.h>\n\nint main(void) {\n    int score = 75;\n    if (score < 0 || score > 100) puts(\"Invalid\");\n    else if (score >= 40) {\n        if (score >= 80) puts(\"Distinction\");\n        else puts(\"Pass\");\n    } else puts(\"Retry\");\n    return 0;\n}",
       "why": "75 is valid and at least 40. The nested check fails because 75 is below 80.",
@@ -362,7 +362,7 @@
     },
     {
       "title": "switch and case",
-      "definition": "A switch selects a matching integer or character constant. Execution continues into the next case unless control leaves the switch, for example through break.",
+      "definition": "A switch statement selects a case based on the value of an integer expression. Each case has a constant value, and break usually ends the selected case. The default case can handle values that do not match any other case.",
       "syntax": "switch (value) { case 1: ... break; default: ... }",
       "code": "#include <stdio.h>\n\nint main(void) {\n    int choice = 2;\n    switch (choice) {\n        case 1: puts(\"Read\"); break;\n        case 2: puts(\"Write\"); break;\n        default: puts(\"Exit\");\n    }\n    return 0;\n}",
       "why": "Case 2 matches. Its break prevents the default action.",
@@ -385,7 +385,7 @@
     },
     {
       "title": "while and do-while",
-      "definition": "A while loop checks before each pass. A do-while loop executes the body before checking, making it useful for menus that must appear at least once.",
+      "definition": "A loop repeats a block of statements while a condition allows it. A while loop checks the condition before running the block. A do-while loop checks it after the block, so the block runs at least once.",
       "syntax": "while (test) { ... }   ·   do { ... } while (test);",
       "code": "#include <stdio.h>\n\nint main(void) {\n    int n = 0;\n    while (n > 0) --n;\n    do { --n; } while (n > 0);\n    printf(\"%d\", n);\n    return 0;\n}",
       "why": "The first loop runs zero times and the second runs once.",
@@ -408,7 +408,7 @@
     },
     {
       "title": "for and nested loops",
-      "definition": "A for loop combines initialization, a condition and an update. A nested loop completes all its iterations for each pass of the outer loop.",
+      "definition": "A for loop is used to repeat statements with an initial value, a condition and an update. It is useful when we know how to change the loop counter. A nested loop is a loop inside another loop, such as a loop over columns inside a loop over rows.",
       "syntax": "for (int i = 0; i < n; ++i) { ... }",
       "code": "#include <stdio.h>\n\nint main(void) {\n    for (int row = 1; row <= 3; ++row) {\n        for (int col = 0; col < row; ++col)\n            putchar('*');\n        putchar('\\n');\n    }\n    return 0;\n}",
       "why": "The inner loop draws as many stars as the current row number.",
@@ -431,7 +431,7 @@
     },
     {
       "title": "break, continue and goto",
-      "definition": "break exits the nearest loop or switch. continue begins the next loop iteration. goto transfers control to a named label in the same function. A shared exit label can simplify cleanup.",
+      "definition": "The break statement ends the nearest loop or switch. The continue statement skips the rest of the current loop iteration. The goto statement moves execution to a label in the same function.",
       "syntax": "break;   continue;   goto label;   label: statement",
       "code": "#include <stdio.h>\n\nint main(void) {\n    for (int i = 1; i <= 6; ++i) {\n        if (i == 2) continue;\n        if (i == 4) break;\n        printf(\"%d \", i);\n    }\n    goto done;\n    puts(\"Skipped\");\n    done: puts(\"End\");\n    return 0;\n}",
       "why": "The loop skips 2 and stops before printing 4. The jump bypasses the extra puts call.",
@@ -456,7 +456,7 @@
   "functions": [
     {
       "title": "Prototypes, definitions and calls",
-      "definition": "A prototype states a function’s return and parameter types. The definition supplies its body. A call passes arguments and transfers control to the function. Named functions make a calculation reusable.",
+      "definition": "A function is a named block of code used to perform a particular task. A function prototype tells the compiler its return type and parameter types, while the definition contains the body. We call the function by using its name with the required arguments.",
       "syntax": "int square(int n);   ·   result = square(4);",
       "code": "#include <stdio.h>\n\nint square(int n);\n\nint square(int n) {\n    return n * n;\n}\n\nint main(void) {\n    printf(\"%d\", square(4));\n    return 0;\n}",
       "why": "The argument 4 initializes n. The function returns 4 times 4.",
@@ -471,7 +471,7 @@
     },
     {
       "title": "Library and user-defined functions",
-      "definition": "Standard library functions already implement common operations. A user-defined function can combine these operations into a rule for a particular problem.",
+      "definition": "A library function is a function already provided by a library, such as printf() in the C standard library. A user-defined function is one we write to perform a task in our own program. Both can be called when their declarations are available.",
       "syntax": "return_type name(parameter_list) { return expression; }",
       "code": "#include <stdio.h>\n#include <string.h>\n\nint long_name(const char *name) {\n    return strlen(name) >= 5;\n}\n\nint main(void) {\n    printf(\"%d\", long_name(\"Saroj\"));\n    return 0;\n}",
       "why": "The library function strlen counts five bytes. The user-defined test returns true, represented by 1.",
@@ -486,7 +486,7 @@
     },
     {
       "title": "Value parameters and pointer parameters",
-      "definition": "C copies each argument. Modifying a copied number leaves the caller’s variable alone. Passing an address lets a function change the original through its pointer parameter, often taught as call by reference.",
+      "definition": "C passes arguments by value, which means a function receives a copy of each argument. Changing a copied value does not change the original variable. We can pass the address of a variable to let the function update it through a pointer.",
       "syntax": "void change(int *p) { *p = value; }   ·   change(&x);",
       "code": "#include <stdio.h>\n\nvoid copy(int n) { ++n; }\nvoid change(int *p) { ++*p; }\n\nint main(void) {\n    int x = 4;\n    copy(x);\n    printf(\"%d \", x);\n    change(&x);\n    printf(\"%d\", x);\n    return 0;\n}",
       "why": "The first call changes its private copy. The second writes to x through the copied address.",
@@ -501,7 +501,7 @@
     },
     {
       "title": "Recursion and the base case",
-      "definition": "A recursive function calls itself with a smaller problem. A base case stops the calls. Each pending call keeps its own local values until the result returns.",
+      "definition": "Recursion is a process in which a function calls itself. Each call works on a smaller or simpler problem until it reaches a base case. The base case stops further calls and lets the results return to the earlier calls.",
       "syntax": "if (base_case) return value;   return n * f(n - 1);",
       "code": "#include <stdio.h>\n\nunsigned factorial(unsigned n) {\n    if (n == 0) return 1;\n    return n * factorial(n - 1);\n}\n\nint main(void) {\n    printf(\"%u\", factorial(4));\n    return 0;\n}",
       "why": "The calls multiply 4 × 3 × 2 × 1. The base case returns 1 when n reaches zero.",
@@ -526,7 +526,7 @@
   "arrays": [
     {
       "title": "One-dimensional arrays",
-      "definition": "An array stores same-type elements contiguously. Indices start at zero. A partially initialized array fills its remaining elements with zeros.",
+      "definition": "An array is a derived data type that stores elements of the same data type in contiguous memory locations. We access each element using an index. For an array of size n, the index ranges from 0 to n-1.",
       "syntax": "type name[length] = {values};   ·   name[index]",
       "code": "#include <stdio.h>\n\nint main(void) {\n    int scores[4] = {3, 5, 7};\n    printf(\"%d %d\", scores[1], scores[3]);\n    return 0;\n}",
       "why": "Index 1 selects the second value. The fourth element has the implicit value zero.",
@@ -541,7 +541,7 @@
     },
     {
       "title": "Two-dimensional arrays and matrices",
-      "definition": "A matrix is an array of rows. Two indices choose a row and a column. To add matrices of equal dimensions, add corresponding entries.",
+      "definition": "A two-dimensional array is an array of arrays that we can use to represent rows and columns. We access an element using two indices, such as a[1][2]. In C, both row and column indices start from 0.",
       "syntax": "int m[rows][cols];   ·   m[row][col]",
       "code": "#include <stdio.h>\n\nint main(void) {\n    int a[2][2] = {{1, 2}, {3, 4}};\n    int b[2][2] = {{4, 3}, {2, 1}};\n    for (int r = 0; r < 2; ++r) {\n        for (int c = 0; c < 2; ++c)\n            printf(\"%d\", a[r][c] + b[r][c]);\n        puts(\"\");\n    }\n    return 0;\n}",
       "why": "Each corresponding pair totals five. The outer loop prints two rows.",
@@ -564,7 +564,7 @@
     },
     {
       "title": "Multidimensional arrays",
-      "definition": "Each extra dimension selects another level. A three-dimensional array can represent several tables, each with rows and columns.",
+      "definition": "A multidimensional array is an array with two or more dimensions. A three-dimensional array can be viewed as a collection of tables with rows and columns. We use one index for each dimension to access an element.",
       "syntax": "type data[layers][rows][columns];",
       "code": "#include <stdio.h>\n\nint main(void) {\n    int data[2][1][2] = {{{4, 5}}, {{6, 7}}};\n    printf(\"%d\", data[1][0][1]);\n    return 0;\n}",
       "why": "The indices select the second layer, its first row and the second column.",
@@ -579,7 +579,7 @@
     },
     {
       "title": "Passing arrays to functions",
-      "definition": "An array parameter is adjusted to a pointer to its first element. Pass the length separately. The const qualifier prevents the function from writing through this parameter.",
+      "definition": "An array can be passed to a function by using its name as an argument. In a function parameter, the array type is adjusted to a pointer to its first element. We usually pass the array size separately so the function knows how many elements to access.",
       "syntax": "int sum(const int a[], int length);",
       "code": "#include <stdio.h>\n\nint sum(const int a[], int n) {\n    int total = 0;\n    for (int i = 0; i < n; ++i) total += a[i];\n    return total;\n}\n\nint main(void) {\n    int a[] = {2, 3, 5};\n    printf(\"%d\", sum(a, 3));\n    return 0;\n}",
       "why": "The loop processes indices 0, 1 and 2, adding 2 + 3 + 5.",
@@ -602,7 +602,7 @@
     },
     {
       "title": "Linear search in an array",
-      "definition": "Linear search checks elements in order until the target is found or the array ends.",
+      "definition": "Linear search is a method used to find an element in an array by checking elements one by one. The search starts at the first element and stops when the target is found or the array ends. It works even when the array is not sorted.",
       "points": [
         "It works with sorted and unsorted arrays.",
         "Stop when an element equals the target.",
@@ -617,7 +617,7 @@
     },
     {
       "title": "Bubble sort",
-      "definition": "Bubble sort repeatedly compares adjacent elements and swaps them when they are out of order.",
+      "definition": "Bubble sort is a sorting method that compares two neighbouring elements and swaps them when they are in the wrong order. The process is repeated for several passes. In ascending order, a large element moves towards the end of the array on each pass.",
       "points": [
         "Each pass moves a large element toward the end.",
         "The inner loop can skip the sorted suffix.",
@@ -632,7 +632,7 @@
     },
     {
       "title": "Matrix multiplication",
-      "definition": "Matrix multiplication forms each result element from the dot product of a row of the first matrix and a column of the second.",
+      "definition": "Matrix multiplication is a process of multiplying the rows of one matrix by the columns of another. The number of columns in the first matrix must equal the number of rows in the second. Each result element is the sum of the corresponding products.",
       "points": [
         "The first matrix column count must equal the second matrix row count.",
         "Use three loops for row, column and shared dimension.",
@@ -647,7 +647,7 @@
     },
     {
       "title": "String storage and line input",
-      "definition": "A C string ends with a null byte. Reserve space for it. fgets limits input to the buffer size and may retain the newline. puts prints a string followed by a newline. The old gets function was removed from C11 because it cannot limit input.",
+      "definition": "A string in C is a sequence of characters stored in a character array and ending with the null character '\\0'. We must keep space for this null character when declaring the array. The fgets() function can read a line up to the given buffer limit and may keep the newline.",
       "syntax": "char text[40];   fgets(text, sizeof text, stdin);",
       "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char line[40];\n    if (!fgets(line, sizeof line, stdin)) return 1;\n    line[strcspn(line, \"\\n\")] = '\\0';\n    puts(line);\n    printf(\"%zu\", strlen(line));\n    return 0;\n}",
       "why": "After the newline is replaced with the terminator, strlen counts five letters. The terminator itself is excluded.",
@@ -671,7 +671,7 @@
     },
     {
       "title": "Copy, concatenate and compare",
-      "definition": "The string.h functions strcpy and strcat copy and append null-terminated strings. Verify that the destination holds the result plus its terminator. strcmp returns zero for equal strings.",
+      "definition": "String functions are library functions used to perform operations on strings. The strcpy() function copies a string, strcat() joins strings and strcmp() compares them. These functions are declared in string.h, and the destination must have enough space for a copy or join.",
       "syntax": "strcpy(dest, src);   strcat(dest, suffix);   strcmp(a, b);",
       "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char tag[12];\n    strcpy(tag, \"BCA\");\n    strcat(tag, \"-102\");\n    printf(\"%s %d\", tag, strcmp(tag, \"BCA-102\"));\n    return 0;\n}",
       "why": "The tag contains seven characters plus the terminator. Both strings match.",
@@ -686,7 +686,7 @@
     },
     {
       "title": "Reverse a string and change case",
-      "definition": "Some compilers provide strrev, strupr and strlwr. Portable C can visit characters in reverse order and use toupper or tolower from ctype.h. Convert char to unsigned char before these calls.",
+      "definition": "String reversal means arranging the characters of a string in the opposite order. Case conversion means changing letters from uppercase to lowercase or the reverse. Standard C provides toupper() and tolower() in ctype.h; functions such as strrev() are not standard C.",
       "syntax": "toupper((unsigned char)ch)   ·   tolower((unsigned char)ch)",
       "code": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main(void) {\n    char word[] = \"Cat\";\n    for (size_t i = strlen(word); i > 0; --i)\n        putchar(toupper((unsigned char)word[i-1]));\n    putchar(tolower((unsigned char)word[0]));\n    return 0;\n}",
       "why": "The loop prints T, A and C. The last statement appends a lowercase c.",
@@ -701,7 +701,7 @@
     },
     {
       "title": "Arrays of strings",
-      "definition": "A two-dimensional character array stores multiple fixed-capacity strings. The first index selects a string. The next index selects a character in it.",
+      "definition": "An array of strings stores several strings in one array. In C, we can use a two-dimensional character array, where each row has space for one string. The first index selects the string and the second index selects a character.",
       "syntax": "char names[count][capacity];",
       "code": "#include <stdio.h>\n\nint main(void) {\n    char names[2][8] = {\"Asha\", \"Ram\"};\n    printf(\"%s %c\", names[1], names[0][1]);\n    return 0;\n}",
       "why": "The second name is Ram. Index 1 in Asha selects s.",
@@ -718,7 +718,7 @@
   "structures": [
     {
       "title": "Defining a structure",
-      "definition": "A struct groups named fields. Each has its own storage and can have a different type. Use a dot to select a field.",
+      "definition": "A structure is a user-defined data type that groups related variables of different data types under one name. We define it using the struct keyword. We access a member of a structure variable using the dot operator, such as student.age.",
       "syntax": "struct Tag { type field; };   ·   object.field",
       "code": "#include <stdio.h>\n\nint main(void) {\n    struct Book { int pages; double price; };\n    struct Book book = {120, 250.5};\n    printf(\"%d %.1f\", book.pages, book.price);\n    return 0;\n}",
       "why": "Initialization follows field order. Changing price would leave pages unchanged.",
@@ -733,7 +733,7 @@
     },
     {
       "title": "Nested structures and arrays of records",
-      "definition": "A nested structure holds a record within another record. An array stores several such objects. Select the record first, then follow the fields.",
+      "definition": "A nested structure is a structure that contains another structure as a member. An array of structures stores multiple records of the same structure type. We can access a field using the array index followed by the member name.",
       "syntax": "array[index].nested.member",
       "code": "#include <stdio.h>\n\nint main(void) {\n    struct Date { int day, month; };\n    struct Student { int roll; struct Date joined; };\n    struct Student s[] = {{1, {7, 3}}, {2, {9, 4}}};\n    printf(\"%d\", s[1].joined.day);\n    return 0;\n}",
       "why": "Index 1 selects roll 2. Its joining day is 9 and its month is 4.",
@@ -748,7 +748,7 @@
     },
     {
       "title": "Passing records to functions",
-      "definition": "Passing a structure by value copies its fields. A pointer parameter lets a function update the original. The arrow operator selects a member through a pointer.",
+      "definition": "When we pass a structure by value to a function, the function receives a copy of the structure. Changes to the copy do not change the original record. To update the original record, we can pass its address and use the -> operator.",
       "syntax": "void update(struct Record *r) { r->field = value; }",
       "code": "#include <stdio.h>\n\nstruct Score { int mark; };\nvoid bonus(struct Score *s) { s->mark += 5; }\n\nint main(void) {\n    struct Score s = {70};\n    bonus(&s);\n    printf(\"%d\", s.mark);\n    return 0;\n}",
       "why": "The address of s reaches bonus. The arrow expression updates the original mark.",
@@ -763,7 +763,7 @@
     },
     {
       "title": "Union storage",
-      "definition": "A union gives its members overlapping storage. Writing a different member replaces the previous representation. A struct can retain both values independently.",
+      "definition": "A union is a user-defined data type in which all members share the same memory storage. Unlike a structure, a union generally stores one member value at a time. We define a union using the union keyword.",
       "syntax": "union Tag { int number; char letter; };",
       "code": "#include <stdio.h>\n\nint main(void) {\n    union Value { int number; char letter; };\n    union Value v;\n    v.number = 65;\n    printf(\"%d \", v.number);\n    v.letter = 'B';\n    printf(\"%c\", v.letter);\n    return 0;\n}",
       "why": "The first print reads the integer before it is replaced. The second reads the newly written letter.",
@@ -778,7 +778,7 @@
     },
     {
       "title": "Enumerations and typedef",
-      "definition": "An enum names integer constants. By default the first is zero and each subsequent constant increases by one. typedef creates a type alias.",
+      "definition": "An enumeration is a set of named integer constants defined using enum. By default, the first constant is 0 and each next constant increases by 1. The typedef keyword gives an existing type another name.",
       "syntax": "typedef enum { LOW, HIGH } Level;",
       "code": "#include <stdio.h>\n\nint main(void) {\n    typedef enum { WAIT, READY = 4, DONE } State;\n    State s = DONE;\n    printf(\"%d\", (int)s);\n    return 0;\n}",
       "why": "The explicit 4 restarts the sequence. DONE is one greater than READY.",
@@ -795,7 +795,7 @@
   "pointers": [
     {
       "title": "Addresses and dereferencing",
-      "definition": "A pointer stores an address. Initialize it with the address of a live object before using it. Unary * accesses the pointed-to object.",
+      "definition": "A pointer is a variable that stores the address of another object. We use the & operator to get the address of a variable. The * operator lets us access the value stored at that address.",
       "syntax": "int *p = &x;   ·   *p = value;",
       "code": "#include <stdio.h>\n\nint main(void) {\n    int x = 10;\n    int *p = &x;\n    *p = 25;\n    printf(\"%d\", x);\n    return 0;\n}",
       "why": "The pointer and the name x give access to the same object.",
@@ -810,7 +810,7 @@
     },
     {
       "title": "Pointer arithmetic and arrays",
-      "definition": "Adding one advances an element pointer by one element. Stay within the array or one past its end. Never dereference the one-past pointer.",
+      "definition": "Pointer arithmetic means moving a pointer between elements of an array. If p points to an array element, p + 1 points to the next element. We must not access an element outside the array or dereference the pointer just past its end.",
       "syntax": "a[i]   ≡   *(a + i)",
       "code": "#include <stdio.h>\n\nint main(void) {\n    int a[] = {5, 8, 13};\n    int *p = a;\n    ++p;\n    printf(\"%d %d\", *p, *(p + 1));\n    return 0;\n}",
       "why": "The increment moves from 5 to 8. The next element is 13.",
@@ -825,7 +825,7 @@
     },
     {
       "title": "Pointers to strings",
-      "definition": "A character pointer can traverse a null-terminated string. Use const char for a string literal to prevent writing through the pointer.",
+      "definition": "A pointer to a string stores the address of its first character. We can read the characters one by one until we reach the null character. Use const char * when pointing to a string literal that must not be changed.",
       "syntax": "const char *p = \"text\";",
       "code": "#include <stdio.h>\n\nint main(void) {\n    const char *p = \"Nepal\";\n    p += 2;\n    puts(p);\n    return 0;\n}",
       "why": "After two characters the pointer starts at the letter p. puts continues to the null terminator.",
@@ -840,7 +840,7 @@
     },
     {
       "title": "Function pointers and callbacks",
-      "definition": "A function pointer stores the address of a function with a compatible signature. A callback passes an operation to another function.",
+      "definition": "A function pointer is a pointer that stores the address of a function. We can call the function through the pointer when its type matches the function's parameters and return type. A callback is a function passed to another function for later use.",
       "syntax": "int (*operation)(int, int) = add;",
       "code": "#include <stdio.h>\n\nint add(int a, int b) { return a + b; }\nint apply(int (*op)(int, int), int x, int y) {\n    return op(x, y);\n}\n\nint main(void) {\n    int (*op)(int, int) = add;\n    printf(\"%d\", apply(op, 8, 4));\n    return 0;\n}",
       "why": "apply calls the supplied addition function with 8 and 4.",
@@ -855,7 +855,7 @@
     },
     {
       "title": "Heap storage for structures",
-      "definition": "malloc reserves uninitialized storage. calloc reserves space for multiple elements and sets the bytes to zero. Check the returned pointer before using it and release storage with free.",
+      "definition": "Dynamic memory allocation means requesting memory while a program is running. The malloc() function allocates storage, while calloc() allocates storage and sets its bytes to zero. Check the returned pointer before using the memory and release it with free().",
       "syntax": "struct Item *p = malloc(sizeof *p);",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    struct Item { int count; };\n    struct Item *p = malloc(sizeof *p);\n    if (!p) return 1;\n    p->count = 7;\n    printf(\"%d\", p->count);\n    free(p);\n    return 0;\n}",
       "why": "The allocated object is initialized before reading it. free ends its lifetime.",
@@ -878,7 +878,7 @@
     },
     {
       "title": "Pointers to structures",
-      "definition": "A structure pointer stores the address of a structure object. The arrow operator accesses a member through the pointer.",
+      "definition": "A pointer to a structure stores the address of a structure variable. We use the arrow operator to access its members, such as p->mark. This is equivalent to writing (*p).mark when p points to a valid structure.",
       "points": [
         "Declare a pointer using the structure type.",
         "Use & to obtain the address of an existing record.",
@@ -893,7 +893,7 @@
     },
     {
       "title": "Resizing, leaks and dangling pointers",
-      "definition": "A leak occurs when allocated storage can no longer be released. A dangling pointer refers to expired storage. Use a temporary pointer for realloc to preserve the original allocation if a nonzero resize fails. After success discard old aliases.",
+      "definition": "Resizing means changing the size of an allocated memory block using realloc(). A memory leak occurs when allocated memory is no longer available to free, and a dangling pointer refers to storage that is no longer valid. Use a temporary pointer for a nonzero resize so the original block is available if realloc() fails.",
       "syntax": "type *tmp = realloc(p, new_count * sizeof *p);",
       "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *p = calloc(2, sizeof *p);\n    if (!p) return 1;\n    p[0] = 7;\n    int *tmp = realloc(p, 3 * sizeof *p);\n    if (!tmp) { free(p); return 1; }\n    p = tmp;\n    p[2] = 9;\n    printf(\"%d %d %d\", p[0], p[1], p[2]);\n    free(p);\n    p = NULL;\n    return 0;\n}",
       "why": "On success the two original integers survive. The third needs explicit initialization.",
@@ -918,7 +918,7 @@
   "file-handling": [
     {
       "title": "File streams and opening modes",
-      "definition": "A stream connects a program to a file. Use r to read an existing file, w to create or truncate, a to append, + for updating and b for binary mode. Check for a null handle and close each opened stream.",
+      "definition": "File handling is the process of reading from and writing to files in a program. We use fopen() to open a file and fclose() to close it. The mode \"r\" opens for reading, \"w\" creates or truncates a file, and \"a\" adds data at the end.",
       "syntax": "FILE *fp = fopen(\"name.txt\", \"w\");",
       "code": "#include <stdio.h>\n\nint main(void) {\n    FILE *fp = fopen(\"demo.txt\", \"w\");\n    if (!fp) return 1;\n    fputs(\"First\", fp);\n    if (fclose(fp)) return 1;\n    fp = fopen(\"demo.txt\", \"a\");\n    if (!fp) return 1;\n    fputs(\" second\", fp);\n    if (fclose(fp)) return 1;\n    fp = fopen(\"demo.txt\", \"r\");\n    if (!fp) return 1;\n    char line[32];\n    if (fgets(line, sizeof line, fp)) puts(line);\n    fclose(fp);\n    return 0;\n}",
       "why": "Run this example in an empty folder. The first open replaces demo.txt. Append mode keeps the first word and adds the second.",
@@ -933,7 +933,7 @@
     },
     {
       "title": "Character and line operations",
-      "definition": "fputc writes one character. fgetc returns an int so EOF can be distinguished from every byte. fputs writes text without adding a newline and fgets reads a bounded line. tmpfile creates a temporary binary stream.",
+      "definition": "Character and line operations are used to read or write text in a file. The fgetc() and fputc() functions work with one character, while fgets() reads a bounded line. Store the result of fgetc() in an int so it can also represent EOF.",
       "syntax": "fputc(ch, fp);   ·   int ch = fgetc(fp);",
       "code": "#include <stdio.h>\n\nint main(void) {\n    FILE *fp = tmpfile();\n    if (!fp) return 1;\n    fputc('C', fp);\n    fputs(\" lab\", fp);\n    rewind(fp);\n    int ch;\n    while ((ch = fgetc(fp)) != EOF) putchar(ch);\n    if (ferror(fp)) perror(\"Read\");\n    fclose(fp);\n    return 0;\n}",
       "why": "rewind moves the cursor to the beginning before reading both parts of the message.",
@@ -956,7 +956,7 @@
     },
     {
       "title": "Formatted records",
-      "definition": "fprintf writes values as formatted text. fscanf parses that text and reports how many fields it assigned. Supply a width when reading into a fixed character array.",
+      "definition": "Formatted file operations read or write values using format specifiers. The fprintf() function writes formatted data to a file, and fscanf() reads it. Check how many fields fscanf() assigned before using the values.",
       "syntax": "fprintf(fp, \"%d\", n);   ·   fscanf(fp, \"%d\", &n);",
       "code": "#include <stdio.h>\n\nint main(void) {\n    FILE *fp = tmpfile();\n    if (!fp) return 1;\n    fprintf(fp, \"Asha 81\");\n    rewind(fp);\n    char name[12];\n    int mark;\n    if (fscanf(fp, \"%11s %d\", name, &mark) == 2)\n        printf(\"%s %d\", name, mark + 1);\n    fclose(fp);\n    return 0;\n}",
       "why": "Both fields match. The program adds one to the mark only when printing.",
@@ -971,7 +971,7 @@
     },
     {
       "title": "Binary blocks and random access",
-      "definition": "fwrite and fread transfer blocks and return complete item counts. fseek moves the cursor, ftell reports its position and rewind returns to the start. Raw binary records can depend on machine representation.",
+      "definition": "Binary file operations read and write data as blocks of bytes using fread() and fwrite(). The fseek() function changes the file position, and ftell() reports the current position. Check the number of items transferred and remember that raw records can differ between platforms.",
       "syntax": "fseek(fp, offset, SEEK_SET);   ·   ftell(fp);",
       "code": "#include <stdio.h>\n\nint main(void) {\n    FILE *fp = tmpfile();\n    if (!fp) return 1;\n    int a[] = {7, 19, 32}, value;\n    long size = (long)sizeof value;\n    if (fwrite(a, sizeof value, 3, fp) == 3 &&\n        fseek(fp, size, SEEK_SET) == 0 &&\n        ftell(fp) == size &&\n        fread(&value, sizeof value, 1, fp) == 1)\n        printf(\"%d\", value);\n    else puts(\"File operation failed\");\n    fclose(fp);\n    return 0;\n}",
       "why": "An offset of one integer skips 7. The next block contains 19.",
@@ -994,7 +994,7 @@
     },
     {
       "title": "Command-line arguments",
-      "definition": "argc counts the command-line strings, including the program name in a typical launch. argv is the array of strings. Check the count before accessing a particular index.",
+      "definition": "Command-line arguments are values passed to a program when it starts. The argc parameter gives the argument count, and argv holds the argument strings. Check argc before accessing an entry such as argv[1].",
       "syntax": "int main(int argc, char *argv[])",
       "code": "#include <stdio.h>\n\nint main(int argc, char *argv[]) {\n    if (argc != 3) return 1;\n    printf(\"%d %s\", argc, argv[2]);\n    return 0;\n}",
       "why": "The program name is argv[0]. The two supplied words occupy positions 1 and 2.",
@@ -1023,7 +1023,7 @@
   "graphics": [
     {
       "title": "A graphics window and its coordinates",
-      "definition": "A raster display is a grid of pixels. A graphics mode determines dimensions and colour options. BGI uses initgraph to start graphics mode and closegraph to finish. The following portable C examples calculate what the graphics library would draw.",
+      "definition": "A graphics window is an area where a program can draw images and shapes. In a raster display, the window is made up of pixels with x and y coordinates. A BGI-compatible library can open graphics mode with initgraph() and close it with closegraph().",
       "syntax": "initgraph(&driver, &mode, path);   ·   closegraph();",
       "code": "#include <stdio.h>\n\nint main(void) {\n    int width = 640, height = 480;\n    printf(\"%d %d\", width - 1, height - 1);\n    return 0;\n}",
       "why": "Screen coordinates start at (0, 0). The last pixel lies one position before each dimension.",
@@ -1038,7 +1038,7 @@
     },
     {
       "title": "Points, lines and rectangles",
-      "definition": "A point has two coordinates. A line joins two points. Opposite corners define an axis-aligned rectangle. With the origin at the top left, increasing y moves down.",
+      "definition": "A point is a position given by x and y coordinates, and a line joins two points. A rectangle can be drawn using the coordinates of two opposite corners. In many graphics windows, x increases to the right and y increases downwards.",
       "syntax": "putpixel(x,y,color);   line(x1,y1,x2,y2);   rectangle(left,top,right,bottom);",
       "code": "#include <stdio.h>\n\nint main(void) {\n    int x = 30, y = 40;\n    int right = x + 100, bottom = y + 60;\n    printf(\"%d %d\", right, bottom);\n    return 0;\n}",
       "why": "Add the width to x and the height to y to obtain the opposite corner.",
@@ -1053,7 +1053,7 @@
     },
     {
       "title": "Circles, ellipses, arcs and polygons",
-      "definition": "A circle uses one radius. An ellipse uses two. An arc uses start and end angles. A polygon joins successive vertices and returns to the first one.",
+      "definition": "A circle is a shape with a fixed radius from its centre. An ellipse has separate horizontal and vertical radii, while an arc is part of a circle or ellipse. A polygon is formed by joining a series of vertices.",
       "syntax": "circle(x,y,r);   ellipse(x,y,start,end,rx,ry);   arc(x,y,start,end,r);   drawpoly(n,points);",
       "code": "#include <stdio.h>\n\nint main(void) {\n    int cx = 80, cy = 60;\n    int rx = 30, ry = 10;\n    printf(\"%d %d\", cx + rx, cy - ry);\n    return 0;\n}",
       "why": "The rightmost x is 110 and the topmost y is 50. Together these give the upper right corner of the ellipse’s bounding box.",
@@ -1068,7 +1068,7 @@
     },
     {
       "title": "Colour, fills and text",
-      "definition": "In BGI, setcolor selects an outline, setfillstyle chooses a pattern and colour, and floodfill starts inside a closed boundary. Use settextstyle before outtextxy to control the label. This example centres a label with fixed-width characters.",
+      "definition": "Colour and fill settings control how shapes appear in a graphics window. In BGI, setcolor() selects the drawing colour and setfillstyle() sets a fill pattern and colour. We can use settextstyle() and outtextxy() to draw a label.",
       "syntax": "setcolor(WHITE); setfillstyle(SOLID_FILL, BLUE); floodfill(x,y,WHITE); outtextxy(x,y,text);",
       "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    int width = 320, glyph = 8;\n    int label = (int)strlen(\"BCA\") * glyph;\n    printf(\"%d\", (width - label) / 2);\n    return 0;\n}",
       "why": "Three characters use 24 pixels. The remaining 296 pixels split evenly between the margins.",
@@ -1083,7 +1083,7 @@
     },
     {
       "title": "Animation frames",
-      "definition": "Animation redraws a scene with a small change between frames. Clear the previous frame, move the object, draw it again and pause. Smaller delays usually give faster movement.",
+      "definition": "Animation is the process of showing a series of frames to create the appearance of movement. In each frame, we can clear the old drawing, change the object's coordinates and draw it again. A short delay controls the speed of the animation.",
       "syntax": "cleardevice();   circle(x,y,r);   delay(milliseconds);",
       "code": "#include <stdio.h>\n\nint main(void) {\n    for (int x = 20; x <= 80; x += 20)\n        printf(\"%d \", x);\n    return 0;\n}",
       "why": "The position increases by 20. The inclusive bound draws a final frame at 80.",
