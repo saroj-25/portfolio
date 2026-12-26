@@ -23,9 +23,9 @@ const labs = [
   },
   {
     title: "Sorting visualizer",
-    description: "Compare 15 sorting techniques with step controls, custom arrays and C code.",
+    description: "Compare 15 sorting techniques with step controls, custom arrays and C, C++, Java and Python code.",
     href: "/notes/sorting-visualizer",
-    topics: "Sorting · C programming",
+    topics: "Sorting · Code examples",
   },
 ];
 

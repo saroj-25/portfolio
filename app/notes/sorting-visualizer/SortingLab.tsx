@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { sortMethods, sortFrames, type SortId } from "@/data/sortingLab";
-import { sortingCode } from "@/data/sortingCode";
+import { sortingLanguageCode, sortLanguages, type SortLanguage } from "@/data/sortingLanguages";
 import s from "./sorting.module.css";
 
 const initial=[64,25,12,22,11,90,34,45];
@@ -22,8 +22,9 @@ export default function SortingLab() {
   const [playing,setPlaying]=useState(false);
   const [speed,setSpeed]=useState(1);
   const [copied,setCopied]=useState(false);
+  const [language,setLanguage]=useState<SortLanguage>("C");
   const frames=useMemo(()=>sortFrames(method,values),[method,values]);
-  const code=useMemo(()=>sortingCode(method,values),[method,values]);
+  const code=useMemo(()=>sortingLanguageCode(method,values,language),[method,values,language]);
   const frame=frames[step];
   const selected=sortMethods.find(m=>m[0]===method)!;
   useEffect(()=>{
@@ -90,9 +91,14 @@ export default function SortingLab() {
         <p className={s.cost}>Time · {complexity[method][0]} &nbsp; | &nbsp; Extra space · {complexity[method][1]}</p>
         <small>Time shows the usual worst-case bound for the displayed implementation. k is the value range, d the number of digits and b the base or bucket count.</small>
       </section>
-      <section className={s.panel} aria-label="C code example">
-        <div className={s.meta}><h2>C code</h2><button onClick={copy}>{copied?"Copied":"Copy code"}</button></div>
-        <p>The example uses your current array.</p>
+      <section className={s.panel} aria-label={language+" code example"}>
+        <div className={s.meta}><h2>Code example</h2><button onClick={copy}>{copied?"Copied":"Copy code"}</button></div>
+        <label className={s.field}>Programming language
+          <select value={language} onChange={e=>{setLanguage(e.target.value as SortLanguage);setCopied(false);}}>
+            {sortLanguages.map(l=><option key={l}>{l}</option>)}
+          </select>
+        </label>
+        <p>The example uses your current array.{language==="Java" && " Save as Main.java."}</p>
         <pre className={s.code}><code>{code}</code></pre>
       </section>
     </div>
