@@ -24,6 +24,7 @@ export default function LabPage() {
         Can you reach G in the fewest moves? Can you get there for less? Start
         with BFS, then try DFS and A* on the same graph.
       </p>
+      <p><Link href="/notes/dsa/visualizer">Explore the DSA visualizer →</Link></p>
       <SearchLab />
       <section className="notes-course-guide">
         <h2>Reading the graph</h2>

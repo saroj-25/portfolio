@@ -10,6 +10,7 @@ export default function Page() {
     <nav className="detail-breadcrumb"><Link href="/notes/dsa">DSA notes</Link> / Visualizers</nav>
     <header className="detail-intro"><p className="eyebrow">DATA STRUCTURES AND ALGORITHMS</p>
       <h1>DSA visualizers</h1><p>Try operations yourself and follow graph algorithms step by step.</p></header>
+    <p><Link href="/notes/ai-search-visualizer">Explore the AI search visualizer →</Link></p>
     {["Data structures","Graph algorithms"].map(group=><section key={group}>
       <h2>{group}</h2><div className={s.folders}>
         {visualizers.filter(v=>v.group===group).map(v=><Link className={s.folder} key={v.id} href={"/notes/dsa/visualizer/"+v.id}>

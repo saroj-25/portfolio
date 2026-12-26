@@ -9,7 +9,7 @@ const links = [
   ["/notes/questions", "Old questions"],
   ["/notes/projects", "Projects"],
   ["/notes/labs", "Labs"],
-  ["/notes/ai-search-visualizer", "Visualizers"],
+  ["/notes/visualizers", "Visualizers"],
   ["/notes/practice", "MCQ & tools"],
   ["/notes/guides", "Blog"],
   ["/notes/author", "Author"],
@@ -21,7 +21,7 @@ export default function StudyHeader() {
       const menu = event.currentTarget.closest("details");
       if (menu) menu.open = false;
     }}
-    aria-current={path === href || (href !== "/notes" && path.startsWith(href + "/")) ? "page" : undefined}>
+    aria-current={path === href || (href !== "/notes" && path.startsWith(href + "/")) || (href === "/notes/visualizers" && (path === "/notes/ai-search-visualizer" || path === "/notes/sorting-visualizer" || path.startsWith("/notes/dsa/visualizer"))) ? "page" : undefined}>
     {label}
   </Link>);
   return <header className="detail-header study-header">

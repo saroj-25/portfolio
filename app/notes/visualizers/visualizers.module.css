@@ -1,0 +1,7 @@
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); gap:16px; margin:24px 0; }
+.card { display:flex; flex-direction:column; gap:8px; padding:clamp(18px,3vw,28px); border:1px solid #cbd9e6; border-radius:16px; background:#f5f9fd; color:#21384c; text-decoration:none; }
+.card:hover,.card:focus-visible { border-color:#4783b9; background:#eaf3fc; }
+.card span { color:#486782; font-size:.8rem; }
+.card h2,.card p { margin:0; }
+.card strong { color:#205b96; margin-top:auto; padding-top:8px; }
+@media(max-width:620px) { .grid { grid-template-columns:1fr; } }

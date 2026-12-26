@@ -16,8 +16,9 @@ export default function Practice() {
       <nav className={s.row}>
         <a href="#viva">Bilingual lessons</a>
         <a href="#quiz">Take an MCQ exam</a>
-        <a href="#sort">Sorting</a>
+        <Link href="/notes/sorting-visualizer">Sorting visualizer</Link>
         <Link href="/notes/ai-search-visualizer">AI search</Link>
+        <Link href="/notes/dsa/visualizer">DSA visualizer</Link>
         <a href="#code">Run code</a>
       </nav>
       <section id="viva" className={s.panel}>

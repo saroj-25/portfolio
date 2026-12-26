@@ -31,6 +31,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${SITE_URL}/`, images: [`${SITE_URL}/image/profile.webp`] },
     { url: `${SITE_URL}/notes/ai-search-visualizer` },
+    { url: `${SITE_URL}/notes/visualizers` },
+    { url: `${SITE_URL}/notes/sorting-visualizer` },
     { url: `${SITE_URL}/notes` },
     { url: SITE_URL + "/notes/author" },
     { url: SITE_URL + "/notes/syllabus" },

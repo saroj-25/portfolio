@@ -217,6 +217,8 @@ export function library() {
     "/notes/ai-search-visualizer",
     "BFS DFS A* informed uninformed",
   );
+  add(subjects["data-structures-and-algorithms"], "Labs", "Sorting visualizer", "/notes/sorting-visualizer", "bubble selection insertion merge quick heap shell counting radix bucket tim C code");
+  add(subjects["data-structures-and-algorithms"], "Labs", "DSA visualizer", "/notes/dsa/visualizer", "stack queue linked list BST Prim Kruskal Dijkstra");
   for (const [slug, p] of [
     ["artificial-intelligence", detailPages.searchExample],
     ["design-and-analysis-of-algorithms", detailPages.knapsackExample],
@@ -244,7 +246,7 @@ export function library() {
     "Practice room",
     "Practice",
     "Sorting visualizer",
-    "/notes/practice#sort",
+    "/notes/sorting-visualizer",
     "selection bubble sort",
   );
   add(

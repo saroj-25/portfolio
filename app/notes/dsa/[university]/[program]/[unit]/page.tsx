@@ -37,6 +37,7 @@ export default async function Page({params}:Props){
       <h1>Unit {number} · {title}</h1><p>Lecture notes by <Link href="/notes/author">Saroj Bhandari</Link></p>
       <nav className={s.controls} aria-label="Chapter sections"><a href="#slides">Lecture slides</a><a href="#traces">Interactive traces</a></nav>
     </header>
+    {/sort/i.test(title) && <p><Link href="/notes/sorting-visualizer">Open sorting visualizer with C code →</Link></p>}
     {interactive.length>0 && <nav className={s.controls} aria-label="See algorithms">
       {interactive.map(v=><Link key={v.id} href={"/notes/dsa/visualizer/"+v.id}>See algorithm · {v.title} →</Link>)}
     </nav>}
