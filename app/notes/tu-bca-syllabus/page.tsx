@@ -39,6 +39,7 @@ export default function Page() {
           <Link href="/notes/tu-questions#bca">
             Old questions by exam semester →
           </Link>
+          <Link href="/notes/projects/tu-bca">BCA project guidance →</Link>
         </div>
       </header>
       <nav className={s.jump} aria-label="BCA semesters">

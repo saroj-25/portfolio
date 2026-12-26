@@ -7,6 +7,7 @@ const links = [
   ["/notes", "Notes"],
   ["/notes/syllabus", "Syllabus"],
   ["/notes/questions", "Old questions"],
+  ["/notes/projects", "Projects"],
   ["/notes/labs", "Labs"],
   ["/notes/ai-search-visualizer", "Visualizers"],
   ["/notes/practice", "MCQ & tools"],

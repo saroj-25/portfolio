@@ -1,4 +1,5 @@
 import { tuCsitPapers } from "@/data/tuCsitPapers";
+import { projectProgramIds, projectPrograms } from "@/data/projectSupervision";
 import { fwuPapers } from "@/data/fwuPapers";
 import { bcaAi, BCA_AI_PATH } from "@/data/bcaAi";
 import { bcaPapers } from "@/data/bcaPapers";
@@ -33,6 +34,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: SITE_URL + "/notes/author" },
     { url: SITE_URL + "/notes/syllabus" },
     { url: SITE_URL + "/notes/questions" },
+    { url: SITE_URL + "/notes/projects" },
+    ...projectProgramIds.flatMap(id => [
+      { url: SITE_URL + "/notes/projects/" + id },
+      ...projectPrograms[id].projects.map(project => ({
+        url: SITE_URL + "/notes/projects/" + id + "/" + project.slug,
+      })),
+    ]),
     ...tuCsitPapers.flatMap(subject => subject.papers.flatMap(paper => [
       { url: SITE_URL + paper.path }, { url: SITE_URL + paper.file },
     ])),

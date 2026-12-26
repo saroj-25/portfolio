@@ -97,6 +97,9 @@ export default function Syllabus({ id }: { id: University }) {
           >
             Past questions →
           </Link>
+          <Link href={"/notes/projects/" + (id === "fwu" ? "fwu-csit" : "tu-csit")}>
+            Project guidance →
+          </Link>
         </div>
         <p className="detail-byline">
           Based on the {u.edition} BS edition{" "}
