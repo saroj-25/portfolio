@@ -98,7 +98,7 @@ export function explorerTree(scope: "notes" | "syllabus" | "questions" | "labs" 
   });
   const questions = questionCatalog.map((p) => {
     const id = "questions/" + p.id;
-    return folder(id, p.name, p.subjects.map((c) => {
+    const subjects = p.subjects.map((c) => {
       const subject = id + "/" + c.course;
       const uploads = p.id === "tu-bca"
         ? c.course === "c-programming" ? cProgrammingPdfs : c.course === "dbms" ? dbmsPapers : undefined
@@ -112,7 +112,10 @@ export function explorerTree(scope: "notes" | "syllabus" | "questions" | "labs" 
         return { id: subject + "/" + y.slug, name: y.date, kind: pdf ? "pdf" as const : "questions" as const,
           href: y.path, file: pdf, endpoint: "/notes/question-content/" + p.id + "/" + c.course + "/" + y.slug };
       }), c.path);
-    }));
+    });
+    return folder(id, p.name, p.semesters.map((term) =>
+      folder(id + "/" + term.slug, term.name,
+        subjects.filter((_, i) => p.subjects[i].semester === term.number))));
   });
   if (scope === "labs") return folder("labs", "Labs", labSubjects.map((subject) =>
     folder("labs/" + subject.slug, subject.name, subject.items.map((item, i) => ({

@@ -12,21 +12,32 @@ import ExplorerFolderPage from "../../../ExplorerFolderPage";
 type Props = { params: Promise<{ program: string; subject: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return questionCatalog.flatMap((p) => p.subjects.map((c) => ({ program: p.id, subject: c.course })));
+  return questionCatalog.flatMap((p) => [
+    ...p.semesters.map((term) => ({ program: p.id, subject: term.slug })),
+    ...p.subjects.map((c) => ({ program: p.id, subject: c.course })),
+  ]);
 }
 async function get(params: Props["params"]) {
   const { program, subject } = await params;
   const p = questionCatalog.find((x) => x.id === program) ?? notFound();
-  const c = p.subjects.find((x) => x.course === subject) ?? notFound();
+  const term = p.semesters.find((t) => t.slug === subject);
+  const c = term ?? p.subjects.find((x) => x.course === subject) ?? notFound();
   return { p, c };
 }
 export async function generateMetadata({ params }: Props) {
   const { p, c } = await get(params);
+  if ("subjects" in c) {
+    const title = p.name + " " + c.name + " Old Questions";
+    const meta = notesMetadata(title, "Browse " + title + " by subject and exam year.", c.path);
+    return c.subjects.some(s => s.years.length) ? meta : { ...meta, robots: { index: false, follow: true } };
+  }
   if (!c.years.length) return { ...notesMetadata(p.name + " " + c.name + " questions", "Question papers coming soon.", c.path), robots: { index: false, follow: true } };
   return notesMetadata(p.name + " " + c.name + " Question Papers", "Read " + p.name + " " + c.name + " question papers by exam year.", c.path);
 }
 export default async function Page({ params }: Props) {
   const { p, c } = await get(params);
+  if ("subjects" in c) return <ExplorerFolderPage folder={"questions/" + p.id + "/" + c.slug}
+    title={p.name + " · " + c.name} description="Choose a subject to browse exam years." />;
   if (p.id === "tu-bca" && c.course === "c-programming")
     return <PaperFolder subject="C Programming" papers={cProgrammingPdfs} />;
   if (p.id === "tu-bca" && c.course === "dbms")

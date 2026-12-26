@@ -1,4 +1,3 @@
-import TuPaperDirectory from "../TuPaperDirectory";
 import { notFound } from "next/navigation";
 import { programs } from "@/data/study";
 import ExplorerFolderPage from "../../ExplorerFolderPage";
@@ -12,13 +11,10 @@ async function get(params: Props["params"]) {
 }
 export async function generateMetadata({ params }: Props) {
   const p = await get(params);
-  return notesMetadata(p.name + " Old Questions by Subject and Year", "Read " + p.name + " past questions organized by subject and year.", "/notes/questions/" + p.id);
+  return notesMetadata(p.name + " Old Questions by Semester", "Read " + p.name + " past questions organized by semester, subject and year.", "/notes/questions/" + p.id);
 }
 export default async function Page({ params }: Props) {
   const p = await get(params);
-  return <>
-    <ExplorerFolderPage folder={"questions/" + p.id} title={p.name + " old questions"} description="Select a subject and exam year to read the available questions." />
-    {p.id === "tu-bca" && <TuPaperDirectory program="bca" />}
-    {p.id === "tu-csit" && <TuPaperDirectory program="csit" />}
-  </>;
+  return <ExplorerFolderPage folder={"questions/" + p.id} title={p.name + " old questions"}
+    description="Choose a semester, then open a subject to find its exam papers." />;
 }

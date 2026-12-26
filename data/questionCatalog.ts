@@ -33,7 +33,14 @@ export const questionCatalog = programs.map((program) => {
     }
   }
   subjects.sort((a, b) => a.semester - b.semester || a.name.localeCompare(b.name));
-  return { ...program, subjects };
+  const semesters = Array.from(new Set(subjects.map((subject) => subject.semester))).map((number) => ({
+    number,
+    slug: "semester-" + number,
+    name: number ? "Semester " + number : "Other papers",
+    path: "/notes/questions/" + program.id + "/semester-" + number,
+    subjects: subjects.filter((subject) => subject.semester === number),
+  }));
+  return { ...program, subjects, semesters };
 });
 
 export function subjectQuestions(program: string, code: string, title: string) {
