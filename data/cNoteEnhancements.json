@@ -1,0 +1,734 @@
+{
+  "From machine code to C": {
+    "point": "A compiler can report errors before a program runs.",
+    "flow": [
+      "steps",
+      "Start",
+      "Write C source",
+      "Compile to object code",
+      "Link executable",
+      "End"
+    ],
+    "topic": "programming-languages"
+  },
+  "How a program becomes an executable": {
+    "point": "Linking resolves references to functions defined elsewhere.",
+    "flow": [
+      "steps",
+      "Start",
+      "Preprocess source",
+      "Compile and assemble",
+      "Link object files",
+      "End"
+    ],
+    "topic": "programming-languages"
+  },
+  "Top-down design and modules": {
+    "point": "A module should expose a clear interface to its callers.",
+    "flow": [
+      "steps",
+      "Start",
+      "Define the task",
+      "Divide into modules",
+      "Test each module",
+      "End"
+    ],
+    "topic": "programming-techniques"
+  },
+  "Iteration and recursion": {
+    "point": "Recursion needs a base case that can be reached.",
+    "flow": [
+      "steps",
+      "Start",
+      "Check base case",
+      "Call with smaller input",
+      "Combine returned value",
+      "End"
+    ],
+    "topic": "programming-techniques"
+  },
+  "C and the structure of a program": {
+    "point": "Execution normally begins in main.",
+    "flow": [
+      "steps",
+      "Start",
+      "Include headers",
+      "Define main",
+      "Run statements",
+      "End"
+    ],
+    "topic": "basics-of-c"
+  },
+  "Tokens and identifiers": {
+    "point": "Keywords have meanings reserved by the language.",
+    "flow": [
+      "steps",
+      "Start",
+      "Read source characters",
+      "Group into tokens",
+      "Parse statements",
+      "End"
+    ],
+    "topic": "basics-of-c"
+  },
+  "Basic and derived types": {
+    "point": "The sizeof operator reports size in bytes.",
+    "flow": [
+      "steps",
+      "Start",
+      "Identify the value",
+      "Choose a suitable type",
+      "Declare the variable",
+      "End"
+    ],
+    "topic": "basics-of-c"
+  },
+  "Declaration, initialization and scope": {
+    "point": "A block can introduce a new scope.",
+    "flow": [
+      "steps",
+      "Start",
+      "Enter block",
+      "Declare local name",
+      "Use name in scope",
+      "End"
+    ],
+    "topic": "basics-of-c"
+  },
+  "Lifetime and static storage": {
+    "point": "A static local object is initialized once.",
+    "flow": [
+      "steps",
+      "Start",
+      "Call function",
+      "Update static value",
+      "Return retained value",
+      "End"
+    ],
+    "topic": "basics-of-c"
+  },
+  "Implicit conversion and explicit casts": {
+    "point": "Integer division occurs before a cast applied to its result.",
+    "flow": [
+      "steps",
+      "Start",
+      "Read operands",
+      "Convert as required",
+      "Evaluate expression",
+      "End"
+    ],
+    "topic": "operators-and-expressions"
+  },
+  "Arithmetic, precedence and associativity": {
+    "point": "Parentheses can change grouping.",
+    "flow": [
+      "steps",
+      "Start",
+      "Read expression",
+      "Apply precedence",
+      "Store result",
+      "End"
+    ],
+    "topic": "operators-and-expressions"
+  },
+  "Comparison and logical operators": {
+    "point": "Logical operators can short-circuit evaluation.",
+    "flow": [
+      "steps",
+      "Start",
+      "Read comparison",
+      "Evaluate logical test",
+      "Use true or false",
+      "End"
+    ],
+    "topic": "operators-and-expressions"
+  },
+  "Assignment, increment and decrement": {
+    "point": "Compound assignment combines an operation with a store.",
+    "flow": [
+      "steps",
+      "Start",
+      "Read old value",
+      "Apply operation",
+      "Update variable",
+      "End"
+    ],
+    "topic": "operators-and-expressions"
+  },
+  "Bitwise operations": {
+    "point": "Bit masks can isolate individual flags.",
+    "flow": [
+      "steps",
+      "Start",
+      "Read bit pattern",
+      "Apply mask",
+      "Inspect result",
+      "End"
+    ],
+    "topic": "operators-and-expressions"
+  },
+  "Conditional and special operators": {
+    "point": "The conditional operator evaluates only one selected expression.",
+    "flow": [
+      "steps",
+      "Start",
+      "Evaluate condition",
+      "Select expression",
+      "Use selected value",
+      "End"
+    ],
+    "topic": "operators-and-expressions"
+  },
+  "Formatted input and output": {
+    "point": "Check scanf's return value before using the input.",
+    "flow": [
+      "steps",
+      "Start",
+      "Read numeric input",
+      "Check conversions",
+      "Print result",
+      "End"
+    ],
+    "topic": "input-output"
+  },
+  "Character input and output": {
+    "point": "Store getchar's result in an int to distinguish EOF.",
+    "flow": [
+      "steps",
+      "Start",
+      "Read character",
+      "Check for EOF",
+      "Process character",
+      "End"
+    ],
+    "topic": "input-output"
+  },
+  "Escape sequences and field widths": {
+    "point": "Field widths control minimum output width.",
+    "flow": [
+      "steps",
+      "Start",
+      "Choose format",
+      "Set field width",
+      "Print formatted value",
+      "End"
+    ],
+    "topic": "input-output"
+  },
+  "if, else and the conditional operator": {
+    "point": "A condition of zero is false in C.",
+    "flow": [
+      "steps",
+      "Start",
+      "Read mark",
+      "Test pass threshold",
+      "Print chosen result",
+      "End"
+    ],
+    "topic": "control-structures"
+  },
+  "Nested decisions and else-if ladders": {
+    "point": "Order else-if tests from specific to general.",
+    "flow": [
+      "steps",
+      "Start",
+      "Check first condition",
+      "Test next if needed",
+      "Run matching branch",
+      "End"
+    ],
+    "topic": "control-structures"
+  },
+  "switch and case": {
+    "point": "A switch needs an integer or enum controlling expression.",
+    "flow": [
+      "steps",
+      "Start",
+      "Evaluate expression",
+      "Select matching case",
+      "Exit switch",
+      "End"
+    ],
+    "topic": "control-structures"
+  },
+  "while and do-while": {
+    "point": "A do-while loop tests after executing its body.",
+    "flow": [
+      "steps",
+      "Start",
+      "Initialize counter",
+      "Run loop body",
+      "Test continuation",
+      "End"
+    ],
+    "topic": "control-structures"
+  },
+  "for and nested loops": {
+    "point": "The for loop groups initialization, condition and update.",
+    "flow": [
+      "steps",
+      "Start",
+      "Initialize index",
+      "Test and run body",
+      "Update index",
+      "End"
+    ],
+    "topic": "control-structures"
+  },
+  "break, continue and goto": {
+    "point": "Continue advances to the next iteration of the nearest loop.",
+    "flow": [
+      "steps",
+      "Start",
+      "Read next value",
+      "Check stop or skip",
+      "Process valid value",
+      "End"
+    ],
+    "topic": "control-structures"
+  },
+  "Prototypes, definitions and calls": {
+    "point": "A prototype lets the compiler check calls before a definition.",
+    "flow": [
+      "steps",
+      "Start",
+      "Declare prototype",
+      "Call function",
+      "Return result",
+      "End"
+    ],
+    "topic": "functions"
+  },
+  "Library and user-defined functions": {
+    "point": "Library functions are declared in standard headers.",
+    "flow": [
+      "steps",
+      "Start",
+      "Include header",
+      "Call function",
+      "Use return value",
+      "End"
+    ],
+    "topic": "functions"
+  },
+  "Value parameters and pointer parameters": {
+    "point": "Passing an address lets a function modify the caller's object.",
+    "flow": [
+      "steps",
+      "Start",
+      "Pass object address",
+      "Dereference parameter",
+      "Update caller value",
+      "End"
+    ],
+    "topic": "functions"
+  },
+  "Recursion and the base case": {
+    "point": "Each recursive call has its own parameters.",
+    "flow": [
+      "steps",
+      "Start",
+      "Check base case",
+      "Reduce argument",
+      "Combine results",
+      "End"
+    ],
+    "topic": "functions"
+  },
+  "One-dimensional arrays": {
+    "point": "Array indices start at zero.",
+    "flow": [
+      "steps",
+      "Start",
+      "Declare array",
+      "Visit each index",
+      "Print elements",
+      "End"
+    ],
+    "topic": "arrays"
+  },
+  "Two-dimensional arrays and matrices": {
+    "point": "A matrix element is addressed by row and column.",
+    "flow": [
+      "steps",
+      "Start",
+      "Choose row",
+      "Choose column",
+      "Read element",
+      "End"
+    ],
+    "topic": "arrays"
+  },
+  "Multidimensional arrays": {
+    "point": "C stores multidimensional arrays in row-major order.",
+    "flow": [
+      "steps",
+      "Start",
+      "Choose dimensions",
+      "Visit nested indices",
+      "Process each element",
+      "End"
+    ],
+    "topic": "arrays"
+  },
+  "Passing arrays to functions": {
+    "point": "A function receiving an array parameter also needs its length.",
+    "flow": [
+      "steps",
+      "Start",
+      "Pass array and length",
+      "Visit valid indices",
+      "Return result",
+      "End"
+    ],
+    "topic": "arrays"
+  },
+  "Linear search in an array": {
+    "point": "Linear search can stop as soon as a match is found.",
+    "flow": [
+      "steps",
+      "Start",
+      "Read target",
+      "Compare elements",
+      "Report position",
+      "End"
+    ],
+    "topic": "arrays"
+  },
+  "Bubble sort": {
+    "point": "Bubble sort repeatedly swaps adjacent out-of-order values.",
+    "flow": [
+      "steps",
+      "Start",
+      "Compare neighbours",
+      "Swap if needed",
+      "Repeat passes",
+      "End"
+    ],
+    "topic": "arrays"
+  },
+  "Matrix multiplication": {
+    "point": "Each product entry is a sum of paired row and column elements.",
+    "flow": [
+      "steps",
+      "Start",
+      "Choose output cell",
+      "Multiply matching pairs",
+      "Store sum",
+      "End"
+    ],
+    "topic": "arrays"
+  },
+  "String storage and line input": {
+    "point": "A C string needs space for its terminating null byte.",
+    "flow": [
+      "steps",
+      "Start",
+      "Read a line",
+      "Check buffer",
+      "Process text",
+      "End"
+    ],
+    "topic": "arrays"
+  },
+  "Copy, concatenate and compare": {
+    "point": "strcmp returns zero when strings are equal.",
+    "flow": [
+      "steps",
+      "Start",
+      "Copy first string",
+      "Append second string",
+      "Compare result",
+      "End"
+    ],
+    "topic": "arrays"
+  },
+  "Reverse a string and change case": {
+    "point": "Case conversion can use functions from ctype.h.",
+    "flow": [
+      "steps",
+      "Start",
+      "Read character",
+      "Transform character",
+      "Store result",
+      "End"
+    ],
+    "topic": "arrays"
+  },
+  "Arrays of strings": {
+    "point": "A two-dimensional char array can hold several fixed-capacity strings.",
+    "flow": [
+      "steps",
+      "Start",
+      "Declare name rows",
+      "Visit each row",
+      "Print each name",
+      "End"
+    ],
+    "topic": "arrays"
+  },
+  "Defining a structure": {
+    "point": "Use the dot operator to access a structure object member.",
+    "flow": [
+      "steps",
+      "Start",
+      "Define record type",
+      "Initialize fields",
+      "Read member",
+      "End"
+    ],
+    "topic": "structures"
+  },
+  "Nested structures and arrays of records": {
+    "point": "An array of structures stores multiple records of the same type.",
+    "flow": [
+      "steps",
+      "Start",
+      "Define nested fields",
+      "Initialize records",
+      "Visit each record",
+      "End"
+    ],
+    "topic": "structures"
+  },
+  "Passing records to functions": {
+    "point": "A structure passed by value is copied.",
+    "flow": [
+      "steps",
+      "Start",
+      "Pass record value",
+      "Inspect fields",
+      "Return result",
+      "End"
+    ],
+    "topic": "structures"
+  },
+  "Union storage": {
+    "point": "A union's members share storage.",
+    "flow": [
+      "steps",
+      "Start",
+      "Choose active member",
+      "Write its value",
+      "Read active member",
+      "End"
+    ],
+    "topic": "structures"
+  },
+  "Enumerations and typedef": {
+    "point": "An enum can make state comparisons easier to read.",
+    "flow": [
+      "steps",
+      "Start",
+      "Define enum names",
+      "Set current state",
+      "Check state",
+      "End"
+    ],
+    "topic": "structures"
+  },
+  "Addresses and dereferencing": {
+    "point": "The address-of operator produces the address of an object.",
+    "flow": [
+      "steps",
+      "Start",
+      "Declare variable",
+      "Store its address",
+      "Dereference pointer",
+      "End"
+    ],
+    "topic": "pointers"
+  },
+  "Pointer arithmetic and arrays": {
+    "point": "Pointer arithmetic is defined only within the same array or one past it.",
+    "flow": [
+      "steps",
+      "Start",
+      "Point to first item",
+      "Advance pointer",
+      "Read valid item",
+      "End"
+    ],
+    "topic": "pointers"
+  },
+  "Pointers to strings": {
+    "point": "A string literal must not be modified through a pointer.",
+    "flow": [
+      "steps",
+      "Start",
+      "Point to text",
+      "Read character",
+      "Advance index",
+      "End"
+    ],
+    "topic": "pointers"
+  },
+  "Function pointers and callbacks": {
+    "point": "A function pointer must have a compatible function type.",
+    "flow": [
+      "steps",
+      "Start",
+      "Choose function",
+      "Store function address",
+      "Call through pointer",
+      "End"
+    ],
+    "topic": "pointers"
+  },
+  "Heap storage for structures": {
+    "point": "Check an allocation result before accessing the memory.",
+    "flow": [
+      "steps",
+      "Start",
+      "Request storage",
+      "Check pointer",
+      "Use and release",
+      "End"
+    ],
+    "topic": "pointers"
+  },
+  "Pointers to structures": {
+    "point": "Use the arrow operator to access a member through a structure pointer.",
+    "flow": [
+      "steps",
+      "Start",
+      "Point to record",
+      "Read member",
+      "Update field",
+      "End"
+    ],
+    "topic": "pointers"
+  },
+  "Resizing, leaks and dangling pointers": {
+    "point": "After successful realloc, use the returned pointer.",
+    "flow": [
+      "steps",
+      "Start",
+      "Request new size",
+      "Check result",
+      "Release storage",
+      "End"
+    ],
+    "topic": "pointers"
+  },
+  "File streams and opening modes": {
+    "point": "Always check whether fopen returned NULL.",
+    "flow": [
+      "steps",
+      "Start",
+      "Choose access mode",
+      "Open and check file",
+      "Close file",
+      "End"
+    ],
+    "topic": "file-handling"
+  },
+  "Character and line operations": {
+    "point": "Check read functions to detect end of file or failure.",
+    "flow": [
+      "steps",
+      "Start",
+      "Open input stream",
+      "Read characters or lines",
+      "Close stream",
+      "End"
+    ],
+    "topic": "file-handling"
+  },
+  "Formatted records": {
+    "point": "Use matching format specifiers when reading and writing records.",
+    "flow": [
+      "steps",
+      "Start",
+      "Open text file",
+      "Write formatted record",
+      "Close file",
+      "End"
+    ],
+    "topic": "file-handling"
+  },
+  "Binary blocks and random access": {
+    "point": "Binary records require care when moving data between different platforms.",
+    "flow": [
+      "steps",
+      "Start",
+      "Seek to record",
+      "Read binary block",
+      "Check count",
+      "End"
+    ],
+    "topic": "file-handling"
+  },
+  "Command-line arguments": {
+    "point": "Check argc before using argv entries.",
+    "flow": [
+      "steps",
+      "Start",
+      "Check arguments",
+      "Open named file",
+      "Read and close",
+      "End"
+    ],
+    "topic": "file-handling"
+  },
+  "A graphics window and its coordinates": {
+    "point": "A BGI-style graphics program needs a compatible graphics library.",
+    "flow": [
+      "steps",
+      "Start",
+      "Initialize graphics",
+      "Draw scene",
+      "Close graphics",
+      "End"
+    ],
+    "topic": "graphics"
+  },
+  "Points, lines and rectangles": {
+    "point": "Coordinates usually increase downward from the top-left origin.",
+    "flow": [
+      "steps",
+      "Start",
+      "Choose coordinates",
+      "Draw shapes",
+      "Display scene",
+      "End"
+    ],
+    "topic": "graphics"
+  },
+  "Circles, ellipses, arcs and polygons": {
+    "point": "An arc draws only part of an ellipse or circle.",
+    "flow": [
+      "steps",
+      "Start",
+      "Set centre and radii",
+      "Choose angles",
+      "Draw shape",
+      "End"
+    ],
+    "topic": "graphics"
+  },
+  "Colour, fills and text": {
+    "point": "Set drawing colour and fill style before drawing the shape.",
+    "flow": [
+      "steps",
+      "Start",
+      "Set outline colour",
+      "Set fill style",
+      "Draw and label",
+      "End"
+    ],
+    "topic": "graphics"
+  },
+  "Animation frames": {
+    "point": "Animation redraws successive frames with changing coordinates.",
+    "flow": [
+      "steps",
+      "Start",
+      "Clear previous frame",
+      "Draw new position",
+      "Delay and repeat",
+      "End"
+    ],
+    "topic": "graphics"
+  }
+}

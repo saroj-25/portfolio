@@ -2,6 +2,7 @@
 import { useState, useRef } from "react";
 import { BookOpen, Presentation, ArrowLeft, ArrowRight } from "lucide-react";
 import Flowchart from "./Flowchart";
+import { cNoteEnhancement, cNoteReferences } from "@/data/cNoteReferences";
 import CPractice from "../CPractice";
 import type lessons from "@/data/cLessons.json";
 import Link from "next/link";
@@ -218,10 +219,14 @@ export default function Lessons({
             <p>{e.definition}</p>
             <h3>Key points</h3>
             <ul className="concept-points">
-              {e.points.map((point) => (
+              {[...e.points, ...(cNoteEnhancement(e.title) ? [cNoteEnhancement(e.title).point] : [])].map((point) => (
                 <li key={point}>{point}</li>
               ))}
             </ul>
+            {("flow" in e && Array.isArray(e.flow) ? e.flow : cNoteEnhancement(e.title)?.flow) && <>
+              <h3>Flowchart</h3>
+              <Flowchart steps={("flow" in e && Array.isArray(e.flow) ? e.flow : cNoteEnhancement(e.title)!.flow)} />
+            </>}
             <h3>Syntax</h3>
             <pre className="c-syntax">{e.syntax}</pre>
             <div className="concept-task">
@@ -249,12 +254,12 @@ export default function Lessons({
                 <p>{e.why}</p>
               </>
             )}
-            {"flow" in e && e.flow && (
-              <details className="flow-toggle">
-                <summary>Flowchart · {e.title}</summary>
-                <Flowchart steps={e.flow} />
-              </details>
-            )}
+            {cNoteReferences(e.title).length > 0 && <div className="c-concept-refs">
+              <h3>References</h3>
+              <ul>{cNoteReferences(e.title).map(ref => <li key={ref.url}>
+                <a href={ref.url} target="_blank" rel="noopener noreferrer">GeeksforGeeks · {ref.label} ↗</a>
+              </li>)}</ul>
+            </div>}
             {graphics && e.title === "Circles, ellipses, arcs and polygons" && <GraphicsDemo />}
           </section>
         ),
