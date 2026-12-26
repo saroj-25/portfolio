@@ -132,3 +132,25 @@ html.study-embedded #notes-main { width: 100%; max-width: none; padding: 12px; m
   .study-mobile-menu summary { cursor: pointer; font-weight: 600; }
   .study-mobile-menu nav { margin-top: 12px; flex-wrap: wrap; }
 }
+
+@media (max-width: 700px) {
+  .notes-page { padding-inline: 14px; min-width: 0; }
+  .notes-page h1 { font-size: clamp(28px, 8vw, 38px); letter-spacing: -.8px; margin-block: 10px 14px; }
+  .notes-page .detail-intro { padding-bottom: 16px; }
+  .notes-page .detail-description { font-size: 16px; line-height: 1.55; }
+  .study-header { padding: 10px 14px; gap: 8px; align-items: center; }
+  .study-brand img { width: 32px; height: 32px; }
+  .study-brand small { font-size: 11px; }
+  .study-mobile-menu { position: relative; }
+  .study-mobile-menu summary { display: flex; align-items: center; min-height: 44px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; list-style: none; }
+  .study-mobile-menu summary::-webkit-details-marker { display: none; }
+  .study-mobile-menu summary::after { content: "▾"; margin-inline-start: 6px; }
+  .study-mobile-menu[open] nav { position: absolute; z-index: 10; inset-inline-end: 0; width: min(240px, 78vw); background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px #1a335329; padding: 8px; display: grid; gap: 2px; }
+  .study-mobile-menu nav a { display: flex; align-items: center; min-height: 42px; padding: 6px 10px; border-radius: 6px; }
+  .study-resource-links { gap: 6px; }
+  .study-resource-links a, .note-reader-actions a, .note-reader-actions button { min-height: 42px; display: inline-flex; align-items: center; padding: 8px 11px; }
+  .notes-grid { gap: 12px; margin-block: 16px; }
+  .notes-card, .notes-subject, .note-practice { padding: 15px; border-radius: 12px; }
+  .document-content, .main-folder > .folder-browser { padding-inline: 8px; }
+  .document-folder > summary, .main-folder > summary { padding: 12px 10px; min-height: 44px; }
+}

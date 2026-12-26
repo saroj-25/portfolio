@@ -115,3 +115,40 @@
 .sidebarDivider::after, .filesDivider::after {
   position: sticky; display: block; top: 40vh; left: auto; margin: 24px auto 0; transform: none;
 }
+
+.mobileBack { display: none; }
+@media (max-width: 700px) {
+  .explorer { margin-block: 14px; border-radius: 12px; scroll-margin-top: 8px; }
+  .toolbar { gap: 5px; padding: 8px; }
+  .toolbar > button { width: 42px; height: 42px; }
+  .breadcrumb { order: 0; flex: 1 0 100%; min-height: 40px; scrollbar-width: thin; }
+  .breadcrumb button { min-height: 34px; }
+  .search { order: 0; flex: 1 0 100%; min-height: 44px; }
+  .search input { font-size: 16px; }
+  .body, .body[data-sidebar=false] { min-height: 0; }
+  .sidebar { max-height: 42dvh; padding: 10px 6px; }
+  .treeName, .chevron { min-height: 42px; }
+  .workspace { padding: 12px; }
+  .heading { gap: 8px; margin-bottom: 10px; }
+  .grid { grid-template-columns: minmax(0,1fr); gap: 6px; }
+  .grid .item, .list .item {
+    display: flex; flex-direction: row; align-items: center; gap: 12px;
+    min-height: 52px; width: 100%; padding: 10px; border-color: #e0e7f1;
+    background: #f8faff;
+  }
+  .grid .item svg, .list .item svg { width: 24px; height: 24px; }
+  .item strong { font-size: 15px; }
+  .explorer[data-reading=true] .files,
+  .explorer[data-reading=true] .paneControls,
+  .explorer[data-reading=true] .previewActions button { display: none; }
+  .mobileBack {
+    display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
+    padding: 8px 12px; margin-bottom: 12px; border: 1px solid #b9cde5;
+    border-radius: 8px; background: #edf4ff; font-weight: 600 !important;
+  }
+  .preview, .panes[data-files=false] .preview { margin: 0; }
+  .previewBody { padding: 8px; font-size: 16px; }
+  .previewBody ol { padding-inline-start: 23px; }
+  .previewBody a { display: inline-block; padding-block: 8px; }
+  .pageFrame { min-height: 65dvh; }
+}

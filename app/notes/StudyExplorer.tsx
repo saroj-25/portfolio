@@ -47,6 +47,9 @@ export default function StudyExplorer({ root, initialFolder = "root", folderOnly
   const [query, setQuery] = useState("");
   const [view, setView] = useState<"grid" | "list">("grid");
   const [preview, setPreview] = useState(true);
+  const [mobile, setMobile] = useState(false);
+  const [mobileFolders, setMobileFolders] = useState(false);
+  const explorerRef = useRef<HTMLElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const panesRef = useRef<HTMLDivElement>(null);
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -55,6 +58,18 @@ export default function StudyExplorer({ root, initialFolder = "root", folderOnly
   const [filesWidth, setFilesWidth] = useState(35);
   const [settingsReady, setSettingsReady] = useState(false);
   const [resizing, setResizing] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 700px)");
+    const update = () => setMobile(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+  function revealExplorer() {
+    if (window.matchMedia("(max-width: 700px)").matches) {
+      requestAnimationFrame(() => explorerRef.current?.scrollIntoView({ block: "start" }));
+    }
+  }
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem("study.explorer.panes") || "{}");
@@ -170,7 +185,9 @@ export default function StudyExplorer({ root, initialFolder = "root", folderOnly
     setFolder(id);
     setSelected(file);
     setQuery("");
+    setMobileFolders(false);
     setExpanded((old) => new Set([...old, ...(index.get(id)?.parents || []), id]));
+    revealExplorer();
   }
   function choose(node: ExplorerNode) {
     if (node.kind === "folder") navigate(node.id);
@@ -205,10 +222,12 @@ export default function StudyExplorer({ root, initialFolder = "root", folderOnly
       {isOpen && dirs.map((n) => tree(n, depth + 1))}
     </div>;
   }
-  return <section className={s.explorer} data-resizing={resizing} aria-label="Study file explorer">
+  const foldersVisible = mobile ? mobileFolders : sidebarOpen;
+  const reading = mobile && !!(chosen && preview && !folderOnly);
+  return <section ref={explorerRef} className={s.explorer} data-resizing={resizing} data-reading={reading} aria-label="Study file explorer">
     <div className={s.toolbar}>
-      <button aria-label={sidebarOpen ? "Collapse folder sidebar" : "Expand folder sidebar"} title={sidebarOpen ? "Collapse folders" : "Expand folders"}
-        aria-expanded={sidebarOpen} aria-controls="study-folder-sidebar" onClick={() => setSidebarOpen(!sidebarOpen)}>
+      <button aria-label={foldersVisible ? "Collapse folder sidebar" : "Expand folder sidebar"} title={foldersVisible ? "Collapse folders" : "Expand folders"}
+        aria-expanded={foldersVisible} aria-controls="study-folder-sidebar" onClick={() => mobile ? setMobileFolders(!mobileFolders) : setSidebarOpen(!sidebarOpen)}>
         {sidebarOpen ? <PanelLeftClose size={19} /> : <PanelLeftOpen size={19} />}
       </button>
       <button aria-label="Back" title="Back" disabled={position <= 0 && folder === root.id} onClick={() => position > 0 ? history.back() : navigate(crumbs.at(-2) || root.id)}><ArrowLeft size={19} /></button>
@@ -221,13 +240,13 @@ export default function StudyExplorer({ root, initialFolder = "root", folderOnly
         </span>)}
       </nav>
       <label className={s.search}><Search size={17} /><input type="search" placeholder={"Search " + current.name}
-        value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search this folder" /></label>
+        value={query} onChange={(e) => { if (reading) navigate(folder); setQuery(e.target.value); }} aria-label="Search this folder" /></label>
       {!folderOnly && <><button aria-label="Grid view" aria-pressed={view === "grid"} onClick={() => setView("grid")}><Grid2X2 size={18} /></button>
       <button aria-label="List view" aria-pressed={view === "list"} onClick={() => setView("list")}><List size={19} /></button></>}
     </div>
-    <div ref={bodyRef} className={s.body} data-sidebar={sidebarOpen}
+    <div ref={bodyRef} className={s.body} data-sidebar={foldersVisible}
       style={{ "--sidebar-width": sidebarWidth + "px" } as CSSProperties}>
-      {sidebarOpen && <>
+      {foldersVisible && <>
         <aside id="study-folder-sidebar" className={s.sidebar} aria-label="Folder tree"><p>Folders</p>{tree(root, 0)}</aside>
         <div className={s.sidebarDivider} role="separator" tabIndex={0} aria-label="Resize folder sidebar"
           aria-orientation="vertical" aria-valuemin={150} aria-valuemax={420} aria-valuenow={sidebarWidth}
@@ -236,6 +255,7 @@ export default function StudyExplorer({ root, initialFolder = "root", folderOnly
       </>}
       <div className={s.workspace}>
         <div className={s.heading}><h2>{query ? "Search results" : current.name}</h2><span>{results.length} items</span></div>
+        {reading && <button className={s.mobileBack} type="button" onClick={() => navigate(folder)}><ArrowLeft size={18} /> Back to file list</button>}
         {!folderOnly && current.href && <Link className={s.folderLink} href={current.href} prefetch={false}>Open folder page ↗</Link>}
         {!folderOnly && chosen && preview && <div className={s.paneControls}>
           <button type="button" aria-expanded={filesOpen} aria-controls="study-file-list" onClick={() => setFilesOpen(!filesOpen)}>

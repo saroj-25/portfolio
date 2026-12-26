@@ -33,3 +33,13 @@
 }
 .links { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:16px; font-size:.9rem; }
 .links a { color:#18549a; text-decoration:underline; }
+
+@media (max-width: 640px) {
+  .files { flex-wrap: nowrap; overflow-x: auto; align-items: center; gap: 6px; }
+  .files strong { width: auto; flex-shrink: 0; margin: 0; }
+  .files button { min-height: 42px; white-space: nowrap; padding: 8px 10px; }
+  .files button small { float: none; margin-inline-start: 4px; }
+  .preview { padding: 7px; }
+  .toolbar { gap: 6px 12px; }
+  .backLink { min-height: 44px; }
+}

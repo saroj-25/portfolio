@@ -7,3 +7,12 @@
 .fallback object { display: block; width: 100%; height: max(240px, 48vh); margin-top: 12px; border: 0; }
 .fallback button { padding: 8px 12px; border: 1px solid #aabed7; border-radius: 7px; background: white; color: #173454; cursor: pointer; }
 .fallback a { text-decoration: underline; }
+
+@media (max-width: 700px) {
+  .viewer { border-radius: 9px; margin: 8px 0; }
+  .tools { gap: 5px; padding: 7px; }
+  .tools button, .tools a { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; padding: 6px 10px; }
+  .tools span { min-width: 38px; text-align: center; }
+  .area { height: auto; min-height: 0; padding: 5px; scrollbar-gutter: auto; overscroll-behavior: auto; }
+  .area[data-zoomed=true] { max-height: 75dvh; overscroll-behavior: contain; }
+}

@@ -108,7 +108,7 @@ function Viewer({ file, title }: { file: string; title: string }) {
       <a href={source} download>Download</a>
       <a href={file} target="_blank" rel="noopener noreferrer">Open PDF ↗</a>
     </div>
-    <div className={s.area} ref={area}>
+    <div className={s.area} data-zoomed={zoom > 100} ref={area}>
       {error ? <div className={s.fallback} role="alert">
         <p>The preview could not finish loading.</p>
         <button type="button" onClick={retryLoading}>Retry preview</button>{" "}

@@ -83,3 +83,11 @@
   border: 0;
   font-size: 15px;
 }
+
+@media (max-width: 700px) {
+  .jump { gap: 6px; margin-block: 14px; }
+  .jump a { padding: 8px 11px; min-height: 42px; display: inline-flex; align-items: center; }
+  .term li { align-items: flex-start; gap: 6px; }
+  .term li > div { min-width: 0; flex: 1; }
+  .term li > strong { padding-top: 4px; }
+}
