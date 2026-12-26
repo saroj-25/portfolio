@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { programs } from "@/data/study";
 import ExplorerFolderPage from "../../ExplorerFolderPage";
 import { notesMetadata } from "../../metadata";
+import QuestionBackLink from "../QuestionBackLink";
 type Props = { params: Promise<{ program: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() { return programs.map((p) => ({ program: p.id })); }
@@ -15,6 +16,9 @@ export async function generateMetadata({ params }: Props) {
 }
 export default async function Page({ params }: Props) {
   const p = await get(params);
-  return <ExplorerFolderPage folder={"questions/" + p.id} title={p.name + " old questions"}
-    description="Choose a semester, then open a subject to find its exam papers." />;
+  return <>
+    <QuestionBackLink href="/notes/questions">Back to all old questions</QuestionBackLink>
+    <ExplorerFolderPage folder={"questions/" + p.id} title={p.name + " old questions"}
+      description="Choose a semester, then open a subject to find its exam papers." />
+  </>;
 }

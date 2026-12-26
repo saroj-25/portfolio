@@ -7,6 +7,7 @@ import NoteReader from "@/components/NoteReader";
 import { bcaPapers, paperLabel, type ExamFile } from "@/data/bcaPapers";
 import { notesMetadata } from "@/app/notes/metadata";
 import { SITE_URL } from "@/data/seo";
+import QuestionBackLink from "../../../QuestionBackLink";
 
 type Props = { params: Promise<{ program: string; subject: string; paper: string }> };
 export const dynamicParams = false;
@@ -46,6 +47,7 @@ export default async function Page({ params }: Props) {
     encoding: { "@type": "MediaObject", contentUrl: SITE_URL + file.file, encodingFormat: "application/pdf" },
   };
   return <>
+    <QuestionBackLink href={folder}>Back to {course.name} papers</QuestionBackLink>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(resource).replace(/</g, "\\u003c") }} />
     <nav className="detail-breadcrumb">
       <Link href={"/notes/questions/" + program}>{university}</Link> / <Link href={folder}>{course.name}</Link> / {label}

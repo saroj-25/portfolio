@@ -1,4 +1,18 @@
 .folder { margin: 20px 0 32px; }
+.backNav { margin: 0 0 18px; }
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid var(--line, #c5d4e3);
+  border-radius: 8px;
+  color: var(--accent, #18549a);
+  font-weight: 600;
+  text-decoration: none;
+}
+.backLink:hover { text-decoration: underline; }
+.backLink:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .heading { margin-bottom: 16px; }
 .heading p { color: #42627e; font-size: .85rem; font-weight: 700; letter-spacing: .08em; }
 .heading h1 { margin: 4px 0; }
