@@ -48,9 +48,9 @@ export const titleDefense = {
   requirements: [
     "Present a short, descriptive title and check earlier senior batches’ projects for duplication.",
     "Explain the idea, real-world problem, 3–4 measurable objectives, scope and proposed solution.",
-    "Justify the chosen technologies. The supplied eighth-semester title format asks for AI/ML algorithms and an explanation of the dataset source.",
-    "The supplied eighth-semester title format allows five minutes per student. Slides made with generative AI tools are not accepted.",
-    "The supplied sixth-semester guidelines require a printed document submitted to the department before title defense.",
+    "Justify the chosen technologies. For the eighth-semester title defense, explain the AI/ML algorithms and dataset source.",
+    "Each student has five minutes for the eighth-semester title defense. Prepare slides independently. Generative AI slides are not accepted.",
+    "For sixth-semester title defense, submit a printed document to the department beforehand.",
   ],
 };
 

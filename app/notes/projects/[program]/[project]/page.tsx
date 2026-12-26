@@ -7,6 +7,7 @@ import { notesMetadata } from "../../../metadata";
 import DefenseGuide from "../../DefenseGuide";
 import BcaSyllabusReader from "../../BcaSyllabusReader";
 import ProjectIIDefenseGuide from "../../ProjectIIDefenseGuide";
+import ProjectIIIDefenseGuide from "../../ProjectIIIDefenseGuide";
 import { bcaProjectSyllabuses } from "@/data/bcaProjectSyllabuses";
 import s from "../../projects.module.css";
 
@@ -33,10 +34,10 @@ export async function generateMetadata({ params }: Props) {
 }
 export default async function Page({ params }: Props) {
   const { id, program, project } = await get(params);
-  const suppliedProjectI = id === "tu-bca" && project.slug === "mini-project";
+  const projectI = id === "tu-bca" && project.slug === "mini-project";
   const projectII = id === "tu-bca" && project.slug === "minor-project";
-  const suppliedText = id === "tu-bca" && project.slug === "major-project";
-  const outline = projectII ? "/notes/projects/tu-bca-capj356-project-ii.pdf" : suppliedText ? undefined : suppliedProjectI
+  const projectIII = id === "tu-bca" && project.slug === "major-project";
+  const outline = projectII ? "/notes/projects/tu-bca-capj356-project-ii.pdf" : projectIII ? "/notes/projects/tu-bca-cacs452-project-iii.pdf" : projectI
     ? "/notes/projects/tu-bca-project-i-syllabus.pdf"
     : subjectSyllabus(id, project.courseCode);
   return <>
@@ -60,13 +61,16 @@ export default async function Page({ params }: Props) {
     <section className={s.syllabus} aria-labelledby="syllabus-reference">
       <h2 id="syllabus-reference">Project syllabus</h2>
       <p><strong>{project.courseCode} · {project.courseTitle}</strong></p>
-      <p>{program.university} · Semester {project.semester}{!suppliedText && " · " + program.edition}</p>
+      <p>{program.university} · Semester {project.semester}{!projectII && !projectIII && " · " + program.edition}</p>
       {project.note && <p>{project.note}</p>}
-      {suppliedProjectI && <p>Complete supplied TU Faculty of Humanities and Social Science Project I syllabus (CACS256). The program link below also includes the newer BCA course listing.</p>}
-      {projectII && <p>Complete supplied CAPJ356 syllabus · 2 credits. Includes project phases, evaluation, report standards and specimen pages.</p>}
-      {suppliedText && <p>Read the supplied {project.courseTitle} syllabus below. The program syllabus link may use different course names for other batches.</p>}
-      {suppliedText && <BcaSyllabusReader project={project.slug} />}
+      {projectI && <p>TU BCA Project I · CACS256 · 2 credits. Read the complete syllabus below. The program link includes the newer BCA course listing.</p>}
+      {projectII && <p>CAPJ356 · 2 credits. The syllabus covers project phases, evaluation, report standards and sample report pages.</p>}
+      {projectIII && <p>CACS452 · 6 credits. The syllabus covers project phases, assessment, report structure and formatting standards.</p>}
       {outline && <PdfViewer file={outline} title={program.name + " " + project.courseTitle + " syllabus"} />}
+      {projectIII && <details className={s.formatDetails}>
+        <summary>Read the text version</summary>
+        <BcaSyllabusReader project={project.slug} />
+      </details>}
       <div className={s.actions}>
         {outline && <a href={outline} target="_blank" rel="noreferrer">Open syllabus PDF ↗</a>}
         <Link href={program.syllabus}>Full program syllabus →</Link>
@@ -76,6 +80,6 @@ export default async function Page({ params }: Props) {
       <h2 id="project-focus">Suggested project work</h2>
       <ul>{project.focus.map(item => <li key={item}>{item}</li>)}</ul>
     </section>
-    {projectII ? <ProjectIIDefenseGuide /> : <DefenseGuide detailed />}
+    {projectII ? <ProjectIIDefenseGuide /> : projectIII ? <ProjectIIIDefenseGuide /> : <DefenseGuide detailed />}
   </>;
 }

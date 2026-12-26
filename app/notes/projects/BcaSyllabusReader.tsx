@@ -11,7 +11,7 @@ export default function BcaSyllabusReader({ project }: { project: string }) {
       <div><dt>Year / semester</dt><dd>{syllabus.semester}</dd></div>
       <div><dt>Class load</dt><dd>{syllabus.classLoad}</dd></div>
     </dl>
-    <p>Complete supplied course text · TU BCA</p>
+    <p>TU BCA course text</p>
     <details open className={s.syllabusContents}>
       <summary>Syllabus contents</summary>
       <nav aria-label="Syllabus sections">
@@ -22,8 +22,7 @@ export default function BcaSyllabusReader({ project }: { project: string }) {
       <h3>{section.title}</h3>
       {section.body ? section.body.split(/\n\s*\n/).map((paragraph, j) =>
         <p key={j} className={s.sourceText}>{paragraph.replace(/[ \t]+/g, " ")}</p>
-      ) : <p className={s.note}>No further subtopics were listed in the supplied syllabus.</p>}
+      ) : <p className={s.note}>The syllabus lists this unit without further subtopics.</p>}
     </section>)}
-    {project === "major-project" && <p className={s.note}>The supplied text lists “1” for subsection heading size. Confirm that size with your department before formatting the report.</p>}
   </div>;
 }

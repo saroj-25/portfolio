@@ -47,7 +47,7 @@ export default function DefenseGuide({ detailed = false }: { detailed?: boolean 
         <h4>Presentation outline</h4>
         <Items items={stage.presentation} ordered />
         {stage.id === "mid" && <p>Show measurable progress and clearly separate completed, ongoing and planned work.</p>}
-        {stage.id === "final" && <p>Emphasize the working implementation, design, testing and actual results. The supplied final format suggests approximately 10 minutes and prohibits generative AI tools for creating or designing slides.</p>}
+        {stage.id === "final" && <p>Emphasize the working implementation, design, testing and actual results. The BCA final presentation is approximately 10 minutes. Prepare slides independently without generative AI tools.</p>}
         {stage.id !== "final" && <details className={s.formatDetails}>
           <summary>Report formatting requirements</summary>
           <Items items={reportFormatting} />

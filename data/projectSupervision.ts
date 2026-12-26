@@ -21,7 +21,7 @@ export const projectPrograms = {
         focus: ["System design and module interfaces", "Implementation and integration", "Test cases and technical report"] },
       { slug: "major-project", title: "Major Project", semester: 8, courseCode: "CACS452", courseTitle: "Project III",
         focus: ["Project scope and work plan", "Implementation and evaluation", "Complete documentation and presentation"],
-        note: "The supplied syllabus identifies this course as Project III. The separate 2025 program listing uses Internship; check your batch’s curriculum." },
+        note: "CACS452 is Project III in this syllabus. The 2025 program listing uses Internship; check which curriculum applies to your batch." },
     ],
   },
   "tu-csit": {

@@ -10,7 +10,7 @@ export default function ProjectIIDefenseGuide() {
   return <section className={s.guide} aria-labelledby="defense-guide">
     <p className="eyebrow">TU BCA · CAPJ356</p>
     <h2 id="defense-guide">Project II defense guidelines</h2>
-    <p>These stages follow the supplied Project II syllabus. The title approval and supervision checks are Saroj Bhandari’s additional requirements.</p>
+    <p>Project II has three assessed stages. Title approval and the supervisor-signature check are additional requirements for students supervised by Saroj Bhandari.</p>
     <section className={s.stage}>
       <h3>Project expectations</h3>
       <List items={[
