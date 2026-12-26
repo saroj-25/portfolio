@@ -1,0 +1,1254 @@
+[
+  {
+    "course": "advanced-database-management-system-old",
+    "name": "Advanced Database Management System (Old Course)",
+    "semester": 7,
+    "year": "2077",
+    "file": "/notes/exams/tu-csit/advanced-database-management-system-old-2077.pdf",
+    "pages": 1,
+    "printedCode": "CSC401",
+    "original": "/notes/exams/tu-csit/advanced-database-management-system-old-2077.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "advanced-java",
+    "name": "Advanced Java Programming",
+    "semester": 7,
+    "year": "2077",
+    "file": "/notes/exams/tu-csit/advanced-java-2077.pdf",
+    "pages": 2,
+    "printedCode": "CSC403",
+    "original": "/notes/exams/tu-csit/advanced-java-2077.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "advanced-java",
+    "name": "Advanced Java Programming",
+    "semester": 7,
+    "year": "2079",
+    "file": "/notes/exams/tu-csit/advanced-java-2079.pdf",
+    "pages": 1,
+    "printedCode": "CSC409",
+    "note": "Only the supplied page is available."
+  },
+  {
+    "course": "artificial-intelligence",
+    "name": "Artificial Intelligence",
+    "semester": 4,
+    "year": "2078",
+    "file": "/notes/exams/tu-csit/artificial-intelligence-2078.pdf",
+    "pages": 2,
+    "printedCode": "CSC261",
+    "original": "/notes/exams/tu-csit/artificial-intelligence-2078.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "artificial-intelligence",
+    "name": "Artificial Intelligence",
+    "semester": 4,
+    "year": "2080",
+    "file": "/notes/exams/tu-csit/artificial-intelligence-2080.pdf",
+    "pages": 2,
+    "printedCode": "CSC261"
+  },
+  {
+    "course": "artificial-intelligence",
+    "name": "Artificial Intelligence",
+    "semester": 4,
+    "year": "2082",
+    "file": "/notes/exams/tu-csit/artificial-intelligence-2082.pdf",
+    "pages": 2,
+    "printedCode": "CSC266"
+  },
+  {
+    "course": "c-programming",
+    "name": "C Programming",
+    "semester": 1,
+    "year": "2080",
+    "file": "/notes/exams/tu-csit/c-programming-2080.pdf",
+    "pages": 2,
+    "printedCode": "CSC115"
+  },
+  {
+    "course": "c-programming",
+    "name": "C Programming",
+    "semester": 1,
+    "year": "2083",
+    "file": "/notes/exams/tu-csit/c-programming-2083.pdf",
+    "pages": 2,
+    "printedCode": "CSC115"
+  },
+  {
+    "course": "c-programming-semester-2",
+    "name": "C Programming (Old Course)",
+    "semester": 2,
+    "year": "2078",
+    "file": "/notes/exams/tu-csit/c-programming-semester-2-2078.pdf",
+    "pages": 1,
+    "printedCode": "CSC110",
+    "original": "/notes/exams/tu-csit/c-programming-semester-2-2078.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "calculus-and-analytical-geometry",
+    "name": "Calculus and Analytical Geometry",
+    "semester": 2,
+    "year": "2068",
+    "file": "/notes/exams/tu-csit/calculus-and-analytical-geometry-2068.pdf",
+    "pages": 1,
+    "printedCode": "MTH104",
+    "note": "Only the supplied page is available."
+  },
+  {
+    "course": "calculus-and-analytical-geometry",
+    "name": "Calculus and Analytical Geometry",
+    "semester": 2,
+    "year": "2070",
+    "file": "/notes/exams/tu-csit/calculus-and-analytical-geometry-2070.pdf",
+    "pages": 1,
+    "printedCode": "MTH104",
+    "note": "Only the supplied page is available."
+  },
+  {
+    "course": "calculus-and-analytical-geometry",
+    "name": "Calculus and Analytical Geometry",
+    "semester": 2,
+    "year": "2070-word",
+    "file": "/notes/exams/tu-csit/calculus-and-analytical-geometry-2070-word.pdf",
+    "pages": 2,
+    "printedCode": "MTH104",
+    "original": "/notes/exams/tu-csit/calculus-and-analytical-geometry-2070-word.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "compiler-design-and-construction",
+    "name": "Compiler Design and Construction",
+    "semester": 6,
+    "year": "2078",
+    "file": "/notes/exams/tu-csit/compiler-design-and-construction-2078.pdf",
+    "pages": 2,
+    "printedCode": "CSC365",
+    "original": "/notes/exams/tu-csit/compiler-design-and-construction-2078.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "compiler-design-and-construction",
+    "name": "Compiler Design and Construction",
+    "semester": 6,
+    "year": "2080",
+    "file": "/notes/exams/tu-csit/compiler-design-and-construction-2080.pdf",
+    "pages": 2,
+    "printedCode": "CSC365"
+  },
+  {
+    "course": "compiler-design-and-construction",
+    "name": "Compiler Design and Construction",
+    "semester": 6,
+    "year": "2081",
+    "file": "/notes/exams/tu-csit/compiler-design-and-construction-2081.pdf",
+    "pages": 1,
+    "printedCode": "CSC365"
+  },
+  {
+    "course": "compiler-design-and-construction",
+    "name": "Compiler Design and Construction",
+    "semester": 6,
+    "year": "2082",
+    "file": "/notes/exams/tu-csit/compiler-design-and-construction-2082.pdf",
+    "pages": 1,
+    "printedCode": "CSC376"
+  },
+  {
+    "course": "compiler-design-and-construction-old",
+    "name": "Compiler Design and Construction (Old Course)",
+    "semester": 6,
+    "year": "2076",
+    "file": "/notes/exams/tu-csit/compiler-design-and-construction-old-2076.pdf",
+    "pages": 1,
+    "printedCode": "CSC352",
+    "note": "Only the supplied page is available."
+  },
+  {
+    "course": "computer-architecture",
+    "name": "Computer Architecture",
+    "semester": 3,
+    "year": "2078",
+    "file": "/notes/exams/tu-csit/computer-architecture-2078.pdf",
+    "pages": 1,
+    "printedCode": "CSC208",
+    "original": "/notes/exams/tu-csit/computer-architecture-2078.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "computer-architecture",
+    "name": "Computer Architecture",
+    "semester": 3,
+    "year": "2082",
+    "file": "/notes/exams/tu-csit/computer-architecture-2082.pdf",
+    "pages": 1,
+    "printedCode": "CSC213"
+  },
+  {
+    "course": "computer-architecture",
+    "name": "Computer Architecture",
+    "semester": 3,
+    "year": "2083",
+    "file": "/notes/exams/tu-csit/computer-architecture-2083.pdf",
+    "pages": 1,
+    "printedCode": "CSC213"
+  },
+  {
+    "course": "computer-networks",
+    "name": "Computer Networks",
+    "semester": 4,
+    "year": "2078",
+    "file": "/notes/exams/tu-csit/computer-networks-2078.pdf",
+    "pages": 2,
+    "printedCode": "CSC258",
+    "original": "/notes/exams/tu-csit/computer-networks-2078.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "computer-networks",
+    "name": "Computer Networks",
+    "semester": 4,
+    "year": "2080",
+    "file": "/notes/exams/tu-csit/computer-networks-2080.pdf",
+    "pages": 1,
+    "printedCode": "CSC258",
+    "note": "Only the supplied page is available."
+  },
+  {
+    "course": "computer-networks",
+    "name": "Computer Networks",
+    "semester": 4,
+    "year": "2082",
+    "file": "/notes/exams/tu-csit/computer-networks-2082.pdf",
+    "pages": 2,
+    "printedCode": "CSC263"
+  },
+  {
+    "course": "cryptography",
+    "name": "Cryptography",
+    "semester": 5,
+    "year": "2078",
+    "file": "/notes/exams/tu-csit/cryptography-2078.pdf",
+    "pages": 2,
+    "printedCode": "CSC316",
+    "original": "/notes/exams/tu-csit/cryptography-2078.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "cryptography",
+    "name": "Cryptography",
+    "semester": 5,
+    "year": "2081",
+    "file": "/notes/exams/tu-csit/cryptography-2081.pdf",
+    "pages": 1,
+    "printedCode": "CSC316"
+  },
+  {
+    "course": "cryptography",
+    "name": "Cryptography",
+    "semester": 5,
+    "year": "2082",
+    "file": "/notes/exams/tu-csit/cryptography-2082.pdf",
+    "pages": 1,
+    "printedCode": "CSC327"
+  },
+  {
+    "course": "data-structures-and-algorithms",
+    "name": "Data Structures and Algorithms",
+    "semester": 3,
+    "year": "2078",
+    "file": "/notes/exams/tu-csit/data-structures-and-algorithms-2078.pdf",
+    "pages": 2,
+    "printedCode": "CSC206",
+    "original": "/notes/exams/tu-csit/data-structures-and-algorithms-2078.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "data-structures-and-algorithms",
+    "name": "Data Structures and Algorithms",
+    "semester": 3,
+    "year": "2082",
+    "file": "/notes/exams/tu-csit/data-structures-and-algorithms-2082.pdf",
+    "pages": 2,
+    "printedCode": "CSC211"
+  },
+  {
+    "course": "data-structures-and-algorithms",
+    "name": "Data Structures and Algorithms",
+    "semester": 3,
+    "year": "2083",
+    "file": "/notes/exams/tu-csit/data-structures-and-algorithms-2083.pdf",
+    "pages": 1,
+    "printedCode": "CSC211"
+  },
+  {
+    "course": "data-warehousing-and-data-mining",
+    "name": "Data Warehousing and Data Mining",
+    "semester": 8,
+    "year": "2078",
+    "file": "/notes/exams/tu-csit/data-warehousing-and-data-mining-2078.pdf",
+    "pages": 3,
+    "printedCode": "CSC451",
+    "original": "/notes/exams/tu-csit/data-warehousing-and-data-mining-2078.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "dbms",
+    "name": "Database Management Systems",
+    "semester": 4,
+    "year": "2078",
+    "file": "/notes/exams/tu-csit/dbms-2078.pdf",
+    "pages": 2,
+    "printedCode": "CSC260",
+    "original": "/notes/exams/tu-csit/dbms-2078.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "dbms",
+    "name": "Database Management Systems",
+    "semester": 4,
+    "year": "2080",
+    "file": "/notes/exams/tu-csit/dbms-2080.pdf",
+    "pages": 2,
+    "printedCode": "CSC260"
+  },
+  {
+    "course": "dbms",
+    "name": "Database Management Systems",
+    "semester": 4,
+    "year": "2082",
+    "file": "/notes/exams/tu-csit/dbms-2082.pdf",
+    "pages": 2,
+    "printedCode": "CSC265"
+  },
+  {
+    "course": "decision-support-and-expert-systems",
+    "name": "Decision Support System and Expert System",
+    "semester": 8,
+    "year": "2082",
+    "file": "/notes/exams/tu-csit/decision-support-and-expert-systems-2082.pdf",
+    "pages": 1,
+    "printedCode": "CSC469",
+    "note": "Only the supplied page is available."
+  },
+  {
+    "course": "design-and-analysis-of-algorithms",
+    "name": "Design and Analysis of Algorithms",
+    "semester": 5,
+    "year": "2078",
+    "file": "/notes/exams/tu-csit/design-and-analysis-of-algorithms-2078.pdf",
+    "pages": 2,
+    "printedCode": "CSC314",
+    "original": "/notes/exams/tu-csit/design-and-analysis-of-algorithms-2078.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "design-and-analysis-of-algorithms",
+    "name": "Design and Analysis of Algorithms",
+    "semester": 5,
+    "year": "2080",
+    "file": "/notes/exams/tu-csit/design-and-analysis-of-algorithms-2080.pdf",
+    "pages": 1,
+    "printedCode": "CSC314",
+    "note": "Only the supplied page is available."
+  },
+  {
+    "course": "design-and-analysis-of-algorithms",
+    "name": "Design and Analysis of Algorithms",
+    "semester": 5,
+    "year": "2081",
+    "file": "/notes/exams/tu-csit/design-and-analysis-of-algorithms-2081.pdf",
+    "pages": 2,
+    "printedCode": "CSC314"
+  },
+  {
+    "course": "design-and-analysis-of-algorithms",
+    "name": "Design and Analysis of Algorithms",
+    "semester": 5,
+    "year": "2082",
+    "file": "/notes/exams/tu-csit/design-and-analysis-of-algorithms-2082.pdf",
+    "pages": 1,
+    "printedCode": "CSC325"
+  },
+  {
+    "course": "digital-logic",
+    "name": "Digital Logic",
+    "semester": 1,
+    "year": "2078",
+    "file": "/notes/exams/tu-csit/digital-logic-2078.pdf",
+    "pages": 2,
+    "printedCode": "CSC111",
+    "original": "/notes/exams/tu-csit/digital-logic-2078.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "digital-logic",
+    "name": "Digital Logic",
+    "semester": 1,
+    "year": "2080",
+    "file": "/notes/exams/tu-csit/digital-logic-2080.pdf",
+    "pages": 1,
+    "printedCode": "CSC116"
+  },
+  {
+    "course": "digital-logic",
+    "name": "Digital Logic",
+    "semester": 1,
+    "year": "2083",
+    "file": "/notes/exams/tu-csit/digital-logic-2083.pdf",
+    "pages": 1,
+    "printedCode": "CSC116"
+  },
+  {
+    "course": "discrete-structure",
+    "name": "Discrete Structure",
+    "semester": 2,
+    "year": "2081",
+    "file": "/notes/exams/tu-csit/discrete-structure-2081.pdf",
+    "pages": 1,
+    "printedCode": "CSC165"
+  },
+  {
+    "course": "e-commerce",
+    "name": "E-Commerce",
+    "semester": 6,
+    "year": "2078",
+    "file": "/notes/exams/tu-csit/e-commerce-2078.pdf",
+    "pages": 2,
+    "printedCode": "CSC370",
+    "original": "/notes/exams/tu-csit/e-commerce-2078.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "e-commerce",
+    "name": "E-Commerce",
+    "semester": 6,
+    "year": "2080",
+    "file": "/notes/exams/tu-csit/e-commerce-2080.pdf",
+    "pages": 1,
+    "printedCode": "CSC370"
+  },
+  {
+    "course": "e-commerce",
+    "name": "E-Commerce",
+    "semester": 6,
+    "year": "2081",
+    "file": "/notes/exams/tu-csit/e-commerce-2081.pdf",
+    "pages": 1,
+    "printedCode": "CSC370"
+  },
+  {
+    "course": "e-commerce",
+    "name": "E-Commerce",
+    "semester": 6,
+    "year": "2082",
+    "file": "/notes/exams/tu-csit/e-commerce-2082.pdf",
+    "pages": 1,
+    "printedCode": "CSC381"
+  },
+  {
+    "course": "e-commerce-old",
+    "name": "E-Commerce (Old Course)",
+    "semester": 6,
+    "year": "2076",
+    "file": "/notes/exams/tu-csit/e-commerce-old-2076.pdf",
+    "pages": 1,
+    "printedCode": "CSC356",
+    "note": "Only the supplied page is available."
+  },
+  {
+    "course": "fundamentals-of-computer-programming",
+    "name": "Fundamentals of Computer Programming",
+    "semester": 1,
+    "year": "2070",
+    "file": "/notes/exams/tu-csit/fundamentals-of-computer-programming-2070.pdf",
+    "pages": 2,
+    "printedCode": "CSC102"
+  },
+  {
+    "course": "fundamentals-of-computer-programming",
+    "name": "Fundamentals of Computer Programming",
+    "semester": 1,
+    "year": "2070-word",
+    "file": "/notes/exams/tu-csit/fundamentals-of-computer-programming-2070-word.pdf",
+    "pages": 3,
+    "printedCode": "CSC102",
+    "original": "/notes/exams/tu-csit/fundamentals-of-computer-programming-2070-word.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "gis",
+    "name": "Geographical Information System",
+    "semester": 8,
+    "year": "2069",
+    "file": "/notes/exams/tu-csit/gis-2069.pdf",
+    "pages": 1,
+    "printedCode": "CSC459",
+    "original": "/notes/exams/tu-csit/gis-2069.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "gis",
+    "name": "Geographical Information System",
+    "semester": 8,
+    "year": "2078",
+    "file": "/notes/exams/tu-csit/gis-2078.pdf",
+    "pages": 1,
+    "printedCode": "CSC459",
+    "original": "/notes/exams/tu-csit/gis-2078.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "international-business-management",
+    "name": "International Business Management",
+    "semester": 8,
+    "year": "2080",
+    "file": "/notes/exams/tu-csit/international-business-management-2080.pdf",
+    "pages": 1,
+    "printedCode": "MGT474",
+    "note": "Only the supplied page is available."
+  },
+  {
+    "course": "internet-technology-old",
+    "name": "Internet Technology (Old Course)",
+    "semester": 7,
+    "year": "2077",
+    "file": "/notes/exams/tu-csit/internet-technology-old-2077.pdf",
+    "pages": 1,
+    "printedCode": "CSC402",
+    "original": "/notes/exams/tu-csit/internet-technology-old-2077.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "introduction-to-cloud-computing",
+    "name": "Introduction to Cloud Computing",
+    "semester": 8,
+    "year": "2078",
+    "file": "/notes/exams/tu-csit/introduction-to-cloud-computing-2078.pdf",
+    "pages": 1,
+    "printedCode": "CSC458",
+    "original": "/notes/exams/tu-csit/introduction-to-cloud-computing-2078.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "introduction-to-cloud-computing",
+    "name": "Introduction to Cloud Computing",
+    "semester": 8,
+    "year": "2080",
+    "file": "/notes/exams/tu-csit/introduction-to-cloud-computing-2080.pdf",
+    "pages": 1,
+    "printedCode": "CSC467",
+    "note": "Only the supplied page is available."
+  },
+  {
+    "course": "introduction-to-cloud-computing",
+    "name": "Introduction to Cloud Computing",
+    "semester": 8,
+    "year": "2082",
+    "file": "/notes/exams/tu-csit/introduction-to-cloud-computing-2082.pdf",
+    "pages": 1,
+    "printedCode": "CSC467",
+    "note": "Only the supplied page is available."
+  },
+  {
+    "course": "introduction-to-information-technology-old",
+    "name": "Introduction to Information Technology (Old Course)",
+    "semester": 1,
+    "year": "2070",
+    "file": "/notes/exams/tu-csit/introduction-to-information-technology-old-2070.pdf",
+    "pages": 2,
+    "printedCode": "",
+    "original": "/notes/exams/tu-csit/introduction-to-information-technology-old-2070.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "introduction-to-information-technology-old",
+    "name": "Introduction to Information Technology (Old Course)",
+    "semester": 1,
+    "year": "2075",
+    "file": "/notes/exams/tu-csit/introduction-to-information-technology-old-2075.pdf",
+    "pages": 1,
+    "printedCode": "CSC109",
+    "original": "/notes/exams/tu-csit/introduction-to-information-technology-old-2075.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "mathematics-i",
+    "name": "Mathematics I",
+    "semester": 1,
+    "year": "2078",
+    "file": "/notes/exams/tu-csit/mathematics-i-2078.pdf",
+    "pages": 2,
+    "printedCode": "MTH112",
+    "original": "/notes/exams/tu-csit/mathematics-i-2078.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "mathematics-i",
+    "name": "Mathematics I",
+    "semester": 1,
+    "year": "2080",
+    "file": "/notes/exams/tu-csit/mathematics-i-2080.pdf",
+    "pages": 1,
+    "printedCode": "MTH117"
+  },
+  {
+    "course": "mathematics-i",
+    "name": "Mathematics I",
+    "semester": 1,
+    "year": "2083",
+    "file": "/notes/exams/tu-csit/mathematics-i-2083.pdf",
+    "pages": 2,
+    "printedCode": "MTH117"
+  },
+  {
+    "course": "mathematics-ii",
+    "name": "Mathematics II",
+    "semester": 2,
+    "year": "2081",
+    "file": "/notes/exams/tu-csit/mathematics-ii-2081.pdf",
+    "pages": 2,
+    "printedCode": "MTH168"
+  },
+  {
+    "course": "multimedia",
+    "name": "Multimedia Computing",
+    "semester": 5,
+    "year": "2078",
+    "file": "/notes/exams/tu-csit/multimedia-2078.pdf",
+    "pages": 2,
+    "printedCode": "CSC319",
+    "original": "/notes/exams/tu-csit/multimedia-2078.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "multimedia",
+    "name": "Multimedia Computing",
+    "semester": 5,
+    "year": "2080",
+    "file": "/notes/exams/tu-csit/multimedia-2080.pdf",
+    "pages": 1,
+    "printedCode": "CSC319",
+    "note": "Only the supplied page is available."
+  },
+  {
+    "course": "multimedia",
+    "name": "Multimedia Computing",
+    "semester": 5,
+    "year": "2081",
+    "file": "/notes/exams/tu-csit/multimedia-2081.pdf",
+    "pages": 1,
+    "printedCode": "CSC319"
+  },
+  {
+    "course": "multimedia",
+    "name": "Multimedia Computing",
+    "semester": 5,
+    "year": "2082",
+    "file": "/notes/exams/tu-csit/multimedia-2082.pdf",
+    "pages": 1,
+    "printedCode": "CSC330"
+  },
+  {
+    "course": "net-centric-computing",
+    "name": "NET Centric Computing",
+    "semester": 6,
+    "year": "2078",
+    "file": "/notes/exams/tu-csit/net-centric-computing-2078.pdf",
+    "pages": 2,
+    "printedCode": "CSC367",
+    "original": "/notes/exams/tu-csit/net-centric-computing-2078.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "net-centric-computing",
+    "name": "NET Centric Computing",
+    "semester": 6,
+    "year": "2080",
+    "file": "/notes/exams/tu-csit/net-centric-computing-2080.pdf",
+    "pages": 1,
+    "printedCode": "CSC367"
+  },
+  {
+    "course": "net-centric-computing",
+    "name": "NET Centric Computing",
+    "semester": 6,
+    "year": "2081",
+    "file": "/notes/exams/tu-csit/net-centric-computing-2081.pdf",
+    "pages": 1,
+    "printedCode": "CSC367"
+  },
+  {
+    "course": "net-centric-computing",
+    "name": "NET Centric Computing",
+    "semester": 6,
+    "year": "2082",
+    "file": "/notes/exams/tu-csit/net-centric-computing-2082.pdf",
+    "pages": 1,
+    "printedCode": "CSC378"
+  },
+  {
+    "course": "neural-network",
+    "name": "Neural Network",
+    "semester": 6,
+    "year": "2078",
+    "file": "/notes/exams/tu-csit/neural-network-2078.pdf",
+    "pages": 2,
+    "printedCode": "CSC372",
+    "original": "/notes/exams/tu-csit/neural-network-2078.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "numerical-methods",
+    "name": "Numerical Methods",
+    "semester": 3,
+    "year": "2078",
+    "file": "/notes/exams/tu-csit/numerical-methods-2078.pdf",
+    "pages": 2,
+    "printedCode": "CSC207",
+    "original": "/notes/exams/tu-csit/numerical-methods-2078.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "numerical-methods",
+    "name": "Numerical Methods",
+    "semester": 3,
+    "year": "2082",
+    "file": "/notes/exams/tu-csit/numerical-methods-2082.pdf",
+    "pages": 2,
+    "printedCode": "CSC212"
+  },
+  {
+    "course": "numerical-methods",
+    "name": "Numerical Methods",
+    "semester": 3,
+    "year": "2083",
+    "file": "/notes/exams/tu-csit/numerical-methods-2083.pdf",
+    "pages": 2,
+    "printedCode": "CSC212"
+  },
+  {
+    "course": "object-oriented-programming",
+    "name": "Object Oriented Programming",
+    "semester": 2,
+    "year": "2081",
+    "file": "/notes/exams/tu-csit/object-oriented-programming-2081.pdf",
+    "pages": 1,
+    "printedCode": "CSC166"
+  },
+  {
+    "course": "physics",
+    "name": "Physics",
+    "semester": 1,
+    "year": "2078",
+    "file": "/notes/exams/tu-csit/physics-2078.pdf",
+    "pages": 2,
+    "printedCode": "PHY113",
+    "original": "/notes/exams/tu-csit/physics-2078.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "physics",
+    "name": "Physics",
+    "semester": 1,
+    "year": "2080",
+    "file": "/notes/exams/tu-csit/physics-2080.pdf",
+    "pages": 2,
+    "printedCode": "PHY118"
+  },
+  {
+    "course": "physics",
+    "name": "Physics",
+    "semester": 1,
+    "year": "2083",
+    "file": "/notes/exams/tu-csit/physics-2083.pdf",
+    "pages": 2,
+    "printedCode": "PHY118"
+  },
+  {
+    "course": "probability-and-statistics",
+    "name": "Probability and Statistics",
+    "semester": 2,
+    "year": "2070",
+    "file": "/notes/exams/tu-csit/probability-and-statistics-2070.pdf",
+    "pages": 3,
+    "printedCode": "STA103"
+  },
+  {
+    "course": "probability-and-statistics",
+    "name": "Probability and Statistics",
+    "semester": 2,
+    "year": "2070-word",
+    "file": "/notes/exams/tu-csit/probability-and-statistics-2070-word.pdf",
+    "pages": 3,
+    "printedCode": "STAT103",
+    "original": "/notes/exams/tu-csit/probability-and-statistics-2070-word.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "real-time-system",
+    "name": "Real Time System",
+    "semester": 6,
+    "year": "2076",
+    "file": "/notes/exams/tu-csit/real-time-system-2076.pdf",
+    "pages": 1,
+    "printedCode": "CSC354",
+    "note": "Only the supplied page is available."
+  },
+  {
+    "course": "simulation-and-modeling",
+    "name": "Simulation and Modeling",
+    "semester": 5,
+    "year": "2078",
+    "file": "/notes/exams/tu-csit/simulation-and-modeling-2078.pdf",
+    "pages": 2,
+    "printedCode": "CSC317",
+    "original": "/notes/exams/tu-csit/simulation-and-modeling-2078.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "simulation-and-modeling",
+    "name": "Simulation and Modeling",
+    "semester": 5,
+    "year": "2080",
+    "file": "/notes/exams/tu-csit/simulation-and-modeling-2080.pdf",
+    "pages": 1,
+    "printedCode": "CSC317",
+    "note": "Only the supplied page is available."
+  },
+  {
+    "course": "simulation-and-modeling",
+    "name": "Simulation and Modeling",
+    "semester": 5,
+    "year": "2081",
+    "file": "/notes/exams/tu-csit/simulation-and-modeling-2081.pdf",
+    "pages": 1,
+    "printedCode": "CSC317"
+  },
+  {
+    "course": "simulation-and-modeling",
+    "name": "Simulation and Modeling",
+    "semester": 5,
+    "year": "2082",
+    "file": "/notes/exams/tu-csit/simulation-and-modeling-2082.pdf",
+    "pages": 1,
+    "printedCode": "CSC328"
+  },
+  {
+    "course": "software-engineering",
+    "name": "Software Engineering",
+    "semester": 6,
+    "year": "2077",
+    "file": "/notes/exams/tu-csit/software-engineering-2077.pdf",
+    "pages": 1,
+    "printedCode": "CSC364",
+    "original": "/notes/exams/tu-csit/software-engineering-2077.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "software-engineering",
+    "name": "Software Engineering",
+    "semester": 6,
+    "year": "2080",
+    "file": "/notes/exams/tu-csit/software-engineering-2080.pdf",
+    "pages": 1,
+    "printedCode": "CSC364"
+  },
+  {
+    "course": "software-engineering",
+    "name": "Software Engineering",
+    "semester": 6,
+    "year": "2081",
+    "file": "/notes/exams/tu-csit/software-engineering-2081.pdf",
+    "pages": 1,
+    "printedCode": "CSC364"
+  },
+  {
+    "course": "software-engineering",
+    "name": "Software Engineering",
+    "semester": 6,
+    "year": "2082",
+    "file": "/notes/exams/tu-csit/software-engineering-2082.pdf",
+    "pages": 1,
+    "printedCode": "CSC375"
+  },
+  {
+    "course": "software-engineering-old",
+    "name": "Software Engineering (Old Course)",
+    "semester": 6,
+    "year": "2076",
+    "file": "/notes/exams/tu-csit/software-engineering-old-2076.pdf",
+    "pages": 1,
+    "printedCode": "CSC351",
+    "note": "Only the supplied page is available."
+  },
+  {
+    "course": "software-project-management",
+    "name": "Software Project Management",
+    "semester": 7,
+    "year": "2079",
+    "file": "/notes/exams/tu-csit/software-project-management-2079.pdf",
+    "pages": 2,
+    "printedCode": "CSC415"
+  },
+  {
+    "course": "statistics-i",
+    "name": "Statistics I",
+    "semester": 2,
+    "year": "2081",
+    "file": "/notes/exams/tu-csit/statistics-i-2081.pdf",
+    "pages": 2,
+    "printedCode": "STA169"
+  },
+  {
+    "course": "statistics-i-old",
+    "name": "Statistics I (Old Course)",
+    "semester": 2,
+    "year": "2070",
+    "file": "/notes/exams/tu-csit/statistics-i-old-2070.pdf",
+    "pages": 2,
+    "printedCode": "STA108"
+  },
+  {
+    "course": "statistics-i-old",
+    "name": "Statistics I (Old Course)",
+    "semester": 2,
+    "year": "2070-word",
+    "file": "/notes/exams/tu-csit/statistics-i-old-2070-word.pdf",
+    "pages": 3,
+    "printedCode": "STAT108",
+    "original": "/notes/exams/tu-csit/statistics-i-old-2070-word.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "statistics-ii",
+    "name": "Statistics II",
+    "semester": 3,
+    "year": "2078",
+    "file": "/notes/exams/tu-csit/statistics-ii-2078.pdf",
+    "pages": 4,
+    "printedCode": "STA210",
+    "original": "/notes/exams/tu-csit/statistics-ii-2078.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "statistics-ii",
+    "name": "Statistics II",
+    "semester": 3,
+    "year": "2082",
+    "file": "/notes/exams/tu-csit/statistics-ii-2082.pdf",
+    "pages": 2,
+    "printedCode": "STA215"
+  },
+  {
+    "course": "system-analysis-and-design",
+    "name": "System Analysis and Design",
+    "semester": 5,
+    "year": "2078",
+    "file": "/notes/exams/tu-csit/system-analysis-and-design-2078.pdf",
+    "pages": 2,
+    "printedCode": "CSC315",
+    "original": "/notes/exams/tu-csit/system-analysis-and-design-2078.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "system-analysis-and-design",
+    "name": "System Analysis and Design",
+    "semester": 5,
+    "year": "2080",
+    "file": "/notes/exams/tu-csit/system-analysis-and-design-2080.pdf",
+    "pages": 1,
+    "printedCode": "CSC315",
+    "note": "Only the supplied page is available."
+  },
+  {
+    "course": "system-analysis-and-design",
+    "name": "System Analysis and Design",
+    "semester": 5,
+    "year": "2081",
+    "file": "/notes/exams/tu-csit/system-analysis-and-design-2081.pdf",
+    "pages": 1,
+    "printedCode": "CSC315"
+  },
+  {
+    "course": "system-analysis-and-design",
+    "name": "System Analysis and Design",
+    "semester": 5,
+    "year": "2082",
+    "file": "/notes/exams/tu-csit/system-analysis-and-design-2082.pdf",
+    "pages": 1,
+    "printedCode": "CSC326"
+  },
+  {
+    "course": "technical-writing",
+    "name": "Technical Writing",
+    "semester": 6,
+    "year": "2078",
+    "file": "/notes/exams/tu-csit/technical-writing-2078.pdf",
+    "pages": 2,
+    "printedCode": "CSC368",
+    "original": "/notes/exams/tu-csit/technical-writing-2078.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "technical-writing",
+    "name": "Technical Writing",
+    "semester": 6,
+    "year": "2080",
+    "file": "/notes/exams/tu-csit/technical-writing-2080.pdf",
+    "pages": 1,
+    "printedCode": "CSC368"
+  },
+  {
+    "course": "technical-writing",
+    "name": "Technical Writing",
+    "semester": 6,
+    "year": "2081",
+    "file": "/notes/exams/tu-csit/technical-writing-2081.pdf",
+    "pages": 1,
+    "printedCode": "CSC368"
+  },
+  {
+    "course": "technical-writing",
+    "name": "Technical Writing",
+    "semester": 6,
+    "year": "2082",
+    "file": "/notes/exams/tu-csit/technical-writing-2082.pdf",
+    "pages": 1,
+    "printedCode": "CSC379"
+  },
+  {
+    "course": "theory-of-computation",
+    "name": "Theory of Computation",
+    "semester": 4,
+    "year": "2078",
+    "file": "/notes/exams/tu-csit/theory-of-computation-2078.pdf",
+    "pages": 2,
+    "printedCode": "CSC257",
+    "original": "/notes/exams/tu-csit/theory-of-computation-2078.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "theory-of-computation",
+    "name": "Theory of Computation",
+    "semester": 4,
+    "year": "2080",
+    "file": "/notes/exams/tu-csit/theory-of-computation-2080.pdf",
+    "pages": 2,
+    "printedCode": "CSC257"
+  },
+  {
+    "course": "theory-of-computation",
+    "name": "Theory of Computation",
+    "semester": 4,
+    "year": "2082",
+    "file": "/notes/exams/tu-csit/theory-of-computation-2082.pdf",
+    "pages": 2,
+    "printedCode": "CSC262"
+  },
+  {
+    "course": "tu-advanced-database",
+    "name": "Advanced Database",
+    "semester": 8,
+    "year": "2080",
+    "file": "/notes/exams/tu-csit/tu-advanced-database-2080.pdf",
+    "pages": 1,
+    "printedCode": "CSC461",
+    "note": "Only the supplied page is available."
+  },
+  {
+    "course": "tu-advanced-database",
+    "name": "Advanced Database",
+    "semester": 8,
+    "year": "2082",
+    "file": "/notes/exams/tu-csit/tu-advanced-database-2082.pdf",
+    "pages": 1,
+    "printedCode": "CSC461",
+    "note": "Only the supplied page is available."
+  },
+  {
+    "course": "tu-computer-graphics",
+    "name": "Computer Graphics",
+    "semester": 3,
+    "year": "2078",
+    "file": "/notes/exams/tu-csit/tu-computer-graphics-2078.pdf",
+    "pages": 2,
+    "printedCode": "CSC209",
+    "original": "/notes/exams/tu-csit/tu-computer-graphics-2078.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "tu-computer-graphics",
+    "name": "Computer Graphics",
+    "semester": 3,
+    "year": "2082",
+    "file": "/notes/exams/tu-csit/tu-computer-graphics-2082.pdf",
+    "pages": 1,
+    "printedCode": "CSC214"
+  },
+  {
+    "course": "tu-e-governance",
+    "name": "E-Governance",
+    "semester": 6,
+    "year": "2078",
+    "file": "/notes/exams/tu-csit/tu-e-governance-2078.pdf",
+    "pages": 2,
+    "printedCode": "CSC366",
+    "original": "/notes/exams/tu-csit/tu-e-governance-2078.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "tu-e-governance",
+    "name": "E-Governance",
+    "semester": 6,
+    "year": "2080",
+    "file": "/notes/exams/tu-csit/tu-e-governance-2080.pdf",
+    "pages": 1,
+    "printedCode": "CSC366"
+  },
+  {
+    "course": "tu-e-governance",
+    "name": "E-Governance",
+    "semester": 6,
+    "year": "2081",
+    "file": "/notes/exams/tu-csit/tu-e-governance-2081.pdf",
+    "pages": 1,
+    "printedCode": "CSC366"
+  },
+  {
+    "course": "tu-e-governance",
+    "name": "E-Governance",
+    "semester": 6,
+    "year": "2082",
+    "file": "/notes/exams/tu-csit/tu-e-governance-2082.pdf",
+    "pages": 1,
+    "printedCode": "CSC377"
+  },
+  {
+    "course": "tu-introduction-to-information-technology",
+    "name": "Introduction to Information Technology",
+    "semester": 1,
+    "year": "2080",
+    "file": "/notes/exams/tu-csit/tu-introduction-to-information-technology-2080.pdf",
+    "pages": 1,
+    "printedCode": "CSC114"
+  },
+  {
+    "course": "tu-introduction-to-information-technology",
+    "name": "Introduction to Information Technology",
+    "semester": 1,
+    "year": "2083",
+    "file": "/notes/exams/tu-csit/tu-introduction-to-information-technology-2083.pdf",
+    "pages": 1,
+    "printedCode": "CSC114"
+  },
+  {
+    "course": "tu-microprocessor",
+    "name": "Microprocessor",
+    "semester": 2,
+    "year": "2081",
+    "file": "/notes/exams/tu-csit/tu-microprocessor-2081.pdf",
+    "pages": 1,
+    "printedCode": "CSC167"
+  },
+  {
+    "course": "tu-operating-systems",
+    "name": "Operating Systems",
+    "semester": 4,
+    "year": "2078",
+    "file": "/notes/exams/tu-csit/tu-operating-systems-2078.pdf",
+    "pages": 2,
+    "printedCode": "CSC259",
+    "original": "/notes/exams/tu-csit/tu-operating-systems-2078.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "tu-operating-systems",
+    "name": "Operating Systems",
+    "semester": 4,
+    "year": "2080",
+    "file": "/notes/exams/tu-csit/tu-operating-systems-2080.pdf",
+    "pages": 2,
+    "printedCode": "CSC259"
+  },
+  {
+    "course": "tu-operating-systems",
+    "name": "Operating Systems",
+    "semester": 4,
+    "year": "2082",
+    "file": "/notes/exams/tu-csit/tu-operating-systems-2082.pdf",
+    "pages": 2,
+    "printedCode": "CSC264"
+  },
+  {
+    "course": "tu-principles-of-management",
+    "name": "Principles of Management",
+    "semester": 7,
+    "year": "2079",
+    "file": "/notes/exams/tu-csit/tu-principles-of-management-2079.pdf",
+    "pages": 1,
+    "printedCode": "MGT411",
+    "note": "Only the supplied page is available."
+  },
+  {
+    "course": "tu-web-technology",
+    "name": "Web Technology",
+    "semester": 5,
+    "year": "2078",
+    "file": "/notes/exams/tu-csit/tu-web-technology-2078.pdf",
+    "pages": 2,
+    "printedCode": "CSC318",
+    "original": "/notes/exams/tu-csit/tu-web-technology-2078.docx",
+    "note": "Converted from the supplied Word file. Download the original for its original formatting and equations."
+  },
+  {
+    "course": "tu-web-technology",
+    "name": "Web Technology",
+    "semester": 5,
+    "year": "2079",
+    "file": "/notes/exams/tu-csit/tu-web-technology-2079.pdf",
+    "pages": 1,
+    "printedCode": "CSC318",
+    "note": "Only the supplied page is available."
+  },
+  {
+    "course": "tu-web-technology",
+    "name": "Web Technology",
+    "semester": 5,
+    "year": "2080",
+    "file": "/notes/exams/tu-csit/tu-web-technology-2080.pdf",
+    "pages": 2,
+    "printedCode": "CSC318"
+  },
+  {
+    "course": "tu-web-technology",
+    "name": "Web Technology",
+    "semester": 5,
+    "year": "2081",
+    "file": "/notes/exams/tu-csit/tu-web-technology-2081.pdf",
+    "pages": 1,
+    "printedCode": "CSC318"
+  },
+  {
+    "course": "tu-web-technology",
+    "name": "Web Technology",
+    "semester": 5,
+    "year": "2082",
+    "file": "/notes/exams/tu-csit/tu-web-technology-2082.pdf",
+    "pages": 1,
+    "printedCode": "CSC329"
+  },
+  {
+    "course": "web-technologies-old",
+    "name": "Web Technologies (Old Course)",
+    "semester": 6,
+    "year": "2076",
+    "file": "/notes/exams/tu-csit/web-technologies-old-2076.pdf",
+    "pages": 2,
+    "printedCode": "CSC353"
+  }
+]

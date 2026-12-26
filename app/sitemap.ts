@@ -1,6 +1,7 @@
+import { tuCsitPapers } from "@/data/tuCsitPapers";
+import { fwuPapers } from "@/data/fwuPapers";
 import { bcaAi, BCA_AI_PATH } from "@/data/bcaAi";
-import { dbmsPapers } from "@/data/dbmsPapers";
-import { cProgrammingPdfs } from "@/data/cProgrammingPdfs";
+import { bcaPapers } from "@/data/bcaPapers";
 import { fwuSubjects } from "@/data/fwuStudy";
 import { dsaTracks, trackKeys, trackPath, chapterPath } from "@/data/dsaCatalog";
 import { cLabs } from "@/data/cLabs";
@@ -32,8 +33,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: SITE_URL + "/notes/author" },
     { url: SITE_URL + "/notes/syllabus" },
     { url: SITE_URL + "/notes/questions" },
-    ...dbmsPapers.flatMap((p) => [{ url: SITE_URL + p.path }, { url: SITE_URL + p.file }]),
-    ...cProgrammingPdfs.flatMap((p) => [{ url: SITE_URL + p.path }, { url: SITE_URL + p.file }]),
+    ...tuCsitPapers.flatMap(subject => subject.papers.flatMap(paper => [
+      { url: SITE_URL + paper.path }, { url: SITE_URL + paper.file },
+    ])),
+    ...fwuPapers.flatMap(subject => subject.papers.flatMap(paper => [
+      { url: SITE_URL + paper.path }, { url: SITE_URL + paper.file },
+    ])),
+    ...bcaPapers.flatMap(subject => subject.papers.flatMap(paper => [
+      { url: SITE_URL + paper.path }, { url: SITE_URL + paper.file },
+    ])),
     { url: SITE_URL + "/notes/labs" },
     ...labSubjects.map((s) => ({ url: SITE_URL + "/notes/labs/" + s.slug })),
     ...syllabusFolders.flatMap((p) => [
@@ -45,9 +53,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ]),
     ...syllabusFolders.flatMap((p) => p.subjects.map((c) => ({ url: SITE_URL + c.path }))),
     ...questionCatalog.flatMap((p) => p.semesters
-      .filter(term => term.subjects.some(subject => subject.years.length))
+      .filter(term => term.subjects.some(subject => subject.available))
       .map(term => ({ url: SITE_URL + term.path }))),
-    ...questionCatalog.flatMap((p) => p.subjects.filter(c => c.years.length > 0).map((c) => ({ url: SITE_URL + c.path }))),
+    ...questionCatalog.flatMap((p) => p.subjects.filter(c => c.available).map((c) => ({ url: SITE_URL + c.path }))),
     { url: SITE_URL + "/notes/fwu-bsccsit-syllabus" },
     { url: SITE_URL + "/notes/tu-bsccsit-syllabus" },
     { url: SITE_URL + "/notes/tu-bca-syllabus" },

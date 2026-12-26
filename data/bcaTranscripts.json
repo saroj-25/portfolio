@@ -1,0 +1,1927 @@
+[
+  {
+    "course": "mobile-programming",
+    "name": "Mobile Programming",
+    "semester": 6,
+    "code": "CACS 351",
+    "papers": [
+      {
+        "year": "2026",
+        "topics": "Android fragments, RecyclerView, SQLite, Volley and location services",
+        "questions": [
+          [
+            "What is the role of the drawable folder in Android? Write the steps for deploying an Android application in an emulator. [1+4]"
+          ],
+          [
+            "What are events in Android? Explain the purpose of Views and ViewGroup. [2+3]"
+          ],
+          [
+            "Why is a RadioButton usually used inside a RadioGroup? Create an Android application to display the selected RadioButton for gender (Male/Female/Others) using a Toast message. [1+4]"
+          ],
+          [
+            "When is a fragment used instead of an activity in Android? Write Java code to illustrate the fragment lifecycle in Android. [1+4]"
+          ],
+          [
+            "What is a sub-activity? Develop an Android application that displays an AlertDialog to input the radius of a circle, computes its area and circumference, and shows the result in a Toast message. [1+4]"
+          ],
+          [
+            "What is the difference between XML and JSON? Write Java code to decode JSON data and display it in the console. [1+4]"
+          ],
+          [
+            "What do you mean by view controller? Write a Swift program to find the diagonal sum of a 3 × 3 matrix. [1+4]"
+          ],
+          [
+            "What are the benefits of intents in Android? Implement a phone directory using RecyclerView that shows contact name, phone number and profile image. [2+8]"
+          ],
+          [
+            "What are the parameters of insert() in Android SQLiteDatabase? Develop an Android application to modify and remove employee details from the SQLite table Employee (ID, Name, Department, Salary) based on a given employee ID. [2+8]"
+          ],
+          [
+            "a) Write a Java program in Android to send a username and password to a remote server using a Volley POST request and display the server response in a Toast message. [5]",
+            "b) Develop an Android application to display the user’s current location. Write only the .java and manifest files. [5]"
+          ]
+        ],
+        "pages": 1
+      },
+      {
+        "year": "2025",
+        "topics": "Android widgets, layouts, fragments, Swift and SQLite",
+        "questions": [
+          [
+            "What is a mobile device? Explain different features of a mobile device."
+          ],
+          [
+            "List and explain any five widgets used in Android programming."
+          ],
+          [
+            "Differentiate RelativeLayout and ConstraintLayout with a suitable example."
+          ],
+          [
+            "Develop an Android application to calculate the perimeter of a rectangle using LinearLayout."
+          ],
+          [
+            "Develop an Android application to create two fragments and display them in an activity."
+          ],
+          [
+            "Explain the process of creating an options menu in an Android app with a suitable program."
+          ],
+          [
+            "Define ViewController. Write a Swift program to calculate the factorial of a number using a function."
+          ],
+          [
+            "List and explain any three features of RecyclerView. Develop an Android application to display any five programming languages in GridView."
+          ],
+          [
+            "Explain different types of API. Develop an Android application to pass a customer’s name and age from one activity to another."
+          ],
+          [
+            "A SQLite database named BookStore contains a Book table (book_id as Integer, name and author as Text). Develop an Android application to connect to the database, insert three book records and display the book information."
+          ]
+        ],
+        "pages": 1
+      },
+      {
+        "year": "2024",
+        "topics": "Android architecture, implicit intents, MySQL and Google Maps",
+        "questions": [
+          [
+            "What is Android? Explain different categories of mobile devices."
+          ],
+          [
+            "Explain Android architecture with a suitable diagram."
+          ],
+          [
+            "Differentiate android:layout_gravity and android:gravity in a linear layout. Create an Android application to convert a distance from kilometres into metres using TableLayout."
+          ],
+          [
+            "Why is a fragment needed in Android? Write Java code to send data from one activity to another using an implicit intent."
+          ],
+          [
+            "What is a menu? Create an Android popup menu with Edit, Copy, Paste, Redo and Undo."
+          ],
+          [
+            "What is JSON? Develop an Android application to display ten different fruit images in a GridView with two columns."
+          ],
+          [
+            "What is a storyboard? Write a Swift program to find the largest and smallest of three numbers using a ternary operator."
+          ],
+          [
+            "Display a list of student names in ListView. When an item is selected, display the student’s image, roll number, name and college in a custom dialog."
+          ],
+          [
+            "A MySQL database named Bank has a Customer table with account_no, name, account_type and amount. Develop an Android application to connect remotely and display customer details in a ListView for deposits greater than 5000."
+          ],
+          [
+            "Explain how to generate a Google Maps API key. Develop an Android application to display a Google Map with a marker at Tribhuvan University."
+          ]
+        ],
+        "pages": 1
+      },
+      {
+        "year": "2023",
+        "topics": "Android resources, virtual devices, ListView and signed APKs",
+        "questions": [
+          [
+            "Explain the different mobile application development approaches in detail."
+          ],
+          [
+            "Draw the hierarchical directory structure of an Android application. Explain how to use strings and string arrays in Android."
+          ],
+          [
+            "How do you create AVDs? Explain how to use a spinner in Android with a suitable example."
+          ],
+          [
+            "What are the uses of fragments? How do fragments differ from an activity?"
+          ],
+          [
+            "Develop an Android application to display an alert dialog box."
+          ],
+          [
+            "Develop an Android application to display eight programming languages in ListView."
+          ],
+          [
+            "What is a view hierarchy in iOS programming? Write a Swift function to calculate the factorial of any positive integer."
+          ],
+          [
+            "Display a list of student names in ListView and show the selected student’s roll number, name and address in a fragment."
+          ],
+          [
+            "Develop an Android application to demonstrate retrieval of content from a remote server."
+          ],
+          [
+            "How do you generate a signed APK? Write a program to locate the user’s current location using only the .java and manifest files."
+          ]
+        ],
+        "pages": 1
+      },
+      {
+        "year": "2022",
+        "topics": "Android runtimes, fragments, SQLite, adapters and context menus",
+        "questions": [
+          [
+            "What is a smart mobile device? Explain different mobile platforms."
+          ],
+          [
+            "What is a surface manager library? How does DVM differ from ART?"
+          ],
+          [
+            "Describe important attributes of AbsoluteLayout. Build a calculator with two number fields and buttons for multiplication and division. Display the result in TextView using AbsoluteLayout."
+          ],
+          [
+            "Differentiate an activity and a fragment. In one fragment, input the length, width and height of a rectangular box. On clicking a Volume button, pass the inputs to a second fragment, calculate the volume and display it in TextView."
+          ],
+          [
+            "What is Toast? Use an alert dialog to input a number, calculate its factorial and display the result in a Toast."
+          ],
+          [
+            "What data types does SQLite support? Explain decoding JSON in an Android application with an example."
+          ],
+          [
+            "What is view hierarchy in iOS programming? Write a Swift program to sum all elements of a one-dimensional array."
+          ],
+          [
+            "Differentiate ArrayAdapter and CursorAdapter. Display application names and logos such as YouTube, Facebook and Twitter in GridView. When an item is clicked, open its site in another activity."
+          ],
+          [
+            "Why use an API in Android? Connect to a SQLite database named Hospital with a Doctor table (Did as Integer, Dname and Specialization as Text, Experience as Real). Insert records and display doctors with less than 5.5 years of experience."
+          ],
+          [
+            "What does an Android APK contain? Create a context menu with Red, Yellow, Green, Black and Blue. Change the layout background according to the selected item."
+          ]
+        ],
+        "pages": 1
+      },
+      {
+        "year": "2021",
+        "topics": "Android events, fragments, iOS controls and student records",
+        "questions": [
+          [
+            "What is a mobile device? List and explain four popular programming languages used for mobile application development."
+          ],
+          [
+            "What is an event? How many ways are there to handle events in Android programming?"
+          ],
+          [
+            "Explain Android architecture briefly with a suitable diagram."
+          ],
+          [
+            "Why is a fragment needed in an Android application? How can it be added to an activity?"
+          ],
+          [
+            "What types of UI controls are used in iOS programming? Write a Swift program to find the sum of all elements of a one-dimensional array."
+          ],
+          [
+            "How does ListView differ from RecyclerView? Explain with an example."
+          ],
+          [
+            "How do you find a view element in your program? Which dialog boxes can you use in an Android application?"
+          ],
+          [
+            "Connect an Android application to a College SQLite database containing a Student table (Roll as Integer, Name and Address as Text). Insert five records and display the student information."
+          ],
+          [
+            "Develop an Android application to calculate simple interest using a custom dialog box."
+          ],
+          [
+            "Develop an Android application to input your name, age, gender and other personal information. Pass and display the information in another activity."
+          ]
+        ],
+        "pages": 1
+      }
+    ]
+  },
+  {
+    "course": "bca-distributed-system",
+    "name": "Distributed System",
+    "semester": 6,
+    "code": "CACS 352",
+    "papers": [
+      {
+        "year": "2026",
+        "topics": "RPC, naming, gossip, fault tolerance and replicated banking data",
+        "questions": [
+          [
+            "Explain the client-server model used in the World Wide Web as a distributed system. [5]"
+          ],
+          [
+            "How does RPC middleware work? Explain with a simple example. [5]"
+          ],
+          [
+            "How do unique identifiers help manage resources shared by multiple processes in a distributed system? [5]"
+          ],
+          [
+            "Explain the architecture of the Global Name Service and its role in a distributed system. [5]"
+          ],
+          [
+            "Explain gossip-based coordination. How is it useful in distributed event matching systems? [1+4]"
+          ],
+          [
+            "What is process resilience? Discuss methods used to make a process resilient in a distributed system. [1+4]"
+          ],
+          [
+            "Discuss the challenges of implementing security policies in large-scale distributed systems. [5]"
+          ],
+          [
+            "What is a distributed file system? Discuss forms of transparency and explain design issues in distributed systems. [2+4+4]"
+          ],
+          [
+            "Define virtualization in distributed systems. Compare hardware and OS-level virtualization in efficiency, scalability and use cases. [1+9]"
+          ],
+          [
+            "Consider an online banking system with replicated account data. Describe how sequential consistency and read-your-writes consistency affect a customer performing several transactions from different devices. [10]"
+          ]
+        ],
+        "pages": 1
+      },
+      {
+        "year": "2025",
+        "topics": "Client-server architecture, distributed commit and logical clocks",
+        "questions": [
+          [
+            "Justify the statement that a distributed system acts as a single coherent system to the user. Discuss its features and challenges."
+          ],
+          [
+            "Differentiate client-server and peer-to-peer architectures."
+          ],
+          [
+            "Describe transient synchronous communication with a suitable diagram."
+          ],
+          [
+            "Explain wrappers and interceptors in detail."
+          ],
+          [
+            "Describe the working mechanism of distributed commit."
+          ],
+          [
+            "Discuss different attacks targeting distributed systems and how to mitigate them."
+          ],
+          [
+            "Write short notes on any two of DNS query types, checkpointing and digital signatures."
+          ],
+          [
+            "What is a logical clock? Explain Lamport’s logical clock."
+          ],
+          [
+            "How can you claim that replication is one of the scaling techniques in distributed systems? Explain consistency protocols with a suitable diagram."
+          ]
+        ],
+        "caution": "The capture ends during Q10. Its visible text is included. Q11 is unavailable.",
+        "pages": 1
+      },
+      {
+        "year": "2023",
+        "topics": "Middleware, Berkeley synchronization, consistency and two-phase commit",
+        "questions": [
+          [
+            "What is middleware? Explain the different architectural styles of distributed systems."
+          ],
+          [
+            "Differentiate stateful and stateless servers."
+          ],
+          [
+            "Explain the Berkeley algorithm with a suitable diagram."
+          ],
+          [
+            "Explain the types of data-centric consistency models."
+          ],
+          [
+            "Define distributed commit. Explain two-phase commit with a suitable diagram."
+          ],
+          [
+            "Describe security management in distributed systems."
+          ],
+          [
+            "Write short notes on any two of sequential consistency, access control matrix and message passing interface."
+          ],
+          [
+            "What is a distributed system? Explain the characteristics and types of distributed systems."
+          ],
+          [
+            "What is an election algorithm? Explain different election algorithms with a suitable diagram."
+          ],
+          [
+            "Explain Remote Procedure Call and its operation with a diagram. Explain message-oriented communication with an example."
+          ]
+        ],
+        "pages": 1
+      },
+      {
+        "year": "2022",
+        "topics": "Naming, consistency, fault recovery, virtualization and RPC",
+        "questions": [
+          [
+            "Define a distributed system. Write its characteristics."
+          ],
+          [
+            "Explain different architectural styles used in distributed systems."
+          ],
+          [
+            "What is attribute-based naming? Explain with an example."
+          ],
+          [
+            "What are data-centric consistency models? Explain their types."
+          ],
+          [
+            "Explain different types of fault recovery methods."
+          ],
+          [
+            "Explain the different types of threads and attacks in a distributed system."
+          ],
+          [
+            "Write short notes on access control and secure naming."
+          ],
+          [
+            "What is virtualization? Explain its types with examples."
+          ],
+          [
+            "What is remote procedure call? Describe its operation, advantages and disadvantages."
+          ],
+          [
+            "What are physical and logical clocks? Explain the Network Time Protocol and Berkeley algorithm."
+          ]
+        ],
+        "pages": 1
+      },
+      {
+        "year": "2021-set-a",
+        "topics": "Distributed operating systems, mutual exclusion and replication",
+        "questions": [
+          [
+            "Why is a distributed operating system needed? Differentiate network and distributed operating systems."
+          ],
+          [
+            "How does virtualization contribute to the functionality of a distributed system?"
+          ],
+          [
+            "What is mutual exclusion and how is it maintained in distributed environments?"
+          ],
+          [
+            "What is code migration? Explain the migration models."
+          ],
+          [
+            "Explain different fault recovery methods in a distributed system."
+          ],
+          [
+            "Explain the different types of threads and attacks in a distributed system."
+          ],
+          [
+            "Write short notes on any two of public key cryptography, security management and RPC."
+          ],
+          [
+            "What is clock synchronization? Why is it needed in distributed systems? Explain the physical clock synchronization algorithm in detail."
+          ],
+          [
+            "What types of failures occur in distributed systems? Describe crash recovery methods. Explain one-phase and two-phase commit protocols in detail."
+          ],
+          [
+            "What is replication? Explain data-centric consistency models with a suitable example. Explain types of name resolution algorithms in distributed systems."
+          ]
+        ],
+        "caution": "Both supplied Distributed System sets carry the year 2021. The A and B labels distinguish them in this archive.",
+        "pages": 1
+      },
+      {
+        "year": "2021-set-b",
+        "topics": "RPC, structured naming, process resilience and coordinator election",
+        "questions": [
+          [
+            "What is RPC? Explain the RPC process briefly."
+          ],
+          [
+            "Explain different characteristics of distributed systems."
+          ],
+          [
+            "Why is clock synchronization needed in a distributed system? Explain Network Time Protocol briefly."
+          ],
+          [
+            "Explain the structured naming scheme of an entity in brief."
+          ],
+          [
+            "Explain different types of distributed systems."
+          ],
+          [
+            "How is process resilience achieved through groups?"
+          ],
+          [
+            "Write notes on any two of the Bully algorithm, Berkeley sockets and denial of service."
+          ],
+          [
+            "What is virtualization? Explain its types and the role of middleware in a distributed system."
+          ],
+          [
+            "Explain different architectural styles of distributed systems with suitable diagrams."
+          ],
+          [
+            "What is the role of a coordinator in a distributed system? Explain different approaches to electing a coordinator."
+          ]
+        ],
+        "caution": "Both supplied Distributed System sets carry the year 2021. The A and B labels distinguish them in this archive.",
+        "pages": 1
+      }
+    ]
+  },
+  {
+    "course": "applied-economics",
+    "name": "Applied Economics",
+    "semester": 6,
+    "code": "CAEC 353",
+    "papers": [
+      {
+        "year": "2026",
+        "topics": "Monopoly, indifference curves, price elasticity and short-run costs",
+        "questions": [
+          [
+            "How are price and output determined under a monopolistic market in the long run?"
+          ],
+          [
+            "What is an indifference curve? Explain its properties."
+          ],
+          [
+            "Explain the relationship between AR and MR under imperfect competition."
+          ],
+          [
+            "Define a central bank. Explain its functions."
+          ],
+          [
+            "Explain the types of microeconomics with suitable diagrams."
+          ],
+          [
+            "The demand function of a commodity is Q = 200 − 30P. Its price is Rs. 4 per unit. Compute the price elasticity of demand. To increase total revenue, should the price be increased or decreased? Why?"
+          ],
+          [
+            "Write short notes on any two of demand-pull inflation, balance of payment and price consumption curve."
+          ],
+          [
+            "What is a cartel? Explain pricing under a cartel aiming at joint profit maximization."
+          ],
+          [
+            "Explain the circular flow of income and expenditure in a four-sector economy."
+          ],
+          [
+            "Calculate TVC, TC, AFC, AC and MC from the following table. TFC = Rs. 100.",
+            "Q | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8",
+            "AVC | 10 | 12 | 15 | 17 | 19 | 23 | 30 | 50"
+          ]
+        ],
+        "pages": 1
+      },
+      {
+        "year": "2025",
+        "topics": "Income elasticity, diminishing utility, competition and national income",
+        "questions": [
+          [
+            "Define microeconomics. Point out its issues."
+          ],
+          [
+            "A consumer with a monthly income of Rs. 20,000 buys 12 units of A, 10 of B and 4 of C at Rs. 100, 50 and 200 per unit respectively. Income increases to Rs. 30,000 and demand changes to 150, 60 and 200 respectively. Find the income elasticities of A, B and C."
+          ],
+          [
+            "Explain the law of diminishing marginal utility with a numerical example."
+          ],
+          [
+            "Define AC and MC. Explain the relationship between AC and MC in the short run."
+          ],
+          [
+            "Explain the equilibrium of a firm under perfect competition by the TC–TR approach with a figure."
+          ],
+          [
+            "How can national income be measured by the product method? Describe with an example."
+          ],
+          [
+            "Write short notes on any two of commercial bank functions, favourable balance of payment and inflation."
+          ],
+          [
+            "Explain how price and output are determined in a monopoly market in the short run."
+          ],
+          [
+            "Define demand. Explain the types of price elasticity of demand with numerical examples."
+          ],
+          [
+            "Explain the price effect under indifference curve analysis for complementary and substitute goods."
+          ]
+        ],
+        "pages": 1
+      },
+      {
+        "year": "2024",
+        "topics": "Short-run costs, elasticity of supply, consumer utility and national income",
+        "questions": [
+          [
+            "Briefly explain the goals of macroeconomics."
+          ],
+          [
+            "Use a figure to explain consumer equilibrium under ordinal utility analysis."
+          ],
+          [
+            "Using the output, total fixed cost and total variable cost below, calculate TC, AFC, AVC, AC and MC in the short run.",
+            "Q | 1 | 2 | 3 | 4 | 5 | 6",
+            "TFC (Rs.) | 120 | 120 | 120 | 120 | 120 | 120",
+            "TVC (Rs.) | 60 | 80 | 90 | 110 | 150 | 240"
+          ],
+          [
+            "Quantity supplied rises from 400 to 1,200 units as price rises from Rs. 200 to Rs. 400 per unit. Compute and interpret the price elasticity of supply."
+          ],
+          [
+            "Derive a firm’s short-run supply curve under perfect competition."
+          ],
+          [
+            "Briefly explain the concepts and types of balance of trade and balance of payment."
+          ],
+          [
+            "Using the MC–MR approach and a figure, explain how a monopolist reaches short-run equilibrium."
+          ],
+          [
+            "The question asks for income elasticity of demand from A to B, B to C, C to D, D to E and E to F, and the nature of the commodity at each income level. The supplied table shows total utilities for X and Y.",
+            "Units | 0 | 1 | 2 | 3 | 4 | 5",
+            "TUx | 0 | 5 | 9 | 12 | 14 | 15",
+            "TUy | 0 | 6 | 11 | 15 | 18 | 20"
+          ],
+          [
+            "Use the expenditure method to compute GDP at market price, GNP at market price, NNP at market price and NNP at factor cost (national income). Figures are in billions of rupees.",
+            "Component | Rs. billion",
+            "Private consumption | 350",
+            "Private investment | 130",
+            "Government expenditure | 60",
+            "Net exports | −10",
+            "Net factor income from abroad | 10",
+            "Depreciation | 50",
+            "Net indirect tax | 70"
+          ],
+          [
+            "Explain how a monopolist reaches long-run equilibrium with an appropriate diagram."
+          ]
+        ],
+        "caution": "Q9 asks for income elasticity, but the table gives utility values. The income data needed for this calculation are missing.",
+        "pages": 1
+      },
+      {
+        "year": "undated",
+        "topics": "Cross elasticity, consumer equilibrium, demand and national income",
+        "questions": [
+          [
+            "Distinguish between microeconomics and macroeconomics."
+          ],
+          [
+            "When the price of commodity X rises from Rs. 100 to Rs. 200 per unit, the quantity demanded of related commodity Y falls from 500 to 400 units per month. Identify whether this is price, income or cross elasticity of demand. Calculate the appropriate elasticity and explain the relationship between X and Y from its sign."
+          ],
+          [
+            "Define the income effect. Derive the income-consumption curve using indifference curves, assuming both X and Y are normal goods."
+          ],
+          [
+            "Derive the long-run marginal cost curve. Explain the relationship between the long-run marginal and average cost curves."
+          ],
+          [
+            "Use the TR–TC approach to explain how a firm under perfect competition reaches short-run equilibrium."
+          ],
+          [
+            "Explain the causes and adverse effects of high inflation in the current global economic situation."
+          ],
+          [
+            "Explain the functions of money in modern economies."
+          ],
+          [
+            "a) Derive MUx and MUy from the total utility schedules below.",
+            "b) Find consumer equilibrium using the two-commodity cardinal utility model with income M = Rs. 5 and Px = Py = Rs. 1.",
+            "Units | 0 | 1 | 2 | 3 | 4 | 5",
+            "TUx | 0 | 5 | 9 | 12 | 14 | 15",
+            "TUy | 0 | 6 | 11 | 15 | 18 | 20"
+          ],
+          [
+            "Use the expenditure method to compute GDP, GNP and NNP at market price and NNP at factor cost. Figures are in billions of rupees.",
+            "Component | Rs. billion",
+            "Private consumption | 350",
+            "Private investment | 130",
+            "Government expenditure | 60",
+            "Net exports | −10",
+            "Net factor income from abroad | 10",
+            "Depreciation | 50",
+            "Net indirect tax | 70"
+          ],
+          [
+            "Explain how a monopolist reaches long-run equilibrium with an appropriate diagram."
+          ]
+        ],
+        "caution": "The year is cropped. The continuation overlaps the 2024 tables and final questions. The year remains unconfirmed.",
+        "pages": 1
+      },
+      {
+        "year": "2022",
+        "topics": "Point elasticity, monopoly profits, central banking and income flows",
+        "questions": [
+          [
+            "Explain macroeconomics and its subject matter."
+          ],
+          [
+            "Explain price elasticity of demand with the point method of elasticity measurement."
+          ],
+          [
+            "How can the income effect be explained using the indifference curve approach?"
+          ],
+          [
+            "Define cost and its various types."
+          ],
+          [
+            "Explain how profit can be maximized in a monopoly market."
+          ],
+          [
+            "Is studying economics useful for a BCA student? Explain how."
+          ],
+          [
+            "Write short notes on any two of the relationship between AC and MC, the law of diminishing marginal utility and the functions of the central bank."
+          ],
+          [
+            "Briefly explain the short-run equilibrium of a firm in monopolistic competition."
+          ],
+          [
+            "Explain the circular flow of income and expenditure in a three-sector economy."
+          ],
+          [
+            "How is national income calculated using the final production method?"
+          ]
+        ],
+        "pages": 1
+      },
+      {
+        "year": "2021",
+        "topics": "Elasticity calculations, cost curves and national income accounting",
+        "questions": [
+          [
+            "Distinguish between microeconomics and macroeconomics."
+          ],
+          [
+            "What is demand? Explain its determinants."
+          ],
+          [
+            "a) A consumer buys 80 units at Rs. 4 each. After the price falls, they buy 100 units. Given price elasticity of demand of −1, calculate the new price.",
+            "b) Price elasticity of supply is 5. A producer sells 500 units at Rs. 5 each. How many units will be sold at Rs. 6 each?"
+          ],
+          [
+            "Explain why the price effect combines income and substitution effects."
+          ],
+          [
+            "Explain the relationship between AR and MR."
+          ],
+          [
+            "How are price and output determined under perfect competition in the long run?"
+          ],
+          [
+            "Explain the primary and secondary functions of money."
+          ],
+          [
+            "Explain the properties of an indifference curve."
+          ],
+          [
+            "Calculate GDP at market price by the income and expenditure methods, GDP at factor cost, GNP at market price, NNP at factor cost and NNP at market price using the following figures in crores of rupees.",
+            "Item | Rs. crore",
+            "Exports of goods and services | 3542",
+            "Imports of goods and services | 3632",
+            "Private final consumption expenditure | 58326",
+            "Net factor income from abroad | −568",
+            "Subsidies | 674",
+            "Capital consumption allowances (depreciation) | 4434",
+            "Compensation of employees | 26726",
+            "Government final consumption expenditure | 7602",
+            "Indirect taxes | 7728",
+            "Gross fixed capital formation | 12610",
+            "Mixed income of the self-employed | 32224",
+            "Interest, rent and profit (operating surplus) | 10088",
+            "Change in stocks | 2078"
+          ],
+          [
+            "Calculate GDP at market price by the income and expenditure methods, GDP at factor cost, GNP at market price, NNP at factor cost and NNP at market price from the following figures.",
+            "Item | Rs. crore",
+            "Exports of goods and services | 3542",
+            "Imports of goods and services | 3632",
+            "Private final consumption expenditure | 58326",
+            "Net factor income from abroad | −568",
+            "Subsidies | 674",
+            "Consumption of fixed capital | 4434",
+            "Compensation of employees | 26726",
+            "Government final consumption expenditure | 7602",
+            "Indirect taxes | 7728",
+            "Gross fixed capital formation | 12610",
+            "Mixed income of the self-employed | 32224",
+            "Interest, rent and profit | 10088",
+            "Change in stocks | 2078"
+          ]
+        ],
+        "caution": "The bottom of Q11 is cropped. Only the visible tasks are included.",
+        "pages": 2
+      }
+    ]
+  },
+  {
+    "course": "advanced-java",
+    "name": "Advanced Java Programming",
+    "semester": 6,
+    "code": "CACS 354",
+    "papers": [
+      {
+        "year": "2026",
+        "topics": "KeyEvent, Graphics, JDBC, JavaBeans, JSP and RMI",
+        "questions": [
+          [
+            "What is KeyEvent in Java? Explain with a proper example. [1+4]"
+          ],
+          [
+            "List and explain different drawing methods in the Graphics class. [5]"
+          ],
+          [
+            "What is JDBC? Explain the steps for developing database applications using JDBC. [1+4]"
+          ],
+          [
+            "How can we create JavaBeans? Explain. [5]"
+          ],
+          [
+            "Explain different scripting elements used in JSP. [5]"
+          ],
+          [
+            "Explain RMI architecture in detail. [5]"
+          ],
+          [
+            "Write short notes on any two of JSP request, adapter classes and the Color class in Java. [2.5+2.5]"
+          ],
+          [
+            "What is the role of an event listener in event handling? Explain in detail with an example. [2+8]"
+          ],
+          [
+            "How can cookies store session information? Explain Cookie class methods. Create a servlet that creates a cookie and displays its stored information. [2+3+5]"
+          ],
+          [
+            "What is the RMI registry? Explain its role. Create a JSP application that accepts product ID, name, price and quantity and stores these details in a database. [3+7]"
+          ]
+        ],
+        "pages": 1
+      },
+      {
+        "year": "2025",
+        "topics": "Java event handling, JDBC result sets, servlets and CORBA",
+        "questions": [
+          [
+            "Explain the event handling model in Java in detail."
+          ],
+          [
+            "What is the use of layout managers in Java GUI applications? Explain with examples."
+          ],
+          [
+            "What is the use of the ResultSet class in JDBC? Explain the types of ResultSet in JDBC."
+          ],
+          [
+            "Define JavaBean. How is persistence achieved in JavaBeans?"
+          ],
+          [
+            "How does JSP differ from a servlet? Explain the JSP scriptlet tag with an example."
+          ],
+          [
+            "What are stub and skeleton? Explain the use of the RMI registry."
+          ],
+          [
+            "Write short notes on any two of the declaration tag in JSP, Graphics class and RowSet in JDBC."
+          ],
+          [
+            "What is a window event? List and explain WindowListener interface methods in detail with an example."
+          ],
+          [
+            "What are HttpServletRequest and HttpServletResponse? Create a servlet that takes a student’s roll number, name, address and level and stores the information in a database."
+          ],
+          [
+            "Differentiate RMI and CORBA. Write a client and server program to accept three numbers and display the greatest."
+          ]
+        ],
+        "pages": 1
+      },
+      {
+        "year": "2024",
+        "topics": "Window events, prepared statements, servlet lifecycle and JSP authentication",
+        "questions": [
+          [
+            "What is the use of WindowEvent? List the methods of the WindowListener interface and their uses."
+          ],
+          [
+            "How can you display images in a Java GUI? Explain."
+          ],
+          [
+            "Why do we need JavaBeans? Explain the steps involved in creating a JavaBean."
+          ],
+          [
+            "What is the use of PreparedStatement? Differentiate Statement and PreparedStatement."
+          ],
+          [
+            "Explain declaration and expression tags in JSP with examples."
+          ],
+          [
+            "What is RMI? Write an RMI client and server program to find the greater of two numbers."
+          ],
+          [
+            "Write short notes on any two of JMenuBar, session handling in servlets and marshalling and unmarshalling of RMI arguments."
+          ],
+          [
+            "Why are layout managers needed for GUI programming? Explain the key interfaces required for a Java database application. Display students with distinction and Data Science as their major from the Students table in the College database. The columns are Rollno, Name, Level, Division and Major."
+          ],
+          [
+            "Explain the lifecycle of a Java servlet. Write a servlet that takes three numbers from an HTML page and computes the sum of natural numbers up to the largest of the three."
+          ],
+          [
+            "What is RMI? Explain its components. Write an RMI client and server to find the selling price of an item costing Rs. 5000 after a discount of Rs. 50."
+          ]
+        ],
+        "pages": 1
+      },
+      {
+        "year": "2023",
+        "topics": "Event listeners, RowSet, JavaBeans, JDBC and servlet programming",
+        "questions": [
+          [
+            "What is the role of an Event Listener in event handling? List different event listeners provided by Java."
+          ],
+          [
+            "What is KeyEvent? Explain with a proper example."
+          ],
+          [
+            "What is the use of RowSet? Explain connected and disconnected rowsets."
+          ],
+          [
+            "What are bound and constrained properties in JavaBeans? Explain the advantages of JavaBeans."
+          ],
+          [
+            "What are the key methods provided by the HttpSession interface for handling sessions? Explain."
+          ],
+          [
+            "Explain RMI architecture in Java in detail."
+          ],
+          [
+            "Write short notes on any two of adapter classes, CORBA and the lifecycle of a servlet."
+          ],
+          [
+            "How can a frame be created in Java? Create a GUI to identify the smaller and greater of two numbers entered through text fields. Display the smaller value in a label on mouse press and the greater on mouse release."
+          ],
+          [
+            "Explain JDBC architecture. Insert three records into the Item table in the Shop database with columns ItemID, Name, UnitPrice, Units and ExpiryDate."
+          ],
+          [
+            "Differentiate servlet and JSP. Create a servlet that calculates the factorial of an input number entered on a page when the user presses a button."
+          ]
+        ],
+        "pages": 1
+      },
+      {
+        "year": "2022",
+        "topics": "Java panels, scrollable results, cookies, JSP expressions and RMI",
+        "questions": [
+          [
+            "Why do we use panels in GUI applications? Explain the components of the Java event handling model."
+          ],
+          [
+            "What are adapter classes? Explain their benefits when creating GUI events with an example."
+          ],
+          [
+            "How can data be accessed through a ResultSet object? Explain forward-only, scroll-insensitive and scroll-sensitive result sets."
+          ],
+          [
+            "What is a JavaBean? Explain the different types of JavaBean properties."
+          ],
+          [
+            "Differentiate servlets and Java applications. Explain different methods for handling cookies in Java."
+          ],
+          [
+            "What are marshalling and unmarshalling of arguments in RMI? Differentiate CORBA and RMI."
+          ],
+          [
+            "Write short notes on any two of 2D shapes in Swing, MouseEvent and MouseListener, and session tracking."
+          ],
+          [
+            "Why are layout managers needed in GUI applications? Explain the key interfaces required for a Java database application. Display records from the Students table of the College database for students with distinction and Data Science as their major."
+          ],
+          [
+            "Differentiate declaration and expression tags in JSP. Create a JSP page with three text boxes and a button to display the largest of three numbers."
+          ],
+          [
+            "What is RMI? Explain its components. Write an RMI client and server to calculate the selling price of an item costing Rs. 5000 after a discount of Rs. 50."
+          ]
+        ],
+        "pages": 1
+      },
+      {
+        "year": "2021",
+        "topics": "Swing controls, JDBC statements, servlet cookies and JavaBean properties",
+        "questions": [
+          [
+            "Why do we need a top-level container such as JFrame in a Java GUI? How can we display two-dimensional objects in Java?"
+          ],
+          [
+            "Explain JTextField and JTextArea components of Swing."
+          ],
+          [
+            "How do you execute SQL statements using JDBC? Explain with an example."
+          ],
+          [
+            "Compare ResultSet with RowSet. Explain a prepared statement with a suitable example."
+          ],
+          [
+            "How do you set and get cookies in a servlet? Write a suitable Java program."
+          ],
+          [
+            "Explain different scripting elements of JSP with examples."
+          ],
+          [
+            "Write short notes on any two of Java web frameworks, CORBA and the JavaBean bound property."
+          ],
+          [
+            "Create a GUI with two integer input fields and a third output field. Display the sum on mouse press and the difference on mouse release."
+          ],
+          [
+            "What is a bean design pattern? Explain simple, Boolean and indexed property design patterns with examples."
+          ],
+          [
+            "Define RMI. What are a stub and parameter marshalling? Write an RMI client and server to calculate the product of two numbers."
+          ]
+        ],
+        "pages": 1
+      }
+    ]
+  },
+  {
+    "course": "network-programming",
+    "name": "Network Programming",
+    "semester": 6,
+    "code": "CACS 355",
+    "papers": [
+      {
+        "year": "2026",
+        "topics": "InetAddress, SSL sessions, RMI, Java sockets and NIO",
+        "questions": [
+          [
+            "What is network programming? Explain the basic features of the InetAddress class."
+          ],
+          [
+            "Define a socket and explain its basic operations."
+          ],
+          [
+            "List the major methods of the NetworkInterface class and write a program that lists all network interfaces."
+          ],
+          [
+            "What are SSL sessions and why are they useful?"
+          ],
+          [
+            "Write a program to compute the square and factorial of an input number using RMI."
+          ],
+          [
+            "What is a multicast group? Write the key operations of MulticastSocket."
+          ],
+          [
+            "What is a socket address? Name the main method used in a client socket."
+          ],
+          [
+            "Explain sockets in Java and describe how a client communicates with a server using sockets. Give an example. [2+4+4]"
+          ],
+          [
+            "Explain the URLConnection class and its role in retrieving data from web servers with an example. [5+5]"
+          ],
+          [
+            "Differentiate blocking and non-blocking I/O. Explain how buffers and channels are handled in Java with an example. [2+4+4]"
+          ]
+        ],
+        "pages": 1
+      },
+      {
+        "year": "2024",
+        "topics": "HTTP headers, cookies, JSSE, UDP, TCP chat and RMI",
+        "questions": [
+          [
+            "Describe the process of reading headers using URLConnection."
+          ],
+          [
+            "Explain the application/x-www-form-urlencoded encoder and decoder with an example."
+          ],
+          [
+            "Explain the significance of controlling HTTP keep-alive system properties. Write a cookie policy that blocks all .gov cookies and allows others."
+          ],
+          [
+            "What is Java Secure Sockets Extension? Write a program for creating secure sockets with tufohss.edu.np."
+          ],
+          [
+            "Explain the central abstractions of Java NIO."
+          ],
+          [
+            "Describe UDP socket options and write a program to scan local UDP ports from 1024 upwards."
+          ],
+          [
+            "Define a multicast group and briefly explain how multicast sockets work."
+          ],
+          [
+            "Explain the factory method with an example. Write a program to download a web page."
+          ],
+          [
+            "What are the key differences between Socket and ServerSocket? Create a simple console chat application using TCP sockets."
+          ],
+          [
+            "a) Write a program to calculate the area of a triangle using RMI.",
+            "b) Write a program to list all the interfaces."
+          ]
+        ],
+        "pages": 1
+      },
+      {
+        "year": "2023",
+        "topics": "Network interfaces, secure sockets, URI, TCP threads and UDP",
+        "questions": [
+          [
+            "Define the client-server model of a network application. Explain design considerations for a network application."
+          ],
+          [
+            "Display the system’s IP and MAC addresses and check whether the IP address is IPv4 or IPv6."
+          ],
+          [
+            "Define URLConnection. Write a program to read headers using header-specific methods."
+          ],
+          [
+            "Write the functions of a socket. Explain TCP client socket configuration options."
+          ],
+          [
+            "Define a secure socket. Write a program to create a secure client socket."
+          ],
+          [
+            "Define a buffer. Explain buffer handling methods."
+          ],
+          [
+            "Write short notes on any two of HTTP methods, datagram packets and multicast sockets."
+          ],
+          [
+            "a) Differentiate URL and URI classes with their applications.",
+            "b) Write a program illustrating the application of RMI."
+          ],
+          [
+            "Write a multithreaded TCP server and client to check whether a number sent by the client is prime or composite."
+          ],
+          [
+            "Write a UDP server and client to convert dates from BS to AD. Assume a difference of 56 years, 8 months and 17 days."
+          ]
+        ],
+        "pages": 1
+      },
+      {
+        "year": "2022",
+        "topics": "Java networking, IP multicast, cookies and non-blocking I/O",
+        "questions": [
+          [
+            "What is the client-server software model? Explain the strengths and weaknesses of Java for network programming."
+          ],
+          [
+            "What is the use of InetAddress? Write a program to retrieve IP and MAC addresses."
+          ],
+          [
+            "Define the URL class. Write a program to retrieve the different parts of a URL."
+          ],
+          [
+            "Define a socket. Differentiate TCP and UDP sockets with applications."
+          ],
+          [
+            "Define cookies. Write a program to retrieve cookie information stored in the system."
+          ],
+          [
+            "Define IP multicast. Write a program to join a computer to a multicast group."
+          ],
+          [
+            "Write short notes on any two of HTTP, RMI and secure sockets."
+          ],
+          [
+            "Write multithreaded TCP client and server socket programs for a daytime service."
+          ],
+          [
+            "Write UDP client and server socket programs in which the server identifies whether a number sent by the client is even or odd and replies accordingly."
+          ],
+          [
+            "Differentiate blocking and non-blocking I/O. Explain how buffers and channels are handled in Java with an example."
+          ]
+        ],
+        "pages": 1
+      },
+      {
+        "year": "2021",
+        "topics": "NetworkInterface, HTTP methods, daytime servers and datagrams",
+        "questions": [
+          [
+            "Define the client-server software model. Explain the features of Java as a network programming language."
+          ],
+          [
+            "What is the use of the NetworkInterface class? Explain its basic features."
+          ],
+          [
+            "Explain HTTP methods with examples."
+          ],
+          [
+            "Write a program to display socket information including address, port, local address and local port."
+          ],
+          [
+            "Write a server-side program for a daytime service using a socket."
+          ],
+          [
+            "Define non-blocking I/O. Differentiate blocking and non-blocking socket communication in Java."
+          ],
+          [
+            "Write short notes on any two of secure communication, multicast sockets and RMI server."
+          ],
+          [
+            "What is the procedure for constructing and connecting server sockets? Explain ServerSocket options with examples."
+          ],
+          [
+            "Write a program for two-way communication between a client and server."
+          ],
+          [
+            "Explain the features of DatagramPacket and DatagramSocket. Write a simple UDP client."
+          ]
+        ],
+        "pages": 1
+      }
+    ]
+  },
+  {
+    "course": "artificial-intelligence",
+    "name": "Artificial Intelligence",
+    "semester": 7,
+    "code": "CACS 410",
+    "papers": [
+      {
+        "year": "undated",
+        "topics": "Cryptarithmetic, search, CNF, Bayesian networks and resolution",
+        "questions": [
+          [
+            "Explain understanding AI based on thought process and behaviour with an example. [5]"
+          ],
+          [
+            "Solve the cryptarithmetic problem BASE + BALL = GAMES using constraint satisfaction. Define variables and domains, apply unary constraints, find a valid digit assignment and verify arithmetic correctness. [1+1+2+1]"
+          ],
+          [
+            "Compare depth-limited search and iterative deepening DFS with the algorithm. [1+1+2+1]"
+          ],
+          [
+            "Convert (P → Q) → R into CNF. [5]"
+          ],
+          [
+            "Explain the steps of a genetic algorithm. [5]"
+          ],
+          [
+            "What is learning? Explain inductive learning and explanation-based learning with examples. [1+4]"
+          ],
+          [
+            "Explain the tasks involved in machine vision. [5]"
+          ],
+          [
+            "Compare informed and uninformed search techniques. Solve N-Queens using heuristic search. Explain states, operators, constraints and solution steps. [2+1+2+2+3]"
+          ],
+          [
+            "Derive Bayes’ rule. Using the given network, find the probability that (D,I,G,S,L) = (0,1,3,1,0). [4+6]",
+            "Network: Difficulty → Grade, Intelligence → Grade, Intelligence → SAT, Grade → Letter, Grade → SAT.",
+            "Difficulty | d⁰ | d¹",
+            "P(D) | 0.6 | 0.4",
+            "Intelligence | i⁰ | i¹",
+            "P(I) | 0.7 | 0.3",
+            "Grade | d⁰ i⁰ | d⁰ i¹ | d¹ i⁰ | d¹ i¹",
+            "g⁰ | 0.3 | 0.4 | 0.3 | 0.3",
+            "g¹ | 0.05 | 0.25 | 0.1 | 0.2",
+            "g² | 0.9 | 0.08 | 0.02 | 0.02",
+            "g³ | 0.5 | 0.3 | 0.6 | 0.2",
+            "Letter | l⁰ | l¹",
+            "g⁰ | 0.1 | 0.9",
+            "g¹ | 0.4 | 0.6",
+            "g² | 0.99 | 0.01",
+            "SAT | s⁰ | s¹",
+            "i⁰ | 0.95 | 0.05",
+            "i¹ | 0.2 | 0.8"
+          ],
+          [
+            "Describe an artificial neural network. Prove Eats(Tiger, Meat) by resolution using the following premises. [3+7]",
+            "∀x (Carnivore(x) → ∃y (Meat(y) ∧ Eats(x,y)))",
+            "Carnivore(Tiger)",
+            "∀x ∀y (Meat(y) → Food(y))",
+            "∀x ∀y (Carnivore(x) ∧ Food(y) → CanEat(x,y))",
+            "∀x ∀y (CanEat(x,y) → Eats(x,y))"
+          ]
+        ],
+        "caution": "The year is cropped. Q10 reproduces the supplied probabilities. Some columns do not sum to one, and the letter table lacks a row for grade 3.",
+        "pages": 2
+      },
+      {
+        "year": "2025",
+        "topics": "Intelligent agents, A* search, semantic networks and backpropagation",
+        "questions": [
+          [
+            "Define artificial intelligence and explain its components."
+          ],
+          [
+            "Solve the cryptarithmetic problem TWO + TWO = FOUR."
+          ],
+          [
+            "What is an agent? List the different types of agents used in AI."
+          ],
+          [
+            "What is an expert system? Explain the stages of expert system development."
+          ],
+          [
+            "Explain breadth-first and depth-first search with examples."
+          ],
+          [
+            "Differentiate inference and reasoning. Why is probabilistic reasoning important in AI?"
+          ],
+          [
+            "What is learning in neural networks? Explain the types of neural networks."
+          ],
+          [
+            "Compare A* and greedy search. Show how heuristic cost is used to generate an optimal solution with an example."
+          ],
+          [
+            "What are frames and semantic nets? Convert the following FOPL statements into a semantic net.",
+            "a) A person is a mammal.",
+            "b) Sandip is a person.",
+            "c) A person has a nose.",
+            "d) Sandip is in the Nepali team.",
+            "e) The uniform colour of Sandip is red/blue."
+          ],
+          [
+            "Differentiate forward and backward propagation networks. Describe situations in which forward propagation networks are better and situations where backward propagation networks are better."
+          ]
+        ],
+        "printedCode": "CACS",
+        "pages": 1
+      },
+      {
+        "year": "2023",
+        "topics": "Constraint satisfaction, perceptrons, resolution and Bayesian belief networks",
+        "questions": [
+          [
+            "Compare goal-based and utility-based agents with an example."
+          ],
+          [
+            "Use constraint satisfaction to solve CROSS + ROADS = DANGER."
+          ],
+          [
+            "What issues arise in knowledge representation? Provide solutions to any two."
+          ],
+          [
+            "Explain supervised and unsupervised learning with examples."
+          ],
+          [
+            "Explain the architecture of an expert system and give two applications."
+          ],
+          [
+            "Why is an activation function needed in an ANN? Implement the perceptron algorithm for an AND gate with two binary inputs."
+          ],
+          [
+            "Write short notes on Hopfield networks and best-first search."
+          ],
+          [
+            "Consider the following sentences. Use resolution to determine which course Tashi would like.",
+            "a) Tashi likes only easy courses.",
+            "b) Science courses are hard.",
+            "c) All courses in Computer Application are easy.",
+            "d) Artificial Intelligence is a Computer Application course."
+          ],
+          [
+            "Explain A* with a suitable example. Differentiate informed and uninformed search."
+          ],
+          [
+            "Define universal and existential quantifiers. Briefly explain a Bayesian belief network. Discuss how backpropagation trains an ANN."
+          ]
+        ],
+        "printedCode": "CACS",
+        "pages": 1
+      },
+      {
+        "year": "2021",
+        "topics": "PEAS, alpha-beta pruning, semantic networks and first-order logic",
+        "questions": [
+          [
+            "What is the Turing test? Describe the characteristics an agent should have to pass it."
+          ],
+          [
+            "How does a simple reflex agent work? With your own assumptions, design a PEAS framework for an English-to-Nepali translation agent."
+          ],
+          [
+            "What is alpha-beta pruning? Illustrate alpha and beta cutoffs with an example."
+          ],
+          [
+            "Define a knowledge representation system. Illustrate representation through a semantic network with an example."
+          ],
+          [
+            "What is learning by analogy? How does transformational analogy differ from derivational analogy?"
+          ],
+          [
+            "Describe natural language processing. Why is pragmatic analysis important in language processing?"
+          ],
+          [
+            "Why is an expert system important in AI? Describe its architecture."
+          ],
+          [
+            "Describe feed-forward and feedback artificial neural networks. Show how to realize AND and OR gates using appropriate weights and activation functions."
+          ],
+          [
+            "Explain existential and universal quantifiers in FOPL. How can FOPL statements be converted to CNF? Construct FOPL statements and convert the following to CNF. All students are talented. Every talented person is smart. Someone who is not smart is dumb. Ram is dumb but talented."
+          ],
+          [
+            "How does uninformed search differ from informed search? Explain breadth-first and iterative deepening search with suitable examples, state spaces and search paths."
+          ]
+        ],
+        "printedCode": "CACS",
+        "pages": 1
+      }
+    ]
+  },
+  {
+    "course": "e-governance",
+    "name": "E-Governance",
+    "semester": 7,
+    "code": "CACS 402",
+    "papers": [
+      {
+        "year": "2026",
+        "topics": "SMART government, interoperability, digital services and the Nagarik App",
+        "questions": [
+          [
+            "Justify the statement that the main goal of e-governance is to provide SMART government. [5]"
+          ],
+          [
+            "Distinguish traditional governance and e-governance. [5]"
+          ],
+          [
+            "How do e-governance models contribute to good governance? [5]"
+          ],
+          [
+            "Explain the Interactive Service Model (G2C2G). Why is it considered a more mature form of e-governance? [5]"
+          ],
+          [
+            "How does data system infrastructure provide the backbone for advanced e-governance services? [5]"
+          ],
+          [
+            "What is an interoperability framework? Explain cloud governance in the context of e-government infrastructure. [2+3]"
+          ],
+          [
+            "Write brief notes on electronic service delivery and the digital divide. [5]"
+          ],
+          [
+            "Explain the e-governance maturity model. Discuss the five maturity levels and their key characteristics. [10]"
+          ],
+          [
+            "Explain e-governance initiatives in local government in Nepal with reference to the Nagarik App. [10]"
+          ],
+          [
+            "What is e-readiness? Explain the components required for successful e-governance. [10]"
+          ]
+        ],
+        "printedCode": "CACS 409",
+        "pages": 1
+      },
+      {
+        "year": "2025",
+        "topics": "E-readiness, cyber law in Nepal, infrastructure and the digital divide",
+        "questions": [
+          [
+            "Why is implementing e-governance important for effective public service delivery? Explain with a relevant example."
+          ],
+          [
+            "Elaborate on current global trends in the growth of e-governance."
+          ],
+          [
+            "Describe the realized level and its sublayers in the e-governance model."
+          ],
+          [
+            "Explain the utility of data warehousing and data mining for census and prices of essential commodities."
+          ],
+          [
+            "Mention the differences between G2G and G2B."
+          ],
+          [
+            "What IT tools are used to deliver services to citizens?"
+          ],
+          [
+            "Write brief notes on cloud governance and the Nagarik App."
+          ],
+          [
+            "Discuss the current scenario of cyber law in Nepal. Explain Nepal’s e-governance initiatives and implementation challenges."
+          ],
+          [
+            "Why is e-governance infrastructure vital? Explain the roles of networks, computing infrastructure and data centres in Nepal."
+          ],
+          [
+            "Distinguish e-government from e-governance. Explain e-governance applications and the digital divide in Nepal."
+          ]
+        ],
+        "pages": 1
+      },
+      {
+        "year": "2024",
+        "topics": "Digital governance models, ICT, Hello Sarkar and e-agriculture",
+        "questions": [
+          [
+            "What is e-governance? Explain its scope in the modern era."
+          ],
+          [
+            "What is good governance? How do we implement it using information and communication technology?"
+          ],
+          [
+            "Explain the current scenario of e-governance implementation in Nepal."
+          ],
+          [
+            "Discuss guidelines for designing e-governance implementation strategies."
+          ],
+          [
+            "Explain the critical flow model of digital governance."
+          ],
+          [
+            "Explain institutional infrastructure preparedness for a successful e-governance project."
+          ],
+          [
+            "Write short notes on any two of G2C2G, digital divide and Hello Sarkar."
+          ],
+          [
+            "Explain the e-governance maturity model. Explain its levels and their features."
+          ],
+          [
+            "What are data warehousing and data mining? Explain their role in e-agriculture."
+          ],
+          [
+            "Explain the evolutionary stages of e-governance applications."
+          ]
+        ],
+        "pages": 1
+      }
+    ]
+  },
+  {
+    "course": "bca-cloud-computing",
+    "name": "Cloud Computing",
+    "semester": 7,
+    "code": "CACS 402",
+    "papers": [
+      {
+        "year": "2026",
+        "topics": "Cloud adoption, hypervisors, shared responsibility, Azure and MapReduce",
+        "questions": [
+          [
+            "Describe the evolution of cloud computing and key technological developments that led to modern cloud computing. [5]"
+          ],
+          [
+            "What is cloud adoption? Explain the steps, strategies and factors influencing adoption in organizations. [1+4]"
+          ],
+          [
+            "What is a private cloud? Explain how it differs from a public cloud. [1+4]"
+          ],
+          [
+            "Explain hypervisor management software. Discuss its functions and importance in virtualized environments. [2+3]"
+          ],
+          [
+            "What is parallel computing? Discuss its need and advantages in processing large-scale data. [1+4]"
+          ],
+          [
+            "Explain the shared responsibility model in cloud security. Describe the security responsibilities of cloud service providers and customers. [2+3]"
+          ],
+          [
+            "What is Microsoft Azure? Explain its main services and how it supports cloud application development and deployment. [1+4]"
+          ],
+          [
+            "What are the challenges of cloud computing? Explain cloud service requirements and infrastructure in detail. [3+4+3]"
+          ],
+          [
+            "Describe the role of virtualization in cloud infrastructure. Explain how it supports IaaS, PaaS and SaaS. [5+5]"
+          ],
+          [
+            "Explain the roles of the Map and Reduce functions in MapReduce using suitable examples. [10]"
+          ]
+        ],
+        "pages": 1
+      },
+      {
+        "year": "2025",
+        "topics": "Service-oriented architecture, virtualization, security and community clouds",
+        "questions": [
+          [
+            "Explain the key factors organizations should consider before adopting cloud computing."
+          ],
+          [
+            "Describe cloud design and implementation using service-oriented architecture (SOA). What are the benefits of adopting SOA in cloud computing?"
+          ],
+          [
+            "Explain the benefits of virtualization in cloud computing. How does it improve resource utilization and reduce operational costs?"
+          ],
+          [
+            "How does the MapReduce model work? What advantages does it have over traditional approaches to large data sets?"
+          ],
+          [
+            "Describe key strategies for ensuring data security in a cloud environment."
+          ],
+          [
+            "Describe how cloud computing supports business and consumer applications. How does it benefit businesses in terms of scalability and cost?"
+          ],
+          [
+            "How do cloud platforms support scientific applications? Discuss high-performance computing in scientific research."
+          ],
+          [
+            "What is a thread? How is thread programming done in the cloud? Discuss how virtualization is transforming the IT industry and its significance in cloud computing."
+          ],
+          [
+            "What are the critical aspects of cloud application security? Explain techniques for protecting cloud applications from threats and vulnerabilities."
+          ],
+          [
+            "What is a community cloud? Compare it with public and private clouds and describe when it is beneficial."
+          ]
+        ],
+        "pages": 1
+      },
+      {
+        "year": "2024",
+        "topics": "Hypervisors, on-demand provisioning, Amazon S3 and deployment models",
+        "questions": [
+          [
+            "What is a hypervisor? Explain the advantages and disadvantages of a Type 2 hypervisor."
+          ],
+          [
+            "Describe the services provided under cloud computing."
+          ],
+          [
+            "Define MapReduce. What are its uses?"
+          ],
+          [
+            "Differentiate distributed computing and grid computing."
+          ],
+          [
+            "Define web services. Explain on-demand resource provisioning, scalability and pay-as-you-go pricing."
+          ],
+          [
+            "What is a bucket in Amazon Simple Storage Service? How is a bucket addressed?"
+          ],
+          [
+            "Write short notes on any two of parallel computing, PaaS and Microsoft Azure."
+          ],
+          [
+            "Define cloud computing. Discuss its challenges and security issues."
+          ],
+          [
+            "Explain cloud deployment models with benefits and limitations during implementation."
+          ],
+          [
+            "Define virtualization. Explain its types with advantages and disadvantages."
+          ]
+        ],
+        "pages": 1
+      },
+      {
+        "year": "2023",
+        "topics": "Service models, Aneka, cloud security and MapReduce",
+        "questions": [
+          [
+            "Compare and contrast cloud service models."
+          ],
+          [
+            "How does SaaS differ from other software delivery models?"
+          ],
+          [
+            "What are the main benefits of a community cloud? What organizations or industries are best suited to this deployment model?"
+          ],
+          [
+            "Briefly describe an organization’s cloud adoption roadmap."
+          ],
+          [
+            "What are the main roles in service-oriented architecture (SOA)? How do they interact to deliver value to a business?"
+          ],
+          [
+            "How is the Aneka cloud platform designed to manage distributed computing? What is its core architecture?"
+          ],
+          [
+            "Write short notes on any two of public and private clouds, IaaS and data security."
+          ],
+          [
+            "Explain cloud security, measures to secure cloud applications and services, key threats and their mitigation."
+          ],
+          [
+            "Explain MapReduce, its role in distributed computing and the procedures involved in a MapReduce operation. Give a practical example."
+          ],
+          [
+            "Discuss the main elements of virtualization, including hypervisors and virtual machines. Compare their benefits and drawbacks."
+          ]
+        ],
+        "pages": 1
+      },
+      {
+        "year": "2021",
+        "topics": "Cloud characteristics, OS virtualization, SaaS security and encryption",
+        "questions": [
+          [
+            "Define cloud computing and list its characteristics."
+          ],
+          [
+            "Differentiate distributed computing and cloud computing."
+          ],
+          [
+            "Compare public and private clouds with an example."
+          ],
+          [
+            "What are the advantages of OS-level virtualization?"
+          ],
+          [
+            "Discuss the applications of MapReduce."
+          ],
+          [
+            "Explain software-as-a-service security with an example."
+          ],
+          [
+            "Write short notes on any two of hybrid clouds, scientific applications and data security."
+          ],
+          [
+            "Explain cloud deployment models in detail with their benefits and limitations when implementing an application."
+          ],
+          [
+            "Differentiate full virtualization and para-virtualization. Give an example of a virtual machine monitor for each."
+          ],
+          [
+            "Explain different techniques for data encryption in cloud computing with examples."
+          ]
+        ],
+        "pages": 1
+      }
+    ]
+  },
+  {
+    "course": "multimedia",
+    "name": "Multimedia System",
+    "semester": 8,
+    "code": "CACS 457",
+    "papers": [
+      {
+        "year": "2025",
+        "topics": "MIDI, image and video compression, run-length encoding and animation",
+        "questions": [
+          [
+            "Define multimedia. List and describe any three properties of a multimedia system. [1+4]"
+          ],
+          [
+            "Deduce the technical trade-offs between MIDI audio and digital audio for a video game soundtrack. [1+4]"
+          ],
+          [
+            "Compare JPEG and MPEG compression in terms of video compression efficiency and impact on perceptual quality. [2.5+2.5]"
+          ],
+          [
+            "A 4K video with stereo audio needs transmission over a low-bandwidth network. Why is lossy compression preferred to lossless compression in this scenario? [5]"
+          ],
+          [
+            "Given the string “aaaaabbbbcccdde”, find its run-length encoding and calculate the compression ratio. [2.5+2.5]"
+          ],
+          [
+            "Describe the differences between timeline-based and tween-based animation with examples. [2.5+2.5]"
+          ],
+          [
+            "What are abstraction levels in multimedia programming? Explain object-oriented approaches in multimedia programming. [2.5+2.5]"
+          ],
+          [
+            "Describe the phases of multimedia design. Explain the importance of evaluation and testing in multimedia projects with examples. [4+6]"
+          ],
+          [
+            "Why is data compression essential for video and animation? Discuss lossless and lossy compression techniques applied to video and animation formats. [4+6]"
+          ],
+          [
+            "How do telemedicine and e-learning address the three Cs of multimedia (communication, collaboration and content delivery)? [10]"
+          ]
+        ],
+        "pages": 1
+      },
+      {
+        "year": "2024",
+        "topics": "Speech generation, Huffman coding, stereo audio size and JPEG compression",
+        "questions": [
+          [
+            "Define multimedia computing. State the challenges for multimedia systems."
+          ],
+          [
+            "What is sound? Explain the speech generation method."
+          ],
+          [
+            "Differentiate bitmap and vector graphics."
+          ],
+          [
+            "What are multimedia interface components?"
+          ],
+          [
+            "Compare arithmetic coding and Huffman coding."
+          ],
+          [
+            "Discuss colour dithering with an example."
+          ],
+          [
+            "Calculate the file size in bytes for a 30-second recording at 44.1 kHz with 8-bit resolution and stereo sound."
+          ],
+          [
+            "Explain the JPEG compression process step by step in detail with examples."
+          ],
+          [
+            "What are abstraction levels in multimedia? Explain each level in detail with an example."
+          ],
+          [
+            "Write and explain each phase of multimedia application development with an example."
+          ]
+        ],
+        "caution": "The listing says 2022. The exam header says 2024, which is used here.",
+        "pages": 1
+      }
+    ]
+  },
+  {
+    "course": "database-programming",
+    "name": "Database Programming",
+    "semester": 8,
+    "code": "CACS 484",
+    "papers": [
+      {
+        "year": "2025",
+        "topics": "SQL subqueries, PL/SQL parameters, triggers, cursors and views",
+        "questions": [
+          [
+            "Define database programming. Differentiate procedural and non-procedural database access. [1+4]"
+          ],
+          [
+            "What is a subquery? Explain GROUP BY and HAVING in SQL. [1+4]"
+          ],
+          [
+            "Explain the parameter modes IN, OUT and IN OUT in PL/SQL with examples. [5]"
+          ],
+          [
+            "Define a trigger. Write the syntax to create a row-level trigger in PL/SQL. [1+4]"
+          ],
+          [
+            "Write a PL/SQL block to fetch all employee names from the Employee table using an explicit cursor. [5]"
+          ],
+          [
+            "What are constants in PL/SQL? Give syntax and an example. [5]"
+          ],
+          [
+            "Differentiate anonymous and named blocks in PL/SQL. [5]"
+          ],
+          [
+            "Explain stored procedures. Explain SQL views and how to create, modify and delete them with examples. [3+7]"
+          ],
+          [
+            "Explain the structure of a PL/SQL block with an example. Explain exception handling with predefined and user-defined exceptions. [5+5]"
+          ],
+          [
+            "What are cursor parameters? Give an example. Describe iterative control structures available in PL/SQL with examples. [4+6]"
+          ]
+        ],
+        "pages": 1
+      },
+      {
+        "year": "2024",
+        "topics": "Oracle architecture, collections, referential integrity, joins and cursors",
+        "questions": [
+          [
+            "Explain Oracle database architecture in detail."
+          ],
+          [
+            "Explain the different DDL commands used in Oracle."
+          ],
+          [
+            "What is an identifier? Explain its properties."
+          ],
+          [
+            "Explain different types of collections in PL/SQL."
+          ],
+          [
+            "How can a user-defined exception be raised? Explain with an example."
+          ],
+          [
+            "What is a row-level trigger? Explain BEFORE and AFTER row triggers with examples."
+          ],
+          [
+            "What are packages? What does a PL/SQL package consist of?"
+          ],
+          [
+            "Differentiate stored procedure and stored function with examples. Explain how to use a parameterized stored procedure."
+          ],
+          [
+            "Write SQL queries for the following operations.",
+            "a) Create parent and child tables maintaining referential integrity.",
+            "b) Display records using an inner join (natural join).",
+            "c) Demonstrate left, right and full outer joins.",
+            "d) Demonstrate a cross join."
+          ],
+          [
+            "Differentiate implicit and explicit cursors. Write a program using a cursor to display employees’ names and salaries and explain the control steps."
+          ]
+        ],
+        "pages": 1
+      },
+      {
+        "year": "2023",
+        "topics": "PL/SQL blocks, nested records, triggers, procedures and SQL*Plus",
+        "questions": [
+          [
+            "Explain PL/SQL block structure with an example."
+          ],
+          [
+            "What are records and nested records in PL/SQL? Explain the benefits of records."
+          ],
+          [
+            "How can functions be called and parameterized in databases? Explain with examples."
+          ],
+          [
+            "What is a cursor? Explain the different cursor types used in a database."
+          ],
+          [
+            "Why do we need triggers? Explain their use with proper examples."
+          ],
+          [
+            "How can user-defined exceptions be created in PL/SQL? Explain with an example."
+          ],
+          [
+            "Write short notes on any two of INSTEAD OF trigger, packages and parameterized cursor."
+          ],
+          [
+            "Explain PL/SQL architecture. Differentiate SQL and PL/SQL. Explain conditional constructs used in PL/SQL."
+          ],
+          [
+            "Define stored procedure. Explain the parameter modes used in stored procedures. Differentiate functions and stored procedures with examples."
+          ],
+          [
+            "Explain row and statement triggers with examples. Explain any five SQL*Plus commands."
+          ]
+        ],
+        "pages": 1
+      },
+      {
+        "year": "2022",
+        "topics": "Subqueries, records, PL/SQL packages, joins and looping statements",
+        "questions": [
+          [
+            "What is a subquery? Explain with an example."
+          ],
+          [
+            "What is a record in PL/SQL? Explain different types of records."
+          ],
+          [
+            "Define variables and constants in PL/SQL. Explain how variables differ from constants."
+          ],
+          [
+            "Explain the components of a package with an example."
+          ],
+          [
+            "What is a trigger in PL/SQL? Explain the differences between statement and row-level triggers."
+          ],
+          [
+            "What is a function in PL/SQL? Explain how it differs from a procedure."
+          ],
+          [
+            "Write a stored procedure to display the number of records in a table."
+          ],
+          [
+            "What is a cursor in PL/SQL? Why is it required? Explain the steps of an explicit cursor."
+          ],
+          [
+            "Explain inner, natural, left outer, right outer, full outer and cross joins with examples."
+          ],
+          [
+            "What is a repetitive control statement? Explain different looping statements with examples."
+          ]
+        ],
+        "caution": "This paper prints semester VII. Other supplied Database Programming papers show semester VIII.",
+        "term": 7,
+        "pages": 1
+      }
+    ]
+  }
+]

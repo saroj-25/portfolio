@@ -1,0 +1,13 @@
+.sheet { max-width: 78ch; margin: 2rem auto; line-height: 1.75; overflow-wrap: anywhere; }
+.sheet h2 { margin: 2rem 0 .35rem; }
+.sheet ol { padding-left: 2rem; }
+.sheet li { padding-left: .4rem; margin-bottom: 1.2rem; }
+.sheet li::marker { color: #18549a; font-weight: 700; }
+.sheet li p { margin: .25rem 0; }
+.sheet footer { color: #496071; font-size: .88rem; border-top: 1px solid #ccdbe7; padding-top: 1rem; }
+.notice { background: #fff6de; color: #71410a; padding: .75rem 1rem; border-left: 3px solid #bd760f; }
+.scroll { max-width: 100%; overflow-x: auto; margin: .8rem 0; }
+.scroll table { font-size: .92rem; border-collapse: collapse; width: auto; }
+.scroll th, .scroll td { padding: .3rem .7rem; border: 1px solid #b9ccda; text-align: right; }
+.scroll th:first-child { text-align:left; }
+.scroll thead { background: #e6f3f7; color: #123750; }

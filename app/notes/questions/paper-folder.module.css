@@ -17,3 +17,5 @@
   .files strong { width: 100%; }
   .preview { padding: 7px; }
 }
+.links { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:16px; font-size:.9rem; }
+.links a { color:#18549a; text-decoration:underline; }

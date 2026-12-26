@@ -1,8 +1,7 @@
 import { bcaAi, BCA_AI_PATH } from "./bcaAi";
 import { aiNotes, AI_NOTES_PATH } from "./notes";
 import { courses as programmingCourses } from "./programmingCourses";
-import { cProgrammingPdfs } from "./cProgrammingPdfs";
-import { dbmsPapers } from "./dbmsPapers";
+import { paperLabel } from "./bcaPapers";
 import { dsaTracks, trackKeys, chapterPath, trackPath } from "./dsaCatalog";
 import { bcaUnits } from "./bcaC";
 import { library } from "@/app/notes/library";
@@ -100,18 +99,16 @@ export function explorerTree(scope: "notes" | "syllabus" | "questions" | "labs" 
     const id = "questions/" + p.id;
     const subjects = p.subjects.map((c) => {
       const subject = id + "/" + c.course;
-      const uploads = p.id === "tu-bca"
-        ? c.course === "c-programming" ? cProgrammingPdfs : c.course === "dbms" ? dbmsPapers : undefined
-        : undefined;
-      if (uploads) return folder(subject, c.name, uploads.map((paper) => ({
-        id: subject + "/" + paper.year, name: paper.year + " · PDF",
+      const uploads = (c.files || []).map((paper) => ({
+        id: subject + "/" + paper.year, name: paperLabel(paper.year) + " · PDF",
         kind: "pdf" as const, href: paper.path, file: paper.file,
-      })), c.path);
-      return folder(subject, c.name, c.years.map((y) => {
+      }));
+      const revisions = c.years.filter(y => !c.files?.some(file => file.year === y.year)).map((y) => {
         const pdf = questionPdf(p.exam, c.course, y.year);
         return { id: subject + "/" + y.slug, name: y.date, kind: pdf ? "pdf" as const : "questions" as const,
           href: y.path, file: pdf, endpoint: "/notes/question-content/" + p.id + "/" + c.course + "/" + y.slug };
-      }), c.path);
+      });
+      return folder(subject, c.name, [...uploads, ...revisions].sort((a, b) => b.name.slice(0, 4).localeCompare(a.name.slice(0, 4))), c.path);
     });
     return folder(id, p.name, p.semesters.map((term) =>
       folder(id + "/" + term.slug, term.name,

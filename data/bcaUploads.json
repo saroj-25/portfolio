@@ -1,0 +1,458 @@
+[
+  {
+    "course": "computer-fundamentals",
+    "name": "Computer Fundamentals and Applications",
+    "semester": 1,
+    "code": "CACS 101",
+    "topics": "computer systems and applications",
+    "papers": [
+      {
+        "year": "2023",
+        "pages": 1
+      },
+      {
+        "year": "2022",
+        "pages": 2
+      },
+      {
+        "year": "2020",
+        "pages": 1
+      },
+      {
+        "year": "2019-objective",
+        "pages": 2
+      },
+      {
+        "year": "2019",
+        "pages": 2
+      }
+    ]
+  },
+  {
+    "course": "bca-digital-logic",
+    "name": "Digital Logic",
+    "semester": 1,
+    "code": "CACS 105",
+    "topics": "binary arithmetic and logic circuits",
+    "papers": [
+      {
+        "year": "2024",
+        "pages": 2
+      },
+      {
+        "year": "2023",
+        "pages": 2
+      },
+      {
+        "year": "2022",
+        "pages": 1
+      },
+      {
+        "year": "2019-objective",
+        "pages": 2
+      },
+      {
+        "year": "2019",
+        "pages": 2
+      }
+    ]
+  },
+  {
+    "course": "english-i",
+    "name": "English I",
+    "semester": 1,
+    "code": "CAEN 103",
+    "topics": "reading comprehension and communication",
+    "papers": [
+      {
+        "year": "2023",
+        "pages": 2
+      },
+      {
+        "year": "2019-objective",
+        "pages": 2
+      },
+      {
+        "year": "2019",
+        "pages": 2
+      }
+    ]
+  },
+  {
+    "course": "mathematics-i",
+    "name": "Mathematics I",
+    "semester": 1,
+    "code": "CAMT 104",
+    "topics": "sets and functions",
+    "papers": [
+      {
+        "year": "2023",
+        "pages": 2
+      },
+      {
+        "year": "2022",
+        "pages": 2
+      },
+      {
+        "year": "2019-objective",
+        "pages": 2
+      },
+      {
+        "year": "2019",
+        "pages": 2
+      }
+    ]
+  },
+  {
+    "course": "english-ii",
+    "name": "English II",
+    "semester": 2,
+    "code": "CAEN 153",
+    "topics": "reading and writing skills",
+    "papers": [
+      {
+        "year": "2024",
+        "pages": 2
+      },
+      {
+        "year": "2023",
+        "pages": 3
+      },
+      {
+        "year": "2022",
+        "pages": 2
+      },
+      {
+        "year": "2018",
+        "pages": 4
+      }
+    ]
+  },
+  {
+    "course": "bca-financial-accounting",
+    "name": "Financial Accounting",
+    "semester": 2,
+    "code": "CAAC 152",
+    "topics": "accounting concepts and financial records",
+    "papers": [
+      {
+        "year": "2024",
+        "pages": 4
+      },
+      {
+        "year": "2018",
+        "pages": 6
+      }
+    ]
+  },
+  {
+    "course": "mathematics-ii",
+    "name": "Mathematics II",
+    "semester": 2,
+    "code": "CAMT 154",
+    "topics": "mathematical methods",
+    "papers": [
+      {
+        "year": "2018",
+        "pages": 4
+      }
+    ]
+  },
+  {
+    "course": "microprocessor",
+    "name": "Microprocessor and Computer Architecture",
+    "semester": 2,
+    "code": "CACS 155",
+    "topics": "processor architecture",
+    "papers": [
+      {
+        "year": "2018",
+        "pages": 3
+      }
+    ]
+  },
+  {
+    "course": "data-structures-and-algorithms",
+    "name": "Data Structures and Algorithms (DSA)",
+    "semester": 3,
+    "code": "CACS 201",
+    "topics": "data structures and algorithm tracing",
+    "papers": [
+      {
+        "year": "2021",
+        "pages": 1
+      },
+      {
+        "year": "2020",
+        "pages": 1
+      },
+      {
+        "year": "2019-objective",
+        "pages": 2
+      },
+      {
+        "year": "2019",
+        "pages": 1
+      }
+    ]
+  },
+  {
+    "course": "probability-and-statistics",
+    "name": "Probability and Statistics",
+    "semester": 3,
+    "code": "CAST 202",
+    "topics": "statistical methods and probability",
+    "papers": [
+      {
+        "year": "2021",
+        "pages": 2
+      },
+      {
+        "year": "2020",
+        "pages": 1
+      },
+      {
+        "year": "2019-objective",
+        "pages": 2
+      },
+      {
+        "year": "2019",
+        "pages": 3
+      }
+    ]
+  },
+  {
+    "course": "system-analysis-and-design",
+    "name": "System Analysis and Design",
+    "semester": 3,
+    "code": "CACS 203",
+    "topics": "system development and design",
+    "papers": [
+      {
+        "year": "2021",
+        "pages": 1
+      },
+      {
+        "year": "2020",
+        "pages": 1
+      },
+      {
+        "year": "2019-objective",
+        "pages": 2
+      },
+      {
+        "year": "2019",
+        "pages": 2
+      }
+    ]
+  },
+  {
+    "course": "bca-oop-in-java",
+    "name": "Object-Oriented Programming in Java",
+    "semester": 3,
+    "code": "CACS 204",
+    "topics": "Java programming and object-oriented concepts",
+    "papers": [
+      {
+        "year": "2021",
+        "pages": 1
+      },
+      {
+        "year": "2019-objective",
+        "pages": 2
+      },
+      {
+        "year": "2019",
+        "pages": 1
+      }
+    ]
+  },
+  {
+    "course": "bca-web-technology",
+    "name": "Web Technology",
+    "semester": 3,
+    "code": "CACS 205",
+    "topics": "HTML and CSS",
+    "papers": [
+      {
+        "year": "2021",
+        "pages": 2
+      },
+      {
+        "year": "2020",
+        "pages": 2
+      },
+      {
+        "year": "2019-objective",
+        "pages": 2
+      },
+      {
+        "year": "2019",
+        "pages": 1
+      }
+    ]
+  },
+  {
+    "course": "operating-systems",
+    "name": "Operating Systems",
+    "semester": 4,
+    "code": "CACS 251",
+    "topics": "process scheduling and memory management",
+    "papers": [
+      {
+        "year": "2023",
+        "pages": 1
+      },
+      {
+        "year": "2021",
+        "pages": 3,
+        "word": true
+      },
+      {
+        "year": "2020",
+        "pages": 2,
+        "word": true
+      }
+    ]
+  },
+  {
+    "course": "numerical-methods",
+    "name": "Numerical Methods",
+    "semester": 4,
+    "code": "CACS 252",
+    "topics": "numerical approximation and error analysis",
+    "papers": [
+      {
+        "year": "2023",
+        "pages": 1
+      },
+      {
+        "year": "2021",
+        "pages": 1,
+        "word": true
+      },
+      {
+        "year": "2020",
+        "pages": 2,
+        "word": true
+      }
+    ]
+  },
+  {
+    "course": "bca-software-engineering",
+    "name": "Software Engineering",
+    "semester": 4,
+    "code": "CACS 253",
+    "topics": "software development models and testing",
+    "papers": [
+      {
+        "year": "2023",
+        "pages": 1
+      },
+      {
+        "year": "2021",
+        "pages": 1,
+        "word": true
+      },
+      {
+        "year": "2020",
+        "pages": 1,
+        "word": true
+      }
+    ]
+  },
+  {
+    "course": "bca-scripting-language",
+    "name": "Scripting Language",
+    "semester": 4,
+    "code": "CACS 254",
+    "topics": "JavaScript and server-side programming",
+    "papers": [
+      {
+        "year": "2023",
+        "pages": 1
+      },
+      {
+        "year": "2021",
+        "pages": 2,
+        "word": true
+      },
+      {
+        "year": "2020",
+        "pages": 1,
+        "word": true
+      }
+    ]
+  },
+  {
+    "course": "mis-ebusiness",
+    "name": "MIS and E-Business",
+    "semester": 5,
+    "code": "CACS 301",
+    "topics": "e-commerce and information systems",
+    "papers": [
+      {
+        "year": "2024",
+        "pages": 1
+      },
+      {
+        "year": "2020",
+        "pages": 1,
+        "word": true,
+        "note": "The header identifies this paper as Computer Science and Information Technology. It is included for MIS practice because it carries the same course code."
+      }
+    ]
+  },
+  {
+    "course": "bca-dot-net-technology",
+    "name": ".NET Technology",
+    "semester": 5,
+    "code": "CACS 302",
+    "topics": "managed code and .NET programming",
+    "papers": [
+      {
+        "year": "2024",
+        "pages": 1
+      }
+    ]
+  },
+  {
+    "course": "bca-computer-networking",
+    "name": "Computer Networking",
+    "semester": 5,
+    "code": "CACS 303",
+    "topics": "network protocols and communication",
+    "papers": [
+      {
+        "year": "2024",
+        "pages": 1
+      }
+    ]
+  },
+  {
+    "course": "introduction-to-management",
+    "name": "Introduction to Management",
+    "semester": 5,
+    "code": "CAMG 304",
+    "topics": "management and decision making",
+    "papers": [
+      {
+        "year": "2024",
+        "pages": 1
+      }
+    ]
+  },
+  {
+    "course": "computer-graphics-and-animation",
+    "name": "Computer Graphics and Animation",
+    "semester": 5,
+    "code": "CACS 305",
+    "topics": "graphics displays and animation",
+    "papers": [
+      {
+        "year": "2024",
+        "pages": 1
+      }
+    ]
+  }
+]

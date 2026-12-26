@@ -1,3 +1,6 @@
+import { tuCsitPapers } from "./tuCsitPapers";
+import { fwuPapers } from "./fwuPapers";
+import { bcaPapers } from "@/data/bcaPapers";
 import { examYears } from "./examYears";
 import { examSemester } from "./paperGroups";
 import { programs, courses } from "./study";
@@ -23,6 +26,11 @@ export const questionCatalog = programs.map((program) => {
     return { course, name, semester, path, years, copies };
   });
   if (program.id === "tu-bca") {
+    for (const upload of bcaPapers) {
+      if (subjects.some(s => s.course === upload.course)) continue;
+      const { course, name, semester } = upload;
+      subjects.push({ course, name, semester, path: "/notes/questions/tu-bca/" + course, years: [], copies: [] });
+    }
     for (const course of bca) {
       const courseSlug = course.slug || normalizeSubject(course.title);
       if (subjects.some((s) => s.course === courseSlug || normalizeSubject(s.name) === normalizeSubject(course.title))) continue;
@@ -32,15 +40,36 @@ export const questionCatalog = programs.map((program) => {
       });
     }
   }
-  subjects.sort((a, b) => a.semester - b.semester || a.name.localeCompare(b.name));
-  const semesters = Array.from(new Set(subjects.map((subject) => subject.semester))).map((number) => ({
+  if (program.id === "tu-csit") {
+    for (const upload of tuCsitPapers) {
+      if (subjects.some(s => s.course === upload.course)) continue;
+      const { course, name, semester } = upload;
+      subjects.push({ course, name, semester, path: "/notes/questions/tu-csit/" + course, years: [], copies: [] });
+    }
+  }
+  if (program.id === "fwu-csit") {
+    for (const upload of fwuPapers) {
+      if (subjects.some(s => s.course === upload.course)) continue;
+      const { course, name, semester } = upload;
+      subjects.push({ course, name, semester, path: "/notes/questions/fwu-csit/" + course, years: [], copies: [] });
+    }
+  }
+  const catalog = subjects.map(subject => {
+    const upload = (program.id === "tu-bca" ? bcaPapers : program.id === "fwu-csit" ? fwuPapers : program.id === "tu-csit" ? tuCsitPapers : [])
+      .find(p => p.course === subject.course);
+    const files = upload?.papers;
+    const semester = upload && subject.course !== "c-programming" ? upload.semester : subject.semester;
+    return { ...subject, semester, files, available: !!files?.length || subject.years.length > 0 };
+  });
+  catalog.sort((a, b) => a.semester - b.semester || a.name.localeCompare(b.name));
+  const semesters = Array.from(new Set(catalog.map((subject) => subject.semester))).map((number) => ({
     number,
     slug: "semester-" + number,
     name: number ? "Semester " + number : "Other papers",
     path: "/notes/questions/" + program.id + "/semester-" + number,
-    subjects: subjects.filter((subject) => subject.semester === number),
+    subjects: catalog.filter((subject) => subject.semester === number),
   }));
-  return { ...program, subjects, semesters };
+  return { ...program, subjects: catalog, semesters };
 });
 
 export function subjectQuestions(program: string, code: string, title: string) {

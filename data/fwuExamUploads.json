@@ -1,0 +1,929 @@
+[
+  {
+    "code": "CSIT.115",
+    "year": "2078",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-115-2078.pdf"
+  },
+  {
+    "code": "CSIT.114",
+    "year": "2078",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-114-2078.pdf"
+  },
+  {
+    "code": "CSIT.113",
+    "year": "2078",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-113-2078.pdf"
+  },
+  {
+    "code": "CSIT.111",
+    "year": "2078",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-111-2078.pdf"
+  },
+  {
+    "code": "CSIT.112",
+    "year": "2078",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-112-2078.pdf"
+  },
+  {
+    "code": "CSIT.111",
+    "year": "2079",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-111-2079.pdf"
+  },
+  {
+    "code": "CSIT.112",
+    "year": "2079",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-112-2079.pdf"
+  },
+  {
+    "code": "CSIT.113",
+    "year": "2079",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-113-2079.pdf"
+  },
+  {
+    "code": "CSIT.114",
+    "year": "2079",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-114-2079.pdf"
+  },
+  {
+    "code": "CSIT.115",
+    "year": "2079",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-115-2079.pdf"
+  },
+  {
+    "code": "CSIT.111",
+    "year": "2080",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-111-2080.pdf"
+  },
+  {
+    "code": "CSIT.112",
+    "year": "2080",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-112-2080.pdf"
+  },
+  {
+    "code": "CSIT.113",
+    "year": "2080",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-113-2080.pdf"
+  },
+  {
+    "code": "CSIT.114",
+    "year": "2080",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-114-2080.pdf"
+  },
+  {
+    "code": "CSIT.115",
+    "year": "2080",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-115-2080.pdf"
+  },
+  {
+    "code": "CSIT.111",
+    "year": "2081",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-111-2081.pdf"
+  },
+  {
+    "code": "CSIT.112",
+    "year": "2081",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-112-2081.pdf"
+  },
+  {
+    "code": "CSIT.113",
+    "year": "2081",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-113-2081.pdf"
+  },
+  {
+    "code": "CSIT.114",
+    "year": "2081",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-114-2081.pdf"
+  },
+  {
+    "code": "CSIT.115",
+    "year": "2081",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-115-2081.pdf"
+  },
+  {
+    "code": "CSIT.111",
+    "year": "2082-set-a",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-111-2082-set-a.pdf"
+  },
+  {
+    "code": "CSIT.112",
+    "year": "2082-set-a",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-112-2082-set-a.pdf"
+  },
+  {
+    "code": "CSIT.113",
+    "year": "2082-set-a",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-113-2082-set-a.pdf"
+  },
+  {
+    "code": "CSIT.114",
+    "year": "2082-set-a",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-114-2082-set-a.pdf"
+  },
+  {
+    "code": "CSIT.115",
+    "year": "2082-set-a",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-115-2082-set-a.pdf"
+  },
+  {
+    "code": "CSIT.122",
+    "year": "2079-set-a",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-122-2079-set-a.pdf"
+  },
+  {
+    "code": "CSIT.123",
+    "year": "2079-set-a",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-123-2079-set-a.pdf"
+  },
+  {
+    "code": "CSIT.124",
+    "year": "2079-set-a",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-124-2079-set-a.pdf"
+  },
+  {
+    "code": "CSIT.121",
+    "year": "2079-set-a",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-121-2079-set-a.pdf"
+  },
+  {
+    "code": "CSIT.125",
+    "year": "2079-set-a",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-125-2079-set-a.pdf"
+  },
+  {
+    "code": "CSIT.121",
+    "year": "2079-set-b",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-121-2079-set-b.pdf"
+  },
+  {
+    "code": "CSIT.122",
+    "year": "2079-set-b",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-122-2079-set-b.pdf"
+  },
+  {
+    "code": "CSIT.123",
+    "year": "2079-set-b",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-123-2079-set-b.pdf"
+  },
+  {
+    "code": "CSIT.124",
+    "year": "2079-set-b",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-124-2079-set-b.pdf"
+  },
+  {
+    "code": "CSIT.125",
+    "year": "2079-set-b",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-125-2079-set-b.pdf"
+  },
+  {
+    "code": "CSIT.121",
+    "year": "2080",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-121-2080.pdf"
+  },
+  {
+    "code": "CSIT.122",
+    "year": "2080",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-122-2080.pdf"
+  },
+  {
+    "code": "CSIT.123",
+    "year": "2080",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-123-2080.pdf"
+  },
+  {
+    "code": "CSIT.124",
+    "year": "2080",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-124-2080.pdf"
+  },
+  {
+    "code": "CSIT.125",
+    "year": "2080",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-125-2080.pdf"
+  },
+  {
+    "code": "CSIT.121",
+    "year": "2081",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-121-2081.pdf"
+  },
+  {
+    "code": "CSIT.122",
+    "year": "2081",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-122-2081.pdf"
+  },
+  {
+    "code": "CSIT.123",
+    "year": "2081",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-123-2081.pdf"
+  },
+  {
+    "code": "CSIT.124",
+    "year": "2081",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-124-2081.pdf"
+  },
+  {
+    "code": "CSIT.125",
+    "year": "2081",
+    "pages": 3,
+    "file": "/notes/exams/fwu/csit-125-2081.pdf"
+  },
+  {
+    "code": "CSIT.121",
+    "year": "2082",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-121-2082.pdf"
+  },
+  {
+    "code": "CSIT.122",
+    "year": "2082",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-122-2082.pdf"
+  },
+  {
+    "code": "CSIT.123",
+    "year": "2082",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-123-2082.pdf"
+  },
+  {
+    "code": "CSIT.124",
+    "year": "2082",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-124-2082.pdf"
+  },
+  {
+    "code": "CSIT.125",
+    "year": "2082",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-125-2082.pdf"
+  },
+  {
+    "code": "CSIT.211",
+    "year": "2079",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-211-2079.pdf"
+  },
+  {
+    "code": "CSIT.212",
+    "year": "2079",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-212-2079.pdf"
+  },
+  {
+    "code": "CSIT.213",
+    "year": "2079",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-213-2079.pdf"
+  },
+  {
+    "code": "CSIT.214",
+    "year": "2079",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-214-2079.pdf"
+  },
+  {
+    "code": "CSIT.215",
+    "year": "2079",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-215-2079.pdf"
+  },
+  {
+    "code": "CSIT.216",
+    "year": "2079",
+    "pages": 3,
+    "file": "/notes/exams/fwu/csit-216-2079.pdf"
+  },
+  {
+    "code": "CSIT.211",
+    "year": "2080",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-211-2080.pdf"
+  },
+  {
+    "code": "CSIT.212",
+    "year": "2080",
+    "pages": 3,
+    "file": "/notes/exams/fwu/csit-212-2080.pdf"
+  },
+  {
+    "code": "CSIT.213",
+    "year": "2080",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-213-2080.pdf"
+  },
+  {
+    "code": "CSIT.214",
+    "year": "2080",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-214-2080.pdf"
+  },
+  {
+    "code": "CSIT.215",
+    "year": "2080",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-215-2080.pdf"
+  },
+  {
+    "code": "CSIT.216",
+    "year": "2080",
+    "pages": 3,
+    "file": "/notes/exams/fwu/csit-216-2080.pdf"
+  },
+  {
+    "code": "CSIT.215",
+    "year": "2081",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-215-2081.pdf"
+  },
+  {
+    "code": "CSIT.213",
+    "year": "2081",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-213-2081.pdf"
+  },
+  {
+    "code": "CSIT.214",
+    "year": "2081",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-214-2081.pdf"
+  },
+  {
+    "code": "CSIT.212",
+    "year": "2081",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-212-2081.pdf"
+  },
+  {
+    "code": "CSIT.211",
+    "year": "2081",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-211-2081.pdf"
+  },
+  {
+    "code": "CSIT.216",
+    "year": "2081",
+    "pages": 3,
+    "file": "/notes/exams/fwu/csit-216-2081.pdf"
+  },
+  {
+    "code": "CSIT.311",
+    "year": "2080",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-311-2080.pdf"
+  },
+  {
+    "code": "CSIT.312",
+    "year": "2080",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-312-2080.pdf"
+  },
+  {
+    "code": "CSIT.313",
+    "year": "2080",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-313-2080.pdf"
+  },
+  {
+    "code": "CSIT.314",
+    "year": "2080",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-314-2080.pdf"
+  },
+  {
+    "code": "CSIT.315",
+    "year": "2080",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-315-2080.pdf"
+  },
+  {
+    "code": "CSIT.316",
+    "year": "2080",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-316-2080.pdf"
+  },
+  {
+    "code": "CSIT.311",
+    "year": "2081",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-311-2081.pdf"
+  },
+  {
+    "code": "CSIT.312",
+    "year": "2081",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-312-2081.pdf"
+  },
+  {
+    "code": "CSIT.313",
+    "year": "2081",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-313-2081.pdf"
+  },
+  {
+    "code": "CSIT.314",
+    "year": "2081",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-314-2081.pdf"
+  },
+  {
+    "code": "CSIT.315",
+    "year": "2081",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-315-2081.pdf"
+  },
+  {
+    "code": "CSIT.316",
+    "year": "2081",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-316-2081.pdf"
+  },
+  {
+    "code": "CSIT.325",
+    "year": "2080",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-325-2080.pdf"
+  },
+  {
+    "code": "CSIT.321",
+    "year": "2080",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-321-2080.pdf"
+  },
+  {
+    "code": "CSIT.323",
+    "year": "2080",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-323-2080.pdf"
+  },
+  {
+    "code": "CSIT.324",
+    "year": "2080",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-324-2080.pdf"
+  },
+  {
+    "code": "CSIT.322",
+    "year": "2080",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-322-2080.pdf"
+  },
+  {
+    "code": "CSIT.321",
+    "year": "2081",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-321-2081.pdf"
+  },
+  {
+    "code": "CSIT.322",
+    "year": "2081",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-322-2081.pdf"
+  },
+  {
+    "code": "CSIT.323",
+    "year": "2081",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-323-2081.pdf"
+  },
+  {
+    "code": "CSIT.324",
+    "year": "2081",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-324-2081.pdf"
+  },
+  {
+    "code": "CSIT.325",
+    "year": "2081",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-325-2081.pdf"
+  },
+  {
+    "code": "CSIT.321",
+    "year": "2082-set-a",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-321-2082-set-a.pdf"
+  },
+  {
+    "code": "CSIT.322",
+    "year": "2082-set-a",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-322-2082-set-a.pdf"
+  },
+  {
+    "code": "CSIT.323",
+    "year": "2082-set-a",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-323-2082-set-a.pdf"
+  },
+  {
+    "code": "CSIT.324",
+    "year": "2082-set-a",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-324-2082-set-a.pdf"
+  },
+  {
+    "code": "CSIT.325",
+    "year": "2082-set-a",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-325-2082-set-a.pdf"
+  },
+  {
+    "code": "CSIT.321",
+    "year": "2082-set-b",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-321-2082-set-b.pdf"
+  },
+  {
+    "code": "CSIT.322",
+    "year": "2082-set-b",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-322-2082-set-b.pdf"
+  },
+  {
+    "code": "CSIT.323",
+    "year": "2082-set-b",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-323-2082-set-b.pdf"
+  },
+  {
+    "code": "CSIT.324",
+    "year": "2082-set-b",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-324-2082-set-b.pdf"
+  },
+  {
+    "code": "CSIT.325",
+    "year": "2082-set-b",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-325-2082-set-b.pdf"
+  },
+  {
+    "code": "CSIT.411",
+    "year": "2082",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-411-2082.pdf"
+  },
+  {
+    "code": "CSIT.412",
+    "year": "2082",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-412-2082.pdf"
+  },
+  {
+    "code": "CSIT.413",
+    "year": "2082",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-413-2082.pdf"
+  },
+  {
+    "code": "CSIT.415.2",
+    "year": "2082",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-415-2-2082.pdf"
+  },
+  {
+    "code": "CSIT.416.1",
+    "year": "2082",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-416-1-2082.pdf"
+  },
+  {
+    "code": "CSIT.415.2",
+    "year": "2080",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-415-2-2080.pdf"
+  },
+  {
+    "code": "CSIT.416.1",
+    "year": "2080",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-416-1-2080.pdf"
+  },
+  {
+    "code": "CSIT.412",
+    "year": "2080",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-412-2080.pdf"
+  },
+  {
+    "code": "CSIT.411",
+    "year": "2080",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-411-2080.pdf"
+  },
+  {
+    "code": "CSIT.413",
+    "year": "2080",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-413-2080.pdf"
+  },
+  {
+    "code": "CSIT.421",
+    "year": "2081",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-421-2081.pdf"
+  },
+  {
+    "code": "CSIT.423.2",
+    "year": "2081",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-423-2-2081.pdf"
+  },
+  {
+    "code": "CSIT.425.2",
+    "year": "2081",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-425-2-2081.pdf"
+  },
+  {
+    "code": "CSIT.424.4",
+    "year": "2081",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-424-4-2081.pdf"
+  },
+  {
+    "code": "CSIT.421",
+    "year": "2082-set-a",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-421-2082-set-a.pdf"
+  },
+  {
+    "code": "CSIT.423.2",
+    "year": "2082-set-a",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-423-2-2082-set-a.pdf"
+  },
+  {
+    "code": "CSIT.424.4",
+    "year": "2082-set-a",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-424-4-2082-set-a.pdf"
+  },
+  {
+    "code": "CSIT.421",
+    "year": "2083",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-421-2083.pdf"
+  },
+  {
+    "code": "CSIT.423.2",
+    "year": "2083",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-423-2-2083.pdf"
+  },
+  {
+    "code": "CSIT.424.4",
+    "year": "2083",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-424-4-2083.pdf"
+  },
+  {
+    "code": "CSIT.425.2",
+    "year": "2083",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-425-2-2083.pdf"
+  },
+  {
+    "code": "CSIT.316",
+    "year": "2083",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-316-2083.pdf"
+  },
+  {
+    "code": "CSIT.313",
+    "year": "2083",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-313-2083.pdf"
+  },
+  {
+    "code": "CSIT.315",
+    "year": "2083",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-315-2083.pdf"
+  },
+  {
+    "code": "CSIT.312",
+    "year": "2083",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-312-2083.pdf"
+  },
+  {
+    "code": "CSIT.311",
+    "year": "2083",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-311-2083.pdf"
+  },
+  {
+    "code": "CSIT.314",
+    "year": "2083",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-314-2083.pdf"
+  },
+  {
+    "code": "CSIT.111",
+    "year": "2082-set-b",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-111-2082-set-b.pdf"
+  },
+  {
+    "code": "CSIT.112",
+    "year": "2082-set-b",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-112-2082-set-b.pdf"
+  },
+  {
+    "code": "CSIT.114",
+    "year": "2082-set-b",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-114-2082-set-b.pdf"
+  },
+  {
+    "code": "CSIT.115",
+    "year": "2082-set-b",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-115-2082-set-b.pdf"
+  },
+  {
+    "code": "CSIT.113",
+    "year": "2082-set-b",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-113-2082-set-b.pdf"
+  },
+  {
+    "code": "CSIT.416.1",
+    "year": "2081",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-416-1-2081.pdf"
+  },
+  {
+    "code": "CSIT.415.2",
+    "year": "2081",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-415-2-2081.pdf"
+  },
+  {
+    "code": "CSIT.411",
+    "year": "2081",
+    "pages": 2,
+    "file": "/notes/exams/fwu/csit-411-2081.pdf"
+  },
+  {
+    "code": "CSIT.412",
+    "year": "2081",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-412-2081.pdf"
+  },
+  {
+    "code": "CSIT.413",
+    "year": "2081",
+    "pages": 1,
+    "file": "/notes/exams/fwu/csit-413-2081.pdf"
+  },
+  {
+    "code": "CSIT.221",
+    "year": "archive",
+    "pages": 8,
+    "file": "/notes/exams/fwu/csit-221-archive.pdf",
+    "note": "Collection of older papers. Check the printed year on each exam."
+  },
+  {
+    "code": "CSIT.223",
+    "year": "archive",
+    "pages": 9,
+    "file": "/notes/exams/fwu/csit-223-archive.pdf",
+    "note": "Collection of older papers. Check the printed year on each exam."
+  },
+  {
+    "code": "CSIT.222",
+    "year": "archive",
+    "pages": 7,
+    "file": "/notes/exams/fwu/csit-222-archive.pdf",
+    "note": "Collection of older papers. Check the printed year on each exam."
+  },
+  {
+    "code": "CSIT.224",
+    "year": "archive",
+    "pages": 11,
+    "file": "/notes/exams/fwu/csit-224-archive.pdf",
+    "note": "Collection of older papers. Check the printed year on each exam."
+  },
+  {
+    "code": "CSIT.225",
+    "year": "archive",
+    "pages": 5,
+    "file": "/notes/exams/fwu/csit-225-archive.pdf",
+    "note": "Collection of older papers. Check the printed year on each exam."
+  },
+  {
+    "code": "CSIT.226",
+    "year": "archive",
+    "pages": 7,
+    "file": "/notes/exams/fwu/csit-226-archive.pdf",
+    "note": "Collection of older papers. Check the printed year on each exam."
+  },
+  {
+    "code": "semester-4-collection",
+    "year": "archive",
+    "pages": 56,
+    "file": "/notes/exams/fwu/csit-semester-4-collection-archive.pdf",
+    "note": "Combined collection. Includes material from multiple years; consult the printed headings."
+  },
+  {
+    "code": "semester-6-collection",
+    "year": "repeated-questions",
+    "pages": 22,
+    "file": "/notes/exams/fwu/csit-semester-6-collection-repeated-questions.pdf",
+    "note": "Combined collection. Includes material from multiple years; consult the printed headings."
+  },
+  {
+    "code": "semester-6-collection",
+    "year": "archive-2073-2079",
+    "pages": 31,
+    "file": "/notes/exams/fwu/csit-semester-6-collection-archive-2073-2079.pdf",
+    "note": "Combined collection. Includes material from multiple years; consult the printed headings."
+  },
+  {
+    "code": "semester-7-collection",
+    "year": "archive-2075-2081",
+    "pages": 18,
+    "file": "/notes/exams/fwu/csit-semester-7-collection-archive-2075-2081.pdf",
+    "note": "Combined collection. Includes material from multiple years; consult the printed headings."
+  },
+  {
+    "code": "semester-7-collection",
+    "year": "archive-2073-2079",
+    "pages": 27,
+    "file": "/notes/exams/fwu/csit-semester-7-collection-archive-2073-2079.pdf",
+    "note": "Combined collection. Includes material from multiple years; consult the printed headings."
+  },
+  {
+    "code": "semester-8-collection",
+    "year": "archive-2074-2081",
+    "pages": 15,
+    "file": "/notes/exams/fwu/csit-semester-8-collection-archive-2074-2081.pdf",
+    "note": "Combined collection. Includes material from multiple years; consult the printed headings."
+  },
+  {
+    "code": "semester-8-collection",
+    "year": "archive-2073-2080",
+    "pages": 26,
+    "file": "/notes/exams/fwu/csit-semester-8-collection-archive-2073-2080.pdf",
+    "note": "Combined collection. Includes material from multiple years; consult the printed headings."
+  },
+  {
+    "code": "semester-3-collection",
+    "year": "archive-2073-2079",
+    "pages": 71,
+    "file": "/notes/exams/fwu/csit-semester-3-collection-archive-2073-2079.pdf",
+    "note": "Combined collection. Includes material from multiple years; consult the printed headings."
+  },
+  {
+    "code": "semester-5-collection",
+    "year": "archive",
+    "pages": 53,
+    "file": "/notes/exams/fwu/csit-semester-5-collection-archive.pdf",
+    "note": "Combined collection. Includes material from multiple years; consult the printed headings."
+  }
+]
