@@ -21,7 +21,18 @@ export const questionCatalog = programs.map((program) => {
         }))
       : [];
     return { course, name, semester, path, years, copies };
-  }).sort((a, b) => a.semester - b.semester || a.name.localeCompare(b.name));
+  });
+  if (program.id === "tu-bca") {
+    for (const course of bca) {
+      const courseSlug = course.slug || normalizeSubject(course.title);
+      if (subjects.some((s) => s.course === courseSlug || normalizeSubject(s.name) === normalizeSubject(course.title))) continue;
+      subjects.push({
+        course: courseSlug, name: course.title, semester: course.semester,
+        path: "/notes/questions/tu-bca/" + courseSlug, years: [], copies: [],
+      });
+    }
+  }
+  subjects.sort((a, b) => a.semester - b.semester || a.name.localeCompare(b.name));
   return { ...program, subjects };
 });
 

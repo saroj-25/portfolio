@@ -44,7 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       })),
     ]),
     ...syllabusFolders.flatMap((p) => p.subjects.map((c) => ({ url: SITE_URL + c.path }))),
-    ...questionCatalog.flatMap((p) => p.subjects.map((c) => ({ url: SITE_URL + c.path }))),
+    ...questionCatalog.flatMap((p) => p.subjects.filter(c => c.years.length > 0).map((c) => ({ url: SITE_URL + c.path }))),
     { url: SITE_URL + "/notes/fwu-bsccsit-syllabus" },
     { url: SITE_URL + "/notes/tu-bsccsit-syllabus" },
     { url: SITE_URL + "/notes/tu-bca-syllabus" },

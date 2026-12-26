@@ -1,4 +1,5 @@
 
+import BcaQuestionFolder from "../../BcaQuestionFolder";
 import PaperFolder from "../../PaperFolder";
 import { cProgrammingPdfs } from "@/data/cProgrammingPdfs";
 import { dbmsPapers } from "@/data/dbmsPapers";
@@ -21,6 +22,7 @@ async function get(params: Props["params"]) {
 }
 export async function generateMetadata({ params }: Props) {
   const { p, c } = await get(params);
+  if (!c.years.length) return { ...notesMetadata(p.name + " " + c.name + " questions", "Question papers coming soon.", c.path), robots: { index: false, follow: true } };
   return notesMetadata(p.name + " " + c.name + " Question Papers", "Read " + p.name + " " + c.name + " question papers by exam year.", c.path);
 }
 export default async function Page({ params }: Props) {
@@ -29,6 +31,9 @@ export default async function Page({ params }: Props) {
     return <PaperFolder subject="C Programming" papers={cProgrammingPdfs} />;
   if (p.id === "tu-bca" && c.course === "dbms")
     return <PaperFolder subject="DBMS" papers={dbmsPapers} />;
+  if (p.id === "tu-bca") return <BcaQuestionFolder subject={c.name} papers={c.years.map(y => ({
+    slug: y.slug, date: y.date, path: y.path, rows: y.rows, complete: y.coverage?.coverage === "all",
+  }))} />;
   return <ExplorerFolderPage folder={"questions/" + p.id + "/" + c.course}
     title={p.name + " " + c.name + " old questions"}
     description="Select an exam year to read the questions in the preview." />;
