@@ -6,6 +6,7 @@ import PdfViewer from "@/components/PdfViewer";
 import { notesMetadata } from "../../../metadata";
 import DefenseGuide from "../../DefenseGuide";
 import BcaSyllabusReader from "../../BcaSyllabusReader";
+import ProjectIIDefenseGuide from "../../ProjectIIDefenseGuide";
 import { bcaProjectSyllabuses } from "@/data/bcaProjectSyllabuses";
 import s from "../../projects.module.css";
 
@@ -33,8 +34,9 @@ export async function generateMetadata({ params }: Props) {
 export default async function Page({ params }: Props) {
   const { id, program, project } = await get(params);
   const suppliedProjectI = id === "tu-bca" && project.slug === "mini-project";
-  const suppliedText = id === "tu-bca" && !!bcaProjectSyllabuses[project.slug];
-  const outline = suppliedText ? undefined : suppliedProjectI
+  const projectII = id === "tu-bca" && project.slug === "minor-project";
+  const suppliedText = id === "tu-bca" && project.slug === "major-project";
+  const outline = projectII ? "/notes/projects/tu-bca-capj356-project-ii.pdf" : suppliedText ? undefined : suppliedProjectI
     ? "/notes/projects/tu-bca-project-i-syllabus.pdf"
     : subjectSyllabus(id, project.courseCode);
   return <>
@@ -61,6 +63,7 @@ export default async function Page({ params }: Props) {
       <p>{program.university} · Semester {project.semester}{!suppliedText && " · " + program.edition}</p>
       {project.note && <p>{project.note}</p>}
       {suppliedProjectI && <p>Complete supplied TU Faculty of Humanities and Social Science Project I syllabus (CACS256). The program link below also includes the newer BCA course listing.</p>}
+      {projectII && <p>Complete supplied CAPJ356 syllabus · 2 credits. Includes project phases, evaluation, report standards and specimen pages.</p>}
       {suppliedText && <p>Read the supplied {project.courseTitle} syllabus below. The program syllabus link may use different course names for other batches.</p>}
       {suppliedText && <BcaSyllabusReader project={project.slug} />}
       {outline && <PdfViewer file={outline} title={program.name + " " + project.courseTitle + " syllabus"} />}
@@ -73,6 +76,6 @@ export default async function Page({ params }: Props) {
       <h2 id="project-focus">Suggested project work</h2>
       <ul>{project.focus.map(item => <li key={item}>{item}</li>)}</ul>
     </section>
-    <DefenseGuide detailed />
+    {projectII ? <ProjectIIDefenseGuide /> : <DefenseGuide detailed />}
   </>;
 }
