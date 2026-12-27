@@ -1,4 +1,6 @@
 import RelatedStudy from "@/app/notes/RelatedStudy";
+import { JavaTopicTypes } from "@/app/notes/AdvancedJavaTopics";
+import { javaTopics } from "@/data/javaTopics";
 import { SqlLesson } from "../SemesterGuide";
 import TeachingBoard from "./TeachingBoard";
 import LectureBoard from "../../LectureBoard";
@@ -96,9 +98,10 @@ export async function generateMetadata({ params }: Props) {
   }
   if (c.slug === "advanced-java") {
     const unit = java[u.slug as keyof typeof java];
+    const topic = javaTopics[u.slug];
     return notesMetadata(
-      unit.searchTitle + " | Saroj Bhandari",
-      unit.description,
+      (topic?.title ?? unit.searchTitle) + " | Saroj Bhandari",
+      topic?.description ?? unit.description,
       path,
     );
   }
@@ -143,7 +146,7 @@ export default async function UnitPage({ params }: Props) {
           {c.name.toUpperCase()} · {label.toUpperCase()}{" "}
           {(!isC || group) && "OF " + (isC ? bcaUnits.length : c.units.length)}
         </p>
-        <h1>{u.title}</h1>
+        <h1>{j ? "Advanced Java · " + u.title + " Notes" : u.title}</h1>
         <p className="detail-description">{u.summary}</p>
         <p className="detail-byline">
           By <Link href="/notes/author">Saroj Bhandari</Link> ·{" "}
@@ -171,6 +174,7 @@ export default async function UnitPage({ params }: Props) {
         )}
         {"file" in u && <NoteReader file={u.file} title={u.title} />}
       </header>
+      {j && <JavaTopicTypes unit={u.slug}/>}
       {!j && "file" in u && (
         <LectureBoard
           note={u}

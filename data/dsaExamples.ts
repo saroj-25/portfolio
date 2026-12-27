@@ -1,0 +1,95 @@
+export type DsaExample = {
+  title: string; searchTitle: string; description: string; input: string;
+  steps: string[]; result: string; complexity: string;
+};
+export const dsaExamples: Record<string,DsaExample> = {
+  stack: {
+    title: "Stack operations", searchTitle: "Stack Visualizer and Examples | BCA DSA Notes",
+    description: "Learn stack push, pop and peek with a step-by-step DSA stack visualizer, LIFO examples and time complexity for TU BCA and BSc CSIT.",
+    input: "Start with an empty stack. Push 10, 20 and 30, then pop once.",
+    steps: ["Push 10, then 20 and 30. The top is 30.", "Peek returns 30 without removing it.", "Pop removes 30. The new top is 20."],
+    result: "The remaining stack is 10, 20 from bottom to top. The last value inserted was removed first.",
+    complexity: "Push, pop and peek are O(1) for a fixed-capacity array or linked stack.",
+  },
+  queue: {
+    title: "Queue operations", searchTitle: "Queue Visualizer and Examples | BCA DSA Notes",
+    description: "Explore queue enqueue, dequeue and front with a FIFO queue visualizer, worked examples and complexity for TU BCA and BSc CSIT.",
+    input: "Enqueue 10, 20 and 30, then dequeue once.",
+    steps: ["Insert 10 at the rear of the empty queue.", "Enqueue 20 and 30. The front remains 10.", "Dequeue removes 10. The front becomes 20."],
+    result: "The queue contains 20, 30 in front-to-rear order.",
+    complexity: "Enqueue and dequeue are O(1) with a linked queue or circular array.",
+  },
+  linked: {
+    title: "Linked lists", searchTitle: "Linked List Visualizer and Examples | BCA DSA Notes",
+    description: "Compare singly, doubly and circular linked lists with interactive insertion, deletion and search examples for TU BCA and BSc CSIT.",
+    input: "Start with 10 → 20 → 30. Insert 15 at index 1.",
+    steps: ["Find the node at index 0, which holds 10.", "Set the new node’s next link to the node holding 20.", "Set the link from 10 to the new node. In a doubly linked list, also update the previous links."],
+    result: "The list becomes 10 → 15 → 20 → 30. A circular list links its tail back to its head.",
+    complexity: "Searching is O(n). Insertion is O(1) once the required node is known.",
+  },
+  bst: {
+    title: "Binary search tree", searchTitle: "Binary Search Tree Visualizer and Examples | BCA DSA",
+    description: "Practice BST insertion, deletion and search with a binary search tree visualizer and worked examples for TU BCA and BSc CSIT.",
+    input: "Insert 31, 16, 74, 2, 63 and 95 into an empty binary search tree.",
+    steps: ["31 becomes the root. Insert 16 to its left and 74 to its right.", "Place 2 left of 16, 63 left of 74 and 95 right of 74.", "Search for 63 by comparing it with 31 and then 74."],
+    result: "The search follows 31 → 74 → 63. Inorder traversal gives 2, 16, 31, 63, 74, 95.",
+    complexity: "Search, insertion and deletion take O(h), where h is the tree height.",
+  },
+  prim: {
+    title: "Prim’s algorithm", searchTitle: "Prim’s Algorithm Visualizer and Example | DSA Notes",
+    description: "Learn Prim’s minimum spanning tree algorithm with a weighted graph example, selected edges and step-by-step visualization for BCA and CSIT.",
+    input: "Use edges A–B = 4, A–C = 2 and B–C = 1. Start at A.",
+    steps: ["Choose A–C with weight 2 as the cheapest edge from A.", "From the tree containing A and C, choose C–B with weight 1.", "All three vertices are connected."],
+    result: "The minimum spanning tree has total weight 3.",
+    complexity: "A priority-queue implementation takes O(E log V) on a typical connected graph.",
+  },
+  kruskal: {
+    title: "Kruskal’s algorithm", searchTitle: "Kruskal’s Algorithm Visualizer and Example | DSA Notes",
+    description: "Study Kruskal’s MST algorithm with sorted edges, cycle checks and a worked graph example in the TU BCA and CSIT DSA visualizer.",
+    input: "Use edges A–B = 4, A–C = 2 and B–C = 1.",
+    steps: ["Sort the edges as B–C, A–C, A–B.", "Select B–C and A–C because each joins separate components.", "A–B would form a cycle. The tree is already complete."],
+    result: "The minimum spanning tree has total weight 3.",
+    complexity: "Sorting edges takes O(E log E); union-find handles cycle checks.",
+  },
+  dijkstra: {
+    title: "Dijkstra’s algorithm", searchTitle: "Dijkstra’s Algorithm Visualizer and Example | DSA Notes",
+    description: "Trace Dijkstra’s shortest path algorithm with nonnegative edge weights, distance updates and a worked graph example for BCA and CSIT.",
+    input: "Use edges A–B = 4, A–C = 2 and C–B = 1. Start at A.",
+    steps: ["Set the distance to A to 0 and all other distances to infinity.", "Visit A and record B = 4 and C = 2.", "Visit C next. Update B to 2 + 1 = 3."],
+    result: "The shortest path from A to B is A → C → B with cost 3.",
+    complexity: "With a binary heap and adjacency lists, the usual bound is O((V + E) log V).",
+  },
+  bfs: {
+    title: "Breadth-first search (BFS)", searchTitle: "BFS Graph Visualizer and Example | BCA DSA Notes",
+    description: "Learn breadth-first search with a BFS graph visualizer, queue steps, traversal examples and time complexity for TU BCA and BSc CSIT.",
+    input: "Start at A in a graph with edges A–B, A–C, B–C, B–D and C–D.",
+    steps: ["Visit A and enqueue its unvisited neighbors B and C.", "Visit B and enqueue D. C is already discovered.", "Visit C, then D. The queue is empty."],
+    result: "The traversal order is A, B, C, D with alphabetical neighbor order.",
+    complexity: "BFS takes O(V + E) with adjacency lists.",
+  },
+  dfs: {
+    title: "Depth-first search (DFS)", searchTitle: "DFS Graph Visualizer and Example | BCA DSA Notes",
+    description: "Trace depth-first search using a DFS graph visualizer, recursive traversal steps and a worked example for TU BCA and BSc CSIT.",
+    input: "Start at A in a graph with edges A–B, A–C, B–C, B–D and C–D.",
+    steps: ["Visit A and follow the first unvisited neighbor B.", "From B visit C, then from C visit D.", "Backtrack when no unvisited neighbors remain."],
+    result: "With alphabetical neighbor order the traversal is A, B, C, D.",
+    complexity: "DFS takes O(V + E) with adjacency lists.",
+  },
+  linear: {
+    title: "Linear search", searchTitle: "Linear Search Visualizer and Example | BCA DSA Notes",
+    description: "Study linear search with an interactive array example, index comparisons and time complexity for TU BCA and BSc CSIT.",
+    input: "Find 7 in the array [1, 3, 4, 5, 7, 9].",
+    steps: ["Compare 7 with the value at index 0.", "Continue through indices 1, 2 and 3.", "The value at index 4 is 7, so stop."],
+    result: "The target is found at index 4 after five comparisons.",
+    complexity: "Linear search takes O(n) time in the worst case and works on unsorted arrays.",
+  },
+  binary: {
+    title: "Binary search", searchTitle: "Binary Search Visualizer and Example | BCA DSA Notes",
+    description: "Learn binary search on a sorted array with a step-by-step visualizer, worked index example and complexity for TU BCA and BSc CSIT.",
+    input: "Find 7 in the sorted array [1, 3, 4, 5, 7, 9].",
+    steps: ["Inspect the middle value 4 at index 2. Search the right half.", "Inspect 7 at index 4 using the lower middle index.", "Return index 4 when the target matches."],
+    result: "The target is found at index 4 after two comparisons.",
+    complexity: "Binary search takes O(log n) time and requires sorted data.",
+  },
+};
+export const extraDsaExamples = ["bfs","dfs","linear","binary"] as const;

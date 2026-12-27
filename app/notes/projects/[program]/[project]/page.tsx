@@ -6,6 +6,8 @@ import PdfViewer from "@/components/PdfViewer";
 import { notesMetadata } from "../../../metadata";
 import DefenseGuide from "../../DefenseGuide";
 import BcaSyllabusReader from "../../BcaSyllabusReader";
+import BcaProjectIdeas from "../../BcaProjectIdeas";
+import { bcaProjectTopics } from "@/data/projectTopics";
 import ProjectIIDefenseGuide from "../../ProjectIIDefenseGuide";
 import ProjectIIIDefenseGuide from "../../ProjectIIIDefenseGuide";
 import { bcaProjectSyllabuses } from "@/data/bcaProjectSyllabuses";
@@ -27,6 +29,10 @@ async function get(params: Props["params"]) {
 }
 export async function generateMetadata({ params }: Props) {
   const { id, program, project } = await get(params);
+  const topic = id === "tu-bca" ? bcaProjectTopics[project.slug as keyof typeof bcaProjectTopics] : undefined;
+  if (topic) return notesMetadata(
+    "TU BCA " + topic.semester + "th Semester " + topic.name + " Ideas & Guidelines | " + topic.course,
+    topic.description, "/notes/projects/" + id + "/" + project.slug);
   const course = id === "tu-bca" && bcaProjectSyllabuses[project.slug];
   return notesMetadata(program.name + " " + (course ? course.title + " · " : "") + project.title + " | Semester " + project.semester,
     "Syllabus reference, suggested project work and defense requirements for " + program.name + " semester " + project.semester + ".",
@@ -34,6 +40,7 @@ export async function generateMetadata({ params }: Props) {
 }
 export default async function Page({ params }: Props) {
   const { id, program, project } = await get(params);
+  const topic = id === "tu-bca" ? bcaProjectTopics[project.slug as keyof typeof bcaProjectTopics] : undefined;
   const projectI = id === "tu-bca" && project.slug === "mini-project";
   const projectII = id === "tu-bca" && project.slug === "minor-project";
   const projectIII = id === "tu-bca" && project.slug === "major-project";
@@ -46,18 +53,20 @@ export default async function Page({ params }: Props) {
     </nav>
     <header className={s.intro}>
       <p className="eyebrow">{program.name} · Semester {project.semester}</p>
-      <h1>{id === "tu-bca" && bcaProjectSyllabuses[project.slug]
+      <h1>{topic ? "TU BCA " + topic.semester + "th Semester " + topic.name : id === "tu-bca" && bcaProjectSyllabuses[project.slug]
         ? bcaProjectSyllabuses[project.slug].title + " · " + project.title
         : project.title}</h1>
-      <p className="detail-description">Project guidance under Saroj Bhandari’s supervision.</p>
+      <p className="detail-description">{topic ? topic.intro : "Project guidance under Saroj Bhandari’s supervision."}</p>
     </header>
     <nav className={s.actions} aria-label="Project page sections">
+      {topic && <a href="#project-ideas">Project ideas</a>}
       <a href="#syllabus-reference">Syllabus</a>
       <a href="#title-defense">Title defense</a>
       <a href="#proposal">Proposal defense</a>
       <a href="#mid">Mid defense</a>
       <a href="#final">Final defense</a>
     </nav>
+    {topic && <BcaProjectIdeas slug={project.slug as keyof typeof bcaProjectTopics}/>}
     <section className={s.syllabus} aria-labelledby="syllabus-reference">
       <h2 id="syllabus-reference">Project syllabus</h2>
       <p><strong>{project.courseCode} · {project.courseTitle}</strong></p>

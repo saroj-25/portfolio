@@ -1,4 +1,5 @@
 import RelatedStudy from "@/app/notes/RelatedStudy";
+import { JavaTopicIndex } from "@/app/notes/AdvancedJavaTopics";
 import ExamBank from "../ExamBank";
 import dsa from "@/data/dsa.json";
 import SemesterGuide from "./SemesterGuide";
@@ -163,6 +164,7 @@ export default async function CoursePage({ params }: Props) {
           ))}
         </div>
       )}
+      {c.slug === "advanced-java" && <JavaTopicIndex/>}
       <ExamBank subject={c.slug} />
       <section className="notes-course-guide" id="guide">
         <h2>Course guide</h2>

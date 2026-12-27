@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { dsaExamples, extraDsaExamples } from "@/data/dsaExamples";
 import { visualizers } from "@/data/dsaInteractive";
 import { notFound } from "next/navigation";
 import { dsaTracks, trackKeys, findTrack, trackPath, chapterPath, chapterTraces } from "@/data/dsaCatalog";
@@ -37,6 +38,9 @@ export default async function Page({params}:Props){
       <h1>Unit {number} · {title}</h1><p>Lecture notes by <Link href="/notes/author">Saroj Bhandari</Link></p>
       <nav className={s.controls} aria-label="Chapter sections"><a href="#slides">Lecture slides</a><a href="#traces">Interactive traces</a></nav>
     </header>
+    <nav className={s.controls} aria-label="Worked examples">
+      {extraDsaExamples.filter(id=>chapterTraces(t,number).includes(id)).map(id=><Link key={id} href={"/notes/dsa/visualizer/"+id}>{dsaExamples[id].title} example →</Link>)}
+    </nav>
     {/sort/i.test(title) && <p><Link href="/notes/sorting-visualizer">Open sorting visualizer with code →</Link></p>}
     {interactive.length>0 && <nav className={s.controls} aria-label="See algorithms">
       {interactive.map(v=><Link key={v.id} href={"/notes/dsa/visualizer/"+v.id}>See algorithm · {v.title} →</Link>)}
