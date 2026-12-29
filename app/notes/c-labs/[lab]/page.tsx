@@ -43,7 +43,7 @@ export default async function Lab({ params }: Props) {
         <Link href="/notes/labs/c-programming">Labs</Link> / Lab {l.number}
       </nav>
       <header className="detail-intro" id="questions">
-        <p className="eyebrow">BCA-102 · LAB {l.number} OF 10</p>
+        <p className="eyebrow">BCA-102 · LAB {l.number} OF {cLabs.length}</p>
         <h1>{l.title}</h1>
         <p className="detail-description">{l.summary}</p>
         <p className="detail-byline">
@@ -74,6 +74,7 @@ export default async function Lab({ params }: Props) {
                 <a href="#questions">All questions ↑</a>
               )}
             </div>
+            {q.category && <p className="eyebrow">{q.category}</p>}
             <h2>{q.title}</h2>
             {q.setup && <p>{q.setup}</p>}
             {legacy && (

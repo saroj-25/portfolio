@@ -1,6 +1,8 @@
 import exercises from "./cLabExercises.json";
+import lab3Exercises from "./cLab3Exercises.json";
 
 type Exercise = {
+  category?: string;
   title: string;
   code: string;
   input?: string;
@@ -21,10 +23,10 @@ const chapters = [
     "Use if, else, nested conditions, the conditional operator and switch to decide which path runs for a given input.",
   ],
   [
-    "loops",
-    "Loops and jump statements",
-    2,
-    "Practise for, while and do-while loops. Trace the counter through number problems, nested patterns and early exits with break and continue.",
+    "arrays-input-output",
+    "Arrays and Input/Output Functions",
+    3,
+    "Solve five array programs and five input/output programs. Practise formatted I/O with scanf and printf, and unformatted I/O with character and line functions.",
   ],
   [
     "input-output",
@@ -68,6 +70,12 @@ const chapters = [
     6,
     "Combine structures, functions and file handling in a menu-driven program. Add a record, list saved students and search by roll number. Start in an empty folder and use names without commas.",
   ],
+  [
+    "loops",
+    "Loops and jump statements",
+    2,
+    "Practise for, while and do-while loops. Trace the counter through number problems, nested patterns and early exits with break and continue.",
+  ],
 ] as const;
 export const cLabPath = "/notes/c-labs";
 export const cLabs = chapters.map(([slug, title, unit, summary], index) => ({
@@ -77,7 +85,7 @@ export const cLabs = chapters.map(([slug, title, unit, summary], index) => ({
   unit,
   summary,
   path: cLabPath + "/" + slug,
-  questions: exercises[index] as Exercise[],
+  questions: (index === 2 ? lab3Exercises : exercises[index === 10 ? 2 : index]) as Exercise[],
 }));
 export const programCount = cLabs.reduce(
   (sum, lab) => sum + lab.questions.length,
