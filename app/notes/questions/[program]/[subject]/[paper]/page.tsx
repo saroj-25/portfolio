@@ -7,6 +7,7 @@ import NoteReader from "@/components/NoteReader";
 import { bcaPapers, paperLabel, type ExamFile } from "@/data/bcaPapers";
 import { notesMetadata } from "@/app/notes/metadata";
 import { SITE_URL } from "@/data/seo";
+import examPdfText from "@/data/examPdfText.json";
 import QuestionBackLink from "../../../QuestionBackLink";
 
 type Props = { params: Promise<{ program: string; subject: string; paper: string }> };
@@ -39,6 +40,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function Page({ params }: Props) {
   const { course, file, title, label, description, program, university } = await getPaper(params);
   const folder = "/notes/questions/" + program + "/" + course.course;
+  const pdfText = (examPdfText as Record<string, string>)[file.file];
   const resource = {
     "@context": "https://schema.org", "@type": "LearningResource",
     name: title, description, url: SITE_URL + file.path,
@@ -60,6 +62,17 @@ export default async function Page({ params }: Props) {
       <a href={file.file} download>Download PDF ↓</a>
       {file.original && <span> · <a href={file.original} download>Download original Word file ↓</a></span>}
     </header>
+    {pdfText && !file.questions && !file.scanText && <section className="detail-intro">
+      <h2>Searchable paper text</h2>
+      <p>Extracted from the downloadable PDF. Refer to the PDF for diagrams and original formatting.</p>
+      <div style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", lineHeight: 1.65 }}>{pdfText}</div>
+    </section>}
+    {file.scanText && <section className="detail-intro">
+      <h2>Searchable paper text</h2>
+      <p>Automatically transcribed from the scanned paper. Check diagrams, formulas and unclear words against the PDF.</p>
+      <div style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", lineHeight: 1.65 }}>{file.scanText}</div>
+      {file.scanSource && <p><Link href={file.scanSource}>View source collection →</Link></p>}
+    </section>}
     {file.questions ? <>
       <ExamTranscript paper={file} />
       <details><summary>View printable PDF</summary><NoteReader file={file.file} title={title} /></details>

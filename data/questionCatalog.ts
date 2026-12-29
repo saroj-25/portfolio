@@ -6,6 +6,7 @@ import { examSemester } from "./paperGroups";
 import { programs, courses } from "./study";
 import { fwuSubjects } from "./fwuStudy";
 import { scans } from "./scans";
+import { bcaRevision } from "./bcaRevision";
 import bca from "./bcaStudy.json";
 
 export const normalizeSubject = (s: string) =>
@@ -59,7 +60,8 @@ export const questionCatalog = programs.map((program) => {
       .find(p => p.course === subject.course);
     const files = upload?.papers;
     const semester = upload && subject.course !== "c-programming" ? upload.semester : subject.semester;
-    return { ...subject, semester, files, available: !!files?.length || subject.years.length > 0 };
+    const hasPractice = program.id === "tu-bca" && !!bcaRevision[subject.course];
+    return { ...subject, semester, files, hasPractice, available: !!files?.length || subject.years.length > 0 || hasPractice };
   });
   catalog.sort((a, b) => a.semester - b.semester || a.name.localeCompare(b.name));
   const semesters = Array.from(new Set(catalog.map((subject) => subject.semester))).map((number) => ({

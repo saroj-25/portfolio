@@ -46,13 +46,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       })),
     ]),
     ...tuCsitPapers.flatMap(subject => subject.papers.flatMap(paper => [
-      { url: SITE_URL + paper.path }, { url: SITE_URL + paper.file },
+      { url: SITE_URL + paper.path },
     ])),
     ...fwuPapers.flatMap(subject => subject.papers.flatMap(paper => [
-      { url: SITE_URL + paper.path }, { url: SITE_URL + paper.file },
+      { url: SITE_URL + paper.path },
     ])),
     ...bcaPapers.flatMap(subject => subject.papers.flatMap(paper => [
-      { url: SITE_URL + paper.path }, { url: SITE_URL + paper.file },
+      { url: SITE_URL + paper.path },
     ])),
     { url: SITE_URL + "/notes/labs" },
     ...labSubjects.map((s) => ({ url: SITE_URL + "/notes/labs/" + s.slug })),

@@ -7,6 +7,8 @@ export type ExamFile = {
   note?: string;
   topics?: string;
   questions?: string[][];
+  scanText?: string;
+  scanSource?: string;
   caution?: string;
   term?: number;
   printedCode?: string;
