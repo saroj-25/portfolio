@@ -71,3 +71,12 @@
     display: none;
   }
 }
+
+.lab-trace {
+  margin-top: 20px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.lab-trace ol { padding-left: 1.5rem; }
+.lab-trace li { margin-block: 0.4rem; line-height: 1.55; }

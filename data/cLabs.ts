@@ -1,5 +1,7 @@
 import exercises from "./cLabExercises.json";
 import lab4Exercises from "./cLab4Exercises.json";
+import extra from "./cLabExtra.json";
+import traces from "./cLabTraces.json";
 
 type Exercise = {
   category?: string;
@@ -8,6 +10,7 @@ type Exercise = {
   input?: string;
   setup?: string;
   output?: string;
+  trace?: string[];
 };
 const chapters = [
   [
@@ -78,10 +81,25 @@ const chapters = [
   ],
 ] as const;
 export const cLabPath = "/notes/c-labs";
-// Keep the original exercise sets aligned with the reordered lab titles.
+// Each lab contains ten programs.
 const orderedExercises: Exercise[][] = [
-  exercises[0], exercises[1], exercises[2], lab4Exercises,
-  ...exercises.slice(4), exercises[3],
+  [...exercises[0], ...extra["1"]],
+  exercises[1].slice(0, 10),
+  exercises[2].slice(0, 10),
+  lab4Exercises,
+  exercises[4].slice(0, 10),
+  [...exercises[5], ...extra["6"]],
+  [...exercises[6], ...extra["7"]],
+  [
+    ...exercises[7].slice(0, 2),
+    { ...exercises[7][2], setup: "Create source.txt in the working directory before running this program." },
+    { ...exercises[7][3], setup: "For the sample output, put Hello Nepal and from class on separate lines in sample.txt, with a newline after each line." },
+    { ...exercises[7][4], setup: "Run in an empty working directory for the sample output." },
+    ...extra["8"],
+  ],
+  extra["9"],
+  [{ ...exercises[9][0], setup: "Run in an empty working directory for the sample output." }, ...extra["10"]],
+  exercises[3].slice(0, 10),
 ];
 export const cLabs = chapters.map(([slug, title, unit, summary], index) => ({
   number: index + 1,
@@ -90,7 +108,10 @@ export const cLabs = chapters.map(([slug, title, unit, summary], index) => ({
   unit,
   summary,
   path: cLabPath + "/" + slug,
-  questions: orderedExercises[index],
+  questions: orderedExercises[index].map((q, i) => ({
+    ...q,
+    trace: traces[String(index + 1) as keyof typeof traces][i],
+  })),
 }));
 export const programCount = cLabs.reduce(
   (sum, lab) => sum + lab.questions.length,

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { bcaUnits, labs } from "@/data/bcaC";
+import { bcaLabTraces } from "@/data/bcaLabTraces";
 import CPractice from "../../../[course]/CPractice";
 import "../../../[course]/c-course.css";
 import { notesMetadata } from "../../../metadata";
@@ -37,6 +38,8 @@ export default async function Lab({ params }: Props) {
       {"input" in lab && <p>Sample input <code>{lab.input}</code></p>}
       {u.number === 6 && <p>Save <code>30 280</code> in <code>coords.txt</code>. Compile as <code>main</code>, then run <code>./main coords.txt &gt; ball.svg</code> and open ball.svg in a browser.</p>}
       <h3>Sample output</h3><pre className="c-result">{lab.output}</pre>
+      <h3>Step-by-step trace</h3>
+      <ol>{bcaLabTraces[u.number - 1].map((step, i) => <li key={i}>{step}</li>)}</ol>
     </section>
     <p><Link href={chapter}>← Chapter notes</Link></p>
   </>;

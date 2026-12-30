@@ -1,0 +1,461 @@
+[
+  [
+    {
+      "kind": "line",
+      "args": [
+        100,
+        100,
+        300,
+        100
+      ],
+      "color": "WHITE"
+    },
+    {
+      "kind": "rectangle",
+      "args": [
+        100,
+        150,
+        300,
+        250
+      ],
+      "color": "WHITE"
+    },
+    {
+      "kind": "circle",
+      "args": [
+        200,
+        350,
+        50
+      ],
+      "color": "WHITE"
+    }
+  ],
+  [
+    {
+      "kind": "bar",
+      "args": [
+        150,
+        200,
+        350,
+        350
+      ],
+      "color": "LIGHTGRAY"
+    },
+    {
+      "kind": "line",
+      "args": [
+        150,
+        200,
+        250,
+        100
+      ],
+      "color": "RED"
+    },
+    {
+      "kind": "line",
+      "args": [
+        250,
+        100,
+        350,
+        200
+      ],
+      "color": "RED"
+    },
+    {
+      "kind": "bar",
+      "args": [
+        220,
+        270,
+        280,
+        350
+      ],
+      "color": "BROWN"
+    },
+    {
+      "kind": "circle",
+      "args": [
+        450,
+        80,
+        30
+      ],
+      "color": "YELLOW"
+    }
+  ],
+  [
+    {
+      "kind": "circle",
+      "args": [
+        320,
+        240,
+        20
+      ],
+      "color": "BLUE"
+    },
+    {
+      "kind": "circle",
+      "args": [
+        320,
+        240,
+        40
+      ],
+      "color": "GREEN"
+    },
+    {
+      "kind": "circle",
+      "args": [
+        320,
+        240,
+        60
+      ],
+      "color": "CYAN"
+    },
+    {
+      "kind": "circle",
+      "args": [
+        320,
+        240,
+        80
+      ],
+      "color": "RED"
+    },
+    {
+      "kind": "circle",
+      "args": [
+        320,
+        240,
+        100
+      ],
+      "color": "MAGENTA"
+    },
+    {
+      "kind": "circle",
+      "args": [
+        320,
+        240,
+        120
+      ],
+      "color": "BROWN"
+    },
+    {
+      "kind": "circle",
+      "args": [
+        320,
+        240,
+        140
+      ],
+      "color": "LIGHTGRAY"
+    },
+    {
+      "kind": "circle",
+      "args": [
+        320,
+        240,
+        160
+      ],
+      "color": "DARKGRAY"
+    }
+  ],
+  [
+    {
+      "kind": "ellipse",
+      "args": [
+        320,
+        240,
+        140,
+        70
+      ],
+      "color": "CYAN"
+    },
+    {
+      "kind": "line",
+      "args": [
+        180,
+        240,
+        460,
+        240
+      ],
+      "color": "WHITE"
+    },
+    {
+      "kind": "line",
+      "args": [
+        320,
+        170,
+        320,
+        310
+      ],
+      "color": "WHITE"
+    }
+  ],
+  [
+    {
+      "kind": "bar",
+      "args": [
+        180,
+        140,
+        460,
+        340
+      ],
+      "color": "GREEN"
+    },
+    {
+      "kind": "rectangle",
+      "args": [
+        180,
+        140,
+        460,
+        340
+      ],
+      "color": "WHITE"
+    }
+  ],
+  [
+    {
+      "kind": "line",
+      "args": [
+        320,
+        100,
+        180,
+        360
+      ],
+      "color": "YELLOW"
+    },
+    {
+      "kind": "line",
+      "args": [
+        180,
+        360,
+        460,
+        360
+      ],
+      "color": "YELLOW"
+    },
+    {
+      "kind": "line",
+      "args": [
+        460,
+        360,
+        320,
+        100
+      ],
+      "color": "YELLOW"
+    }
+  ],
+  [
+    {
+      "kind": "bar",
+      "args": [
+        160,
+        240,
+        220,
+        360
+      ],
+      "color": "GREEN"
+    },
+    {
+      "kind": "bar",
+      "args": [
+        280,
+        160,
+        340,
+        360
+      ],
+      "color": "CYAN"
+    },
+    {
+      "kind": "bar",
+      "args": [
+        400,
+        200,
+        460,
+        360
+      ],
+      "color": "YELLOW"
+    },
+    {
+      "kind": "line",
+      "args": [
+        130,
+        360,
+        500,
+        360
+      ],
+      "color": "WHITE"
+    }
+  ],
+  [
+    {
+      "kind": "line",
+      "args": [
+        200,
+        120,
+        200,
+        360
+      ],
+      "color": "LIGHTGRAY"
+    },
+    {
+      "kind": "line",
+      "args": [
+        260,
+        120,
+        260,
+        360
+      ],
+      "color": "LIGHTGRAY"
+    },
+    {
+      "kind": "line",
+      "args": [
+        320,
+        120,
+        320,
+        360
+      ],
+      "color": "LIGHTGRAY"
+    },
+    {
+      "kind": "line",
+      "args": [
+        380,
+        120,
+        380,
+        360
+      ],
+      "color": "LIGHTGRAY"
+    },
+    {
+      "kind": "line",
+      "args": [
+        440,
+        120,
+        440,
+        360
+      ],
+      "color": "LIGHTGRAY"
+    },
+    {
+      "kind": "line",
+      "args": [
+        200,
+        120,
+        440,
+        120
+      ],
+      "color": "LIGHTGRAY"
+    },
+    {
+      "kind": "line",
+      "args": [
+        200,
+        180,
+        440,
+        180
+      ],
+      "color": "LIGHTGRAY"
+    },
+    {
+      "kind": "line",
+      "args": [
+        200,
+        240,
+        440,
+        240
+      ],
+      "color": "LIGHTGRAY"
+    },
+    {
+      "kind": "line",
+      "args": [
+        200,
+        300,
+        440,
+        300
+      ],
+      "color": "LIGHTGRAY"
+    },
+    {
+      "kind": "line",
+      "args": [
+        200,
+        360,
+        440,
+        360
+      ],
+      "color": "LIGHTGRAY"
+    }
+  ],
+  [
+    {
+      "kind": "circle",
+      "args": [
+        320,
+        240,
+        120
+      ],
+      "color": "WHITE"
+    },
+    {
+      "kind": "line",
+      "args": [
+        320,
+        240,
+        410,
+        240
+      ],
+      "color": "YELLOW"
+    },
+    {
+      "kind": "line",
+      "args": [
+        320,
+        240,
+        320,
+        140
+      ],
+      "color": "CYAN"
+    }
+  ],
+  [
+    {
+      "kind": "fillellipse",
+      "args": [
+        320,
+        240,
+        140,
+        140
+      ],
+      "color": "RED"
+    },
+    {
+      "kind": "fillellipse",
+      "args": [
+        320,
+        240,
+        105,
+        105
+      ],
+      "color": "WHITE"
+    },
+    {
+      "kind": "fillellipse",
+      "args": [
+        320,
+        240,
+        70,
+        70
+      ],
+      "color": "RED"
+    },
+    {
+      "kind": "fillellipse",
+      "args": [
+        320,
+        240,
+        35,
+        35
+      ],
+      "color": "WHITE"
+    }
+  ]
+]

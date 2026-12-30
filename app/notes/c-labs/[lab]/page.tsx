@@ -92,6 +92,11 @@ export default async function Lab({ params }: Props) {
             ) : (
               <pre className="c-result">{q.output}</pre>
             )}
+            <section className="lab-trace" aria-label="Step-by-step trace">
+              <h3>Step-by-step trace</h3>
+              <p>{q.input ? "Follow the sample input shown above." : "Follow the values in the program."}</p>
+              <ol>{q.trace.map((step, j) => <li key={j}>{step}</li>)}</ol>
+            </section>
           </section>
         );
       })}

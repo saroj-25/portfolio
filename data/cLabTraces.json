@@ -1,0 +1,672 @@
+{
+  "1": [
+    [
+      "Start main()",
+      "Print Hello, World!",
+      "Print name and roll number",
+      "Return 0"
+    ],
+    [
+      "Store integer 10, float 3.14, double 99.99 and char A",
+      "Apply sizeof to each object",
+      "Print values and sizes for this compiler"
+    ],
+    [
+      "Read a = 20, b = 6",
+      "Calculate 20 + 6 = 26 and 20 - 6 = 14",
+      "Calculate 20 * 6 = 120, 20 / 6 = 3 and 20 % 6 = 2",
+      "Compare a > b, a < b and a == b to get 1, 0, 0"
+    ],
+    [
+      "Read marks 8, 9, 5",
+      "Add marks to get 22",
+      "Integer division 22 / 3 gives 7",
+      "Cast to float for 22 / 3 = 7.33 and print"
+    ],
+    [
+      "Read Celsius = 25",
+      "Multiply 25 by 9 / 5 to get 45",
+      "Add 32 to get 77",
+      "Print 77.00 Fahrenheit"
+    ],
+    [
+      "Set length = 8 and width = 4",
+      "Multiply 8 × 4 = 32",
+      "Print area = 32"
+    ],
+    [
+      "Set minutes = 135",
+      "Integer division 135 / 60 gives 2 hours",
+      "Remainder 135 % 60 gives 15",
+      "Print 2 hours 15 minutes"
+    ],
+    [
+      "Set principal = 1000, rate = 5 and years = 2",
+      "Multiply to get 10000",
+      "Divide by 100 to get 100",
+      "Print 100.00"
+    ],
+    [
+      "Read a = 5 and b = 8",
+      "Add to get 13",
+      "Divide by 2.0 to get 6.5",
+      "Print 6.50"
+    ],
+    [
+      "Store character A",
+      "Promote its unsigned character value to int",
+      "Print A and its code, 65 on ASCII systems"
+    ]
+  ],
+  "2": [
+    [
+      "Read n = -5",
+      "Test n < 0: true",
+      "Print Negative"
+    ],
+    [
+      "Read age = 19",
+      "Test age >= 18: true",
+      "Print Eligible to vote"
+    ],
+    [
+      "Read a = 42, b = 18",
+      "Compare 42 and 18",
+      "Print larger value 42"
+    ],
+    [
+      "Read n = 25",
+      "Calculate 25 % 5 = 0",
+      "Print Divisible by 5"
+    ],
+    [
+      "Read ch = G",
+      "Test uppercase range: true",
+      "Print Uppercase Letter"
+    ],
+    [
+      "Read percentage = 85",
+      "Compare with grade thresholds",
+      "The 80-or-higher branch prints Grade A"
+    ],
+    [
+      "Read ch = 7",
+      "Test letter ranges: false",
+      "Test digit range: true",
+      "Print Digit"
+    ],
+    [
+      "Read units = 125",
+      "First 100 units cost 100 × 5 = 500",
+      "Remaining 25 cost 25 × 7 = 175",
+      "Print total 675.00"
+    ],
+    [
+      "Read a = 3, b = 8, c = 5",
+      "Compare a with b and c: false",
+      "Compare b with a and c: true",
+      "Print 8"
+    ],
+    [
+      "Read BMI = 22",
+      "Test BMI < 18.5: false",
+      "Test BMI < 25: true",
+      "Print Normal weight"
+    ]
+  ],
+  "3": [
+    [
+      "Read n = 5; sum = 0",
+      "i = 1, 2, 3 gives sum = 1, 3, 6",
+      "i = 4, 5 gives sum = 10, 15",
+      "Loop ends and prints 15"
+    ],
+    [
+      "Read n = 7",
+      "Start i = 1 and print 7 × 1 = 7",
+      "Increase i through 10",
+      "Print final product 70"
+    ],
+    [
+      "Read n = 5; factorial = 1",
+      "Multiply by 1, 2, 3 to get 1, 2, 6",
+      "Multiply by 4 and 5 to get 24 and 120",
+      "Print 120"
+    ],
+    [
+      "Read n = 10",
+      "Visit integers from 1 to 10",
+      "Print values divisible by 2: 2, 4, 6, 8, 10"
+    ],
+    [
+      "Read base = 2, exponent = 5; result = 1",
+      "Multiply by 2 on each pass",
+      "Result changes to 2, 4, 8, 16, 32",
+      "Print 32"
+    ],
+    [
+      "Read n = 12345; count = 0",
+      "Divide n by 10 and increase count",
+      "Values become 1234, 123, 12, 1, 0",
+      "Print count = 5"
+    ],
+    [
+      "Read n = 1234; reverse = 0",
+      "Take last digit 4 and set reverse = 4",
+      "Repeat with 3, 2, 1 to get 43, 432, 4321",
+      "Print 4321"
+    ],
+    [
+      "Read n = 121 and save original = 121",
+      "Reverse digits to get 121",
+      "Compare reversed and original: equal",
+      "Print palindrome"
+    ],
+    [
+      "Read n = 321; sum = 0",
+      "Add last digit 1, then 2, then 3",
+      "n becomes 0 and sum becomes 6",
+      "Print 6"
+    ],
+    [
+      "Read a = 48, b = 18",
+      "Compute 48 % 18 = 12; set a = 18, b = 12",
+      "Compute 18 % 12 = 6; set a = 12, b = 6",
+      "Compute 12 % 6 = 0",
+      "Print a = 6"
+    ]
+  ],
+  "4": [
+    [
+      "Store name, age = 20, GPA = 3.85 and grade = A",
+      "Use %s, %d, %.2f and %c for matching values",
+      "Print the four labelled fields"
+    ],
+    [
+      "Set num = 255",
+      "Print decimal with %d: 255",
+      "Print octal with %o: 377",
+      "Print hexadecimal with %x and %X: ff and FF"
+    ],
+    [
+      "Store 123.456789 as float",
+      "Print with %f and %.2f",
+      "Round to 123.46",
+      "Use width 10 with right and left alignment"
+    ],
+    [
+      "Print Hello and World separated by a tab",
+      "Print a backslash and a double quote",
+      "Print Line 1 and Line 2 on separate lines",
+      "Carriage return moves the cursor to the start of the current line"
+    ],
+    [
+      "Print the separator and column headings",
+      "Format roll number, name and marks for Alice",
+      "Repeat for Bob and Charlie",
+      "Print the closing separator"
+    ],
+    [
+      "Read a = 12, b = 5",
+      "Sum = 17 and product = 60",
+      "Test b != 0: true",
+      "Divide as float to print 2.40"
+    ],
+    [
+      "Read character A, ID 12 and score 3.5",
+      "Store values using %c, %d and %f",
+      "Print A, 12 and 3.50"
+    ],
+    [
+      "Read 25122026",
+      "First %2d reads 25; next %2d reads 12",
+      "%4d reads 2026",
+      "Print day, month and year"
+    ],
+    [
+      "Read 09:45",
+      "Store 9 as hour",
+      "%*c consumes the colon without storing it",
+      "Store 45 as minute and print 09:45"
+    ],
+    [
+      "Read the line Hello Nepal",
+      "The scanset reads characters up to the newline",
+      "Store the text in str",
+      "Print You entered: Hello Nepal"
+    ]
+  ],
+  "5": [
+    [
+      "Read n = 13",
+      "Check divisors 2 and 3 up to the square root",
+      "No remainder is zero, so checkPrime returns 1",
+      "Print prime number"
+    ],
+    [
+      "Read x = 3, y = 7, z = 5",
+      "findMax tests 3 against 7 and 5: false",
+      "Test 7 against 3 and 5: true",
+      "Return and print 7"
+    ],
+    [
+      "Read radius = 7",
+      "Call calculateArea: 3.14159 × 7 × 7 = 153.94",
+      "Call calculatePerimeter: 2 × 3.14159 × 7 = 43.98",
+      "Print both results"
+    ],
+    [
+      "Read year = 2024",
+      "isLeapYear checks divisibility by 400, 4 and 100",
+      "2024 is divisible by 4 and not by 100",
+      "Return 1 and print leap year"
+    ],
+    [
+      "Read num = 123; rev = 0",
+      "Take digit 3: rev = 3, num = 12",
+      "Take digit 2: rev = 32, num = 1",
+      "Take digit 1: rev = 321, num = 0",
+      "Return 321"
+    ],
+    [
+      "Call displayBanner() from main",
+      "Print the top separator",
+      "Print the welcome message",
+      "Print the bottom separator and return"
+    ],
+    [
+      "Read val = 5",
+      "Pass 5 to checkEvenOdd",
+      "5 % 2 = 1, so print Odd",
+      "Return to main"
+    ],
+    [
+      "Call getSquare()",
+      "Read n = 4",
+      "Return 4 × 4 = 16",
+      "Store and print sq = 16"
+    ],
+    [
+      "Read p = 1000, t = 5, r = 2",
+      "Pass values to calculateSimpleInterest",
+      "Compute 1000 × 5 × 2 / 100 = 100",
+      "Print 100.00"
+    ],
+    [
+      "Call showInfo() to print the heading",
+      "readCelsius() reads 25",
+      "convertCelsiusToFahrenheit(25) returns 77",
+      "printFahrenheit(77) displays 77.00"
+    ]
+  ],
+  "6": [
+    [
+      "Set num = 10",
+      "Store &num in ptr",
+      "Write 25 through *ptr",
+      "num is now 25; print it"
+    ],
+    [
+      "Set ptr to the first array element",
+      "At i = 0 read *(ptr + 0) = 10",
+      "Move through values 20, 30, 40, 50",
+      "Print each value and its address, which varies by run"
+    ],
+    [
+      "Point ptr at the first element; sum = 0",
+      "Add 5, 10 and 15 to get 30",
+      "Add 20 and 25 to get 75",
+      "Print sum = 75"
+    ],
+    [
+      "Pass add and values 8, 4 to executeOperation",
+      "Call through the function pointer: 8 + 4 = 12",
+      "Pass multiply with 8, 4",
+      "Call it and print 32"
+    ],
+    [
+      "Allocate space for five integers",
+      "Read 10, 20, 30, 40, 50 into the block",
+      "Print each element",
+      "Free the block"
+    ],
+    [
+      "Set a = 4 and b = 9",
+      "Pass their addresses to swap",
+      "Save 4 in temp, write 9 to a and 4 to b",
+      "Print a = 9, b = 4"
+    ],
+    [
+      "Point p at 4 and set largest = 4",
+      "Read *(p + 1) = 12 and update largest",
+      "Compare 7 and 9 with 12",
+      "Print 12"
+    ],
+    [
+      "Point p at N in Nepal",
+      "Advance past N, e, p, a, l and increase count",
+      "Stop at the null character",
+      "Print length = 5"
+    ],
+    [
+      "Allocate three integer slots",
+      "Read 2, 4, 6 through p + i",
+      "Add values to get 2, 6, 12",
+      "Print 12 and free the block"
+    ],
+    [
+      "Allocate two integer slots",
+      "Store 10 and 20",
+      "Resize to three slots using realloc",
+      "Store 30, print all three and free memory"
+    ]
+  ],
+  "7": [
+    [
+      "Read n = 2",
+      "Store book details and price 500 for the first book",
+      "Store the second price 300",
+      "Total = 800; average = 800 / 2 = 400"
+    ],
+    [
+      "Read roll 101 and name Nita Rai",
+      "Store date 1/2/2005 in the nested date structure",
+      "Read marks 70, 80, 90",
+      "Add marks to get 240 and print the summary"
+    ],
+    [
+      "Read two employees with salaries 30000 and 45000",
+      "Start maximum at the first record",
+      "Compare 45000 with 30000 and update the maximum",
+      "Print Hari Rai with salary 45000"
+    ],
+    [
+      "Create a book record with price 450.00",
+      "Pass its address to the update function",
+      "Update the price to 520.50",
+      "Display the title and updated price"
+    ],
+    [
+      "Print the size of the union on this compiler",
+      "Store 10 in data.i and print it",
+      "Store 220.50 in data.f in the same storage",
+      "Compare member addresses and print yes"
+    ],
+    [
+      "Create product Notebook with price 50 and quantity 3",
+      "Read the price and quantity fields",
+      "Multiply 50 × 3 = 150",
+      "Print Notebook total = 150"
+    ],
+    [
+      "Store dates 10 April and 2 May 2025",
+      "Compare years: equal",
+      "Compare months: 4 is less than 5",
+      "Return true and print the result"
+    ],
+    [
+      "Define PENDING and DONE as enum values",
+      "Store Read notes and DONE in the task",
+      "Compare status with DONE: true",
+      "Print Read notes: Done"
+    ],
+    [
+      "Start with prices 20, 80, 50",
+      "Compare 20 and 80: no swap",
+      "Swap 80 and 50",
+      "Compare 20 and 50: no swap",
+      "Print Pen 20, Bag 50, Book 80"
+    ],
+    [
+      "Set kind = NUMBER and store 42",
+      "Read the number member and print 42",
+      "Change kind to LETTER and store A",
+      "Read the letter member and print A"
+    ]
+  ],
+  "8": [
+    [
+      "Open odd.txt and even.txt in write mode",
+      "Read n = 6 and values 1 through 6",
+      "Write 1, 3, 5 to odd.txt and 2, 4, 6 to even.txt",
+      "Close, reopen and display both files"
+    ],
+    [
+      "Open students.txt for writing",
+      "Read two student records: 101 Asha Rai 88 and 102 Ram Das 76",
+      "Write both records and close the file",
+      "Reopen for reading and print the records"
+    ],
+    [
+      "Create source.txt before running this example",
+      "Open source.txt for reading and destination.txt for writing",
+      "Copy each character until EOF",
+      "Close both files and print the success message"
+    ],
+    [
+      "Put the sample text in sample.txt before running",
+      "Read characters until EOF and count whitespace-separated words",
+      "Count newline characters as lines",
+      "Close the file and print the counts"
+    ],
+    [
+      "Open notes.txt in append mode",
+      "Read Learning C and append it with a newline",
+      "Close and reopen the file for reading",
+      "Print its contents, including any earlier notes"
+    ],
+    [
+      "Open numbers.txt in write mode",
+      "Write 10 20 30 and close",
+      "Reopen in read mode",
+      "Read and print each integer until the end",
+      "Close the file"
+    ],
+    [
+      "Write Hello Nepal to vowels.txt",
+      "Read characters one by one",
+      "Count e, o, e and a",
+      "Close the file and print 4"
+    ],
+    [
+      "Store number = 42",
+      "Open number.bin in binary write mode",
+      "Write one integer and close",
+      "Reopen and read into result",
+      "Print 42"
+    ],
+    [
+      "Write Hello to first.txt and Nepal to second.txt",
+      "Reopen both for reading",
+      "Copy the first file to combined.txt",
+      "Append the second file's characters",
+      "Close all files"
+    ],
+    [
+      "Write 10, 20, 30 as binary integers",
+      "Reopen values.bin",
+      "Seek forward by one integer",
+      "Read 20 into result",
+      "Print the second value"
+    ]
+  ],
+  "11": [
+    [
+      "Print int, float, char and string values with their matching specifiers",
+      "Compare the labels with the displayed values",
+      "End the program"
+    ],
+    [
+      "Set num = 255",
+      "Format as decimal 255 and octal 377",
+      "Format as hexadecimal ff and FF"
+    ],
+    [
+      "Set the floating-point value",
+      "Print with default precision",
+      "Print with two decimal places",
+      "Compare right and left field alignment"
+    ],
+    [
+      "Print a tab between Hello and World",
+      "Print escaped backslash and quote",
+      "Print two lines",
+      "Observe how carriage return changes the cursor position"
+    ],
+    [
+      "Print the table header and separator",
+      "Print Alice's record",
+      "Print Bob's and Charlie's records",
+      "Print the closing separator"
+    ],
+    [
+      "Read 12 and 5",
+      "Calculate sum 17 and product 60",
+      "Divide using a float to obtain 2.40"
+    ],
+    [
+      "Read A, 12 and 3.5 using one scanf call",
+      "Store the values in char, int and float variables",
+      "Print the formatted values"
+    ],
+    [
+      "Read 25122026 using widths 2, 2 and 4",
+      "Store day = 25, month = 12, year = 2026",
+      "Print the parsed date"
+    ],
+    [
+      "Read 09:45",
+      "Store hour 9",
+      "Skip the colon with %*c and read minute 45",
+      "Print 09:45"
+    ],
+    [
+      "Read Hello Nepal until the newline",
+      "Store the line in the character array",
+      "Print the stored string"
+    ]
+  ],
+  "9": [
+    [
+      "Draw a line from (100,100) to (300,100)",
+      "Draw the rectangle from (100,150) to (300,250)",
+      "Draw a circle centred at (200,350) with radius 50"
+    ],
+    [
+      "Fill the house wall at (150,200) to (350,350)",
+      "Join the roof corners to (250,100)",
+      "Fill the door at (220,270) to (280,350)",
+      "Draw the yellow sun at (450,80)"
+    ],
+    [
+      "Set the centre to (320,240)",
+      "Draw circles with radii 20, 40, 60 and 80",
+      "Increase the radius to 100, 120, 140 and 160",
+      "Keep the same centre for every circle"
+    ],
+    [
+      "Set centre (320,240) and radii 140 and 70",
+      "Draw the cyan ellipse",
+      "Draw the horizontal axis",
+      "Draw the vertical axis"
+    ],
+    [
+      "Set the fill colour to green",
+      "Fill the rectangle from (180,140) to (460,340)",
+      "Draw a white border"
+    ],
+    [
+      "Draw the first side from (320,100) to (180,360)",
+      "Draw the base to (460,360)",
+      "Join the last point to the top"
+    ],
+    [
+      "Use a baseline at y = 360",
+      "Draw a green bar 120 pixels high",
+      "Draw cyan and yellow bars 200 and 160 pixels high",
+      "Draw the baseline"
+    ],
+    [
+      "Start the grid at (200,120)",
+      "Draw five vertical lines 60 pixels apart",
+      "Draw five horizontal lines 60 pixels apart",
+      "The grid has four rows and four columns"
+    ],
+    [
+      "Draw the clock face at (320,240) with radius 120",
+      "Draw the short hand to (410,240)",
+      "Draw the long hand to (320,140)",
+      "Observe the two hands"
+    ],
+    [
+      "Fill a red circle of radius 140",
+      "Overlay a white circle of radius 105",
+      "Add a red circle of radius 70",
+      "Finish with a white centre of radius 35"
+    ]
+  ],
+  "10": [
+    [
+      "Start the student record menu",
+      "Choose 1 and enter roll 101, Asha Rai and marks 88",
+      "Append the record to students_data.txt",
+      "Choose 2 to display saved records",
+      "Choose 3 and search for roll 101",
+      "Choose 4 to exit"
+    ],
+    [
+      "Start with Asha and count = 1",
+      "Store Ram at index 1",
+      "Increase count to 2",
+      "Print both records"
+    ],
+    [
+      "Create three student records",
+      "Call display with the array and count 3",
+      "Visit indices 0, 1 and 2",
+      "Print each roll, name and marks"
+    ],
+    [
+      "Set target roll = 102",
+      "Compare with roll 101: no match",
+      "Compare with 102: match at index 1",
+      "Print Found Ram"
+    ],
+    [
+      "Start with Ram's marks = 76",
+      "Compare each roll with 102",
+      "Update the matching record to 82",
+      "Print the new marks"
+    ],
+    [
+      "Start with rolls 101, 102, 103",
+      "Find 102 at index 1",
+      "Shift 103 into index 1 and reduce count to 2",
+      "Print 101 and 103"
+    ],
+    [
+      "Start best at Asha with 88",
+      "Compare Ram's 76: keep Asha",
+      "Compare Mina's 92: set best = 2",
+      "Print Mina: 92"
+    ],
+    [
+      "Start total = 0",
+      "Add 88, 76 and 92 to get 256",
+      "Divide by 3.0",
+      "Print 85.33"
+    ],
+    [
+      "Create the record 101 Asha 88",
+      "Open student.txt for writing",
+      "Write the three fields",
+      "Close the file and print Record saved"
+    ],
+    [
+      "Write the sample record to student.txt",
+      "Reopen the file for reading",
+      "Read roll, name and marks into loaded",
+      "Close the file and print 101 Asha 88"
+    ]
+  ]
+}

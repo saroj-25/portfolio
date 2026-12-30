@@ -1,0 +1,211 @@
+{
+  "1": [
+    {
+      "title": "Calculate the area of a rectangle.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int length = 8, width = 4;\n    int area = length * width;\n    printf(\"Area = %d\\n\", area);\n    return 0;\n}\n",
+      "output": "Area = 32"
+    },
+    {
+      "title": "Convert minutes to hours and remaining minutes.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int minutes = 135;\n    int hours = minutes / 60;\n    int remaining = minutes % 60;\n    printf(\"%d hours %d minutes\\n\", hours, remaining);\n    return 0;\n}\n",
+      "output": "2 hours 15 minutes"
+    },
+    {
+      "title": "Calculate the simple interest using floating-point values.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    float principal = 1000, rate = 5, years = 2;\n    float interest = principal * rate * years / 100;\n    printf(\"Interest = %.2f\\n\", interest);\n    return 0;\n}\n",
+      "output": "Interest = 100.00"
+    },
+    {
+      "title": "Read two numbers and calculate their mean.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    double mean = (a + b) / 2.0;\n    printf(\"Mean = %.2f\\n\", mean);\n    return 0;\n}\n",
+      "input": "5 8",
+      "output": "Mean = 6.50"
+    },
+    {
+      "title": "Convert a character to its integer code.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    char ch = 'A';\n    printf(\"Character = %c\\nCode = %d\\n\", ch, (unsigned char)ch);\n    return 0;\n}\n",
+      "output": "Character = A\nCode = 65"
+    }
+  ],
+  "6": [
+    {
+      "title": "Swap two integers using pointer parameters.",
+      "code": "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    int temp = *a;\n    *a = *b;\n    *b = temp;\n}\n\nint main(void) {\n    int a = 4, b = 9;\n    swap(&a, &b);\n    printf(\"a = %d, b = %d\\n\", a, b);\n    return 0;\n}\n",
+      "output": "a = 9, b = 4"
+    },
+    {
+      "title": "Use a pointer to find the largest array element.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int a[] = {4, 12, 7, 9};\n    int *p = a;\n    int largest = *p;\n    for (int i = 1; i < 4; ++i) {\n        if (*(p + i) > largest) largest = *(p + i);\n    }\n    printf(\"Largest = %d\\n\", largest);\n    return 0;\n}\n",
+      "output": "Largest = 12"
+    },
+    {
+      "title": "Count characters in a string using a pointer.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    const char *p = \"Nepal\";\n    int count = 0;\n    while (*p != '\\0') {\n        ++count;\n        ++p;\n    }\n    printf(\"Length = %d\\n\", count);\n    return 0;\n}\n",
+      "output": "Length = 5"
+    },
+    {
+      "title": "Allocate and sum three integers using calloc.",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *p = calloc(3, sizeof *p);\n    if (!p) return 1;\n    int sum = 0;\n    for (int i = 0; i < 3; ++i) {\n        scanf(\"%d\", p + i);\n        sum += *(p + i);\n    }\n    printf(\"Sum = %d\\n\", sum);\n    free(p);\n    return 0;\n}\n",
+      "input": "2 4 6",
+      "output": "Sum = 12"
+    },
+    {
+      "title": "Resize a dynamically allocated array.",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *p = malloc(2 * sizeof *p);\n    if (!p) return 1;\n    p[0] = 10;\n    p[1] = 20;\n    int *temp = realloc(p, 3 * sizeof *p);\n    if (!temp) { free(p); return 1; }\n    p = temp;\n    p[2] = 30;\n    printf(\"%d %d %d\\n\", p[0], p[1], p[2]);\n    free(p);\n    return 0;\n}\n",
+      "output": "10 20 30"
+    }
+  ],
+  "7": [
+    {
+      "title": "Store a product in a structure and calculate its total cost.",
+      "code": "#include <stdio.h>\n\nstruct Product { char name[30]; int price; int quantity; };\n\nint main(void) {\n    struct Product p = {\"Notebook\", 50, 3};\n    printf(\"%s total = %d\\n\", p.name, p.price * p.quantity);\n    return 0;\n}\n",
+      "output": "Notebook total = 150"
+    },
+    {
+      "title": "Compare two dates using nested structures.",
+      "code": "#include <stdio.h>\n\nstruct Date { int year, month, day; };\nint earlier(struct Date a, struct Date b) {\n    if (a.year != b.year) return a.year < b.year;\n    if (a.month != b.month) return a.month < b.month;\n    return a.day < b.day;\n}\n\nint main(void) {\n    struct Date a = {2025, 4, 10}, b = {2025, 5, 2};\n    if (earlier(a, b)) puts(\"First date is earlier\");\n    else puts(\"First date is not earlier\");\n    return 0;\n}\n",
+      "output": "First date is earlier"
+    },
+    {
+      "title": "Use an enum field to record a task status.",
+      "code": "#include <stdio.h>\n\nenum Status { PENDING, DONE };\nstruct Task { char name[30]; enum Status status; };\n\nint main(void) {\n    struct Task task = {\"Read notes\", DONE};\n    printf(\"%s: %s\\n\", task.name, task.status == DONE ? \"Done\" : \"Pending\");\n    return 0;\n}\n",
+      "output": "Read notes: Done"
+    },
+    {
+      "title": "Sort product structures by price.",
+      "code": "#include <stdio.h>\n\nstruct Product { char name[20]; int price; };\n\nint main(void) {\n    struct Product p[3] = {{\"Pen\", 20}, {\"Book\", 80}, {\"Bag\", 50}};\n    for (int i = 0; i < 2; ++i)\n        for (int j = 0; j < 2 - i; ++j)\n            if (p[j].price > p[j + 1].price) {\n                struct Product temp = p[j];\n                p[j] = p[j + 1];\n                p[j + 1] = temp;\n            }\n    for (int i = 0; i < 3; ++i) printf(\"%s %d\\n\", p[i].name, p[i].price);\n    return 0;\n}\n",
+      "output": "Pen 20\nBag 50\nBook 80"
+    },
+    {
+      "title": "Use a tagged union to store either a number or a character.",
+      "code": "#include <stdio.h>\n\nenum Kind { NUMBER, LETTER };\nstruct Value { enum Kind kind; union { int number; char letter; } data; };\n\nint main(void) {\n    struct Value v;\n    v.kind = NUMBER;\n    v.data.number = 42;\n    if (v.kind == NUMBER) printf(\"Number = %d\\n\", v.data.number);\n    v.kind = LETTER;\n    v.data.letter = 'A';\n    if (v.kind == LETTER) printf(\"Letter = %c\\n\", v.data.letter);\n    return 0;\n}\n",
+      "output": "Number = 42\nLetter = A"
+    }
+  ],
+  "8": [
+    {
+      "title": "Write three numbers to a file and read them back.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    FILE *fp = fopen(\"numbers.txt\", \"w\");\n    if (!fp) return 1;\n    fprintf(fp, \"10 20 30\\n\");\n    fclose(fp);\n    fp = fopen(\"numbers.txt\", \"r\");\n    if (!fp) return 1;\n    int n;\n    while (fscanf(fp, \"%d\", &n) == 1) printf(\"%d \", n);\n    fclose(fp);\n    putchar('\\n');\n    return 0;\n}\n",
+      "output": "10 20 30 "
+    },
+    {
+      "title": "Count vowels in a text file.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    FILE *fp = fopen(\"vowels.txt\", \"w\");\n    if (!fp) return 1;\n    fputs(\"Hello Nepal\\n\", fp);\n    fclose(fp);\n    fp = fopen(\"vowels.txt\", \"r\");\n    if (!fp) return 1;\n    int ch, count = 0;\n    while ((ch = fgetc(fp)) != EOF) {\n        if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') ++count;\n    }\n    fclose(fp);\n    printf(\"Vowels = %d\\n\", count);\n    return 0;\n}\n",
+      "output": "Vowels = 4"
+    },
+    {
+      "title": "Store and retrieve a binary integer record.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int number = 42, result = 0;\n    FILE *fp = fopen(\"number.bin\", \"wb\");\n    if (!fp) return 1;\n    fwrite(&number, sizeof number, 1, fp);\n    fclose(fp);\n    fp = fopen(\"number.bin\", \"rb\");\n    if (!fp) return 1;\n    fread(&result, sizeof result, 1, fp);\n    fclose(fp);\n    printf(\"Number = %d\\n\", result);\n    return 0;\n}\n",
+      "output": "Number = 42"
+    },
+    {
+      "title": "Combine two text files into a third file.",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    FILE *a = fopen(\"first.txt\", \"w\");\n    FILE *b = fopen(\"second.txt\", \"w\");\n    if (!a || !b) { if (a) fclose(a); if (b) fclose(b); return 1; }\n    fputs(\"Hello\\n\", a); fputs(\"Nepal\\n\", b);\n    fclose(a); fclose(b);\n    a = fopen(\"first.txt\", \"r\"); b = fopen(\"second.txt\", \"r\");\n    FILE *out = fopen(\"combined.txt\", \"w\");\n    if (!a || !b || !out) { if (a) fclose(a); if (b) fclose(b); if (out) fclose(out); return 1; }\n    int ch;\n    while ((ch = fgetc(a)) != EOF) fputc(ch, out);\n    while ((ch = fgetc(b)) != EOF) fputc(ch, out);\n    fclose(a); fclose(b); fclose(out);\n    puts(\"combined.txt created\");\n    return 0;\n}\n",
+      "output": "combined.txt created"
+    },
+    {
+      "title": "Read the second integer from a binary file using fseek().",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    int a[] = {10, 20, 30}, result = 0;\n    FILE *fp = fopen(\"values.bin\", \"wb\");\n    if (!fp) return 1;\n    fwrite(a, sizeof a[0], 3, fp);\n    fclose(fp);\n    fp = fopen(\"values.bin\", \"rb\");\n    if (!fp) return 1;\n    if (fseek(fp, (long)sizeof a[0], SEEK_SET) != 0) { fclose(fp); return 1; }\n    fread(&result, sizeof result, 1, fp);\n    fclose(fp);\n    printf(\"Second value = %d\\n\", result);\n    return 0;\n}\n",
+      "output": "Second value = 20"
+    }
+  ],
+  "9": [
+    {
+      "title": "Draw a line, rectangle and circle.",
+      "code": "#include <graphics.h>\n#include <conio.h>\n\nint main(void) {\n    int gd = DETECT, gm;\n    initgraph(&gd, &gm, \"\");\n    setcolor(WHITE);\n    line(100, 100, 300, 100);\n    setcolor(WHITE);\n    rectangle(100, 150, 300, 250);\n    setcolor(WHITE);\n    circle(200, 350, 50);\n    getch();\n    closegraph();\n    return 0;\n}\n",
+      "setup": "Use a BGI-compatible graphics.h environment. Set the driver path in initgraph if your installation requires it."
+    },
+    {
+      "title": "Draw a house and sun.",
+      "code": "#include <graphics.h>\n#include <conio.h>\n\nint main(void) {\n    int gd = DETECT, gm;\n    initgraph(&gd, &gm, \"\");\n    setcolor(LIGHTGRAY);\n    setfillstyle(SOLID_FILL, LIGHTGRAY);\n    bar(150, 200, 350, 350);\n    setcolor(RED);\n    line(150, 200, 250, 100);\n    setcolor(RED);\n    line(250, 100, 350, 200);\n    setcolor(BROWN);\n    setfillstyle(SOLID_FILL, BROWN);\n    bar(220, 270, 280, 350);\n    setcolor(YELLOW);\n    circle(450, 80, 30);\n    getch();\n    closegraph();\n    return 0;\n}\n",
+      "setup": "Use a BGI-compatible graphics.h environment. Set the driver path in initgraph if your installation requires it."
+    },
+    {
+      "title": "Draw eight concentric circles.",
+      "code": "#include <graphics.h>\n#include <conio.h>\n\nint main(void) {\n    int gd = DETECT, gm;\n    initgraph(&gd, &gm, \"\");\n    setcolor(BLUE);\n    circle(320, 240, 20);\n    setcolor(GREEN);\n    circle(320, 240, 40);\n    setcolor(CYAN);\n    circle(320, 240, 60);\n    setcolor(RED);\n    circle(320, 240, 80);\n    setcolor(MAGENTA);\n    circle(320, 240, 100);\n    setcolor(BROWN);\n    circle(320, 240, 120);\n    setcolor(LIGHTGRAY);\n    circle(320, 240, 140);\n    setcolor(DARKGRAY);\n    circle(320, 240, 160);\n    getch();\n    closegraph();\n    return 0;\n}\n",
+      "setup": "Use a BGI-compatible graphics.h environment. Set the driver path in initgraph if your installation requires it."
+    },
+    {
+      "title": "Draw an ellipse and its horizontal and vertical axes.",
+      "code": "#include <graphics.h>\n#include <conio.h>\n\nint main(void) {\n    int gd = DETECT, gm;\n    initgraph(&gd, &gm, \"\");\n    setcolor(CYAN);\n    ellipse(320, 240, 0, 360, 140, 70);\n    setcolor(WHITE);\n    line(180, 240, 460, 240);\n    setcolor(WHITE);\n    line(320, 170, 320, 310);\n    getch();\n    closegraph();\n    return 0;\n}\n",
+      "setup": "Use a BGI-compatible graphics.h environment. Set the driver path in initgraph if your installation requires it."
+    },
+    {
+      "title": "Draw a filled rectangle.",
+      "code": "#include <graphics.h>\n#include <conio.h>\n\nint main(void) {\n    int gd = DETECT, gm;\n    initgraph(&gd, &gm, \"\");\n    setcolor(GREEN);\n    setfillstyle(SOLID_FILL, GREEN);\n    bar(180, 140, 460, 340);\n    setcolor(WHITE);\n    rectangle(180, 140, 460, 340);\n    getch();\n    closegraph();\n    return 0;\n}\n",
+      "setup": "Use a BGI-compatible graphics.h environment. Set the driver path in initgraph if your installation requires it."
+    },
+    {
+      "title": "Draw a triangle using three lines.",
+      "code": "#include <graphics.h>\n#include <conio.h>\n\nint main(void) {\n    int gd = DETECT, gm;\n    initgraph(&gd, &gm, \"\");\n    setcolor(YELLOW);\n    line(320, 100, 180, 360);\n    setcolor(YELLOW);\n    line(180, 360, 460, 360);\n    setcolor(YELLOW);\n    line(460, 360, 320, 100);\n    getch();\n    closegraph();\n    return 0;\n}\n",
+      "setup": "Use a BGI-compatible graphics.h environment. Set the driver path in initgraph if your installation requires it."
+    },
+    {
+      "title": "Draw a bar chart with three values.",
+      "code": "#include <graphics.h>\n#include <conio.h>\n\nint main(void) {\n    int gd = DETECT, gm;\n    initgraph(&gd, &gm, \"\");\n    setcolor(GREEN);\n    setfillstyle(SOLID_FILL, GREEN);\n    bar(160, 240, 220, 360);\n    setcolor(CYAN);\n    setfillstyle(SOLID_FILL, CYAN);\n    bar(280, 160, 340, 360);\n    setcolor(YELLOW);\n    setfillstyle(SOLID_FILL, YELLOW);\n    bar(400, 200, 460, 360);\n    setcolor(WHITE);\n    line(130, 360, 500, 360);\n    getch();\n    closegraph();\n    return 0;\n}\n",
+      "setup": "Use a BGI-compatible graphics.h environment. Set the driver path in initgraph if your installation requires it."
+    },
+    {
+      "title": "Draw a grid using horizontal and vertical lines.",
+      "code": "#include <graphics.h>\n#include <conio.h>\n\nint main(void) {\n    int gd = DETECT, gm;\n    initgraph(&gd, &gm, \"\");\n    setcolor(LIGHTGRAY);\n    line(200, 120, 200, 360);\n    setcolor(LIGHTGRAY);\n    line(260, 120, 260, 360);\n    setcolor(LIGHTGRAY);\n    line(320, 120, 320, 360);\n    setcolor(LIGHTGRAY);\n    line(380, 120, 380, 360);\n    setcolor(LIGHTGRAY);\n    line(440, 120, 440, 360);\n    setcolor(LIGHTGRAY);\n    line(200, 120, 440, 120);\n    setcolor(LIGHTGRAY);\n    line(200, 180, 440, 180);\n    setcolor(LIGHTGRAY);\n    line(200, 240, 440, 240);\n    setcolor(LIGHTGRAY);\n    line(200, 300, 440, 300);\n    setcolor(LIGHTGRAY);\n    line(200, 360, 440, 360);\n    getch();\n    closegraph();\n    return 0;\n}\n",
+      "setup": "Use a BGI-compatible graphics.h environment. Set the driver path in initgraph if your installation requires it."
+    },
+    {
+      "title": "Draw a clock face showing three o'clock.",
+      "code": "#include <graphics.h>\n#include <conio.h>\n\nint main(void) {\n    int gd = DETECT, gm;\n    initgraph(&gd, &gm, \"\");\n    setcolor(WHITE);\n    circle(320, 240, 120);\n    setcolor(YELLOW);\n    line(320, 240, 410, 240);\n    setcolor(CYAN);\n    line(320, 240, 320, 140);\n    getch();\n    closegraph();\n    return 0;\n}\n",
+      "setup": "Use a BGI-compatible graphics.h environment. Set the driver path in initgraph if your installation requires it."
+    },
+    {
+      "title": "Draw a target with alternating filled circles.",
+      "code": "#include <graphics.h>\n#include <conio.h>\n\nint main(void) {\n    int gd = DETECT, gm;\n    initgraph(&gd, &gm, \"\");\n    setcolor(RED);\n    setfillstyle(SOLID_FILL, RED);\n    fillellipse(320, 240, 140, 140);\n    setcolor(WHITE);\n    setfillstyle(SOLID_FILL, WHITE);\n    fillellipse(320, 240, 105, 105);\n    setcolor(RED);\n    setfillstyle(SOLID_FILL, RED);\n    fillellipse(320, 240, 70, 70);\n    setcolor(WHITE);\n    setfillstyle(SOLID_FILL, WHITE);\n    fillellipse(320, 240, 35, 35);\n    getch();\n    closegraph();\n    return 0;\n}\n",
+      "setup": "Use a BGI-compatible graphics.h environment. Set the driver path in initgraph if your installation requires it."
+    }
+  ],
+  "10": [
+    {
+      "title": "Add a student record to an array.",
+      "code": "#include <stdio.h>\n\nstruct Student { int roll; char name[30]; int marks; };\n\nint main(void) {\n    struct Student s[2] = {{101, \"Asha\", 88}};\n    int count = 1;\n    s[count++] = (struct Student){102, \"Ram\", 76};\n    for (int i = 0; i < count; ++i)\n        printf(\"%d %s %d\\n\", s[i].roll, s[i].name, s[i].marks);\n    return 0;\n}\n",
+      "output": "101 Asha 88\n102 Ram 76"
+    },
+    {
+      "title": "Display all student records using a function.",
+      "code": "#include <stdio.h>\n\nstruct Student { int roll; char name[30]; int marks; };\nvoid display(const struct Student s[], int n) {\n    for (int i = 0; i < n; ++i)\n        printf(\"%d %s %d\\n\", s[i].roll, s[i].name, s[i].marks);\n}\n\nint main(void) {\n    struct Student s[3] = {{101, \"Asha\", 88}, {102, \"Ram\", 76}, {103, \"Mina\", 92}};\n    display(s, 3);\n    return 0;\n}\n",
+      "output": "101 Asha 88\n102 Ram 76\n103 Mina 92"
+    },
+    {
+      "title": "Search for a student by roll number.",
+      "code": "#include <stdio.h>\n\nstruct Student { int roll; char name[30]; int marks; };\nint find(const struct Student s[], int n, int roll) {\n    for (int i = 0; i < n; ++i)\n        if (s[i].roll == roll) return i;\n    return -1;\n}\n\nint main(void) {\n    struct Student s[3] = {{101, \"Asha\", 88}, {102, \"Ram\", 76}, {103, \"Mina\", 92}};\n    int index = find(s, 3, 102);\n    if (index >= 0) printf(\"Found %s\\n\", s[index].name);\n    else puts(\"Not found\");\n    return 0;\n}\n",
+      "output": "Found Ram"
+    },
+    {
+      "title": "Update a student's marks by roll number.",
+      "code": "#include <stdio.h>\n\nstruct Student { int roll; char name[30]; int marks; };\n\nint main(void) {\n    struct Student s[3] = {{101, \"Asha\", 88}, {102, \"Ram\", 76}, {103, \"Mina\", 92}};\n    for (int i = 0; i < 3; ++i)\n        if (s[i].roll == 102) s[i].marks = 82;\n    printf(\"Ram marks = %d\\n\", s[1].marks);\n    return 0;\n}\n",
+      "output": "Ram marks = 82"
+    },
+    {
+      "title": "Delete a student record by shifting the remaining records.",
+      "code": "#include <stdio.h>\n\nstruct Student { int roll; char name[30]; int marks; };\n\nint main(void) {\n    struct Student s[3] = {{101, \"Asha\", 88}, {102, \"Ram\", 76}, {103, \"Mina\", 92}};\n    int count = 3;\n    for (int i = 0; i < count; ++i) {\n        if (s[i].roll == 102) {\n            for (int j = i; j < count - 1; ++j) s[j] = s[j + 1];\n            --count;\n            break;\n        }\n    }\n    for (int i = 0; i < count; ++i) printf(\"%d %s\\n\", s[i].roll, s[i].name);\n    return 0;\n}\n",
+      "output": "101 Asha\n103 Mina"
+    },
+    {
+      "title": "Find the student with the highest marks.",
+      "code": "#include <stdio.h>\n\nstruct Student { int roll; char name[30]; int marks; };\n\nint main(void) {\n    struct Student s[3] = {{101, \"Asha\", 88}, {102, \"Ram\", 76}, {103, \"Mina\", 92}};\n    int best = 0;\n    for (int i = 1; i < 3; ++i)\n        if (s[i].marks > s[best].marks) best = i;\n    printf(\"%s: %d\\n\", s[best].name, s[best].marks);\n    return 0;\n}\n",
+      "output": "Mina: 92"
+    },
+    {
+      "title": "Calculate average marks for the student records.",
+      "code": "#include <stdio.h>\n\nstruct Student { int roll; char name[30]; int marks; };\n\nint main(void) {\n    struct Student s[3] = {{101, \"Asha\", 88}, {102, \"Ram\", 76}, {103, \"Mina\", 92}};\n    int total = 0;\n    for (int i = 0; i < 3; ++i) total += s[i].marks;\n    printf(\"Average = %.2f\\n\", total / 3.0);\n    return 0;\n}\n",
+      "output": "Average = 85.33"
+    },
+    {
+      "title": "Save a student record to a text file.",
+      "code": "#include <stdio.h>\n\nstruct Student { int roll; char name[30]; int marks; };\n\nint main(void) {\n    struct Student s = {101, \"Asha\", 88};\n    FILE *fp = fopen(\"student.txt\", \"w\");\n    if (!fp) return 1;\n    fprintf(fp, \"%d %s %d\\n\", s.roll, s.name, s.marks);\n    fclose(fp);\n    puts(\"Record saved\");\n    return 0;\n}\n",
+      "output": "Record saved"
+    },
+    {
+      "title": "Load a student record from a text file.",
+      "code": "#include <stdio.h>\n\nstruct Student { int roll; char name[30]; int marks; };\n\nint main(void) {\n    struct Student s = {101, \"Asha\", 88}, loaded;\n    FILE *fp = fopen(\"student.txt\", \"w\");\n    if (!fp) return 1;\n    fprintf(fp, \"%d %s %d\\n\", s.roll, s.name, s.marks);\n    fclose(fp);\n    fp = fopen(\"student.txt\", \"r\");\n    if (!fp) return 1;\n    if (fscanf(fp, \"%d %29s %d\", &loaded.roll, loaded.name, &loaded.marks) != 3) {\n        fclose(fp); return 1;\n    }\n    fclose(fp);\n    printf(\"%d %s %d\\n\", loaded.roll, loaded.name, loaded.marks);\n    return 0;\n}\n",
+      "output": "101 Asha 88"
+    }
+  ]
+}
