@@ -63,7 +63,7 @@ export default async function Lab({ params }: Props) {
       )}
       <LabNavigator titles={l.questions.map((q) => q.title)}>
       {l.questions.map((q, i) => {
-        const legacy = l.number === 4 && i === 12;
+        const legacy = l.slug === "input-output" && i === 12;
         return (
           <section className="lab-program" key={i} id={"q" + (i + 1)}>
             <div>

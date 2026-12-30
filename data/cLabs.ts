@@ -1,5 +1,5 @@
 import exercises from "./cLabExercises.json";
-import lab3Exercises from "./cLab3Exercises.json";
+import lab4Exercises from "./cLab4Exercises.json";
 
 type Exercise = {
   category?: string;
@@ -23,16 +23,16 @@ const chapters = [
     "Use if, else, nested conditions, the conditional operator and switch to decide which path runs for a given input.",
   ],
   [
+    "loops",
+    "Loops and jump statements",
+    2,
+    "Practise for, while and do-while loops. Trace the counter through number problems, nested patterns and early exits with break and continue.",
+  ],
+  [
     "arrays-input-output",
     "Arrays and Input/Output Functions",
     3,
     "Solve five array programs and five input/output programs. Practise formatted I/O with scanf and printf, and unformatted I/O with character and line functions.",
-  ],
-  [
-    "input-output",
-    "Input and output",
-    2,
-    "Read characters, lines and numbers. Compare formatted output, field widths, escape sequences and the return values of standard I/O functions.",
   ],
   [
     "functions",
@@ -71,13 +71,18 @@ const chapters = [
     "Combine structures, functions and file handling in a menu-driven program. Add a record, list saved students and search by roll number. Start in an empty folder and use names without commas.",
   ],
   [
-    "loops",
-    "Loops and jump statements",
+    "input-output",
+    "Input and output",
     2,
-    "Practise for, while and do-while loops. Trace the counter through number problems, nested patterns and early exits with break and continue.",
+    "Read characters, lines and numbers. Compare formatted output, field widths, escape sequences and the return values of standard I/O functions.",
   ],
 ] as const;
 export const cLabPath = "/notes/c-labs";
+// Keep the original exercise sets aligned with the reordered lab titles.
+const orderedExercises: Exercise[][] = [
+  exercises[0], exercises[1], exercises[2], lab4Exercises,
+  ...exercises.slice(4), exercises[3],
+];
 export const cLabs = chapters.map(([slug, title, unit, summary], index) => ({
   number: index + 1,
   slug,
@@ -85,7 +90,7 @@ export const cLabs = chapters.map(([slug, title, unit, summary], index) => ({
   unit,
   summary,
   path: cLabPath + "/" + slug,
-  questions: (index === 2 ? lab3Exercises : exercises[index === 10 ? 2 : index]) as Exercise[],
+  questions: orderedExercises[index],
 }));
 export const programCount = cLabs.reduce(
   (sum, lab) => sum + lab.questions.length,
