@@ -72,11 +72,12 @@
   }
 }
 
-.lab-trace {
-  margin-top: 20px;
-  padding: 16px 20px;
+.lab-introduction {
+  margin: 24px 0;
+  padding: 18px 20px;
   border: 1px solid var(--line);
   border-radius: 12px;
 }
-.lab-trace ol { padding-left: 1.5rem; }
-.lab-trace li { margin-block: 0.4rem; line-height: 1.55; }
+.lab-introduction h2 { margin: 12px 0; }
+.lab-introduction ol { padding-left: 1.5rem; }
+.lab-introduction li { margin-block: 0.4rem; line-height: 1.55; }

@@ -1,7 +1,6 @@
 import exercises from "./cLabExercises.json";
 import lab4Exercises from "./cLab4Exercises.json";
 import extra from "./cLabExtra.json";
-import traces from "./cLabTraces.json";
 import descriptions from "./cLabDescriptions.json";
 
 type Exercise = {
@@ -11,7 +10,6 @@ type Exercise = {
   input?: string;
   setup?: string;
   output?: string;
-  trace?: string[];
 };
 const chapters = [
   [
@@ -112,7 +110,6 @@ export const cLabs = chapters.map(([slug, title, unit, summary], index) => ({
   questions: orderedExercises[index].map((q, i) => ({
     ...q,
     ...descriptions[index][i],
-    trace: traces[String(index + 1) as keyof typeof traces][i],
   })),
 }));
 export const programCount = cLabs.reduce(

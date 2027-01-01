@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { bcaUnits, labs } from "@/data/bcaC";
-import { bcaLabTraces } from "@/data/bcaLabTraces";
 import { bcaLabDescriptions } from "@/data/bcaLabDescriptions";
+import { bcaChapterIntroductions } from "@/data/cLabIntroductions";
 import CPractice from "../../../[course]/CPractice";
 import "../../../[course]/c-course.css";
 import { notesMetadata } from "../../../metadata";
@@ -35,15 +35,16 @@ export default async function Lab({ params }: Props) {
     <section className="concept">
       <p className="eyebrow">Title</p>
       <h2>{bcaLabDescriptions[u.number - 1].title}</h2>
-      <h3>Objective</h3><p>{bcaLabDescriptions[u.number - 1].objective}</p>
-      <h3>Theory</h3><p>{bcaLabDescriptions[u.number - 1].theory}</p>
+      <h3>Objectives</h3>
+      <ol>{bcaChapterIntroductions[u.number - 1].objectives.map((item) => <li key={item}>{item}</li>)}</ol>
+      <h3>Theory</h3>
+      <p>Dear students, write about the following topics in your lab notebook.</p>
+      <ol>{bcaChapterIntroductions[u.number - 1].theoryTopics.map((item) => <li key={item}>{item}</li>)}</ol>
       <h3>Program</h3>
       <CPractice code={lab.code} input={"input" in lab ? lab.input : undefined} />
       {"input" in lab && <p>Sample input <code>{lab.input}</code></p>}
       {u.number === 6 && <p>Save <code>30 280</code> in <code>coords.txt</code>. Compile as <code>main</code>, then run <code>./main coords.txt &gt; ball.svg</code> and open ball.svg in a browser.</p>}
       <h3>Sample output</h3><pre className="c-result">{lab.output}</pre>
-      <h3>Step-by-step trace</h3>
-      <ol>{bcaLabTraces[u.number - 1].map((step, i) => <li key={i}>{step}</li>)}</ol>
     </section>
     <p><Link href={chapter}>← Chapter notes</Link></p>
   </>;

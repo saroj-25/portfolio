@@ -2,6 +2,7 @@ import RelatedStudy from "@/app/notes/RelatedStudy";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cLabs } from "@/data/cLabs";
+import { cLabIntroductions } from "@/data/cLabIntroductions";
 import { notesMetadata } from "../../metadata";
 import CPractice from "../../[course]/CPractice";
 import { Resource } from "../../[course]/resources";
@@ -54,6 +55,13 @@ export default async function Lab({ params }: Props) {
         </p>
 
       </header>
+      <section className="lab-introduction" aria-label="Lab objectives and theory">
+        <h2>Objectives</h2>
+        <ol>{cLabIntroductions[l.number - 1].objectives.map((item) => <li key={item}>{item}</li>)}</ol>
+        <h2>Theory</h2>
+        <p>Dear students, write about the following topics in your lab notebook.</p>
+        <ol>{cLabIntroductions[l.number - 1].theoryTopics.map((item) => <li key={item}>{item}</li>)}</ol>
+      </section>
       {l.number !== 9 && (
         <p className="note-reader-help">
           Save one program at a time as main.c. Compile standard examples with{" "}
@@ -77,10 +85,6 @@ export default async function Lab({ params }: Props) {
             {q.category && <p className="eyebrow">{q.category}</p>}
             <p className="eyebrow">Title</p>
             <h2>{q.title}</h2>
-            <h3>Objective</h3>
-            <p>{q.objective}</p>
-            <h3>Theory</h3>
-            <p>{q.theory}</p>
             {q.setup && <p>{q.setup}</p>}
             {legacy && (
               <p>
@@ -97,11 +101,6 @@ export default async function Lab({ params }: Props) {
             ) : (
               <pre className="c-result">{q.output}</pre>
             )}
-            <section className="lab-trace" aria-label="Step-by-step trace">
-              <h3>Step-by-step trace</h3>
-              <p>{q.input ? "Follow the sample input shown above." : "Follow the values in the program."}</p>
-              <ol>{q.trace.map((step, j) => <li key={j}>{step}</li>)}</ol>
-            </section>
           </section>
         );
       })}
