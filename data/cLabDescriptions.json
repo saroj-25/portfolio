@@ -1,0 +1,464 @@
+[
+  [
+    {
+      "objective": "To implement a C program to print a greeting.",
+      "theory": "printf() displays formatted text on the screen. Execution begins at main()."
+    },
+    {
+      "objective": "To implement a C program to compare the sizes of basic data types.",
+      "theory": "The sizeof operator gives the size of a type or object in bytes. Its result is printed using %zu."
+    },
+    {
+      "objective": "To implement a C program to demonstrate arithmetic and relational operators.",
+      "theory": "Arithmetic operators calculate values, while relational operators compare them. A comparison produces 1 for true or 0 for false."
+    },
+    {
+      "objective": "To implement a C program to calculate an average using explicit type casting.",
+      "theory": "Integer division discards the fractional part. Casting an operand to a floating-point type preserves it."
+    },
+    {
+      "objective": "To implement a C program to convert Celsius to Fahrenheit.",
+      "theory": "The conversion formula is F = C × 9/5 + 32. Floating-point arithmetic preserves fractional temperatures."
+    },
+    {
+      "objective": "To implement a C program to calculate the area of a rectangle.",
+      "theory": "The area of a rectangle is its length multiplied by its width."
+    },
+    {
+      "objective": "To implement a C program to convert minutes into hours and minutes.",
+      "theory": "Integer division by 60 gives whole hours. The remainder operator gives the minutes left over."
+    },
+    {
+      "objective": "To implement a C program to calculate simple interest.",
+      "theory": "Simple interest is principal × rate × time / 100. Floating-point variables allow decimal inputs."
+    },
+    {
+      "objective": "To implement a C program to calculate the mean of two numbers.",
+      "theory": "The mean is the sum of the values divided by 2.0. A floating-point divisor prevents truncation."
+    },
+    {
+      "objective": "To implement a C program to display the integer code of a character.",
+      "theory": "A char stores a code from the execution character set. Converting it to int allows its numeric value to be displayed."
+    }
+  ],
+  [
+    {
+      "objective": "To implement a C program to check whether a number is negative or non-negative.",
+      "theory": "An if-else statement selects one of two paths based on comparison with zero."
+    },
+    {
+      "objective": "To implement a C program to check voting eligibility by age.",
+      "theory": "A relational expression tests whether the age is at least 18. The if-else statement selects the corresponding result."
+    },
+    {
+      "objective": "To implement a C program to find the larger of two numbers.",
+      "theory": "The greater-than operator compares two values. An if-else statement selects the larger value and can handle equality."
+    },
+    {
+      "objective": "To implement a C program to check divisibility by five.",
+      "theory": "The remainder operator % gives the remainder after integer division. A number is divisible by 5 when its remainder is zero."
+    },
+    {
+      "objective": "To implement a C program to identify uppercase and lowercase letters.",
+      "theory": "Character values can be compared with ranges such as 'A' to 'Z'. Conditions select the matching range."
+    },
+    {
+      "objective": "To implement a C program to assign a grade from a percentage.",
+      "theory": "An else-if ladder checks conditions in order. The first matching range determines the grade."
+    },
+    {
+      "objective": "To implement a C program to classify a character.",
+      "theory": "Range comparisons identify uppercase letters, lowercase letters and digits. An else branch handles other characters."
+    },
+    {
+      "objective": "To implement a C program to calculate an electricity bill from units consumed.",
+      "theory": "An else-if ladder can apply a tariff based on the number of units. The ranges must be checked in the correct order."
+    },
+    {
+      "objective": "To implement a C program to find the largest of three distinct numbers.",
+      "theory": "An else-if ladder compares each number with the other two. Logical AND requires both comparisons to be true."
+    },
+    {
+      "objective": "To implement a C program to classify body mass index.",
+      "theory": "BMI is weight in kilograms divided by height in metres squared. Conditions classify the result into the ranges used in the example."
+    }
+  ],
+  [
+    {
+      "objective": "To implement a C program to find the sum of the first N natural numbers.",
+      "theory": "A for loop repeats from 1 to N. An accumulator adds the counter value at each iteration."
+    },
+    {
+      "objective": "To implement a C program to print a multiplication table.",
+      "theory": "A loop increases the multiplier on each iteration. Multiplying it by the input number produces each entry."
+    },
+    {
+      "objective": "To implement a C program to find the factorial of a number.",
+      "theory": "The factorial of a non-negative integer is the product of the integers from 1 to that number. The product starts at 1, including for 0!."
+    },
+    {
+      "objective": "To implement a C program to print even numbers from 1 to N.",
+      "theory": "A loop visits the integers in the range. A number is even when its remainder after division by 2 is zero."
+    },
+    {
+      "objective": "To implement a C program to calculate a power using repeated multiplication.",
+      "theory": "For a non-negative integer exponent, repeated multiplication computes the power. The result starts at 1."
+    },
+    {
+      "objective": "To implement a C program to count the digits in an integer.",
+      "theory": "Integer division by 10 removes the last digit. Counting the steps gives the digit count, with zero treated as one digit."
+    },
+    {
+      "objective": "To implement a C program to reverse an integer.",
+      "theory": "The remainder after division by 10 gives the last digit. Multiply the reversed value by 10 and add that digit."
+    },
+    {
+      "objective": "To implement a C program to check whether a number is a palindrome.",
+      "theory": "A numeric palindrome reads the same forward and backward. Reverse the digits and compare the result with the original."
+    },
+    {
+      "objective": "To implement a C program to find the sum of the digits of a number.",
+      "theory": "Use % 10 to extract the last digit and / 10 to remove it. A loop adds each digit to a running sum."
+    },
+    {
+      "objective": "To implement a C program to find the greatest common divisor using Euclid's algorithm.",
+      "theory": "Euclid's algorithm replaces the pair with the second number and the remainder. When the remainder is zero, the remaining nonzero value is the GCD."
+    }
+  ],
+  [
+    {
+      "objective": "To implement a C program to calculate the sum and average of five array elements.",
+      "theory": "An array stores elements of the same type in contiguous memory. A loop accesses indices 0 through 4 and adds their values before calculating the average."
+    },
+    {
+      "objective": "To implement a C program to find the smallest and largest array elements.",
+      "theory": "Start the minimum and maximum with the first element. Compare each remaining element with both values and update them when needed."
+    },
+    {
+      "objective": "To implement a C program to display an array in reverse order.",
+      "theory": "The last index of an array of size N is N−1. A loop can visit the indices from the last element back to zero."
+    },
+    {
+      "objective": "To implement a C program to sort an array using bubble sort.",
+      "theory": "Bubble sort compares adjacent elements and swaps them when they are out of order. Repeated passes move larger values toward the end."
+    },
+    {
+      "objective": "To implement a C program to transpose a two-dimensional matrix.",
+      "theory": "The transpose exchanges rows and columns. An element at row i and column j appears at row j and column i."
+    },
+    {
+      "objective": "To implement a C program to read and print two integers using formatted I/O.",
+      "theory": "Formatted input and output use format specifiers. The %d specifier reads or prints an int, and scanf() needs the variable's address."
+    },
+    {
+      "objective": "To implement a C program to calculate a circle's area using formatted I/O.",
+      "theory": "The area of a circle is πr². The %f conversion reads a float with scanf(), while %.2f prints two decimal places."
+    },
+    {
+      "objective": "To implement a C program to read and display a student record using formatted I/O.",
+      "theory": "A format string can contain several conversions. Use %d for integers and %c for a character, taking care to skip pending whitespace before reading the grade."
+    },
+    {
+      "objective": "To implement a C program to read and display a character using unformatted I/O.",
+      "theory": "getchar() reads one character from standard input and putchar() writes one character. Neither needs a format specifier."
+    },
+    {
+      "objective": "To implement a C program to read and display a full name using line I/O.",
+      "theory": "fgets() reads a line up to the buffer limit and can include spaces. puts() displays the string and adds a newline."
+    }
+  ],
+  [
+    {
+      "objective": "To implement a C program to check whether a number is prime or composite.",
+      "theory": "A prime number has exactly two positive divisors. A function can test possible divisors and return the result to main()."
+    },
+    {
+      "objective": "To implement a C program to find the maximum of three numbers using a function.",
+      "theory": "A function can receive values through parameters and return the largest. Comparisons determine which value is returned."
+    },
+    {
+      "objective": "To implement a C program to calculate the area and perimeter of a circle using functions.",
+      "theory": "The area is πr² and the perimeter is 2πr. Separate functions can calculate each result."
+    },
+    {
+      "objective": "To implement a C program to check a leap year using a function.",
+      "theory": "A Gregorian leap year is divisible by 4, except century years must also be divisible by 400. A function can return the result of these tests."
+    },
+    {
+      "objective": "To implement a C program to reverse an integer using a function.",
+      "theory": "A function can extract digits using % 10 and remove them using / 10. It builds the reversed number and returns it."
+    },
+    {
+      "objective": "To implement a C program to demonstrate a function with no arguments and no return value.",
+      "theory": "A void function can perform an action without returning a value. A void parameter list indicates that it takes no arguments."
+    },
+    {
+      "objective": "To implement a C program to demonstrate a function with arguments and no return value.",
+      "theory": "Parameters receive values passed by the caller. A void function can display a result without returning it."
+    },
+    {
+      "objective": "To implement a C program to demonstrate a function with no arguments and a return value.",
+      "theory": "A function can obtain or calculate a value internally and return it to the caller. A void parameter list means no arguments are passed."
+    },
+    {
+      "objective": "To implement a C program to demonstrate a function with arguments and a return value.",
+      "theory": "A function receives inputs as parameters and uses return to send a result back. The caller can store the result."
+    },
+    {
+      "objective": "To implement a C program to convert temperature using different function categories.",
+      "theory": "Functions can be classified by whether they accept arguments and return a value. The four combinations show different ways to pass data between functions."
+    }
+  ],
+  [
+    {
+      "objective": "To implement a C program to modify a variable through a pointer.",
+      "theory": "A pointer stores an address. The address-of operator & obtains a variable's address, and * accesses the value at that address."
+    },
+    {
+      "objective": "To implement a C program to traverse an array using pointers.",
+      "theory": "An array expression usually converts to a pointer to its first element. Advancing the pointer visits successive elements."
+    },
+    {
+      "objective": "To implement a C program to sum array elements using pointers.",
+      "theory": "A pointer can visit each array element. Dereferencing it gives the value to add to the running sum."
+    },
+    {
+      "objective": "To implement a C program to call arithmetic functions through a function pointer.",
+      "theory": "A function pointer stores the address of a function with a compatible type. Calling it runs the selected function."
+    },
+    {
+      "objective": "To implement a C program to allocate and release an integer array.",
+      "theory": "malloc() reserves a block of memory and returns a pointer or NULL on failure. Use free() when the block is no longer needed."
+    },
+    {
+      "objective": "To implement a C program to swap two integers using pointers.",
+      "theory": "C passes arguments by value. Passing addresses lets a function change the original variables through pointer parameters."
+    },
+    {
+      "objective": "To implement a C program to find the largest array element using a pointer.",
+      "theory": "Start with the first element as the largest. Advance a pointer through the remaining elements and compare their values."
+    },
+    {
+      "objective": "To implement a C program to count string characters using a pointer.",
+      "theory": "A C string ends with the null character. Move a pointer until it reaches that terminator and count the characters visited."
+    },
+    {
+      "objective": "To implement a C program to allocate and sum integers using calloc().",
+      "theory": "calloc() allocates space for a given number of elements and initializes the bytes to zero. Check the returned pointer before using the memory."
+    },
+    {
+      "objective": "To implement a C program to resize a dynamically allocated array.",
+      "theory": "realloc() can move an allocation to a new location. Store its result in a temporary pointer so the original remains available if resizing fails."
+    }
+  ],
+  [
+    {
+      "objective": "To implement a C program to store book details and calculate prices using structures.",
+      "theory": "A structure groups related fields under one type. An array of book structures can hold several records for calculating total and average price."
+    },
+    {
+      "objective": "To implement a C program to store student details with a nested date structure.",
+      "theory": "A structure can contain another structure as a member. A date of birth can be stored as day, month and year within a student record."
+    },
+    {
+      "objective": "To implement a C program to find the employee with the maximum salary.",
+      "theory": "An array of structures holds employee records. Compare salary members while keeping track of the record with the highest value."
+    },
+    {
+      "objective": "To implement a C program to update a book record using a structure pointer.",
+      "theory": "The -> operator accesses a structure member through a pointer. Passing the record's address allows a function to update the original record."
+    },
+    {
+      "objective": "To implement a C program to demonstrate shared storage in a union.",
+      "theory": "Union members share the same storage. Writing one member can change the representation seen through another member, so normally read the member most recently written."
+    },
+    {
+      "objective": "To implement a C program to calculate a product's total cost using a structure.",
+      "theory": "A product structure can group its price and quantity. Multiplying them gives the total cost."
+    },
+    {
+      "objective": "To implement a C program to compare two dates using nested structures.",
+      "theory": "Compare years first, then months and days when the earlier fields match. This gives chronological ordering for valid dates."
+    },
+    {
+      "objective": "To implement a C program to store a task status using an enumeration.",
+      "theory": "An enum defines named integer constants. A structure can use an enum member to represent a task's status."
+    },
+    {
+      "objective": "To implement a C program to sort product records by price.",
+      "theory": "An array of structures can be sorted by comparing a member such as price. Swapping whole structures keeps each product's fields together."
+    },
+    {
+      "objective": "To implement a C program to store a number or character using a tagged union.",
+      "theory": "A tagged union pairs a union with a field identifying the active member. Check the tag before reading the corresponding value."
+    }
+  ],
+  [
+    {
+      "objective": "To implement a C program to separate odd and even numbers into files.",
+      "theory": "fopen() opens a file in a specified mode. Use the remainder after division by 2 to choose the destination, then close and read the files."
+    },
+    {
+      "objective": "To implement a C program to store and display student records in a text file.",
+      "theory": "Formatted file I/O uses fprintf() to write values and fscanf() to read them. The format must match the way the records were written."
+    },
+    {
+      "objective": "To implement a C program to copy text from one file to another.",
+      "theory": "fgetc() reads one character at a time and returns an int so EOF can be detected. fputc() writes each character to the destination."
+    },
+    {
+      "objective": "To implement a C program to count characters, words and lines in a file.",
+      "theory": "Read characters until EOF and count newlines for lines. Detect transitions from whitespace to a non-whitespace character to count words."
+    },
+    {
+      "objective": "To implement a C program to append text to an existing file.",
+      "theory": "Opening a file in append mode writes new data at the end. Close it after writing and reopen it for reading to display the updated content."
+    },
+    {
+      "objective": "To implement a C program to write and read three numbers in a file.",
+      "theory": "fprintf() writes numbers as text using format specifiers. fscanf() converts matching text back into numeric values."
+    },
+    {
+      "objective": "To implement a C program to count vowels in a text file.",
+      "theory": "Read each character from the file and test whether it is a vowel. Count matching characters until EOF."
+    },
+    {
+      "objective": "To implement a C program to store and retrieve a binary integer.",
+      "theory": "fwrite() and fread() transfer blocks of bytes. Check the number of items transferred and use binary modes for binary files."
+    },
+    {
+      "objective": "To implement a C program to combine two text files into a third file.",
+      "theory": "Read each source in order and write its characters to the destination. Check that each file opens successfully before using it."
+    },
+    {
+      "objective": "To implement a C program to read the second integer using fseek().",
+      "theory": "fseek() changes the file position. In a binary file of consecutive int values, an offset of sizeof(int) from the start selects the second value."
+    }
+  ],
+  [
+    {
+      "objective": "To implement a C program to draw a line, rectangle and circle.",
+      "theory": "BGI graphics provides drawing functions using screen coordinates. The origin is normally at the top left, with y increasing downward."
+    },
+    {
+      "objective": "To implement a C program to draw a house and sun.",
+      "theory": "Lines and rectangles can form the walls and roof of a house. A circle represents the sun using its centre and radius."
+    },
+    {
+      "objective": "To implement a C program to draw concentric circles.",
+      "theory": "Concentric circles share a centre and have different radii. A loop can increase the radius for each drawing call."
+    },
+    {
+      "objective": "To implement a C program to draw an ellipse and its axes.",
+      "theory": "An ellipse has horizontal and vertical radii. Lines through its centre show the two axes."
+    },
+    {
+      "objective": "To implement a C program to draw a filled rectangle.",
+      "theory": "A fill style controls the pattern and colour used by a filled shape. A bar or another filled rectangle function covers the specified screen area."
+    },
+    {
+      "objective": "To implement a C program to draw a triangle using lines.",
+      "theory": "Three line segments connect three points to form a triangle. Each segment joins one vertex to the next."
+    },
+    {
+      "objective": "To implement a C program to draw a bar chart.",
+      "theory": "A bar chart represents values using rectangles of different heights. A scale converts each value into a height in screen coordinates."
+    },
+    {
+      "objective": "To implement a C program to draw a grid using loops.",
+      "theory": "Horizontal and vertical lines form a grid. Loops change the coordinate by a fixed spacing for each line."
+    },
+    {
+      "objective": "To implement a C program to draw a clock face showing three o'clock.",
+      "theory": "A circle forms the clock face. Lines from its centre represent the hour and minute hands at the chosen time."
+    },
+    {
+      "objective": "To implement a C program to draw a target with alternating colours.",
+      "theory": "Filled circles drawn from largest to smallest form a target. Alternating fill colours make the rings visible."
+    }
+  ],
+  [
+    {
+      "objective": "To implement a menu-driven student record system in C.",
+      "theory": "A structure groups a student's roll number, name and marks. Menu choices call operations that add, display or search records stored in a file."
+    },
+    {
+      "objective": "To implement a C program to add a student record to an array.",
+      "theory": "An array of structures stores multiple records. Insert at the next free index after checking the array capacity."
+    },
+    {
+      "objective": "To implement a C program to display student records using a function.",
+      "theory": "A function can receive an array and its current record count. A loop displays each structure's fields."
+    },
+    {
+      "objective": "To implement a C program to search for a student by roll number.",
+      "theory": "Linear search checks records one at a time. Compare each roll number with the requested value and report a match if found."
+    },
+    {
+      "objective": "To implement a C program to update a student's marks by roll number.",
+      "theory": "Find the record with the matching roll number and assign the new marks to its member. Handle the case where no record matches."
+    },
+    {
+      "objective": "To implement a C program to delete a student record from an array.",
+      "theory": "After locating the record, shift later elements one position to the left. Decrease the record count to exclude the old last element."
+    },
+    {
+      "objective": "To implement a C program to find the student with the highest marks.",
+      "theory": "Keep the index of the highest mark found so far. Compare the remaining records and display the record at the final index."
+    },
+    {
+      "objective": "To implement a C program to calculate average student marks.",
+      "theory": "Add the marks from each record and divide by the number of students using floating-point division. An empty collection has no average."
+    },
+    {
+      "objective": "To implement a C program to save a student record to a text file.",
+      "theory": "fprintf() writes formatted fields to an open file. Choose the file mode carefully because write mode replaces existing contents."
+    },
+    {
+      "objective": "To implement a C program to load a student record from a text file.",
+      "theory": "fscanf() reads fields according to a format string. Check its return value to confirm that all expected fields were read."
+    }
+  ],
+  [
+    {
+      "objective": "To implement a C program to print values using format specifiers.",
+      "theory": "printf() uses format specifiers such as %d, %f, %c and %s to display integers, floating-point values, characters and strings."
+    },
+    {
+      "objective": "To implement a C program to display integers in different number bases.",
+      "theory": "The %d, %o and %x conversions display an int in decimal or an unsigned value in octal and hexadecimal. Use the appropriate argument type for each conversion."
+    },
+    {
+      "objective": "To implement a C program to format floating-point values with width and precision.",
+      "theory": "A field width sets the minimum space used for output. The precision in %.2f specifies two digits after the decimal point."
+    },
+    {
+      "objective": "To implement a C program to demonstrate C escape sequences.",
+      "theory": "Escape sequences represent characters such as newline, tab, backslash and quotation mark. Some control characters affect how a terminal displays text."
+    },
+    {
+      "objective": "To implement a C program to print a marksheet using tabs and field widths.",
+      "theory": "Tabs move to the next tab stop, while field widths reserve a minimum number of positions. Both can help align columns."
+    },
+    {
+      "objective": "To implement a C program to read two integers and calculate arithmetic results.",
+      "theory": "scanf() reads integer input using %d and variable addresses. Integer division discards the fractional part, and division requires a nonzero divisor."
+    },
+    {
+      "objective": "To implement a C program to read a character, integer and float in one call.",
+      "theory": "A scanf() format can contain multiple conversions. Match %c, %d and %f with pointers to char, int and float respectively."
+    },
+    {
+      "objective": "To implement a C program to read a fixed number of digits using field widths.",
+      "theory": "A field width limits how many input characters a conversion consumes. The remaining characters stay in the input stream."
+    },
+    {
+      "objective": "To implement a C program to skip an input field using assignment suppression.",
+      "theory": "An asterisk in a scanf() conversion reads and discards the matching input. Suppressed conversions do not count toward the return value."
+    },
+    {
+      "objective": "To implement a C program to read a string containing spaces using a scanset.",
+      "theory": "A scanset such as %[^\\n] reads characters until a newline. Set a field width smaller than the buffer size to leave room for the null terminator."
+    }
+  ]
+]

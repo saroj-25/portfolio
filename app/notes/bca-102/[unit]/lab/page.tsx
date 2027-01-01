@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { bcaUnits, labs } from "@/data/bcaC";
 import { bcaLabTraces } from "@/data/bcaLabTraces";
+import { bcaLabDescriptions } from "@/data/bcaLabDescriptions";
 import CPractice from "../../../[course]/CPractice";
 import "../../../[course]/c-course.css";
 import { notesMetadata } from "../../../metadata";
@@ -32,7 +33,10 @@ export default async function Lab({ params }: Props) {
       <p>By <Link href="/notes/author">Saroj Bhandari</Link></p>
     </header>
     <section className="concept">
-      <h2>Lab task</h2><p>{u.lab}</p>
+      <p className="eyebrow">Title</p>
+      <h2>{bcaLabDescriptions[u.number - 1].title}</h2>
+      <h3>Objective</h3><p>{bcaLabDescriptions[u.number - 1].objective}</p>
+      <h3>Theory</h3><p>{bcaLabDescriptions[u.number - 1].theory}</p>
       <h3>Program</h3>
       <CPractice code={lab.code} input={"input" in lab ? lab.input : undefined} />
       {"input" in lab && <p>Sample input <code>{lab.input}</code></p>}

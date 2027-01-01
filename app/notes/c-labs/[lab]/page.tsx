@@ -75,7 +75,12 @@ export default async function Lab({ params }: Props) {
               )}
             </div>
             {q.category && <p className="eyebrow">{q.category}</p>}
+            <p className="eyebrow">Title</p>
             <h2>{q.title}</h2>
+            <h3>Objective</h3>
+            <p>{q.objective}</p>
+            <h3>Theory</h3>
+            <p>{q.theory}</p>
             {q.setup && <p>{q.setup}</p>}
             {legacy && (
               <p>
